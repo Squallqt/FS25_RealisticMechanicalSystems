@@ -20,10 +20,10 @@ end
 
 ---Keeps the vehicle on screen and the workshop it stands in
 -- @param table vehicle vehicle
--- @param string? workshopType workshop, nil for the record alone
-function RMS_WorkshopPage:setVehicle(vehicle, workshopType)
+-- @param string? workshopKind workshop, nil for the record alone
+function RMS_WorkshopPage:setVehicle(vehicle, workshopKind)
     self.vehicle = vehicle
-    self.workshopType = workshopType
+    self.workshopKind = workshopKind
 end
 
 ---Element the focus enters the page on
@@ -32,7 +32,7 @@ function RMS_WorkshopPage:getFocusEntry()
     return nil
 end
 
----Button the page puts in the bar in place of the shortcuts
+---Button the page puts in the bar
 -- @return string? text text of the button, nil for none
 -- @return boolean isDisabled true when the button is disabled
 function RMS_WorkshopPage:getAction()

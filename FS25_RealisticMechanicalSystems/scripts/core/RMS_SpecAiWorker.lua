@@ -29,7 +29,7 @@ function RealisticMechanicalSystems:updateAiWorkerSpeed(dt)
         RMS_Electrical.setBatteryIsolated(self, false)
     end
 
-    local C = RMS_Config.CORE.AI_WORKER
+    local C = RMS_Config.MACHINE.AI_WORKER
     local seconds = dt / 1000
     spec.aiWorkerOverload = spec.aiWorkerOverload
         + (spec.overloadLevel - spec.aiWorkerOverload) * math.min(seconds / C.OVERLOAD_SMOOTHING, 1)
@@ -60,7 +60,7 @@ function RealisticMechanicalSystems:updateAiWorkerBlocked(dt)
         return
     end
 
-    local C = RMS_Config.CORE.AI_WORKER
+    local C = RMS_Config.MACHINE.AI_WORKER
     local x, _, z = getWorldTranslation(self.rootNode)
     local anchor = spec.aiWorkerBlockedAt
     if anchor == nil or MathUtil.vector2Length(x - anchor[1], z - anchor[2]) > C.BLOCKED_DISTANCE then

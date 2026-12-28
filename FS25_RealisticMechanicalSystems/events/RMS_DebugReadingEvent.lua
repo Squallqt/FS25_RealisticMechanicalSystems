@@ -23,9 +23,7 @@ function RMS_DebugReadingEvent.new(vehicle, reading)
     return self
 end
 
----Writes event data to a stream
--- @param integer streamId stream id
--- @param Connection connection connection the event goes to
+---
 function RMS_DebugReadingEvent:writeStream(streamId, connection)
     NetworkUtil.writeNodeObject(streamId, self.vehicle)
     if streamWriteBool(streamId, self.reading ~= nil) then
@@ -33,9 +31,7 @@ function RMS_DebugReadingEvent:writeStream(streamId, connection)
     end
 end
 
----Reads event data from a stream
--- @param integer streamId stream id
--- @param Connection connection connection the event comes from
+---
 function RMS_DebugReadingEvent:readStream(streamId, connection)
     self.vehicle = NetworkUtil.readNodeObject(streamId)
     if streamReadBool(streamId) then
@@ -44,11 +40,10 @@ function RMS_DebugReadingEvent:readStream(streamId, connection)
     self:run(connection)
 end
 
----Server answers an admin request; the client keeps the answer
--- @param Connection connection connection the event comes from
+---
 function RMS_DebugReadingEvent:run(connection)
     local vehicle = self.vehicle
-    if vehicle == nil or vehicle.spec_RealisticMechanicalSystems.isExcludedVehicle then
+    if vehicle == nil or vehicle.spec_RealisticMechanicalSystems.isUntracked then
         return
     end
 

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<texture>
+    <meta>
+        <filename>rms_tyres.png</filename>
+        <size width="1024" height="1024" />
+    </meta>
+    <slices>
+        <slice id="tractor0" uvs="2px 2px 124px 252px" />
+        <slice id="tractor1" uvs="2px 258px 124px 252px" />
+        <slice id="tractor2" uvs="2px 514px 124px 252px" />
+        <slice id="tractor3" uvs="2px 770px 124px 252px" />
+        <slice id="harvester0" uvs="130px 2px 124px 252px" />
+        <slice id="harvester1" uvs="130px 258px 124px 252px" />
+        <slice id="harvester2" uvs="130px 514px 124px 252px" />
+        <slice id="harvester3" uvs="130px 770px 124px 252px" />
+        <slice id="trailer0" uvs="258px 2px 124px 252px" />
+        <slice id="trailer1" uvs="258px 258px 124px 252px" />
+        <slice id="trailer2" uvs="258px 514px 124px 252px" />
+        <slice id="trailer3" uvs="258px 770px 124px 252px" />
+        <slice id="block0" uvs="386px 2px 124px 252px" />
+        <slice id="block1" uvs="386px 258px 124px 252px" />
+        <slice id="block2" uvs="386px 514px 124px 252px" />
+        <slice id="block3" uvs="386px 770px 124px 252px" />
+        <slice id="road0" uvs="514px 2px 124px 252px" />
+        <slice id="road1" uvs="514px 258px 124px 252px" />
+        <slice id="road2" uvs="514px 514px 124px 252px" />
+        <slice id="road3" uvs="514px 770px 124px 252px" />
+        <slice id="rubberTrack0" uvs="642px 2px 124px 252px" />
+        <slice id="rubberTrack1" uvs="642px 258px 124px 252px" />
+        <slice id="rubberTrack2" uvs="642px 514px 124px 252px" />
+        <slice id="rubberTrack3" uvs="642px 770px 124px 252px" />
+        <slice id="steelTrack0" uvs="770px 2px 124px 252px" />
+        <slice id="steelTrack1" uvs="770px 258px 124px 252px" />
+        <slice id="steelTrack2" uvs="770px 514px 124px 252px" />
+        <slice id="steelTrack3" uvs="770px 770px 124px 252px" />
+        <slice id="lug" uvs="898px 2px 124px 248px" />
+        <slice id="lugOutline" uvs="898px 258px 124px 248px" />
+    </slices>
+</texture>

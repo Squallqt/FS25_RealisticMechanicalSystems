@@ -8,8 +8,8 @@
                     <BoxLayout profile="rms_logHeroContentRow">
                         <GuiElement profile="rms_logHeroIdentity">
                             <Bitmap profile="rms_workshopVehiclePicture" id="logVehicleImage" position="11.5px 0px" size="81px 68px" />
-                            <Text profile="rms_workshopHeroName" id="vehicleNameValue" position="124px -2px" size="496px 36px" />
-                            <Text profile="rms_workshopLabel" id="vehicleLogIdentityValue" position="124px -42px" size="496px 24px" text="$l10n_rms_log_header_title" />
+                            <Text profile="rms_workshopHeroName" id="recordMachineName" position="124px -2px" size="496px 36px" />
+                            <Text profile="rms_workshopLabel" id="vehicleLogIdentityValue" position="124px -42px" size="496px 24px" text="$l10n_rms_record_header_title" />
                         </GuiElement>
                         <GuiElement profile="rms_logHeroMetric" id="heroMetricTemplate">
                             <RoundCorner profile="rms_workshopSurfaceSoft" />
@@ -34,40 +34,40 @@
                     <RoundCorner profile="rms_workshopSurfaceStrong" />
                     <GuiElement profile="rms_workshopBlock" position="20px -14px" size="874px 32px">
                         <RoundCorner profile="rms_workshopSectionAccent" />
-                        <Text profile="rms_workshopSectionTitle" position="16px 0px" size="858px 32px" text="$l10n_rms_ws_section_history" />
-                        <RoundCorner profile="rms_workshopSectionLine" position="16px 0px" size="858px 1px" />
+                        <Text profile="rms_workshopSectionTitle" position="16px 0px" size="858px 32px" text="$l10n_rms_garage_section_history" />
+                        <Bitmap profile="rms_workshopSectionLine" position="16px 0px" size="858px 1px" />
                     </GuiElement>
 
-                    <SmoothList profile="rms_logTableList" id="logTable" position="20px -58px" size="852px 374px">
-                        <ListItem profile="rms_logTableRow" name="logRowTemplate" size="852px 68px" onClick="onRowClick">
+                    <SmoothList profile="rms_logTableList" id="recordList" position="20px -58px" size="852px 374px">
+                        <ListItem profile="rms_logTableRow" name="recordRow" size="852px 68px" onClick="onOpenRecord">
                             <RoundCorner profile="rms_logRowSurface" />
                             <Bitmap profile="rms_logTypeIcon" name="logTypeIcon" />
-                            <Text profile="rms_logRowType" position="68px -6.5px" size="220px 26px" name="logType" textUpperCase="true" />
-                            <Text profile="rms_logRowMeta" position="300px -7.5px" size="188px 24px" name="logDate" />
-                            <Text profile="rms_logRowMeta" position="500px -7.5px" size="188px 24px" name="logHours" />
-                            <Text profile="rms_logRowPrice" position="700px -7.5px" size="134px 24px" name="logPrice" />
-                            <Text profile="rms_logRowDescription" position="68px -37.5px" size="766px 24px" name="logDescription" />
+                            <Text profile="rms_logRowType" position="68px -6.5px" size="220px 26px" name="readingKind" textUpperCase="true" />
+                            <Text profile="rms_logRowMeta" position="300px -7.5px" size="188px 24px" name="recordDay" />
+                            <Text profile="rms_logRowMeta" position="500px -7.5px" size="188px 24px" name="recordHours" />
+                            <Text profile="rms_logRowPrice" position="700px -7.5px" size="134px 24px" name="recordPrice" />
+                            <Text profile="rms_logRowDescription" position="68px -37.5px" size="766px 24px" name="recordDetail" />
                         </ListItem>
                     </SmoothList>
 
-                    <ThreePartBitmap profile="rms_listSliderBox" position="-16px -58px" size="6px 374px">
-                        <Slider profile="fs25_listSlider" dataElementId="logTable" />
+                    <ThreePartBitmap profile="rms_listScrollTrack" position="-16px -58px" size="6px 374px">
+                        <Slider profile="fs25_listSlider" dataElementId="recordList" />
                     </ThreePartBitmap>
 
-                    <Text profile="rms_logEmptyText" id="emptylogText" text="$l10n_rms_log_empty" position="20px -205px" size="852px 80px" />
+                    <Text profile="rms_logEmptyText" id="emptyRecordText" text="$l10n_rms_record_empty" position="20px -205px" size="852px 80px" />
                 </GuiElement>
 
                 <GuiElement profile="rms_logDetailCard">
                     <RoundCorner profile="rms_workshopSurfaceStrong" />
                     <GuiElement profile="rms_workshopBlock" position="20px -14px" size="507px 32px">
                         <RoundCorner profile="rms_workshopSectionAccent" />
-                        <Text profile="rms_workshopSectionTitle" position="16px 0px" size="491px 32px" text="$l10n_rms_log_description" />
-                        <RoundCorner profile="rms_workshopSectionLine" position="16px 0px" size="491px 1px" />
+                        <Text profile="rms_workshopSectionTitle" position="16px 0px" size="491px 32px" text="$l10n_rms_record_description" />
+                        <Bitmap profile="rms_workshopSectionLine" position="16px 0px" size="491px 1px" />
                     </GuiElement>
 
                     <GuiElement profile="rms_workshopBlock" position="20px -58px" size="507px 64px">
                         <RoundCorner profile="rms_workshopSurfaceSoft" />
-                        <Text profile="rms_logDetailIdentityLabel" position="18px -3px" size="471px 17px" text="$l10n_rms_log_type" />
+                        <Text profile="rms_logDetailIdentityLabel" position="18px -3px" size="471px 17px" text="$l10n_rms_record_type" />
                         <BoxLayout profile="rms_workshopInfoGroup" id="detailIdentityRow" position="18px -20px" size="471px 40px" elementSpacing="10px">
                             <Bitmap profile="rms_logDetailIcon" id="selectedLogIcon" />
                             <Text profile="rms_logDetailType" id="selectedLogType" size="0px 36px" />
@@ -76,19 +76,19 @@
 
                     <GuiElement profile="rms_workshopBlock" position="20px -134px" size="134px 54px">
                         <RoundCorner profile="rms_workshopSurfaceSoft" />
-                        <Text profile="rms_logDetailMetaLabel" position="10px -4px" size="114px 21px" text="$l10n_rms_log_date" />
+                        <Text profile="rms_logDetailMetaLabel" position="10px -4px" size="114px 21px" text="$l10n_rms_record_date" />
                         <Text profile="rms_tileValue" id="selectedLogDate" position="10px -26px" size="114px 24px" />
                     </GuiElement>
 
                     <GuiElement profile="rms_workshopBlock" position="166px -134px" size="215px 54px">
                         <RoundCorner profile="rms_workshopSurfaceSoft" />
-                        <Text profile="rms_logDetailMetaLabel" position="10px -4px" size="195px 21px" text="$l10n_rms_ws_label_operating_hours" />
+                        <Text profile="rms_logDetailMetaLabel" position="10px -4px" size="195px 21px" text="$l10n_rms_garage_label_operating_hours" />
                         <Text profile="rms_tileValue" id="selectedLogHours" position="10px -26px" size="195px 24px" />
                     </GuiElement>
 
                     <GuiElement profile="rms_workshopBlock" position="393px -134px" size="134px 54px">
                         <RoundCorner profile="rms_workshopSurfaceSoft" />
-                        <Text profile="rms_logDetailMetaLabel" position="10px -4px" size="114px 21px" text="$l10n_rms_log_price" />
+                        <Text profile="rms_logDetailMetaLabel" position="10px -4px" size="114px 21px" text="$l10n_rms_record_price" />
                         <RoundCorner profile="rms_workshopValuePillCentered" position="12px -25px" size="110px 24px" />
                         <Text profile="rms_logDetailPrice" id="selectedLogPrice" position="22px -24px" size="102px 26px" />
                     </GuiElement>
@@ -115,7 +115,7 @@
                                 <Text profile="rms_workshopRecapQuoteHeadAmount" name="quoteAmount" position="395px 0px" size="62px 20px" />
                             </ListItem>
                             <ListItem profile="rms_workshopRecapQuoteHeadGapRow" name="quoteHeadGap" size="457px 27px">
-                                <RoundCorner profile="rms_workshopRule" name="quoteRule" position="0px -3px" size="457px 1px" />
+                                <Bitmap profile="rms_workshopRule" name="quoteRule" position="0px -3px" size="457px 1px" />
                                 <Text profile="rms_workshopRecapQuoteHead" name="quoteName" position="0px -7px" size="389px 20px" />
                                 <Text profile="rms_workshopRecapQuoteHeadAmount" name="quoteAmount" position="395px -7px" size="62px 20px" />
                             </ListItem>
@@ -131,7 +131,7 @@
                                 <Text profile="rms_workshopRecapQuoteAlert" name="quoteAlertText" position="12px 0px" size="445px 16px" />
                             </ListItem>
                         </SmoothList>
-                        <ThreePartBitmap profile="rms_listSliderBox" id="invoiceSliderBox" position="-18px -74px" size="6px 154px">
+                        <ThreePartBitmap profile="rms_listScrollTrack" id="invoiceSliderBox" position="-18px -74px" size="6px 154px">
                             <Slider profile="fs25_listSlider" dataElementId="invoiceTable" />
                         </ThreePartBitmap>
                     </GuiElement>

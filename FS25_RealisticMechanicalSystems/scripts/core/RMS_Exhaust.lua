@@ -193,43 +193,43 @@ end
 -- @param table input level, diesel, idle time and state, load, step and engine temperature of a running engine
 -- @return float level wet stacking, 0 to 1
 function RMS_Exhaust.calculateWetStackingLevel(input)
-    local currentLevel = input.currentLevel
+    local depositLevel = input.depositLevel
     if not input.isDiesel then
         return 0
     end
 
-    local fuelConfig = RMS_Config.CORE.FUEL_FACTOR_DATA
-    local idleTimer = input.idleTimer
+    local fuelConfig = RMS_Config.SYSTEMS.FUEL
+    local idleSeconds = input.idleSeconds
     local load = getNumber(input.load, 0, 0, 1.5)
     local dt = input.dt
-    local coldTemperature = RMS_Config.CORE.ENGINE_FACTOR_DATA.COLD_MOTOR_TEMP_THRESHOLD
-    local operatingTemperature = RMS_Config.THERMAL.PID_TARGET_TEMP
-    local engineTemperature = input.engineTemperature
+    local coldTemperature = RMS_Config.SYSTEMS.ENGINE.COLD_TEMPERATURE
+    local operatingTemperature = RMS_Config.THERMAL.PROFILES.diesel.regulatedMin
+    local coolantTemp = input.coolantTemp
 
     if input.isIdle then
-        if idleTimer < fuelConfig.IDLE_DEPOSIT_FACTOR_TIMER_THRESHOLD then
-            return currentLevel
+        if idleSeconds < fuelConfig.IDLE_DEPOSIT_START_S then
+            return depositLevel
         end
 
-        local coldRisk = 1 - getRamp(engineTemperature, coldTemperature, operatingTemperature)
+        local coldRisk = 1 - getRamp(coolantTemp, coldTemperature, operatingTemperature)
         local coldMultiplier = 1 + coldRisk
         local idleStep = dt / 1000
-        local threshold = fuelConfig.IDLE_DEPOSIT_FACTOR_TIMER_THRESHOLD
-        local buildupDuration = fuelConfig.IDLE_DEPOSIT_FACTOR_MAX_TIMER - threshold
-        local previousIdleTimer = math.max(idleTimer - idleStep, 0)
+        local threshold = fuelConfig.IDLE_DEPOSIT_START_S
+        local buildupDuration = fuelConfig.IDLE_DEPOSIT_BUILD_S
+        local previousIdleTimer = math.max(idleSeconds - idleStep, 0)
         local buildupStart = math.max(previousIdleTimer, threshold)
-        local buildupSeconds = math.max(idleTimer - buildupStart, 0)
+        local buildupSeconds = math.max(idleSeconds - buildupStart, 0)
         local buildup = (buildupSeconds / buildupDuration) * coldMultiplier
 
-        return clamp(currentLevel + buildup, 0, 1)
+        return clamp(depositLevel + buildup, 0, 1)
     end
 
-    local loadFactor = getRamp(load, fuelConfig.IDLE_DEPOSIT_LOAD_THRESHOLD, 1)
-    local temperatureFactor = getRamp(engineTemperature, coldTemperature, operatingTemperature)
-    local cleanupDuration = fuelConfig.IDLE_DEPOSIT_FACTOR_MAX_TIMER - fuelConfig.IDLE_DEPOSIT_FACTOR_TIMER_THRESHOLD
+    local loadFactor = getRamp(load, RMS_Config.SYSTEMS.ENGINE.IDLE_LOAD, 1)
+    local temperatureFactor = getRamp(coolantTemp, coldTemperature, operatingTemperature)
+    local cleanupDuration = fuelConfig.IDLE_DEPOSIT_BUILD_S
     local cleanup = (dt / 1000) / cleanupDuration * loadFactor * temperatureFactor
 
-    return clamp(currentLevel - cleanup, 0, 1)
+    return clamp(depositLevel - cleanup, 0, 1)
 end
 
 ---Returns the soot of the particulate filter, the regeneration time and whether it regenerates
@@ -243,7 +243,7 @@ function RMS_Exhaust.calculateParticulateFilterLoad(input)
         return 0, 0, false
     end
 
-    local level = input.currentLevel
+    local level = input.depositLevel
     if input.isBlocked or level >= config.SERVICE_LEVEL and not input.isForced then
         return config.SERVICE_LEVEL, 0, false
     end
@@ -279,8 +279,7 @@ function RMS_Exhaust.calculateParticulateFilterAsh(input)
         return ash, oilAsh
     end
 
-    local C = RMS_Config.CORE
-    local workHours = input.dt / (60 * 60 * 1000) * C.BASE_SYSTEMS_WEAR * C.MACHINE_LIFE_HOURS
+    local workHours = RMS_Utils.getWorkHours(input.dt / (60 * 60 * 1000))
     local base = workHours / config.ASH_CLEANING_HOURS
     local extra = base * (1 - input.suitedShare) * (config.UNSUITED_OIL_ASH - 1)
 
@@ -302,22 +301,17 @@ function RMS_Exhaust.calculateTargets(input)
 
     local fuelDelivery = lerp(sootConfig.FUEL_IDLE_SHARE, 1, clamp(load, 0, 1))
 
-    local sootContinuous = getRamp(load, sootConfig.LOAD_THRESHOLD, sootConfig.LOAD_FULL) * sootConfig.LOAD_MAX
+    local sootContinuous = getRamp(load, sootConfig.LOAD_THRESHOLD, sootConfig.LOAD_AT_PEAK) * sootConfig.LOAD_MAX
     sootContinuous = sootContinuous + wetStackingLevel * sootConfig.WET_STACKING_MAX * fuelDelivery
 
     local boostDeficit = 0
-    if input.hasTurbo then
+    if input.isTurbocharged then
         boostDeficit = clamp(load - input.boost, 0, 1)
         sootContinuous = sootContinuous
             + getRamp(boostDeficit, sootConfig.BOOST_DEFICIT_THRESHOLD, sootConfig.BOOST_DEFICIT_FULL) * sootConfig.TRANSIENT_MAX
     end
 
-    local clogging = input.airFilterClogging
-    local cloggingCurve = clogging * clogging
-    if clogging > sootConfig.AIR_FILTER_KNEE then
-        cloggingCurve = cloggingCurve + (clogging - sootConfig.AIR_FILTER_KNEE)
-    end
-    sootContinuous = sootContinuous + math.min(cloggingCurve, 1) * sootConfig.AIR_FILTER_MAX * fuelDelivery
+    sootContinuous = sootContinuous + input.airFilterDirt * sootConfig.AIR_FILTER_MAX * fuelDelivery
 
     sootContinuous = sootContinuous
         + getRamp(input.serviceProgress, sootConfig.SERVICE_THRESHOLD, sootConfig.SERVICE_FULL) * sootConfig.SERVICE_MAX * fuelDelivery
@@ -348,7 +342,7 @@ function RMS_Exhaust.calculateTargets(input)
     end
     local oil = clamp(oilBreakdown * breakdownFactor, 0, 1)
 
-    local cold = 1 - getRamp(input.engineTemperature, unburntConfig.COLD_FULL_C, unburntConfig.COLD_THRESHOLD_C)
+    local cold = 1 - getRamp(input.coolantTemp, unburntConfig.COLD_FULL_C, RMS_Config.SYSTEMS.ENGINE.COLD_TEMPERATURE)
     local unburntContinuous = cold * unburntConfig.COLD_MAX
     if input.isStarting then
         unburntContinuous = unburntContinuous * unburntConfig.CRANKING_BOOST
@@ -370,10 +364,10 @@ end
 
 ---Returns the value of an effect between 0 and 1
 -- @param table spec RMS specialization of the vehicle
--- @param string effectId effect
+-- @param string effectKey effect
 -- @return float intensity value, 0 without the effect
-local function getEffectIntensity(spec, effectId)
-    local effect = spec.activeEffects[effectId]
+local function getEffectIntensity(spec, effectKey)
+    local effect = spec.faultEffects[effectKey]
     return effect ~= nil and effect.value or 0
 end
 
@@ -434,7 +428,7 @@ end
 -- @param table state smoke state
 -- @return float boost boost, 0 to 1
 local function getBoost(vehicle, state)
-    if not state.hasTurbo then
+    if not state.isTurbocharged then
         return 0
     end
 
@@ -479,20 +473,12 @@ local function getPeakPowerKw(vehicle)
     return getNumber(vehicle:getMotor().peakMotorPower, 0, 0)
 end
 
----Returns how far the engine oil has run, the furthest of its hours and its months
--- @param table vehicle vehicle
--- @return float progress intervals run
-local function getEngineOilServiceProgress(vehicle)
-    -- a combustion engine's first clock is its engine oil's
-    return vehicle:readServiceClock(vehicle:getServiceClocks()[1]).progress
-end
-
 ---Tells whether the combustion engine of a machine falls under Stage IV
 -- @param table vehicle vehicle
 -- @return boolean isStageIV true when it does
 function RMS_Exhaust.getIsVehicleStageIV(vehicle)
     local spec = vehicle.spec_RealisticMechanicalSystems
-    return not spec.isElectricVehicle and RMS_Exhaust.getIsStageIV(spec.year, getPeakPowerKw(vehicle))
+    return not spec.isElectricMachine and RMS_Exhaust.getIsStageIV(spec.year, getPeakPowerKw(vehicle))
 end
 
 ---Tells whether the combustion engine of a machine falls under Stage V
@@ -500,7 +486,7 @@ end
 -- @return boolean isStageV true when it does
 function RMS_Exhaust.getIsVehicleStageV(vehicle)
     local spec = vehicle.spec_RealisticMechanicalSystems
-    return not spec.isElectricVehicle and RMS_Exhaust.getIsStageV(spec.year, getPeakPowerKw(vehicle))
+    return not spec.isElectricMachine and RMS_Exhaust.getIsStageV(spec.year, getPeakPowerKw(vehicle))
 end
 
 ---Tells whether a Stage V diesel carries a particulate filter
@@ -510,7 +496,7 @@ function RMS_Exhaust.getHasParticulateFilter(vehicle)
     return vehicle.spec_RealisticMechanicalSystems.isDieselVehicle and RMS_Exhaust.getIsVehicleStageV(vehicle)
 end
 
----Resolves once the turbo, the AdBlue and the methane of the engine
+---Resolves once the turbo and the methane of the engine
 -- @param table vehicle vehicle
 -- @param table state smoke state
 local function resolveEmissionProfile(vehicle, state)
@@ -518,11 +504,9 @@ local function resolveEmissionProfile(vehicle, state)
         return
     end
 
-    state.hasTurbo = getPeakPowerKw(vehicle) >= RMS_Config.CORE.TURBO_MIN_POWER_KW
+    state.isTurbocharged = getPeakPowerKw(vehicle) >= RMS_Config.MACHINE.TURBO_MIN_POWER_KW
 
-    local consumers = vehicle.spec_motorized.consumersByFillTypeName
-    state.hasDEF = consumers["DEF"] ~= nil
-    state.isMethane = consumers["METHANE"] ~= nil
+    state.isMethane = vehicle.spec_motorized.consumersByFillTypeName.METHANE ~= nil
     state.profileResolved = true
 end
 
@@ -532,7 +516,7 @@ local WET_WEATHER_TYPES = {"RAIN", "SNOW", "HAIL"}
 -- @return float wetness wetness, 0 to 1
 local function getAirWetness()
     for _, name in ipairs(WET_WEATHER_TYPES) do
-        if RMS_Main.currentWeather == WeatherType[name] then
+        if RMS_Main.weatherNow == WeatherType[name] then
             return 1
         end
     end
@@ -554,21 +538,21 @@ function RMS_Exhaust.calculateVapourTarget(input)
 
     local humidity = clamp(config.HUMIDITY_BASE + config.HUMIDITY_WEATHER * input.wetness, 0, 1)
     local fuel = lerp(config.IDLE_SHARE, 1, clamp(input.load, 0, 1))
-    local coldTemperature = RMS_Config.CORE.ENGINE_FACTOR_DATA.COLD_MOTOR_TEMP_THRESHOLD
-    local operatingTemperature = RMS_Config.THERMAL.PID_TARGET_TEMP
-    local coldEngine = 1 - getRamp(input.engineTemperature, coldTemperature, operatingTemperature)
+    local coldTemperature = RMS_Config.SYSTEMS.ENGINE.COLD_TEMPERATURE
+    local operatingTemperature = RMS_Config.THERMAL.PROFILES.diesel.regulatedMin
+    local coldEngine = 1 - getRamp(input.coolantTemp, coldTemperature, operatingTemperature)
 
     return config.K * coldness * humidity * fuel * (1 + config.COLD_ENGINE_BOOST * coldEngine), coldness
 end
 
 ---Returns the temperature of the gas entering the exhaust line
 -- @param float load share of the stock torque, above 1 on a remapped engine
--- @param float ambientC ambient temperature (deg C)
+-- @param float airTempC ambient temperature (deg C)
 -- @param boolean isRegenerating true while the particulate filter regenerates
 -- @return float temperature temperature (deg C)
-function RMS_Exhaust.getLineInletTemperature(load, ambientC, isRegenerating)
+function RMS_Exhaust.getLineInletTemperature(load, airTempC, isRegenerating)
     local config = RMS_Config.EXHAUST.EGT
-    local temperature = ambientC + RMS_Utils.interpolate(config.RISE_BY_LOAD, load)
+    local temperature = airTempC + RMS_Utils.interpolate(config.RISE_BY_LOAD, load)
     if isRegenerating then
         temperature = math.max(temperature, config.REGENERATION_C)
     end
@@ -744,13 +728,13 @@ end
 
 ---Returns the angle gas hotter than the air bends light by
 -- @param float rise temperature of the gas over the air (K)
--- @param float ambientC ambient temperature (deg C)
+-- @param float airTempC ambient temperature (deg C)
 -- @return float angle angle (rad)
-function RMS_Exhaust.getHeatDeflection(rise, ambientC)
+function RMS_Exhaust.getHeatDeflection(rise, airTempC)
     local config = RMS_Config.EXHAUST.HEAT
 
     -- the refractivity of a gas follows its density
-    return config.PATH_FACTOR * config.AIR_REFRACTIVITY * rise / (ambientC + 273.15 + rise)
+    return config.PATH_FACTOR * config.AIR_REFRACTIVITY * rise / (airTempC + 273.15 + rise)
 end
 
 ---Returns the angle the gas of a puff bends light by
@@ -759,7 +743,7 @@ end
 function RMS_Exhaust.getPuffHeatDeflection(puff)
     local rise = puff.deltaT * (puff.jetStart / puff.width) ^ RMS_Config.EXHAUST.EGT.DILUTION_EXPONENT
 
-    return RMS_Exhaust.getHeatDeflection(rise, puff.ambientC)
+    return RMS_Exhaust.getHeatDeflection(rise, puff.airTempC)
 end
 
 ---Returns the colour a puff is drawn with
@@ -862,14 +846,14 @@ function RMS_Exhaust.advancePuff(puff, dt, environment, plume)
     local puffConfig = RMS_Config.EXHAUST.PUFF
     local turbulenceConfig = RMS_Config.EXHAUST.TURBULENCE
     local dilutionExponent = RMS_Config.EXHAUST.EGT.DILUTION_EXPONENT
-    local ambientKelvin = getNumber(environment.ambientC, 15, -80, 80) + 273.15
+    local ambientKelvin = getNumber(environment.airTempC, 15, -80, 80) + 273.15
     local windSpeed = environment.windSpeed
-    local remainingMs = dt
+    local msLeft = dt
 
-    while remainingMs > 0 do
-        local stepMs = math.min(remainingMs, 50)
+    while msLeft > 0 do
+        local stepMs = math.min(msLeft, 50)
         local stepSeconds = stepMs / 1000
-        remainingMs = remainingMs - stepMs
+        msLeft = msLeft - stepMs
 
         if puff.contact ~= nil and not environment.hasContact(puff, puff.contact, puff.radius) then
             puff.contact = nil
@@ -1018,7 +1002,7 @@ local function updateJetProfile(emission)
     local stepMs = puffConfig.JET_PROFILE_STEP_MS
     local stepSeconds = stepMs / 1000
     local dilutionExponent = RMS_Config.EXHAUST.EGT.DILUTION_EXPONENT
-    local ambientKelvin = getNumber(emission.ambientC, 15, -80, 80) + 273.15
+    local ambientKelvin = getNumber(emission.airTempC, 15, -80, 80) + 273.15
     local wind = emission.windSpeed
     local jetStart = emission.jetStart
     local width = jetStart
@@ -1057,10 +1041,10 @@ end
 ---Returns a series of the jet profile at an age
 -- @param table profile jet profile
 -- @param table series widths or speeds of the profile
--- @param float ageMs age (ms)
+-- @param float puffAgeMs age (ms)
 -- @return float value value at the age
-local function sampleJetProfile(profile, series, ageMs)
-    local position = math.max(ageMs, 0) / profile.stepMs + 1
+local function sampleJetProfile(profile, series, puffAgeMs)
+    local position = math.max(puffAgeMs, 0) / profile.stepMs + 1
     local index = math.min(math.floor(position), #series - 1)
     local share = math.min(position - index, 1)
 
@@ -1069,10 +1053,10 @@ end
 
 ---Returns the width of the jet at an age
 -- @param table emission emission of the plume
--- @param float ageMs age (ms)
+-- @param float puffAgeMs age (ms)
 -- @return float width width (m)
-local function getJetWidth(emission, ageMs)
-    return sampleJetProfile(emission.jetProfile, emission.jetProfile.widths, ageMs)
+local function getJetWidth(emission, puffAgeMs)
+    return sampleJetProfile(emission.jetProfile, emission.jetProfile.widths, puffAgeMs)
 end
 
 ---Returns the spacing of puffs of a size along the jet
@@ -1080,8 +1064,8 @@ end
 -- @param float size size of the puffs (m)
 -- @return float spacing spacing (m)
 local function getPuffSpacing(emission, size)
-    local ageMs = math.max(size - emission.sizeStart, 0) / math.max(emission.sizeGain, 0.000001)
-    local speed = sampleJetProfile(emission.jetProfile, emission.jetProfile.speeds, ageMs)
+    local puffAgeMs = math.max(size - emission.sizeStart, 0) / math.max(emission.sizeGain, 0.000001)
+    local speed = sampleJetProfile(emission.jetProfile, emission.jetProfile.speeds, puffAgeMs)
 
     return math.max(speed, emission.dispersalSpeed) / emission.rate
 end
@@ -1718,7 +1702,7 @@ local function getShelterTarget(vehicle, x, y, z, pipeX, pipeZ)
     end
 
     local spec = vehicle.spec_RealisticMechanicalSystems
-    if spec.isUnderRoof then
+    if spec.isSheltered then
         local radius = RMS_Config.EXHAUST.PUFF.SHELTER_RADIUS
         local deltaX, deltaZ = x - pipeX, z - pipeZ
         if deltaX * deltaX + deltaZ * deltaZ <= radius * radius then
@@ -1900,7 +1884,7 @@ local function ensurePlumes(vehicle, state, effects)
     end
 end
 
----Returns the outlet position and updates its velocity, kept while the machine has not moved on
+---Returns the outlet position and updates its velocity, kept while the machine has not moved on, none for an outlet not followed the frame before
 -- @param table plume plume
 -- @param float dt time the machine moved for (ms)
 -- @return float x x of the outlet
@@ -1908,13 +1892,16 @@ end
 -- @return float z z of the outlet
 local function updatePipeVelocity(plume, dt)
     local x, y, z = getWorldTranslation(plume.linkNode)
-    if plume.lastPipeX ~= nil and dt > 0 then
+    if plume.lastPipeLoop ~= g_updateLoopIndex - 1 then
+        plume.pipeVelocityX, plume.pipeVelocityY, plume.pipeVelocityZ = 0, 0, 0
+    elseif dt > 0 then
         local seconds = dt / 1000
         plume.pipeVelocityX = (x - plume.lastPipeX) / seconds
         plume.pipeVelocityY = (y - plume.lastPipeY) / seconds
         plume.pipeVelocityZ = (z - plume.lastPipeZ) / seconds
     end
     plume.lastPipeX, plume.lastPipeY, plume.lastPipeZ = x, y, z
+    plume.lastPipeLoop = g_updateLoopIndex
 
     return x, y, z
 end
@@ -2067,7 +2054,7 @@ local function spawnPuff(state, plume, layer, emission, ageOffset)
         tauVapour = emission.tauVapour,
         evaporationMs = emission.evaporationMs,
         deltaT = emission.deltaT,
-        ambientC = emission.ambientC,
+        airTempC = emission.airTempC,
         vx = directionX * initialSpeed + spreadX * lateralSpeed + plume.pipeVelocityX,
         vy = directionY * initialSpeed + spreadY * lateralSpeed + plume.pipeVelocityY,
         vz = directionZ * initialSpeed + spreadZ * lateralSpeed + plume.pipeVelocityZ,
@@ -2111,7 +2098,7 @@ local function spawnPuff(state, plume, layer, emission, ageOffset)
     slot.isInUse = true
     setWorldTranslation(slot.root, puff.x, puff.y, puff.z)
     setVisibility(slot.root, true)
-    slot.isShown = true
+    slot.isOnScreen = true
     if layer.isHeat then
         -- the gas had been coming at its exit speed since the eddies started
         puff.eddyStarts = {}
@@ -2188,9 +2175,9 @@ local function updatePuffLayer(vehicle, state, plume, layer, dt, motionMs, envir
 
             if puff.age < puff.lifespan then
                 active = active + 1
-            elseif slot.isShown ~= false then
+            elseif slot.isOnScreen ~= false then
                 setVisibility(slot.root, false)
-                slot.isShown = false
+                slot.isOnScreen = false
             end
 
             if slot.elapsed >= slot.releaseAt then
@@ -2250,7 +2237,7 @@ local function updatePuffPools(vehicle, state, dt, motionMs)
         windY = windY,
         windZ = windZ,
         windSpeed = windSpeed,
-        ambientC = state.ambientC,
+        airTempC = state.airTempC,
         getTurbulence = function(x, y, z)
             return RMS_Exhaust.getTurbulenceVelocity(x - windX * timeSeconds, y, z - windZ * timeSeconds,
                 timeSeconds, 1)
@@ -2318,8 +2305,8 @@ local function resetState(state)
     state.targetVapour = 0
     state.coldness = 0
     state.load = 0
-    state.engineTemperature = nil
-    state.ambientC = 15
+    state.coolantTemp = nil
+    state.airTempC = 15
     state.boostDeficit = 0
     state.opacity = 0
     state.activePuffs = 0
@@ -2336,6 +2323,7 @@ local function resetState(state)
     state.burstRefractory = 0
     state.tuneTimer = 0
     state.isActive = false
+    state.hasRunUnseen = false
     state.emission = {}
     state.heatEmission = {}
 
@@ -2351,11 +2339,10 @@ end
 
 ---Creates the exhaust smoke state on the vehicle spec
 -- @param table vehicle vehicle
-function RMS_Exhaust.initSpec(vehicle)
+function RMS_Exhaust.prepareState(vehicle)
     local state = {
         profileResolved = false,
-        hasTurbo = false,
-        hasDEF = false,
+        isTurbocharged = false,
         isMethane = false,
         isNativeOwned = true
     }
@@ -2375,14 +2362,25 @@ function RMS_Exhaust.reset(vehicle)
     resetState(state)
 end
 
----Refreshes the emission targets and the burst drivers the renderer reads
+---Sets the smoke of a machine coming into range to what it makes now
+-- @param table state smoke state
+local function settleState(state)
+    state.soot, state.oil, state.unburnt, state.vapour = state.targetSoot, state.targetOil, state.targetUnburnt, state.targetVapour
+    state.red, state.green, state.blue = getTintMix(state.soot, state.oil, state.unburnt)
+    state.burst, state.burstRefractory = 0, 0
+    for _, key in ipairs(BURST_DRIVERS) do
+        state.slowDrivers[key] = state.drivers[key]
+    end
+end
+
+---Refreshes the emission targets and the burst drivers the renderer reads, in the range the smoke is drawn at
 -- @param table vehicle vehicle
 function RMS_Exhaust.update(vehicle)
     local spec = vehicle.spec_RealisticMechanicalSystems
     local state = spec.exhaustSmoke
     local effects = vehicle.spec_motorized.exhaustEffects
 
-    if next(effects) == nil or spec.isElectricVehicle then
+    if next(effects) == nil or spec.isElectricMachine then
         return
     end
 
@@ -2395,31 +2393,44 @@ function RMS_Exhaust.update(vehicle)
     if not getIsSmokeRendered(vehicle) then
         stopPlumes(state)
         state.isActive = false
+        state.hasRunUnseen = false
         return
     end
 
     resolveEmissionProfile(vehicle, state)
+    local load = spec.engineWorkShare
+    state.load = load
+    ensurePlumes(vehicle, state, effects)
+    if state.plumes ~= nil and not state.isNativeOwned then
+        enforceNativeSilence(vehicle)
+    end
 
-    local load = spec.dynamicMotorLoad
+    if not RMS_Utils.getIsInEffectRange(vehicle, config.PLUME_CLIP_DISTANCE) then
+        stopPlumes(state)
+        state.isActive = false
+        state.hasRunUnseen = true
+        return
+    end
+
     local motorState = vehicle:getMotorState()
-    local wetStackingLevel = spec.fuelState.wetStackingLevel
+    local wetStackingLevel = spec.fuelReading.wetStackingLevel
     local preheatSeverity = spec.preheatColdStartFaultSeverity
     local sootEffect = getEffectIntensity(spec, "EXHAUST_SOOT")
     local oilEffect = getEffectIntensity(spec, "EXHAUST_OIL")
     local unburntEffect = getEffectIntensity(spec, "EXHAUST_UNBURNT")
-    local engineTemperature = spec.rawEngineTemperature
+    local coolantTemp = spec.rawCoolantTemp
 
     local targets = RMS_Exhaust.calculateTargets({
         year = spec.year,
         peakPowerKw = getPeakPowerKw(vehicle),
-        hasDEF = state.hasDEF,
+        hasDEF = spec.hasExhaustTreatment == true,
         isMethane = state.isMethane,
         load = load,
-        hasTurbo = state.hasTurbo,
+        isTurbocharged = state.isTurbocharged,
         boost = getBoost(vehicle, state),
-        airFilterClogging = spec.airFilterClogging,
-        serviceProgress = getEngineOilServiceProgress(vehicle),
-        engineTemperature = engineTemperature,
+        airFilterDirt = spec.airFilterDirt,
+        serviceProgress = RealisticMechanicalSystems.getEngineOilAgeProgress(vehicle),
+        coolantTemp = coolantTemp,
         isStarting = motorState == MotorState.STARTING,
         preheatSeverity = preheatSeverity,
         wetStackingLevel = wetStackingLevel,
@@ -2434,14 +2445,13 @@ function RMS_Exhaust.update(vehicle)
     state.targetSoot = targets.soot
     state.targetOil = targets.oil
     state.targetUnburnt = targets.unburnt
-    state.load = load
-    state.engineTemperature = engineTemperature
-    state.ambientC = RMS_Utils.getAmbientTemperature()
+    state.coolantTemp = coolantTemp
+    state.airTempC = RMS_Utils.getAmbientTemperature()
     state.targetVapour, state.coldness = RMS_Exhaust.calculateVapourTarget({
-        ambientTemperature = state.ambientC,
+        ambientTemperature = state.airTempC,
         wetness = getAirWetness(),
         load = load,
-        engineTemperature = engineTemperature
+        coolantTemp = coolantTemp
     })
 
     local drivers = state.drivers
@@ -2452,9 +2462,9 @@ function RMS_Exhaust.update(vehicle)
     drivers.fault = math.max(sootEffect, oilEffect, unburntEffect)
 
     state.isActive = true
-    ensurePlumes(vehicle, state, effects)
-    if state.plumes ~= nil and not state.isNativeOwned then
-        enforceNativeSilence(vehicle)
+    if state.hasRunUnseen then
+        settleState(state)
+        state.hasRunUnseen = false
     end
 end
 
@@ -2548,7 +2558,7 @@ local function updateJet(vehicle, state, emission, exitSpeed, deltaT, dt)
         updateLee(state, plume.lastPipeX, plume.lastPipeY, plume.lastPipeZ)
         -- the server keeps the roof of its own machines for the wear
         if not vehicle.isServer then
-            vehicle.spec_RealisticMechanicalSystems.isUnderRoof = vehicle:isUnderRoof()
+            vehicle.spec_RealisticMechanicalSystems.isSheltered = vehicle:isSheltered()
         end
         state.leeTimer = puffConfig.SHELTER_CHECK_MS
     end
@@ -2568,7 +2578,7 @@ local function updateJet(vehicle, state, emission, exitSpeed, deltaT, dt)
     emission.dispersalSpeed = config.TURBULENCE.BASE + config.TURBULENCE.PER_WIND * windSpeed + puffConfig.RISE_SPEED
     emission.ambientGrowth = puffConfig.GROWTH_BASE + puffConfig.GROWTH_PER_WIND * windSpeed
     emission.deltaT = deltaT
-    emission.ambientC = state.ambientC
+    emission.airTempC = state.airTempC
     updateJetProfile(emission)
 
     local outletSpeed = math.max(getVectorLength(exitSpeed, windSpeed, 0), emission.dispersalSpeed)
@@ -2622,8 +2632,8 @@ local function updateEmission(vehicle, state, opacity, vapour, flow, burst, dt)
     local puffConfig = config.PUFF
     local emission = state.emission
 
-    local deltaT = math.max(state.gasTemperature - state.ambientC, 0)
-    local gasKelvin = getNumber(state.ambientC, 15, -80, 80) + 273.15 + deltaT
+    local deltaT = math.max(state.gasTemperature - state.airTempC, 0)
+    local gasKelvin = getNumber(state.airTempC, 15, -80, 80) + 273.15 + deltaT
     local fullKelvin = 293.15 + RMS_Utils.interpolate(config.EGT.RISE_BY_LOAD, 1)
     local exitSpeed = math.max(puffConfig.EXIT_SPEED_MIN, puffConfig.EXIT_SPEED_FULL * flow * gasKelvin / fullKelvin)
         * (1 + burst * config.BURST_SPEED_GAIN)
@@ -2661,18 +2671,8 @@ local function updateEmission(vehicle, state, opacity, vapour, flow, burst, dt)
     return emission
 end
 
----Tells whether the outlet stands within heat sight of the camera
--- @param table state smoke state
--- @return boolean isInSight true within sight
-local function getIsHeatInSight(state)
-    local plume = state.plumes[1]
-
-    return getVectorLength(state.cameraX - plume.lastPipeX, state.cameraY - plume.lastPipeY, state.cameraZ - plume.lastPipeZ)
-        <= RMS_Config.EXHAUST.HEAT.CLIP_DISTANCE
-end
-
 local HEAT_JET_FIELDS = {"speed", "jetStart", "sizeStart", "windSpeed", "shelter", "dispersalSpeed", "ambientGrowth", "deltaT",
-    "ambientC", "jetProfile", "rate"}
+    "airTempC", "jetProfile", "rate"}
 
 ---Updates the heat emission, its puffs riding the jet last laid out in state.emission
 -- @param table state smoke state
@@ -2685,14 +2685,14 @@ local function updateHeatEmission(state)
         heat[key] = state.emission[key]
     end
 
-    state.heatDeflection = RMS_Exhaust.getHeatDeflection(heat.deltaT, heat.ambientC)
-    heat.isVisible = state.heatDeflection > heatConfig.MIN_DEFLECTION and getIsHeatInSight(state)
+    state.heatDeflection = RMS_Exhaust.getHeatDeflection(heat.deltaT, heat.airTempC)
+    heat.isVisible = state.heatDeflection > heatConfig.MIN_DEFLECTION
     if not heat.isVisible then
         return
     end
 
     -- gas rise that bends light by MIN_DEFLECTION, where a puff ends
-    local visibleRise = heatConfig.MIN_DEFLECTION * (heat.ambientC + 273.15)
+    local visibleRise = heatConfig.MIN_DEFLECTION * (heat.airTempC + 273.15)
         / (heatConfig.PATH_FACTOR * heatConfig.AIR_REFRACTIVITY - heatConfig.MIN_DEFLECTION)
     local width = heat.jetStart * (heat.deltaT / visibleRise) ^ (1 / config.EGT.DILUTION_EXPONENT)
     local profile = heat.jetProfile
@@ -2762,14 +2762,14 @@ end
 local function updateLineTemperature(vehicle, state, dt, isMotorStarted, flow)
     local spec = vehicle.spec_RealisticMechanicalSystems
     local ambient = RMS_Utils.getAmbientTemperature()
-    local isRegenerating = spec.fuelState.isParticulateFilterRegenerating
+    local isRegenerating = spec.fuelReading.isParticulateFilterRegenerating
     local worldTime = RMS_Thermal.getWorldTimeMS()
     local stoppedDt = dt
     if state.lineWorldTime ~= nil then
         stoppedDt = math.max(worldTime - state.lineWorldTime, 0)
     end
     state.lineWorldTime = worldTime
-    state.ambientC = ambient
+    state.airTempC = ambient
 
     if state.gasTemperature == nil then
         -- an engine first seen running has been running for a while
@@ -2793,20 +2793,17 @@ end
 -- @param float lineTemperature temperature of the line (deg C)
 -- @return float rise rise (K)
 local function getConvectionRise(state, lineTemperature)
-    return math.max(lineTemperature - state.ambientC, 0) * RMS_Config.EXHAUST.HEAT.CONVECTION_SHARE
+    return math.max(lineTemperature - state.airTempC, 0) * RMS_Config.EXHAUST.HEAT.CONVECTION_SHARE
 end
 
----Tells whether a stopped machine shimmers in sight of the camera
+---Tells whether a machine the game lets sleep shimmers within range of the camera
 -- @param table vehicle vehicle
--- @return boolean isInSight true when it shimmers in sight
+-- @return boolean isInSight true when it shimmers in range
 function RMS_Exhaust.getIsStoppedHeatInSight(vehicle)
     local state = vehicle.spec_RealisticMechanicalSystems.exhaustSmoke
-    if state.gasTemperature == nil or RMS_Exhaust.plumeSources.heatNode == nil then
-        return false
-    end
-
-    state.cameraX, state.cameraY, state.cameraZ = getWorldTranslation(getCamera())
-    if not getIsHeatInSight(state) then
+    local sources = RMS_Exhaust.plumeSources
+    if state.gasTemperature == nil or sources ~= nil and sources.heatNode == nil
+        or not RMS_Utils.getIsInEffectRange(vehicle, RMS_Config.EXHAUST.PLUME_CLIP_DISTANCE, true) then
         return false
     end
 
@@ -2818,11 +2815,11 @@ function RMS_Exhaust.getIsStoppedHeatInSight(vehicle)
 
     local lineTemperature = RMS_Exhaust.calculateLineTemperature({
         currentTemperature = state.gasTemperature,
-        ambientTemperature = state.ambientC,
+        ambientTemperature = state.airTempC,
         isMotorStarted = false,
         stoppedDt = stoppedDt
     })
-    return RMS_Exhaust.getHeatDeflection(getConvectionRise(state, lineTemperature), state.ambientC) > RMS_Config.EXHAUST.HEAT.MIN_DEFLECTION
+    return RMS_Exhaust.getHeatDeflection(getConvectionRise(state, lineTemperature), state.airTempC) > RMS_Config.EXHAUST.HEAT.MIN_DEFLECTION
 end
 
 ---Emits the air the line of a stopped engine heats, rising from the outlet
@@ -2833,40 +2830,58 @@ end
 -- @return boolean isVisible true while the heat shows
 local function emitConvection(vehicle, state, dt, motionMs)
     local deltaT = getConvectionRise(state, state.gasTemperature)
-    state.heatDeflection = RMS_Exhaust.getHeatDeflection(deltaT, state.ambientC)
-    if not (state.heatDeflection > RMS_Config.EXHAUST.HEAT.MIN_DEFLECTION and getIsHeatInSight(state)) then
+    state.heatDeflection = RMS_Exhaust.getHeatDeflection(deltaT, state.airTempC)
+    if state.heatDeflection <= RMS_Config.EXHAUST.HEAT.MIN_DEFLECTION then
         return false
     end
 
     -- speed the lighter air gains while it rises by one pipe diameter
-    local speed = math.sqrt(9.81 * deltaT / (state.ambientC + 273.15 + deltaT) * getPipeDiameter(vehicle, state))
+    local speed = math.sqrt(9.81 * deltaT / (state.airTempC + 273.15 + deltaT) * getPipeDiameter(vehicle, state))
     updateJet(vehicle, state, state.emission, speed, deltaT, dt)
     emitHeat(state, motionMs)
 
     return state.heatEmission.isVisible
 end
 
----Drives the smoke and heat puffs of the plume
+---Tells whether a plume still holds a puff slot, its puff alive or its sprite dying
+-- @param table state smoke state
+-- @return boolean isHeld true while one is held
+local function getHasHeldSlots(state)
+    for _, plume in ipairs(state.plumes) do
+        if #plume.pool > #plume.freeSlots or plume.heat ~= nil and #plume.heat.pool > #plume.heat.freeSlots then
+            return true
+        end
+    end
+    return false
+end
+
+---Drives the smoke and heat puffs of the plume in the range they are drawn at, the line heating wherever the engine runs
 -- @param table vehicle vehicle
 -- @param float dt time since the last frame (ms)
 function RMS_Exhaust.applyShader(vehicle, dt)
     local spec = vehicle.spec_RealisticMechanicalSystems
     local state = spec.exhaustSmoke
-    -- the server moves the machine by the physics time, a client by the frame time: the smoke follows the same clock
-    local motionMs = vehicle.isServer and g_physicsDt or dt
-    updatePuffPools(vehicle, state, dt, motionMs)
-
     if state.plumes == nil then
         return
     end
 
     local config = RMS_Config.EXHAUST
-    local hasHeat = RMS_Exhaust.plumeSources.heatNode ~= nil
-    local isSmoking = state.isActive and getIsSmokeRendered(vehicle)
-    local flowScale = isSmoking and getFlow(vehicle, state) or 0
-    updateLineTemperature(vehicle, state, dt, isSmoking, flowScale)
+    local isRunning = getIsSmokeRendered(vehicle)
+    local flowScale = isRunning and getFlow(vehicle, state) or 0
+    updateLineTemperature(vehicle, state, dt, isRunning, flowScale)
 
-    local isConvecting = not isSmoking and hasHeat and emitConvection(vehicle, state, dt, motionMs)
+    local isInRange = RMS_Utils.getIsInEffectRange(vehicle, config.PLUME_CLIP_DISTANCE)
+    if not isInRange and not getHasHeldSlots(state) then
+        return
+    end
+
+    -- the server moves the machine by the physics time, a client by the frame time: the smoke follows the same clock
+    local motionMs = vehicle.isServer and g_physicsDt or dt
+    updatePuffPools(vehicle, state, dt, motionMs)
+
+    local hasHeat = RMS_Exhaust.plumeSources.heatNode ~= nil
+    local isSmoking = isInRange and state.isActive and isRunning
+    local isConvecting = isInRange and not isRunning and hasHeat and emitConvection(vehicle, state, dt, motionMs)
     if (isSmoking or isConvecting or state.activePuffs > 0 or state.activeHeatPuffs > 0) then
         vehicle:raiseActive()
     end

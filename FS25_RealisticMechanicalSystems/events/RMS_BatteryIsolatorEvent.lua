@@ -23,25 +23,20 @@ function RMS_BatteryIsolatorEvent.new(vehicle, isIsolated)
     return self
 end
 
----Writes event data to a stream
--- @param integer streamId stream id
--- @param Connection connection connection the event goes to
+---
 function RMS_BatteryIsolatorEvent:writeStream(streamId, connection)
     NetworkUtil.writeNodeObject(streamId, self.vehicle)
     streamWriteBool(streamId, self.isIsolated)
 end
 
----Reads event data from a stream
--- @param integer streamId stream id
--- @param Connection connection connection the event comes from
+---
 function RMS_BatteryIsolatorEvent:readStream(streamId, connection)
     self.vehicle = NetworkUtil.readNodeObject(streamId)
     self.isIsolated = streamReadBool(streamId)
     self:run(connection)
 end
 
----Run action on receiving side
--- @param Connection connection connection the event comes from
+---
 function RMS_BatteryIsolatorEvent:run(connection)
     local vehicle = self.vehicle
     if vehicle ~= nil and vehicle:getIsSynchronized() then

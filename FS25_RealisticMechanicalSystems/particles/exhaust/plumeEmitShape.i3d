@@ -19,7 +19,7 @@
   </Shapes>
 
   <Scene>
-    <Shape name="plumeEmitShape" shapeId="1" clipDistance="150" nodeId="4" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1"/>
+    <Shape name="plumeEmitShape" shapeId="1" clipDistance="100" nodeId="4" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1"/>
   </Scene>
 
 </i3D>

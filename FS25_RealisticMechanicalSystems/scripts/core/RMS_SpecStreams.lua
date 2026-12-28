@@ -56,11 +56,11 @@ FSBaseMission.onConnectionPacketSent = Utils.appendedFunction(FSBaseMission.onCo
 -- @param table spec RMS specialization of the vehicle
 -- @param integer streamId stream id
 local function writeServiceContext(spec, streamId)
-    streamWriteString(streamId, spec.serviceOptionOne or "")
-    streamWriteString(streamId, spec.serviceOptionTwo or "")
-    streamWriteString(streamId, spec.workshopType)
+    streamWriteString(streamId, spec.serviceChoice or "")
+    streamWriteString(streamId, spec.serviceDetail or "")
+    streamWriteString(streamId, spec.workshopKind)
     streamWriteBool(streamId, spec.serviceReadsFaultCodes)
-    streamWriteFloat32(streamId, RealisticMechanicalSystems.sanitizeNumber(spec.pendingServicePrice, 0, 0))
+    streamWriteFloat32(streamId, RealisticMechanicalSystems.toFiniteNumber(spec.agreedPrice, 0, 0))
     streamWriteString(streamId, RMS_Utils.serializeInvoice(spec.pendingServiceInvoice))
 end
 
@@ -68,14 +68,14 @@ end
 -- @param table spec RMS specialization of the vehicle
 -- @param integer streamId stream id
 local function readServiceContext(spec, streamId)
-    spec.serviceOptionOne = streamReadString(streamId)
-    spec.serviceOptionTwo = streamReadString(streamId)
-    spec.workshopType = streamReadString(streamId)
+    spec.serviceChoice = streamReadString(streamId)
+    spec.serviceDetail = streamReadString(streamId)
+    spec.workshopKind = streamReadString(streamId)
     spec.serviceReadsFaultCodes = streamReadBool(streamId)
-    spec.pendingServicePrice = streamReadFloat32(streamId)
+    spec.agreedPrice = streamReadFloat32(streamId)
     spec.pendingServiceInvoice = RMS_Utils.deserializeInvoice(streamReadString(streamId))
-    if spec.serviceOptionOne == "" then spec.serviceOptionOne = nil end
-    if spec.serviceOptionTwo == "" then spec.serviceOptionTwo = nil end
+    if spec.serviceChoice == "" then spec.serviceChoice = nil end
+    if spec.serviceDetail == "" then spec.serviceDetail = nil end
 end
 
 ---Writes the resale price
@@ -106,7 +106,7 @@ local function writeOptionalThermalState(vehicle, streamId)
     if streamWriteBool(streamId, hasHydraulicTemperature) then
         streamWriteFloat32(streamId, spec.rawHydraulicTemperature)
     end
-    if streamWriteBool(streamId, spec.isElectricVehicle) then
+    if streamWriteBool(streamId, spec.isElectricMachine) then
         streamWriteFloat32(streamId, spec.tractionBatteryTempC)
         streamWriteBool(streamId, spec.isTractionBatteryCut)
     end
@@ -137,9 +137,9 @@ end
 -- @param table spec RMS specialization of the vehicle
 -- @param integer streamId stream id
 local function writeFieldcareState(self, spec, streamId)
-    streamWriteFloat32(streamId, spec.radiatorClogging)
+    streamWriteFloat32(streamId, spec.radiatorDirt)
     streamWriteFloat32(streamId, spec.fanReversalTime)
-    streamWriteFloat32(streamId, spec.airFilterClogging)
+    streamWriteFloat32(streamId, spec.airFilterDirt)
     streamWriteFloat32(streamId, spec.airFilterResidue)
     for _, filter in ipairs(RMS_Consumables.FILTERS) do
         if streamWriteBool(streamId, RMS_Consumables.getHasFilter(self, filter)) then
@@ -168,14 +168,14 @@ end
 -- @param integer streamId stream id
 -- @param boolean isUpdate true for updates after joining
 local function readFieldcareState(self, spec, streamId, isUpdate)
-    spec.radiatorClogging = streamReadFloat32(streamId)
+    spec.radiatorDirt = streamReadFloat32(streamId)
     local fanReversalTime = streamReadFloat32(streamId)
     if isUpdate then
         RMS_Thermal.setFanReversalTime(self, fanReversalTime)
     else
         spec.fanReversalTime = fanReversalTime
     end
-    spec.airFilterClogging = streamReadFloat32(streamId)
+    spec.airFilterDirt = streamReadFloat32(streamId)
     spec.airFilterResidue = streamReadFloat32(streamId)
     for _, filter in ipairs(RMS_Consumables.FILTERS) do
         if streamReadBool(streamId) then
@@ -206,7 +206,7 @@ local partIds, partIndices
 local function getPartOrder()
     if partIds == nil then
         partIds, partIndices = {}, {}
-        for partId in pairs(RMS_Breakdowns.BreakdownRegistry) do
+        for partId in pairs(RMS_Breakdowns.DEFINITIONS) do
             table.insert(partIds, partId)
         end
         table.sort(partIds)
@@ -246,46 +246,46 @@ local function readPartWear(streamId)
     return partWear
 end
 
----Writes the service levels, warranty, remap, condition and part wear
+---Writes the service clocks, warranty, remap, condition and part wear
 -- @param table spec RMS specialization of the vehicle
 -- @param integer streamId stream id
 local function writeWearState(spec, streamId)
-    streamWriteFloat32(streamId, spec.serviceLevel)
-    streamWriteFloat32(streamId, spec.transmissionServiceLevel)
-    streamWriteFloat32(streamId, spec.coolantServiceLevel)
-    streamWriteFloat32(streamId, spec.hydraulicServiceLevel)
-    streamWriteString(streamId, RMS_Utils.serializeNumericMap(spec.serviceCalendar))
+    for _, clock in ipairs(RealisticMechanicalSystems.SERVICE_CLOCKS) do
+        streamWriteFloat32(streamId, spec[clock.progressKey])
+    end
+    streamWriteFloat32(streamId, spec.engineOilAge)
+    streamWriteString(streamId, RMS_Utils.numbersToText(spec.serviceCalendar))
     streamWriteUInt8(streamId, spec.warrantyPlan)
-    streamWriteString(streamId, RMS_Utils.serializeNumericMap(spec.partWarranty))
-    streamWriteString(streamId, RMS_Utils.serializeNumericMap(spec.usedPartWarranty))
+    streamWriteString(streamId, RMS_Utils.numbersToText(spec.partWarranty))
+    streamWriteString(streamId, RMS_Utils.numbersToText(spec.usedPartWarranty))
     streamWriteBool(streamId, spec.warrantyVoided)
     streamWriteUInt8(streamId, spec.remapMotor)
     streamWriteInt32(streamId, spec.remapAge)
     streamWriteBool(streamId, spec.remapByDealer)
-    streamWriteFloat32(streamId, spec.conditionLevel)
-    streamWriteString(streamId, RMS_Utils.serializeSystemsState(spec.systems))
+    streamWriteFloat32(streamId, spec.machineCondition)
+    streamWriteString(streamId, RMS_Utils.systemsToText(spec.systems))
     writePartWear(streamId, spec.partWear)
 end
 
----Reads the service levels, warranty, remap, condition and part wear
+---Reads the service clocks, warranty, remap, condition and part wear
 -- @param table spec RMS specialization of the vehicle
 -- @param integer streamId stream id
 local function readWearState(spec, streamId)
-    spec.serviceLevel = streamReadFloat32(streamId)
-    spec.transmissionServiceLevel = streamReadFloat32(streamId)
-    spec.coolantServiceLevel = streamReadFloat32(streamId)
-    spec.hydraulicServiceLevel = streamReadFloat32(streamId)
-    spec.serviceCalendar = RMS_Utils.deserializeNumericMap(streamReadString(streamId))
+    for _, clock in ipairs(RealisticMechanicalSystems.SERVICE_CLOCKS) do
+        spec[clock.progressKey] = streamReadFloat32(streamId)
+    end
+    spec.engineOilAge = streamReadFloat32(streamId)
+    spec.serviceCalendar = RMS_Utils.numbersFromText(streamReadString(streamId))
     spec.warrantyPlan = streamReadUInt8(streamId)
-    spec.partWarranty = RMS_Utils.deserializeNumericMap(streamReadString(streamId))
-    spec.usedPartWarranty = RMS_Utils.deserializeNumericMap(streamReadString(streamId))
+    spec.partWarranty = RMS_Utils.numbersFromText(streamReadString(streamId))
+    spec.usedPartWarranty = RMS_Utils.numbersFromText(streamReadString(streamId))
     spec.warrantyVoided = streamReadBool(streamId)
     spec.remapMotor = streamReadUInt8(streamId)
     spec.remapAge = streamReadInt32(streamId)
     spec.remapByDealer = streamReadBool(streamId)
     spec.remapGain = nil
-    spec.conditionLevel = streamReadFloat32(streamId)
-    local loadedSystems = RMS_Utils.deserializeSystemsState(streamReadString(streamId))
+    spec.machineCondition = streamReadFloat32(streamId)
+    local loadedSystems = RMS_Utils.systemsFromText(streamReadString(streamId))
     for sysKey, sysData in pairs(loadedSystems) do
         spec.systems[sysKey].condition = sysData.condition
         spec.systems[sysKey].enabled = sysData.enabled
@@ -299,7 +299,7 @@ end
 -- @param integer streamId stream id
 local function writeThermalState(self, spec, streamId)
     streamWriteFloat32(streamId, RMS_Thermal.getEngineTemperature(self))
-    streamWriteFloat32(streamId, spec.rawTransmissionTemperature)
+    streamWriteFloat32(streamId, spec.rawGearboxOilTemp)
     writeOptionalThermalState(self, streamId)
 end
 
@@ -310,7 +310,7 @@ local TRIP_FUEL = { "tripFuelLitres", "tripEngineTime", "tripWorkFuelLitres", "t
 -- @param integer streamId stream id
 local function writeTripFuel(spec, streamId)
     for _, name in ipairs(TRIP_FUEL) do
-        streamWriteFloat32(streamId, RealisticMechanicalSystems.sanitizeNumber(spec[name], 0, 0))
+        streamWriteFloat32(streamId, RealisticMechanicalSystems.toFiniteNumber(spec[name], 0, 0))
     end
 end
 
@@ -327,9 +327,9 @@ end
 -- @param table spec RMS specialization of the vehicle
 -- @param integer streamId stream id
 local function writeElectricalState(spec, streamId)
-    streamWriteFloat32(streamId, spec.batterySoc)
+    streamWriteFloat32(streamId, spec.batteryCharge)
     streamWriteBool(streamId, spec.batteryIsolated)
-    streamWriteFloat32(streamId, RealisticMechanicalSystems.sanitizeNumber(spec.systemVoltageV, 12.6, 0, 30))
+    streamWriteFloat32(streamId, RealisticMechanicalSystems.toFiniteNumber(spec.circuitVoltage, 12.6, 0, 30))
     streamWriteUInt8(streamId, spec.startState)
     streamWriteBool(streamId, spec.preheatLampTestActive)
     streamWriteBool(streamId, spec.preheatWasRequired)
@@ -343,10 +343,9 @@ end
 -- @param table spec RMS specialization of the vehicle
 -- @param integer streamId stream
 local function readElectricalState(spec, streamId)
-    spec.batterySoc = streamReadFloat32(streamId)
+    spec.batteryCharge = streamReadFloat32(streamId)
     spec.batteryIsolated = streamReadBool(streamId)
-    spec.systemVoltageV = streamReadFloat32(streamId)
-    spec.rawSystemVoltageV = spec.systemVoltageV
+    spec.circuitVoltage = streamReadFloat32(streamId)
     spec.startState = streamReadUInt8(streamId)
     spec.preheatLampTestActive = streamReadBool(streamId)
     spec.preheatWasRequired = streamReadBool(streamId)
@@ -376,14 +375,18 @@ function RealisticMechanicalSystems:onWriteStream(streamId, connection)
         -- a first receiver resets the last state sent
         spec.rmsLastSync = nil
     end
+    -- the price joins the first stream, the players already here told once it moved
+    if not spec.isUntracked then
+        RealisticMechanicalSystems.updateResalePrice(self)
+    end
     spec.rmsPendingByConnection[connection] = 0
 
-    if streamWriteBool(streamId, spec.isExcludedByUser ~= nil) then
-        streamWriteBool(streamId, spec.isExcludedByUser)
+    if streamWriteBool(streamId, spec.playerExclusion ~= nil) then
+        streamWriteBool(streamId, spec.playerExclusion)
     end
-    streamWriteBool(streamId, spec.isExcludedVehicle)
+    streamWriteBool(streamId, spec.isUntracked)
     writeFaultMemory(self, spec, streamId)
-    if spec.isExcludedVehicle then return end
+    if spec.isUntracked then return end
 
     -- state
     streamWriteString(streamId, spec.currentState)
@@ -392,9 +395,9 @@ function RealisticMechanicalSystems:onWriteStream(streamId, connection)
     writeServiceContext(spec, streamId)
 
     -- telemetry
-    streamWriteFloat32(streamId, spec.realOperatingTime)
+    streamWriteFloat32(streamId, spec.workedMs)
     streamWriteFloat32(streamId, spec._fuelUsageRaw)
-    streamWriteFloat32(streamId, spec.dynamicMotorLoad)
+    streamWriteFloat32(streamId, spec.engineWorkShare)
     streamWriteFloat32(streamId, spec.motorDemand)
 
     -- thermal state
@@ -413,20 +416,20 @@ function RealisticMechanicalSystems:onWriteStream(streamId, connection)
     streamWriteBool(streamId, spec.isPtoShaftBent)
 
     -- breakdowns
-    streamWriteString(streamId, RMS_Utils.serializeBreakdowns(spec.activeBreakdowns))
-    streamWriteString(streamId, RMS_Utils.serializeNumericMap(spec.preventiveParts))
+    streamWriteString(streamId, RMS_Utils.faultsToText(spec.machineFaults))
+    streamWriteString(streamId, RMS_Utils.numbersToText(spec.preventiveParts))
     streamWriteString(streamId, RealisticMechanicalSystems.getSeenBreakdownsText(spec))
 
     -- service progress
-    streamWriteInt32(streamId, spec.pendingProgressStepIndex)
-    streamWriteFloat32(streamId, RealisticMechanicalSystems.sanitizeNumber(spec.pendingProgressTotalTime, 0, 0))
-    streamWriteFloat32(streamId, RealisticMechanicalSystems.sanitizeNumber(spec.pendingProgressElapsedTime, 0, 0))
+    streamWriteInt32(streamId, spec.serviceStepsDone)
+    streamWriteFloat32(streamId, RealisticMechanicalSystems.toFiniteNumber(spec.serviceWorkTime, 0, 0))
+    streamWriteFloat32(streamId, RealisticMechanicalSystems.toFiniteNumber(spec.serviceWorkDone, 0, 0))
 
     -- maintenance log
-    local logCount = #spec.maintenanceLog
+    local logCount = #spec.serviceRecords
     streamWriteUInt16(streamId, logCount)
     for i = 1, logCount do
-        local entry = spec.maintenanceLog[i]
+        local entry = spec.serviceRecords[i]
         streamWriteString(streamId, RMS_Utils.serializeMaintenanceLogEntry(entry))
     end
 
@@ -434,32 +437,40 @@ function RealisticMechanicalSystems:onWriteStream(streamId, connection)
     RMS_Drivetrain.writeStreamState(self, streamId)
 
     -- exhaust deposits
-    streamWriteFloat32(streamId, spec.fuelState.wetStackingLevel)
-    streamWriteFloat32(streamId, spec.fuelState.particulateFilterLevel)
-    streamWriteFloat32(streamId, spec.fuelState.particulateFilterAsh)
-    streamWriteBool(streamId, spec.fuelState.isParticulateFilterRegenerating)
-    streamWriteFloat32(streamId, spec.fuelState.particulateFilterRegenerationMs)
-    streamWriteBool(streamId, spec.fuelState.isForcedRegeneration)
+    streamWriteFloat32(streamId, spec.fuelReading.wetStackingLevel)
+    streamWriteFloat32(streamId, spec.fuelReading.particulateFilterLevel)
+    streamWriteFloat32(streamId, spec.fuelReading.particulateFilterAsh)
+    streamWriteBool(streamId, spec.fuelReading.isParticulateFilterRegenerating)
+    streamWriteFloat32(streamId, spec.fuelReading.particulateFilterRegenerationMs)
+    streamWriteBool(streamId, spec.fuelReading.isForcedRegeneration)
 
     -- resale price
-    writeResalePrice(streamId, RMS_Utils.getMarketValue(self))
+    writeResalePrice(streamId, spec.networkResaleValue)
 
     -- the game sends its odometer only with a cruise control
     streamWriteFloat32(streamId, (RMS_Utils.getOdometerKilometers(self) or 0) - spec.tripStartKilometers)
     writeTripFuel(spec, streamId)
 end
 
+---Reads the choice of the players to leave a machine out, none when they made no choice
+-- @param integer streamId stream id
+-- @return boolean? isExcluded choice of the players
+local function readPlayerChoice(streamId)
+    if streamReadBool(streamId) then
+        return streamReadBool(streamId)
+    end
+    return nil
+end
+
 ---
 function RealisticMechanicalSystems:onReadStream(streamId, connection)
     local spec = self.spec_RealisticMechanicalSystems
-
-    spec.isExcludedByUser = nil
-    if streamReadBool(streamId) then
-        spec.isExcludedByUser = streamReadBool(streamId)
-    end
-    spec.isExcludedVehicle = streamReadBool(streamId)
+    spec.playerExclusion = readPlayerChoice(streamId)
+    spec.isUntracked = streamReadBool(streamId)
     readFaultMemory(spec, streamId)
-    if spec.isExcludedVehicle then return end
+    if spec.isUntracked then
+        return
+    end
 
     -- state
     spec.currentState = streamReadString(streamId)
@@ -468,19 +479,17 @@ function RealisticMechanicalSystems:onReadStream(streamId, connection)
     readServiceContext(spec, streamId)
 
     -- telemetry
-    spec.realOperatingTime = streamReadFloat32(streamId)
+    spec.workedMs = streamReadFloat32(streamId)
     local syncFuelRaw = streamReadFloat32(streamId)
     spec._fuelUsageRaw = syncFuelRaw
-    spec.dynamicMotorLoad = streamReadFloat32(streamId)
+    spec.engineWorkShare = streamReadFloat32(streamId)
     spec.motorDemand = streamReadFloat32(streamId)
     self.spec_motorized.lastFuelUsage = syncFuelRaw
 
     -- thermal state
-    local syncRawEngTemp = streamReadFloat32(streamId)
-    local syncRawTransTemp = streamReadFloat32(streamId)
-    RMS_Thermal.setEngineTemperature(self, syncRawEngTemp)
-    spec.rawTransmissionTemperature = syncRawTransTemp
-    spec.transmissionTemperature = syncRawTransTemp
+    RMS_Thermal.setEngineTemperature(self, streamReadFloat32(streamId))
+    spec.rawGearboxOilTemp = streamReadFloat32(streamId)
+    spec.gearboxOilTemp = spec.rawGearboxOilTemp
     readOptionalThermalState(spec, streamId, true)
 
     readElectricalState(spec, streamId)
@@ -498,33 +507,33 @@ function RealisticMechanicalSystems:onReadStream(streamId, connection)
     spec.isPtoShaftBent = streamReadBool(streamId)
 
     -- breakdowns
-    spec.activeBreakdowns = RMS_Utils.deserializeBreakdowns(streamReadString(streamId))
-    spec.preventiveParts = RMS_Utils.deserializeNumericMap(streamReadString(streamId))
+    spec.machineFaults = RMS_Utils.faultsFromText(streamReadString(streamId))
+    spec.preventiveParts = RMS_Utils.numbersFromText(streamReadString(streamId))
     spec.seenBreakdowns = RealisticMechanicalSystems.readSeenBreakdowns(streamReadString(streamId))
 
     -- service progress
-    spec.pendingProgressStepIndex = streamReadInt32(streamId)
-    spec.pendingProgressTotalTime = streamReadFloat32(streamId)
-    spec.pendingProgressElapsedTime = streamReadFloat32(streamId)
+    spec.serviceStepsDone = streamReadInt32(streamId)
+    spec.serviceWorkTime = streamReadFloat32(streamId)
+    spec.serviceWorkDone = streamReadFloat32(streamId)
     spec.serviceStepTime = RMS_Thermal.getWorldTimeMS()
 
     -- maintenance log
     local logCount = streamReadUInt16(streamId)
-    spec.maintenanceLog = {}
+    spec.serviceRecords = {}
     for i = 1, logCount do
-        table.insert(spec.maintenanceLog, RMS_Utils.deserializeMaintenanceLogEntry(streamReadString(streamId)))
+        table.insert(spec.serviceRecords, RMS_Utils.deserializeMaintenanceLogEntry(streamReadString(streamId)))
     end
 
     -- drivetrain
     RMS_Drivetrain.readStreamState(self, streamId, true)
 
     -- exhaust deposits
-    spec.fuelState.wetStackingLevel = streamReadFloat32(streamId)
-    spec.fuelState.particulateFilterLevel = streamReadFloat32(streamId)
-    spec.fuelState.particulateFilterAsh = streamReadFloat32(streamId)
-    spec.fuelState.isParticulateFilterRegenerating = streamReadBool(streamId)
-    spec.fuelState.particulateFilterRegenerationMs = streamReadFloat32(streamId)
-    spec.fuelState.isForcedRegeneration = streamReadBool(streamId)
+    spec.fuelReading.wetStackingLevel = streamReadFloat32(streamId)
+    spec.fuelReading.particulateFilterLevel = streamReadFloat32(streamId)
+    spec.fuelReading.particulateFilterAsh = streamReadFloat32(streamId)
+    spec.fuelReading.isParticulateFilterRegenerating = streamReadBool(streamId)
+    spec.fuelReading.particulateFilterRegenerationMs = streamReadFloat32(streamId)
+    spec.fuelReading.isForcedRegeneration = streamReadBool(streamId)
 
     -- resale price
     readResalePrice(self, streamId)
@@ -533,13 +542,13 @@ function RealisticMechanicalSystems:onReadStream(streamId, connection)
     spec.tripStartKilometers = (RMS_Utils.getOdometerKilometers(self) or 0) - streamReadFloat32(streamId)
     readTripFuel(spec, streamId)
 
-    self:recalculateAndApplyEffects(true)
-    if spec.isElectricVehicle then
+    self:updateFaultEffects(true)
+    if spec.isElectricMachine then
         RMS_ElectricDrive.applyBatteryCapacity(self)
     end
 
     -- parked vehicles do not update on join
-    RealisticMechanicalSystems.registerVehicle(self)
+    RealisticMechanicalSystems.trackMachine(self)
 end
 
 ---
@@ -563,17 +572,17 @@ function RealisticMechanicalSystems:onWriteUpdateStream(streamId, connection, di
         end
 
         if streamWriteBool(streamId, bit32.band(pending, RealisticMechanicalSystems.SYNC_GROUP.TELEMETRY) ~= 0) then
-            streamWriteFloat32(streamId, spec.realOperatingTime)
+            streamWriteFloat32(streamId, spec.workedMs)
             streamWriteFloat32(streamId, spec._fuelUsageRaw)
-            streamWriteFloat32(streamId, spec.dynamicMotorLoad)
+            streamWriteFloat32(streamId, spec.engineWorkShare)
             streamWriteFloat32(streamId, spec.motorDemand)
-            streamWriteFloat32(streamId, RealisticMechanicalSystems.sanitizeNumber(spec.wheelSlipIntensity, 0, 0, 1))
-            streamWriteFloat32(streamId, spec.fuelState.wetStackingLevel)
-            streamWriteFloat32(streamId, spec.fuelState.particulateFilterLevel)
-            streamWriteFloat32(streamId, spec.fuelState.particulateFilterAsh)
-            streamWriteBool(streamId, spec.fuelState.isParticulateFilterRegenerating)
-            streamWriteFloat32(streamId, spec.fuelState.particulateFilterRegenerationMs)
-            streamWriteBool(streamId, spec.fuelState.isForcedRegeneration)
+            streamWriteFloat32(streamId, RealisticMechanicalSystems.toFiniteNumber(spec.drivenWheelSlip, 0, 0, 1))
+            streamWriteFloat32(streamId, spec.fuelReading.wetStackingLevel)
+            streamWriteFloat32(streamId, spec.fuelReading.particulateFilterLevel)
+            streamWriteFloat32(streamId, spec.fuelReading.particulateFilterAsh)
+            streamWriteBool(streamId, spec.fuelReading.isParticulateFilterRegenerating)
+            streamWriteFloat32(streamId, spec.fuelReading.particulateFilterRegenerationMs)
+            streamWriteBool(streamId, spec.fuelReading.isForcedRegeneration)
             writeTripFuel(spec, streamId)
         end
 
@@ -597,15 +606,15 @@ function RealisticMechanicalSystems:onWriteUpdateStream(streamId, connection, di
         end
 
         if streamWriteBool(streamId, bit32.band(pending, RealisticMechanicalSystems.SYNC_GROUP.BREAKDOWNS) ~= 0) then
-            streamWriteString(streamId, RMS_Utils.serializeBreakdowns(spec.activeBreakdowns))
-            streamWriteString(streamId, RMS_Utils.serializeNumericMap(spec.preventiveParts))
+            streamWriteString(streamId, RMS_Utils.faultsToText(spec.machineFaults))
+            streamWriteString(streamId, RMS_Utils.numbersToText(spec.preventiveParts))
             streamWriteString(streamId, RealisticMechanicalSystems.getSeenBreakdownsText(spec))
         end
 
         if streamWriteBool(streamId, bit32.band(pending, RealisticMechanicalSystems.SYNC_GROUP.SERVICE_PROGRESS) ~= 0) then
-            streamWriteInt32(streamId, spec.pendingProgressStepIndex)
-            streamWriteFloat32(streamId, RealisticMechanicalSystems.sanitizeNumber(spec.pendingProgressTotalTime, 0, 0))
-            streamWriteFloat32(streamId, RealisticMechanicalSystems.sanitizeNumber(spec.pendingProgressElapsedTime, 0, 0))
+            streamWriteInt32(streamId, spec.serviceStepsDone)
+            streamWriteFloat32(streamId, RealisticMechanicalSystems.toFiniteNumber(spec.serviceWorkTime, 0, 0))
+            streamWriteFloat32(streamId, RealisticMechanicalSystems.toFiniteNumber(spec.serviceWorkDone, 0, 0))
         end
 
         if streamWriteBool(streamId, bit32.band(pending, RealisticMechanicalSystems.SYNC_GROUP.DRIVETRAIN) ~= 0) then
@@ -629,8 +638,12 @@ function RealisticMechanicalSystems:onReadUpdateStream(streamId, timestamp, conn
     if connection:getIsServer() then
         -- state
         if streamReadBool(streamId) then
+            local previousState = spec.currentState
             spec.currentState = streamReadString(streamId)
             self.propertyState = VehiclePropertyState.readStream(streamId)
+            if spec.currentState ~= previousState then
+                g_messageCenter:publish(MessageType.RMS_VEHICLE_SERVICE_CHANGED, self)
+            end
         end
 
         -- service context
@@ -641,24 +654,24 @@ function RealisticMechanicalSystems:onReadUpdateStream(streamId, timestamp, conn
 
         -- telemetry
         if streamReadBool(streamId) then
-            spec.realOperatingTime = streamReadFloat32(streamId)
+            spec.workedMs = streamReadFloat32(streamId)
             spec._fuelUsageRaw = streamReadFloat32(streamId)
-            spec.dynamicMotorLoad = streamReadFloat32(streamId)
+            spec.engineWorkShare = streamReadFloat32(streamId)
             spec.motorDemand = streamReadFloat32(streamId)
-            spec.wheelSlipIntensity = streamReadFloat32(streamId)
-            spec.fuelState.wetStackingLevel = streamReadFloat32(streamId)
-            spec.fuelState.particulateFilterLevel = streamReadFloat32(streamId)
-            spec.fuelState.particulateFilterAsh = streamReadFloat32(streamId)
-            spec.fuelState.isParticulateFilterRegenerating = streamReadBool(streamId)
-            spec.fuelState.particulateFilterRegenerationMs = streamReadFloat32(streamId)
-            spec.fuelState.isForcedRegeneration = streamReadBool(streamId)
+            spec.drivenWheelSlip = streamReadFloat32(streamId)
+            spec.fuelReading.wetStackingLevel = streamReadFloat32(streamId)
+            spec.fuelReading.particulateFilterLevel = streamReadFloat32(streamId)
+            spec.fuelReading.particulateFilterAsh = streamReadFloat32(streamId)
+            spec.fuelReading.isParticulateFilterRegenerating = streamReadBool(streamId)
+            spec.fuelReading.particulateFilterRegenerationMs = streamReadFloat32(streamId)
+            spec.fuelReading.isForcedRegeneration = streamReadBool(streamId)
             readTripFuel(spec, streamId)
         end
 
         -- thermal state
         if streamReadBool(streamId) then
             RMS_Thermal.setEngineTemperature(self, streamReadFloat32(streamId))
-            spec.rawTransmissionTemperature = streamReadFloat32(streamId)
+            spec.rawGearboxOilTemp = streamReadFloat32(streamId)
             readOptionalThermalState(spec, streamId, false)
         end
 
@@ -689,17 +702,17 @@ function RealisticMechanicalSystems:onReadUpdateStream(streamId, timestamp, conn
 
         -- breakdowns
         if streamReadBool(streamId) then
-            spec.activeBreakdowns = RMS_Utils.deserializeBreakdowns(streamReadString(streamId))
-            spec.preventiveParts = RMS_Utils.deserializeNumericMap(streamReadString(streamId))
+            spec.machineFaults = RMS_Utils.faultsFromText(streamReadString(streamId))
+            spec.preventiveParts = RMS_Utils.numbersFromText(streamReadString(streamId))
             spec.seenBreakdowns = RealisticMechanicalSystems.readSeenBreakdowns(streamReadString(streamId))
-            self:recalculateAndApplyEffects()
+            self:updateFaultEffects()
         end
 
         -- service progress
         if streamReadBool(streamId) then
-            spec.pendingProgressStepIndex = streamReadInt32(streamId)
-            spec.pendingProgressTotalTime = streamReadFloat32(streamId)
-            spec.pendingProgressElapsedTime = streamReadFloat32(streamId)
+            spec.serviceStepsDone = streamReadInt32(streamId)
+            spec.serviceWorkTime = streamReadFloat32(streamId)
+            spec.serviceWorkDone = streamReadFloat32(streamId)
             spec.serviceStepTime = RMS_Thermal.getWorldTimeMS()
         end
 

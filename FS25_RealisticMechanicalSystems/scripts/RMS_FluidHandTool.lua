@@ -47,22 +47,19 @@ RMS_FluidHandTool.setDowns = {}
 
 source(modDirectory .. "events/RMS_FluidCanisterEvent.lua")
 
----Checks if all prerequisite specializations are loaded
--- @param table specializations specializations
--- @return boolean hasPrerequisite true if all prerequisite specializations are loaded
+---
 function RMS_FluidHandTool.prerequisitesPresent(specializations)
     return true
 end
 
----Registers the functions of the hand tool
--- @param table handToolType hand tool type
+---
 function RMS_FluidHandTool.registerFunctions(handToolType)
     SpecializationUtil.registerFunction(handToolType, "setRMSFluidContainer", RMS_FluidHandTool.setRMSFluidContainer)
+    SpecializationUtil.registerFunction(handToolType, "getRMSHoseInlet", RMS_FluidHandTool.getRMSHoseInlet)
     SpecializationUtil.registerFunction(handToolType, "rmsFluidCarryCallback", RMS_FluidHandTool.rmsFluidCarryCallback)
 end
 
----Registers the event listeners of the hand tool
--- @param table handToolType hand tool type
+---
 function RMS_FluidHandTool.registerEventListeners(handToolType)
     for _, name in ipairs({ "onLoad", "onDelete", "onUpdate", "onDraw", "onWriteStream", "onReadStream", "onHeldStart",
         "onHeldEnd", "onHandToolHolderChanged", "onCarryingPlayerEnteredVehicle", "onRegisterActionEvents" }) do
@@ -269,9 +266,9 @@ function RMS_FluidHandTool.getPourRefusal(vehicle, circuit, container)
         end
         return "rms_fluid_error_no_circuit"
     elseif container:getRMSFluidCapacity() > RMS_FluidContainer.CARRIED_CAPACITY
-        and RMS_FluidTransfer.getDistanceToVehicle(vehicle, container.rootNode) > RMS_FluidTransfer.HOSE_LENGTH then
+        and RMS_FluidTransfer.getDistanceToVehicle(vehicle, container.rootNode) > RMS_Hose.KINDS.PUMP.length then
         return container:getRMSFluidFormat() == "tank" and "rms_drum_pump_tank_too_far" or "rms_drum_pump_machine_too_far"
-    elseif vehicle:isUnderService() then
+    elseif vehicle:getIsInWorkshop() then
         return "rms_charger_error_service"
     elseif vehicle:getIsMotorStarted() then
         return "rms_fluid_error_motor_running"
@@ -292,7 +289,7 @@ function RMS_FluidHandTool.take(player, container, index)
         return
     end
     if container:getRMSFluidCapacity() > RMS_FluidContainer.CARRIED_CAPACITY then
-        if not slot.hasPump or container:getRMSFluidHoseSpan(player, index) > RMS_FluidTransfer.HOSE_LENGTH then
+        if not slot.hasPump or container:getRMSFluidHoseSpan(player, index) > RMS_Hose.KINDS.PUMP.length then
             return
         end
     else
@@ -382,13 +379,14 @@ function RMS_FluidHandTool.update()
     end
 end
 
----Called on loading
--- @param table xmlFile file of the hand tool
--- @param string baseDirectory directory of the hand tool
+---
 function RMS_FluidHandTool:onLoad(xmlFile, baseDirectory)
     local spec = self[specName]
     if self.i3dMappings.visualLink ~= nil then
         spec.visualLink = I3DUtil.indexToObject(self.components, "visualLink", self.i3dMappings)
+    end
+    if self.i3dMappings.hoseInlet ~= nil then
+        spec.hoseInlet = I3DUtil.indexToObject(self.components, "hoseInlet", self.i3dMappings)
     end
     spec.followTimer = 0
     spec.targetTimer = 0
@@ -399,6 +397,22 @@ function RMS_FluidHandTool:onLoad(xmlFile, baseDirectory)
     if self.isClient then
         RMS_FluidHandTool.registerOverlays()
         spec.samples = {}
+    end
+end
+
+---Returns the node where the hose of the pump comes to the nozzle
+-- @return entityId node node, the hose coming along its z axis
+function RMS_FluidHandTool:getRMSHoseInlet()
+    return self[specName].hoseInlet
+end
+
+---Gives the hose of the pump to the nozzle in hand, or back to the one hung up
+-- @param table handTool fluid hand tool
+-- @param boolean isInHand true once in hand
+local function takeHose(handTool, isInHand)
+    local spec = handTool[specName]
+    if spec.isNozzle and not spec.container.isDeleted then
+        spec.container:setRMSFluidHoseTool(isInHand and handTool or nil, spec.index)
     end
 end
 
@@ -428,6 +442,9 @@ function RMS_FluidHandTool:setRMSFluidContainer(container, index)
         spec.samples.pour = g_soundManager:loadSampleFromXML(soundsFile, "sounds", sampleName, modDirectory, self.components, 0,
             AudioGroup.VEHICLE, self.i3dMappings, self)
         delete(soundsFile)
+    end
+    if self:getIsHeld() then
+        takeHose(self, true)
     end
 end
 
@@ -464,8 +481,8 @@ end
 -- @return boolean isMachine true for such a machine
 function RMS_FluidHandTool.getIsMachineNode(node)
     local vehicle = g_currentMission:getNodeObject(node)
-    local vehicleSpec = vehicle ~= nil and vehicle.spec_RealisticMechanicalSystems or nil
-    return vehicleSpec ~= nil and not vehicleSpec.isExcludedVehicle and g_currentMission.accessHandler:canPlayerAccess(vehicle)
+    local targetMachineSpec = vehicle ~= nil and vehicle.spec_RealisticMechanicalSystems or nil
+    return targetMachineSpec ~= nil and not targetMachineSpec.isUntracked and g_currentMission.accessHandler:canPlayerAccess(vehicle)
 end
 
 ---Finds the machine aimed at, its circuit and why it may not be poured into
@@ -503,8 +520,7 @@ function RMS_FluidHandTool:rmsFluidCarryCallback(hitObjectId, x, y, z, distance)
     end
 end
 
----Called on update: follows the carrier, plays the pour, watches the hose, aims
--- @param float dt time since the last frame (ms)
+---
 function RMS_FluidHandTool:onUpdate(dt)
     local spec = self[specName]
     if spec.containerId ~= nil then
@@ -551,12 +567,12 @@ function RMS_FluidHandTool:onUpdate(dt)
         end
     end
 
-    if spec.isNozzle and isCarriedHere and not spec.isSetDown then
-        local length, span = RMS_FluidTransfer.HOSE_LENGTH, container:getRMSFluidHoseSpan(player, spec.index)
-        if span > length then
+    if spec.isNozzle and isCarriedHere and self:getIsHeld() and not spec.isSetDown then
+        local length, reach = RMS_Hose.KINDS.PUMP.length, container:getRMSFluidHoseReach(spec.index)
+        if reach > length then
             RMS_FluidHandTool.onCarryAction(self)
-        elseif span > length * RMS_FluidHandTool.HOSE_WARNING_SHARE and not g_gui:getIsGuiVisible() then
-            g_currentMission:showBlinkingWarning(string.format(g_i18n:getText("rms_drum_pump_hose_range"), length - span), 100,
+        elseif reach > length * RMS_FluidHandTool.HOSE_WARNING_SHARE and not g_gui:getIsGuiVisible() then
+            g_currentMission:showBlinkingWarning(string.format(g_i18n:getText("rms_drum_pump_hose_range"), length - reach), 100,
                 RMS_FluidHandTool.HOSE_WARNING_ID)
         end
     end
@@ -690,8 +706,9 @@ function RMS_FluidHandTool:onCarryAction()
     end
 end
 
----Lets the player aim at machines with the can
+---
 function RMS_FluidHandTool:onHeldStart()
+    takeHose(self, true)
     if RMS_Utils.getLocalCarrier(self) ~= nil then
         local targeter = self:getCarryingPlayer().targeter
         targeter:addTargetType(RMS_FluidHandTool, CollisionFlag.VEHICLE, 0, RMS_FluidTransfer.MAX_DISTANCE)
@@ -699,8 +716,9 @@ function RMS_FluidHandTool:onHeldStart()
     end
 end
 
----Sets the can down once it leaves the hand, never put away like a tool
+---
 function RMS_FluidHandTool:onHeldEnd()
+    takeHose(self, false)
     if RMS_Utils.getLocalCarrier(self) ~= nil then
         local spec = self[specName]
         local player = self:getCarryingPlayer()

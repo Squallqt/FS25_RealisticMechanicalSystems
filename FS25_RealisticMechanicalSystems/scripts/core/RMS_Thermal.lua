@@ -3,7 +3,7 @@
 ---Engine, oil and traction-battery temperatures
 RMS_Thermal = {}
 
-local sanitizeNumber = RealisticMechanicalSystems.sanitizeNumber
+local toFiniteNumber = RealisticMechanicalSystems.toFiniteNumber
 local DAY_MS = 24 * 60 * 60 * 1000
 
 ---Tells whether a value is a finite number
@@ -36,7 +36,7 @@ end
 -- @param table spec RMS specialization of the vehicle
 -- @return table values thermal configuration of the drive
 function RMS_Thermal.getDriveValues(spec)
-    return spec.isElectricVehicle and RMS_Config.ELECTRIC_DRIVE.THERMAL or RMS_Config.THERMAL
+    return spec.isElectricMachine and RMS_Config.ELECTRIC_DRIVE.THERMAL or RMS_Config.THERMAL
 end
 
 ---Returns the monotonic in-world time in ms
@@ -50,7 +50,7 @@ end
 -- @param table spec RMS specialization of the vehicle
 -- @return boolean isSeparate true with a separate circuit
 function RMS_Thermal.getHasSeparateHydraulicCircuit(spec)
-    return not spec.hasCommonSump and getSystemEnabled(spec, "hydraulics") and spec.fluidCapacities.hydraulicFluid > 0
+    return not spec.hasCommonSump and getSystemEnabled(spec, "hydraulics") and spec.fluidCapacities.hydraulicOil > 0
 end
 
 ---Reads the load and speed of the engine
@@ -58,21 +58,17 @@ end
 -- @param boolean isMotorStarted true while the engine runs
 -- @return table inputs load, rpm and fan of the engine
 function RMS_Thermal.getNativeThermalInputs(vehicle, isMotorStarted)
-    local spec = vehicle.spec_RealisticMechanicalSystems
-    local motor = vehicle:getMotor()
-    local load = sanitizeNumber(RMS_EngineRemap.getStockLoad(vehicle, math.min(spec.workMotorLoad, 1)), 0, 0, 1.5)
+    local spec, motor = vehicle.spec_RealisticMechanicalSystems, vehicle:getMotor()
+    local load = toFiniteNumber(RMS_EngineRemap.getStockLoad(vehicle, math.min(spec.workMotorLoad, 1)), 0, 0, 1.5)
     local motorRpm = RMS_Utils.getMotorRpm(vehicle)
-    local maxRpm = sanitizeNumber(motor:getMaxRpm(), 0, 0)
-    local rpm = maxRpm > 0 and sanitizeNumber(motorRpm / maxRpm, 0, 0, 1.5) or 0
-    local ratedRpm = sanitizeNumber(motor.peakMotorPowerRotSpeed, 0, 0) * 30 / math.pi
-    local fanSpeed = ratedRpm > 0 and sanitizeNumber(motorRpm / ratedRpm, 0, 0, 1) or 0
-    local applied = sanitizeNumber(motor:getMotorAppliedTorque(), 0, 0)
-    local external = sanitizeNumber(motor:getMotorExternalTorque(), 0, 0)
-    local externalShare = applied > 0 and math.clamp(external / math.max(applied, external), 0, 1) or 0
-    local externalLoad = load * externalShare
+    local maxRpm = toFiniteNumber(motor:getMaxRpm(), 0, 0)
+    local rpm = maxRpm > 0 and toFiniteNumber(motorRpm / maxRpm, 0, 0, 1.5) or 0
+    local ratedRpm = toFiniteNumber(motor.peakMotorPowerRotSpeed, 0, 0) * 30 / math.pi
+    local fanSpeed = ratedRpm > 0 and toFiniteNumber(motorRpm / ratedRpm, 0, 0, 1) or 0
+    local drive = toFiniteNumber(RMS_EngineRemap.getStockLoad(vehicle, spec.driveMotorLoad), 0, 0, load)
     return {
         motorStarted = isMotorStarted,
-        load = load, rpm = rpm, fanSpeed = fanSpeed, external = externalLoad, drive = load - externalLoad,
+        load = load, rpm = rpm, fanSpeed = fanSpeed, external = load - drive, drive = drive,
         speed = math.min(math.abs(vehicle:getLastSpeed()) / 50, 1),
         hydraulic = spec.isHydraulicActive and getSystemEnabled(spec, "hydraulics") and 1 or 0
     }
@@ -82,7 +78,7 @@ end
 -- @param table vehicle vehicle
 -- @return table? temperature native motor temperature
 local function getManagedMotorTemperature(vehicle)
-    if vehicle.spec_RealisticMechanicalSystems.isExcludedVehicle or RMS_Utils.hasCVTAddon(vehicle) then
+    if vehicle.spec_RealisticMechanicalSystems.isUntracked or RMS_Utils.hasAddonGearbox(vehicle) then
         return nil
     end
     return vehicle.spec_motorized.motorTemperature
@@ -92,7 +88,7 @@ end
 -- @param table vehicle vehicle
 -- @return boolean usesProtection true when it applies
 function RMS_Thermal.getUsesEngineProtection(vehicle)
-    return not vehicle.spec_RealisticMechanicalSystems.isElectricVehicle and getManagedMotorTemperature(vehicle) ~= nil
+    return not vehicle.spec_RealisticMechanicalSystems.isElectricMachine and getManagedMotorTemperature(vehicle) ~= nil
         and vehicle.spec_motorized.consumersByFillTypeName.DIESEL ~= nil and RMS_Utils.getUsesEngineECUProfile(vehicle)
 end
 
@@ -101,7 +97,7 @@ end
 -- @return float factor torque fraction, 0.2 to 1
 function RMS_Thermal.getEngineTorqueFactor(vehicle)
     if not RMS_Thermal.getUsesEngineProtection(vehicle) then return 1 end
-    local effect = vehicle.spec_RealisticMechanicalSystems.activeEffects.ENGINE_THERMAL_TORQUE_LIMIT
+    local effect = vehicle.spec_RealisticMechanicalSystems.faultEffects.ENGINE_THERMAL_TORQUE_LIMIT
     return effect ~= nil and effect.value or 1
 end
 
@@ -112,24 +108,24 @@ function RMS_Thermal.syncEngineProtection(vehicle)
     local config = RMS_Config.THERMAL.ENGINE_PROTECTION
     if not vehicle.isServer then return end
     local id = "ENGINE_THERMAL_PROTECTION"
-    local current = spec.activeBreakdowns[id]
-    local previousStage = current ~= nil and current.stage or 0
+    local current = spec.machineFaults[id]
+    local lastProtectionStage = current ~= nil and current.stage or 0
     local stage = 0
     if RMS_Thermal.getUsesEngineProtection(vehicle) and (current ~= nil or vehicle:getIsMotorStarted()) then
         local temperature = RMS_Thermal.getEngineTemperature(vehicle)
-        if temperature >= config.SEVERE_TEMP or (previousStage == 2 and temperature > config.SEVERE_RELEASE_TEMP) then
+        if temperature >= config.SEVERE_TEMP or (lastProtectionStage == 2 and temperature > config.SEVERE_RELEASE_TEMP) then
             stage = 2
-        elseif temperature >= config.START_TEMP or (previousStage > 0 and temperature > config.RELEASE_TEMP) then
+        elseif temperature >= config.START_TEMP or (lastProtectionStage > 0 and temperature > config.RELEASE_TEMP) then
             stage = 1
         end
     end
-    if stage == previousStage then return end
+    if stage == lastProtectionStage then return end
     if stage == 0 then
-        vehicle:removeBreakdown(id)
+        vehicle:removeMachineFaults({ id })
     elseif current == nil then
-        vehicle:addBreakdown(id, { stage = stage, isActive = true, isSelectedForRepair = false })
+        vehicle:addMachineFault(id, stage, { isPickedForRepair = false })
     else
-        vehicle:changeBreakdownStage(id, stage)
+        vehicle:setMachineFaultStage(id, stage)
     end
 end
 
@@ -143,8 +139,8 @@ function RMS_Thermal.setEngineTemperature(vehicle, temperature)
     if native ~= nil then
         native.value = temperature
     end
-    spec.rawEngineTemperature = temperature
-    spec.engineTemperature = temperature
+    spec.rawCoolantTemp = temperature
+    spec.coolantTemp = temperature
 end
 
 ---Sets the engine temperature at load, ambient without a saved one
@@ -152,7 +148,7 @@ end
 function RMS_Thermal.initializeEngineTemperature(vehicle)
     local spec = vehicle.spec_RealisticMechanicalSystems
     RMS_Thermal.setEngineTemperature(vehicle,
-        getTemperature(spec.engineTemperature, getTemperature(spec.rawEngineTemperature, RMS_Utils.getAmbientTemperature())))
+        getTemperature(spec.coolantTemp, getTemperature(spec.rawCoolantTemp, RMS_Utils.getAmbientTemperature())))
 end
 
 ---Reads the engine temperature, taking one set in the game's field
@@ -162,7 +158,7 @@ function RMS_Thermal.getEngineTemperature(vehicle)
     local spec = vehicle.spec_RealisticMechanicalSystems
     local native = getManagedMotorTemperature(vehicle)
     local nativeValue = native ~= nil and getTemperature(native.value, nil) or nil
-    local temperature = spec.rawEngineTemperature
+    local temperature = spec.rawCoolantTemp
     if vehicle.isServer and spec.takesEngineTemperature and nativeValue ~= nil and nativeValue ~= temperature then
         temperature = nativeValue
         spec._thermalEngineWorldTime = RMS_Thermal.getWorldTimeMS()
@@ -171,8 +167,8 @@ function RMS_Thermal.getEngineTemperature(vehicle)
     if native ~= nil and native.value ~= temperature then
         native.value = temperature
     end
-    spec.rawEngineTemperature = temperature
-    spec.engineTemperature = temperature
+    spec.rawCoolantTemp = temperature
+    spec.coolantTemp = temperature
     return temperature
 end
 
@@ -250,7 +246,7 @@ end
 -- @return string? state "CRITICAL" or "WARNING", nil when off
 function RMS_Thermal.getCoolantTelltaleState(spec)
     local telltale = RMS_Thermal.getDriveValues(spec).TELLTALE
-    local temperature = spec.engineTemperature
+    local temperature = spec.coolantTemp
 
     if temperature >= telltale.CRITICAL then
         return "CRITICAL"
@@ -266,7 +262,7 @@ end
 -- @param float dirt clogging of the radiator, 0 to 1
 -- @return float share share, 0 to 1
 local function getExchangeFactor(spec, fluidKey, dirt)
-    local radiator = getSystemEnabled(spec, "cooling") and spec.radiatorHealth or 1
+    local radiator = getSystemEnabled(spec, "cooling") and spec.radiatorShare or 1
     local level = spec[fluidKey]
     if fluidKey == "coolantLevel" then
         level = math.min(level / (1 - RMS_Config.THERMAL.COOLANT_RESERVE), 1)
@@ -279,7 +275,7 @@ end
 -- @param table inputs native thermal inputs
 -- @return float share share, 0 to 1
 local function getFanAirflow(spec, inputs)
-    if spec.isElectricVehicle then
+    if spec.isElectricMachine then
         return 1
     end
     if spec.fanReversalTime > 0 then
@@ -355,29 +351,29 @@ function RMS_Thermal.advanceRole(vehicle, role, temperature, dtMS, ambient0, amb
     ptoHeat = ptoHeat * responseRate
     hydraulicHeat = hydraulicHeat * responseRate
 
-    local dirt = spec.radiatorClogging
+    local dirt = spec.radiatorDirt
     local exchange = getExchangeFactor(spec, options.fluidKey, dirt)
     local active = inputs.motorStarted
     if options.forcedActive ~= nil then active = options.forcedActive end
-    local opening = active and getOpening(profile, temperature, options.thermostatHealth, options.stuckPosition) or 0
-    local fan = active and spec.fanClutchHealth * getFanAirflow(spec, inputs) or 0
+    local opening = active and getOpening(profile, temperature, options.thermostatShare, options.stuckPosition) or 0
+    local fan = active and spec.fanClutchShare * getFanAirflow(spec, inputs) or 0
     local passive = passiveRate * responseRate
-    local speed = profile.speedCooling * inputs.speed * responseRate
+    local speed = profile.drivingCooling * inputs.speed * responseRate
     local forced = profile.forcedCooling * opening * exchange * fan * responseRate
     local coolingRate = passive + speed + forced
     local nextTemperature = math.min(RMS_Thermal.integrateTemperatureExact(temperature, heat, coolingRate, elapsed, ambient0, ambient1),
         profile.boilingPoint or math.huge)
     return nextTemperature, {
-        totalHeat = heat, totalCooling = coolingRate * (temperature - ambient0),
-        radiatorCooling = forced * (temperature - ambient0), coolerCooling = forced * (temperature - ambient0),
-        convectionCooling = passive * (temperature - ambient0), speedCooling = speed * (temperature - ambient0),
+        heatSum = heat, coolingSum = coolingRate * (temperature - ambient0),
+        radiatorFlowCooling = forced * (temperature - ambient0), coolerCooling = forced * (temperature - ambient0),
+        stillAirCooling = passive * (temperature - ambient0), drivingCooling = speed * (temperature - ambient0),
         opening = opening, fan = fan, idleHeat = idleHeat, ptoHeat = ptoHeat, hydraulicHeat = hydraulicHeat
     }
 end
 
 ---Advances the engine, battery and oil temperatures, each on its own clock
 -- @param float dt time of the step (ms)
-function RMS_Thermal:updateThermalSystems(dt)
+function RMS_Thermal:advanceTemperatures(dt)
     local spec = self.spec_RealisticMechanicalSystems
     if dt <= 0 then
         return
@@ -388,39 +384,39 @@ function RMS_Thermal:updateThermalSystems(dt)
     local ambient = RMS_Utils.getAmbientTemperature()
     local worldTime = RMS_Thermal.getWorldTimeMS()
     RMS_Thermal.getEngineTemperature(self)
-    spec.rawTransmissionTemperature = getTemperature(spec.rawTransmissionTemperature, getTemperature(spec.transmissionTemperature, ambient))
-    spec.transmissionTemperature = getTemperature(spec.transmissionTemperature, spec.rawTransmissionTemperature)
+    spec.rawGearboxOilTemp = getTemperature(spec.rawGearboxOilTemp, getTemperature(spec.gearboxOilTemp, ambient))
+    spec.gearboxOilTemp = getTemperature(spec.gearboxOilTemp, spec.rawGearboxOilTemp)
 
     local elapsed, previousAmbient = getRoleInterval(spec, "_thermalEngineWorldTime", "_thermalEngineAmbient", dt, started, ambient, worldTime)
-    RMS_Thermal.updateEngineThermalModel(self, elapsed, spec, started, inputs.load, ambient, spec.radiatorClogging, previousAmbient, inputs)
-    if spec.isElectricVehicle then
+    RMS_Thermal.advanceEngineHeat(self, elapsed, spec, started, inputs.load, ambient, spec.radiatorDirt, previousAmbient, inputs)
+    if spec.isElectricMachine then
         local workDt = started and dt or 0
         local batteryDt, previousBatteryAmbient = getBatteryInterval(spec, workDt, ambient, worldTime, started)
         RMS_ElectricDrive.updateBatteryTemperature(self, workDt, ambient, batteryDt, previousBatteryAmbient, inputs)
     end
     local oilElapsed, previousOilAmbient = getRoleInterval(spec, "_thermalOilWorldTime", "_thermalOilAmbient", dt, started, ambient, worldTime)
-    RMS_Thermal.updateTransmissionThermalModel(self, oilElapsed, spec, started, inputs.load, inputs.rpm, ambient,
-        spec.radiatorClogging, previousOilAmbient, inputs)
+    RMS_Thermal.advanceGearboxHeat(self, oilElapsed, spec, started, inputs.load, inputs.rpm, ambient,
+        spec.radiatorDirt, previousOilAmbient, inputs)
 end
 
----Mirrors the native engine state and eases the oil gauges
+---Mirrors the native engine state and moves the oil gauges, the whole scale in a second as the game's gauge
 -- @param float dt time since the last frame (ms)
-function RMS_Thermal:getSmoothedTemperature(dt)
+function RMS_Thermal:smoothTemperatures(dt)
     local spec = self.spec_RealisticMechanicalSystems
-    local alpha = dt / (RMS_Config.THERMAL.TAU + dt)
+    local step = RMS_Config.THERMAL.OIL_GAUGE_MAX * dt / 1000
     local ambient = RMS_Utils.getAmbientTemperature()
-    ---Eases a shown temperature toward its raw value, a jump of 5 deg C at once
+    ---Moves a shown temperature toward its raw value, a step at most
     -- @param string rawKey field of the raw temperature
     -- @param string displayKey field of the shown temperature
-    local function smooth(rawKey, displayKey)
+    local function follow(rawKey, displayKey)
         local raw = getTemperature(spec[rawKey], ambient)
         local displayed = getTemperature(spec[displayKey], raw)
-        spec[displayKey] = math.abs(raw - displayed) >= 5 and raw or displayed + alpha * (raw - displayed)
+        spec[displayKey] = displayed + math.clamp(raw - displayed, -step, step)
     end
     RMS_Thermal.getEngineTemperature(self)
-    smooth("rawTransmissionTemperature", "transmissionTemperature")
+    follow("rawGearboxOilTemp", "gearboxOilTemp")
     if RMS_Thermal.getHasSeparateHydraulicCircuit(spec) and isFinite(spec.rawHydraulicTemperature) then
-        smooth("rawHydraulicTemperature", "hydraulicTemperature")
+        follow("rawHydraulicTemperature", "hydraulicTemperature")
     end
 end
 
@@ -429,13 +425,13 @@ end
 -- @param table vehicle vehicle
 -- @return float? power power against the peak, nil without a peak power
 local function getWarmupPower(vehicle)
-    local motor = vehicle:getMotor()
-    local peakPower = sanitizeNumber(motor.peakMotorPower, 0, 0)
+    local motor, rpm = vehicle:getMotor(), RMS_Utils.getMotorRpm(vehicle)
+    local peakPower = toFiniteNumber(motor.peakMotorPower, 0, 0)
     if peakPower <= 0 then
         return nil
     end
-    local rpm = RMS_Utils.getMotorRpm(vehicle)
-    local work = math.min(vehicle.spec_RealisticMechanicalSystems.workMotorLoad, 1) * motor:getTorqueCurveValue(rpm) * rpm
+    local work = math.min(vehicle.spec_RealisticMechanicalSystems.workMotorLoad, 1)
+        * RMS_Breakdowns.getUncappedTorque(motor, rpm) * rpm
     local friction, accessories = RMS_Utils.getEngineLossTorque(motor, rpm)
     local idleFriction = RMS_Utils.getEngineLossTorque(motor, motor.minRpm)
     local losses = (friction + accessories) * rpm - (idleFriction + accessories) * motor.minRpm
@@ -451,17 +447,17 @@ end
 -- @param float dirt clogging of the radiator, 0 to 1
 -- @param float ambientPrev ambient at the previous step (deg C)
 -- @param table inputs native thermal inputs
-function RMS_Thermal:updateEngineThermalModel(dt, spec, isMotorStarted, motorLoad, ambient, dirt, ambientPrev, inputs)
-    local role = spec.isElectricVehicle and "evDrive" or "diesel"
+function RMS_Thermal:advanceEngineHeat(dt, spec, isMotorStarted, motorLoad, ambient, dirt, ambientPrev, inputs)
+    local role = spec.isElectricMachine and "evDrive" or "diesel"
     local temperature = RMS_Thermal.getEngineTemperature(self)
     local nextTemperature, values = RMS_Thermal.advanceRole(self, role, temperature, dt, ambientPrev, ambient, inputs, {
-        fluidKey = "coolantLevel", thermostatHealth = spec.thermostatHealth, stuckPosition = spec.thermostatStuckedPosition,
-        extraHeatRate = (spec.extraEngineHeat + spec.fluidEngineHeat)
+        fluidKey = "coolantLevel", thermostatShare = spec.thermostatShare, stuckPosition = spec.thermostatHeldAt,
+        extraHeatRate = (spec.faultEngineHeat + spec.fluidEngineHeat)
             * RMS_Config.THERMAL.PROFILES[role].faultHeatScale,
-        power = not spec.isElectricVehicle and getWarmupPower(self) or nil
+        power = not spec.isElectricMachine and getWarmupPower(self) or nil
     })
     RMS_Thermal.setEngineTemperature(self, nextTemperature)
-    spec.thermostatState = values.opening
+    spec.thermostatOpening = values.opening
     spec.engineHeatBalance = values
     RMS_Thermal.syncEngineProtection(self)
 end
@@ -476,31 +472,31 @@ end
 -- @param float dirt clogging of the radiator, 0 to 1
 -- @param float ambientPrev ambient at the previous step (deg C)
 -- @param table inputs native thermal inputs
-function RMS_Thermal:updateTransmissionThermalModel(dt, spec, isMotorStarted, motorLoad, motorRpm, ambient, dirt, ambientPrev, inputs)
+function RMS_Thermal:advanceGearboxHeat(dt, spec, isMotorStarted, motorLoad, motorRpm, ambient, dirt, ambientPrev, inputs)
     local common = spec.hasCommonSump
     local separateHydraulics = RMS_Thermal.getHasSeparateHydraulicCircuit(spec)
     if separateHydraulics then
-        spec.rawHydraulicTemperature = getTemperature(spec.rawHydraulicTemperature, spec.rawTransmissionTemperature)
+        spec.rawHydraulicTemperature = getTemperature(spec.rawHydraulicTemperature, spec.rawGearboxOilTemp)
         spec.hydraulicTemperature = getTemperature(spec.hydraulicTemperature, spec.rawHydraulicTemperature)
     end
     local hydraulicFaultHeat = (spec.extraHydraulicHeat + spec.fluidHydraulicHeat)
         * RMS_Config.THERMAL.PROFILES.hydraulic.faultHeatScale * inputs.hydraulic
     local oilRole = common and "commonOil" or "separateTrans"
-    local oilEnabled = spec.fluidCapacities.transmissionOil > 0
+    local oilEnabled = spec.fluidCapacities.gearboxOil > 0
         and (getSystemEnabled(spec, "transmission") or (common and getSystemEnabled(spec, "hydraulics")))
     if oilEnabled then
-        local temperature = getTemperature(spec.rawTransmissionTemperature, getTemperature(spec.transmissionTemperature, ambient))
+        local temperature = getTemperature(spec.rawGearboxOilTemp, getTemperature(spec.gearboxOilTemp, ambient))
         local nextTemperature, values = RMS_Thermal.advanceRole(self, oilRole, temperature,
             dt, ambientPrev, ambient, inputs, {
                 fluidKey = "transmissionOilLevel", hydraulicActivity = common and inputs.hydraulic or 0,
-                extraHeatRate = (spec.extraTransmissionHeat + spec.fluidTransmissionHeat)
+                extraHeatRate = (spec.faultGearboxHeat + spec.fluidTransmissionHeat)
                     * RMS_Config.THERMAL.PROFILES[oilRole].faultHeatScale + (common and hydraulicFaultHeat or 0)
             })
-        spec.rawTransmissionTemperature = nextTemperature
-        spec.transmissionThermostatState = values.opening
+        spec.rawGearboxOilTemp = nextTemperature
+        spec.gearboxThermostatOpening = values.opening
         spec.transmissionHeatBalance = values
     else
-        spec.transmissionThermostatState = 0
+        spec.gearboxThermostatOpening = 0
     end
     if separateHydraulics then
         local temperature = spec.rawHydraulicTemperature
@@ -552,15 +548,15 @@ end
 -- @param float temperature temperature at the start (deg C)
 -- @param float heatRate constant nonnegative heating rate in degrees Celsius per second
 -- @param float coolingRate constant nonnegative cooling coefficient in inverse seconds
--- @param float dtSeconds interval (s)
+-- @param float elapsedSeconds interval (s)
 -- @param float ambient0 ambient at the start (deg C)
 -- @param float ambient1 ambient at the end (deg C)
 -- @return float temperature temperature at the end (deg C)
-function RMS_Thermal.integrateTemperatureExact(temperature, heatRate, coolingRate, dtSeconds, ambient0, ambient1)
+function RMS_Thermal.integrateTemperatureExact(temperature, heatRate, coolingRate, elapsedSeconds, ambient0, ambient1)
     local initial = requireExactThermalInput("temperature", temperature, false)
     local heat = requireExactThermalInput("heatRate", heatRate, true)
     local cooling = requireExactThermalInput("coolingRate", coolingRate, true)
-    local elapsed = requireExactThermalInput("dtSeconds", dtSeconds, true)
+    local elapsed = requireExactThermalInput("elapsedSeconds", elapsedSeconds, true)
     local startAmbient = requireExactThermalInput("ambient0", ambient0, false)
     local endAmbient = requireExactThermalInput("ambient1", ambient1, false)
 
@@ -620,7 +616,7 @@ function RMS_Thermal.getTakesReversibleFan(xmlFile, storeItem)
     if RMS_Drivetrain.getIsStoreItemInCategories(storeItem, RMS_Config.DRIVETRAIN.EXCLUDED_CATEGORIES) then
         return false
     end
-    local burnsFuel, usesDef = false, false
+    local burnsFuel = false
     local configurationIndex = 0
     while xmlFile:hasProperty(string.format("vehicle.motorized.consumerConfigurations.consumerConfiguration(%d)", configurationIndex)) do
         local consumerIndex = 0
@@ -632,12 +628,11 @@ function RMS_Thermal.getTakesReversibleFan(xmlFile, storeItem)
             end
             fillType = string.upper(fillType)
             burnsFuel = burnsFuel or fillType == "DIESEL" or fillType == "METHANE"
-            usesDef = usesDef or fillType == "DEF"
             consumerIndex = consumerIndex + 1
         end
         configurationIndex = configurationIndex + 1
     end
-    return burnsFuel and RMS_ProductionYear.getRaisedYear(storeItem, usesDef) >= RMS_Config.THERMAL.REVERSIBLE_FAN.MIN_YEAR
+    return burnsFuel
 end
 
 ---Registers the reversible fan option and adds it to the items taking it
@@ -735,6 +730,7 @@ local function loadHoodDust(vehicle)
     local emitter = getChildAt(root, 0)
     link(shape, emitter)
     delete(root)
+    setClipDistance(emitter, getClipDistance(shape))
 
     local particles = {}
     ParticleUtil.loadParticleSystemFromNode(shape, particles, false, false, source.forceFullLifespan)
@@ -744,34 +740,34 @@ local function loadHoodDust(vehicle)
     return particles
 end
 
----Blows the dust of a reversal, thicker and longer the dirtier the radiator, none from a wet machine
+---Blows the dust of a reversal within the distance the game's dust is drawn at, thicker and longer the dirtier the radiator, none from a wet machine
 -- @param table vehicle vehicle
 -- @param boolean wasReversing true when the fan reversed before this update
 local function updateHoodDust(vehicle, wasReversing)
     local spec = vehicle.spec_RealisticMechanicalSystems
     if not wasReversing and spec.fanReversalTime > 0 then
-        local clogging = spec.radiatorClogging
+        local clogging = spec.radiatorDirt
         if vehicle.getIsWet ~= nil and vehicle:getIsWet() then
             clogging = 0
         end
-        if spec.hoodDust == nil and clogging > 0 then
-            spec.hoodDust = loadHoodDust(vehicle)
-        end
-        if spec.hoodDust then
-            local strength = math.sqrt(clogging)
-            spec.hoodDust.strength = strength
-            spec.hoodDust.duration = strength * RMS_Config.THERMAL.REVERSIBLE_FAN.REVERSAL_MS
-        end
+        spec.hoodDustStrength = math.sqrt(clogging)
     end
 
+    local strength = spec.hoodDustStrength
+    local isBlowing = spec.fanReversalTime > 0 and strength > 0
+        and RMS_Utils.getIsInEffectRange(vehicle, getClipDistance(g_particleSystemManager:getParticleSystem("wheel_dust").shape))
+    if spec.hoodDust == nil and isBlowing then
+        spec.hoodDust = loadHoodDust(vehicle)
+    end
     local dust = spec.hoodDust
     if not dust then
         return
     end
     local scale = 0
-    if dust.duration > 0 then
-        local share = math.max(1 - (RMS_Config.THERMAL.REVERSIBLE_FAN.REVERSAL_MS - spec.fanReversalTime) / dust.duration, 0)
-        scale = dust.strength * share * share
+    if isBlowing then
+        local reversalMs = RMS_Config.THERMAL.REVERSIBLE_FAN.REVERSAL_MS
+        local share = math.max(1 - (reversalMs - spec.fanReversalTime) / (strength * reversalMs), 0)
+        scale = strength * share * share
     end
     ParticleUtil.setEmitCountScale(dust, scale)
     ParticleUtil.setEmittingState(dust, scale > 0)
@@ -810,7 +806,7 @@ function RMS_Thermal.startFanReversal(vehicle)
     end
 end
 
----Called on update: runs the fan reversal, triggered on its interval on recent machines
+---Called on update: runs the fan reversal, triggered on its interval
 -- @param float dt time of the step (ms)
 function RMS_Thermal:updateFanReversal(dt)
     local spec = self.spec_RealisticMechanicalSystems
@@ -822,15 +818,13 @@ function RMS_Thermal:updateFanReversal(dt)
         return
     end
     if spec.fanReversalTime <= 0 then
-        if spec.year >= RMS_Config.THERMAL.REVERSIBLE_FAN.AUTO_MIN_YEAR then
-            spec.fanRunningSinceReversal = spec.fanRunningSinceReversal + dt
-            if spec.fanRunningSinceReversal >= RMS_Config.THERMAL.REVERSIBLE_FAN.AUTO_INTERVAL_MS then
-                RMS_Thermal.startFanReversal(self)
-            end
+        spec.fanRunningSinceReversal = spec.fanRunningSinceReversal + dt
+        if spec.fanRunningSinceReversal >= RMS_Config.THERMAL.REVERSIBLE_FAN.AUTO_INTERVAL_MS then
+            RMS_Thermal.startFanReversal(self)
         end
         return
     end
     RMS_Thermal.setFanReversalTime(self, math.max(spec.fanReversalTime - dt, 0))
-    spec.radiatorClogging = math.max(spec.radiatorClogging - RMS_Config.FIELD_CARE.CLEANING_SPEED / 1000 * dt, 0)
+    spec.radiatorDirt = math.max(spec.radiatorDirt - RMS_Consumables.getBlownShare(dt), 0)
     RealisticMechanicalSystems.raiseRMSDirty(self, RealisticMechanicalSystems.SYNC_GROUP.FIELDCARE)
 end

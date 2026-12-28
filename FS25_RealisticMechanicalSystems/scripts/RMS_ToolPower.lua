@@ -15,28 +15,25 @@ local SEEDING_KINDS = { SEEDERS = "drill", PLANTERS = "planter", POTATOPLANTING 
 
 local baleMassPerLiter = {}
 
----Checks if all prerequisite specializations are loaded
--- @param table specializations specializations
--- @return boolean hasPrerequisite true if all prerequisite specializations are loaded
+---
 function RMS_ToolPower.prerequisitesPresent(specializations)
     return SpecializationUtil.hasSpecialization(PowerConsumer, specializations)
 end
 
----Registers the overwritten functions
--- @param table vehicleType vehicle type
+---
 function RMS_ToolPower.registerOverwrittenFunctions(vehicleType)
     SpecializationUtil.registerOverwrittenFunction(vehicleType, "getConsumedPtoTorque", RMS_ToolPower.getConsumedPtoTorque)
 end
 
----Registers the event listeners
--- @param table vehicleType vehicle type
+---
 function RMS_ToolPower.registerEventListeners(vehicleType)
     SpecializationUtil.registerEventListener(vehicleType, "onLoad", RMS_ToolPower)
+    SpecializationUtil.registerEventListener(vehicleType, "onPostAttach", RMS_ToolPower)
     SpecializationUtil.registerEventListener(vehicleType, "onUpdate", RMS_ToolPower)
+    SpecializationUtil.registerEventListener(vehicleType, "onWorkModeChanged", RMS_ToolPower)
 end
 
----Called on loading
--- @param table? savegame savegame
+---
 function RMS_ToolPower:onLoad(savegame)
     local spec = self.spec_rmsToolPower
     spec.width = RMS_Utils.getWorkingWidth(self)
@@ -58,6 +55,30 @@ function RMS_ToolPower:onLoad(savegame)
             or RMS_Drivetrain.getIsInCategories(self, SPRAYER_CATEGORIES) and "liquid"
             or RMS_Drivetrain.getIsInCategories(self, MANURE_SPREADER_CATEGORIES) and "manure" or nil
     end
+    if self.spec_forageWagon ~= nil then
+        local C = RMS_Config.MACHINE.TOOL_POWER
+        spec.fullIntake = self.spec_forageWagon.maxPickupLitersPerSecond
+            * g_fillTypeManager:getFillTypeByIndex(FillType.GRASS_WINDROW).massPerLiter * C.DRY_MATTER.GRASS_WINDROW
+        spec.wagonSize = spec.shopPowerHp ~= nil and spec.shopPowerHp > 0 and spec.shopPowerHp / C.FORAGE_WAGON.SHOP_POWER or 1
+    end
+end
+
+---Tells whether a tool asks the effort of a real one, the setting leaving alone what has its own engine
+-- @param table vehicle vehicle
+-- @return boolean isRealistic false on an implement with the setting off, or on a vehicle the player left out of RMS
+local function getIsRealistic(vehicle)
+    local machineSpec, implementSpec = vehicle.spec_RealisticMechanicalSystems, vehicle.spec_rmsImplementGreasing
+    if machineSpec ~= nil and machineSpec.playerExclusion or implementSpec ~= nil and implementSpec.isUntracked then
+        return false
+    end
+    return vehicle.spec_motorized ~= nil or RMS_Config.MACHINE.REALISTIC_TOOL_POWER
+end
+
+---Returns the hitch a tool hangs by
+-- @param table vehicle vehicle
+-- @return table? joint input attacher joint, nil on a tool detached or never attached
+local function getHitch(vehicle)
+    return vehicle.spec_attachable ~= nil and vehicle:getActiveInputAttacherJoint() or nil
 end
 
 ---Returns the soil family of the tool's draft, nil when the game's draft stays
@@ -65,7 +86,7 @@ end
 -- @return string? family family of TOOL_POWER.SOIL
 local function getSoilFamily(vehicle)
     local spec = vehicle.spec_rmsToolPower
-    if vehicle.spec_plow ~= nil then
+    if vehicle.spec_plow ~= nil and not spec.isRotor and not spec.isForestryMulcher then
         return "plough"
     end
     local cultivator = vehicle.spec_cultivator
@@ -85,12 +106,12 @@ local function getSoilFamily(vehicle)
         return vehicle.spec_weeder.isHoeWeeder and "hoe" or "tineWeeder"
     end
     if spec.seedingKind == "planter" then
-        local joint = vehicle:getActiveInputAttacherJoint()
+        local joint = getHitch(vehicle)
         return joint ~= nil and joint.jointType == AttacherJoints.JOINTTYPE_IMPLEMENT and "planterMounted" or "planterDrawn"
     elseif spec.seedingKind == "drill" and vehicle.spec_powerConsumer.ptoRpm > 0 then
         return "pneumaticDrill"
     elseif spec.seedingKind ~= nil then
-        local widths = RMS_Config.CORE.TOOL_POWER.DRILL_WIDTHS
+        local widths = RMS_Config.MACHINE.TOOL_POWER.DRILL_WIDTHS
         return spec.seedingKind .. (spec.width < widths[1] and "Narrow" or spec.width <= widths[2] and "Medium" or "Wide")
     end
     return nil
@@ -112,7 +133,7 @@ local function getDepth(vehicle, name)
     local spec = vehicle.spec_rmsToolPower
     local depth = spec.depths[name]
     if depth == nil then
-        local C = RMS_Config.CORE.TOOL_POWER
+        local C = RMS_Config.MACHINE.TOOL_POWER
         local family = C.SOIL[name]
         depth = family.depth
         if spec.shopPowerHp ~= nil and spec.shopPowerHp > 0 and family.depth > 1 then
@@ -136,13 +157,13 @@ local function getIntakeRate(vehicle, fillUnitIndex, window)
     local gain = intake.lastLevel ~= nil and math.max(level - intake.lastLevel, 0) or 0
     intake.lastLevel = level
     local samples = intake.samples
-    samples[#samples + 1] = { g_time, gain }
+    samples[#samples + 1] = { g_time, intake.liters }
     intake.liters = intake.liters + gain
     while samples[1][1] < g_time - window do
-        intake.liters = intake.liters - samples[1][2]
         table.remove(samples, 1)
     end
-    return intake.liters / (window / 1000)
+    -- between two totals, a window without intake gives exactly 0
+    return (intake.liters - samples[1][2]) / (window / 1000)
 end
 
 ---Returns the mass of a litre baled into the game's bale of a crop
@@ -168,11 +189,11 @@ local function getBaleMassPerLiter(xmlFilename, fillTypeIndex)
     return baleMassPerLiter[key]
 end
 
----Returns the power of a baler, by ram stroke or by chamber filling
+---Returns the power of a baler, by ram stroke up to a full rate or by chamber filling
 -- @param table vehicle vehicle
 -- @return float? power power (kW), nil for a crop without a figure
 local function getBalerPower(vehicle)
-    local C = RMS_Config.CORE.TOOL_POWER
+    local C = RMS_Config.MACHINE.TOOL_POWER
     local spec = vehicle.spec_rmsToolPower
     local baler = vehicle.spec_baler
     local fillTypeIndex = vehicle:getFillUnitFillType(baler.fillUnitIndex)
@@ -209,17 +230,18 @@ local function getBalerPower(vehicle)
     end
     local rate = getIntakeRate(vehicle, baler.fillUnitIndex, math.max(C.INTAKE_WINDOW, 2 * stroke.period))
     local tonsPerHour = rate * getBaleMassPerLiter(baler.currentBaleXMLFilename, spec.lastFillTypeIndex or FillType.UNKNOWN) * 3600
-    local average = (S.BASE + S.PER_TON * tonsPerHour) * (fillTypeName == "STRAW" and S.STRAW_MULTIPLIER or 1)
+    local average = (S.BASE + S.PER_TON * math.min(tonsPerHour, S.FULL_RATE)) * (fillTypeName == "STRAW" and S.STRAW_MULTIPLIER or 1)
     return average / S.PEAK_SHARE * math.exp(-(g_time - stroke.startTime) / (S.DECAY * stroke.period))
 end
 
----Returns the power of a forage wagon by the dry matter it takes in, or of its unloading
+---Returns the power of a forage wagon by its share of a full intake of grass and its size, or of its unloading
 -- @param table vehicle vehicle
 -- @return float? power power (kW), nil for a crop without a figure
 local function getForageWagonPower(vehicle)
-    local F = RMS_Config.CORE.TOOL_POWER.FORAGE_WAGON
+    local C = RMS_Config.MACHINE.TOOL_POWER
+    local F = C.FORAGE_WAGON
     local forageWagon = vehicle.spec_forageWagon
-    local rate = getIntakeRate(vehicle, forageWagon.fillUnitIndex, RMS_Config.CORE.TOOL_POWER.INTAKE_WINDOW)
+    local rate = getIntakeRate(vehicle, forageWagon.fillUnitIndex, C.INTAKE_WINDOW)
     if vehicle.getDischargeState ~= nil and vehicle:getDischargeState() ~= Dischargeable.DISCHARGE_STATE_OFF then
         return F.UNLOADING
     elseif rate <= 0 then
@@ -229,18 +251,21 @@ local function getForageWagonPower(vehicle)
     if fillTypeIndex == FillType.UNKNOWN then
         fillTypeIndex = vehicle:getFillUnitFillType(forageWagon.fillUnitIndex)
     end
-    local dryMatter = RMS_Config.CORE.TOOL_POWER.DRY_MATTER[g_fillTypeManager:getFillTypeNameByIndex(fillTypeIndex)]
+    local dryMatter = C.DRY_MATTER[g_fillTypeManager:getFillTypeNameByIndex(fillTypeIndex)]
     if dryMatter == nil then
         return nil
     end
-    return F.BASE + F.PER_DRY_TON * rate * g_fillTypeManager:getFillTypeByIndex(fillTypeIndex).massPerLiter * dryMatter * 3600
+    local intake = rate * g_fillTypeManager:getFillTypeByIndex(fillTypeIndex).massPerLiter * dryMatter
+    local spec = vehicle.spec_rmsToolPower
+    -- the pickup of the game has no limit, only the power stops at a full intake
+    return (F.BASE + (F.FULL - F.BASE) * math.min(intake / spec.fullIntake, 1)) * spec.wagonSize
 end
 
 ---Returns the power of a spreader or sprayer by what it spreads
 -- @param table vehicle vehicle
 -- @return float power power (kW)
 local function getSprayerPower(vehicle)
-    local C = RMS_Config.CORE.TOOL_POWER
+    local C = RMS_Config.MACHINE.TOOL_POWER
     local kind = vehicle.spec_rmsToolPower.sprayerKind
     local litersPerMinute = vehicle.spec_sprayer.workAreaParameters.usagePerMin
     if kind == "liquid" then
@@ -258,7 +283,7 @@ end
 -- @param table vehicle vehicle
 -- @return float? power power (kW)
 local function getPtoPower(vehicle)
-    local C = RMS_Config.CORE.TOOL_POWER
+    local C = RMS_Config.MACHINE.TOOL_POWER
     local spec = vehicle.spec_rmsToolPower
     if vehicle.spec_baler ~= nil then
         return getBalerPower(vehicle)
@@ -292,22 +317,72 @@ local function getPtoPower(vehicle)
     return nil
 end
 
----Called on update
--- @param float dt time since last call in ms
--- @param boolean isActiveForInput true if vehicle is active for input
--- @param boolean isActiveForInputIgnoreSelection true if vehicle is active for input ignoring selection
--- @param boolean isSelected true if vehicle is selected
+---Returns the soil family RMS computes the draft of a tool by
+-- @param table vehicle vehicle
+-- @return string? family family of TOOL_POWER.SOIL, nil when the game's draft stays
+function RMS_ToolPower.getDraftFamily(vehicle)
+    local spec = vehicle.spec_rmsToolPower
+    return spec.isRealistic and spec.width > 0 and getSoilFamily(vehicle) or nil
+end
+
+---Returns the PTO power RMS computes for a tool
+-- @param table vehicle vehicle
+-- @return float? power power (kW), nil when the game's power stays
+function RMS_ToolPower.getRealisticPtoPower(vehicle)
+    local spec = vehicle.spec_rmsToolPower
+    return spec.isRealistic and spec.ptoPower or nil
+end
+
+---Switches a tool between the draft of RMS and the one of the game
+-- @param table vehicle vehicle
+local function refreshEffortSource(vehicle)
+    local spec, powerConsumer = vehicle.spec_rmsToolPower, vehicle.spec_powerConsumer
+    spec.isRealistic = getIsRealistic(vehicle)
+    if spec.isRealistic then
+        local joint = getHitch(vehicle)
+        if joint ~= nil and powerConsumer.forceNode ~= nil and getSoilFamily(vehicle) == "plough" then
+            spec.gameForceNode = spec.gameForceNode or powerConsumer.forceNode
+            powerConsumer.forceNode = joint.rootNode
+        end
+        return
+    end
+    if spec.gameForce ~= nil then
+        powerConsumer.maxForce, spec.gameForce = spec.gameForce, nil
+    end
+    if spec.gameForceNode ~= nil then
+        powerConsumer.forceNode, spec.gameForceNode = spec.gameForceNode, nil
+    end
+end
+
+---
+function RMS_ToolPower:onPostAttach(attacherVehicle, inputJointDescIndex, jointDescIndex, loadFromSavegame)
+    refreshEffortSource(self)
+end
+
+---
+function RMS_ToolPower:onWorkModeChanged(workMode, oldWorkMode)
+    local spec = self.spec_rmsToolPower
+    if spec.gameForce ~= nil and workMode.forceScale ~= nil then
+        spec.gameForce = self.spec_powerConsumer.maxForce
+    end
+end
+
+---
 function RMS_ToolPower:onUpdate(dt, isActiveForInput, isActiveForInputIgnoreSelection, isSelected)
     local spec = self.spec_rmsToolPower
     local powerConsumer = self.spec_powerConsumer
-    local name = getSoilFamily(self)
-    if name ~= nil and spec.width > 0 and powerConsumer.forceNode ~= nil then
+    if getIsRealistic(self) ~= spec.isRealistic then
+        refreshEffortSource(self)
+    end
+    local name = RMS_ToolPower.getDraftFamily(self)
+    if name ~= nil and powerConsumer.forceNode ~= nil then
         local multiplier = self:getPowerMultiplier()
         if multiplier > 0 then
-            local family = RMS_Config.CORE.TOOL_POWER.SOIL[name]
+            local family = RMS_Config.MACHINE.TOOL_POWER.SOIL[name]
             local speed = math.abs(self:getLastSpeed())
             local draft = family.F * (family.A + family.B * speed + family.C * speed * speed) * getUnits(family, spec.width)
                 * getDepth(self, name) / 1000
+            spec.gameForce = spec.gameForce or powerConsumer.maxForce
             powerConsumer.maxForce = draft / multiplier
         end
     end
@@ -316,14 +391,9 @@ function RMS_ToolPower:onUpdate(dt, isActiveForInput, isActiveForInputIgnoreSele
     end
 end
 
----Returns the PTO torque of a tool whose family has a power
--- @param function superFunc game function
--- @param boolean? expected true for the torque once turned on
--- @param boolean? ignoreTurnOnPeak true without the turn-on peak
--- @return float torque torque (kNm)
--- @return float multiplier virtual multiplier
+---
 function RMS_ToolPower:getConsumedPtoTorque(superFunc, expected, ignoreTurnOnPeak)
-    local power = self.spec_rmsToolPower.ptoPower
+    local power = RMS_ToolPower.getRealisticPtoPower(self)
     if power == nil then
         return superFunc(self, expected, ignoreTurnOnPeak)
     end

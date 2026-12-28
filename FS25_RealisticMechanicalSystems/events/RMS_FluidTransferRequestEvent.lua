@@ -33,9 +33,7 @@ function RMS_FluidTransferRequestEvent.new(container, target, circuit, incompati
     return self
 end
 
----Writes event data to a stream
--- @param integer streamId stream id
--- @param Connection connection connection the event goes to
+---
 function RMS_FluidTransferRequestEvent:writeStream(streamId, connection)
     NetworkUtil.writeNodeObject(streamId, self.container)
     NetworkUtil.writeNodeObject(streamId, self.target)
@@ -46,9 +44,7 @@ function RMS_FluidTransferRequestEvent:writeStream(streamId, connection)
     streamWriteUInt8(streamId, self.index)
 end
 
----Reads event data from a stream
--- @param integer streamId stream id
--- @param Connection connection connection the event comes from
+---
 function RMS_FluidTransferRequestEvent:readStream(streamId, connection)
     self.container = NetworkUtil.readNodeObject(streamId)
     self.target = NetworkUtil.readNodeObject(streamId)
@@ -60,8 +56,7 @@ function RMS_FluidTransferRequestEvent:readStream(streamId, connection)
     self:run(connection)
 end
 
----Starts or cancels the transfer on the server, or shows the refusal on the client
--- @param Connection connection connection the event comes from
+---
 function RMS_FluidTransferRequestEvent:run(connection)
     if connection:getIsServer() then
         local textKey = self.container ~= nil and RMS_FluidTransfer.getRefusalTextKey(self.container, self.result) or nil

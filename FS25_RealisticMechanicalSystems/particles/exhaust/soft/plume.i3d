@@ -15,9 +15,10 @@
   <Materials>
     <Material name="emitShape_mat" materialId="1" diffuseColor="1 1 1 1">
     </Material>
-    <Material name="plume_mat" materialId="2" alphaBlending="true" customShaderId="3">
+    <Material name="plume_mat" materialId="2" alphaBlending="true" customShaderId="3" customShaderVariation="subUV">
       <Texture fileId="1"/>
       <Normalmap fileId="2"/>
+      <CustomParameter name="playScale" value="0 0 0 0"/>
       <CustomParameter name="colorAlpha" value="0.5 0.5 0.5 0.5"/>
     </Material>
   </Materials>
@@ -34,7 +35,7 @@
   </Dynamics>
 
   <Scene>
-    <Dynamic name="plumeEmitter" dynamicId="1" emitterShapeNodeId="9" clipDistance="150" nodeId="8" castsShadows="false" receiveShadows="false" distanceBlending="false" materialIds="2">
+    <Dynamic name="plumeEmitter" dynamicId="1" emitterShapeNodeId="9" clipDistance="100" nodeId="8" castsShadows="false" receiveShadows="false" distanceBlending="false" materialIds="2">
       <Shape name="emitShape" shapeId="2" nodeId="9" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1"/>
     </Dynamic>
   </Scene>

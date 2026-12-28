@@ -13,9 +13,10 @@
         <brand>MACNAUGHT</brand>
         <species>HANDTOOL</species>
         <category>rmsMaintenance</category>
+        <storeIconRendering><settings zoomFactor="0.85"/></storeIconRendering>
     </storeData>
 
-    <base canBeDropped="true" canBeSaved="true">
+    <base>
         <filename>objects/drumPump/drumPump.i3d</filename>
         <typeDesc>$l10n_rms_drum_pump_name</typeDesc>
         <graphics node="graphics" lockFirstPerson="true"/>

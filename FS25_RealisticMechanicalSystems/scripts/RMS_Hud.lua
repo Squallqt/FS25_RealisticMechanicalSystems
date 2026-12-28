@@ -4,7 +4,7 @@
 RMS_Hud = {}
 local RMS_Hud_mt = Class(RMS_Hud, HUDDisplay)
 
-RMS_Hud.COLOR_GAME_GREEN = HUD.COLOR.ACTIVE
+RMS_Hud.GAME_GREEN_TINT = HUD.COLOR.ACTIVE
 RMS_Hud.INSPECTION_RING_SIZE = 138
 RMS_Hud.INSPECTION_PERCENT_SHARE = 0.22
 RMS_Hud.INSPECTION_SHADE_ALPHA = 0.55
@@ -31,7 +31,7 @@ RMS_Hud.DASHBOARD = {
     READINGS = { "service", "battery", "transmission" },
     LEGACY_READINGS = { "service", "transmission", "battery" },
     PICTO = { engine = "engine", dpf = "particulateFilter", fanReversal = "fanReversal", service = "serviceBook",
-        transmission = "transmissionTemperature", battery = "battery", coolant = "coolantAgri", brakes = "brakes", parkBrake = "parkBrake" },
+        transmission = "gearboxOilTemp", battery = "battery", coolant = "coolantAgri", brakes = "brakes", parkBrake = "parkBrake" },
     WATER_SCALE = { LOW = 40, HIGH = 120 },
     LABEL = { 0.5149, 0.5149, 0.5149, 1 },
     SEGMENT_UNLIT = { 0.3049, 0.3049, 0.3049, 0.75 },
@@ -242,7 +242,7 @@ function RMS_Hud:getLampBlinkColor(id, color, isContinuous, canBlink)
     return color
 end
 
-local hasCVTAddon = RMS_Utils.hasCVTAddon
+local hasAddonGearbox = RMS_Utils.hasAddonGearbox
 
 ---Draws the whole HUD for the current frame
 function RMS_Hud:draw()
@@ -252,9 +252,9 @@ function RMS_Hud:draw()
 
     local vehicle = self.vehicle
     self:drawInspectionProgress()
-    RMS_DebugWindow.draw(vehicle)
+    RMS_TyreAim.draw()
     if vehicle ~= nil then
-        self:drawDashboard()
+        self:drawGaugePanel()
         self:drawTelemetryCards()
     end
 
@@ -264,9 +264,10 @@ end
 
 ---Sets the inspection progress on the shared HUD instance
 -- @param float? ratio progress, 0 to 1, nil to hide it
-function RMS_Hud.showInspectionProgress(ratio)
+-- @param string? textKey l10n key of what goes on, the inspection by default
+function RMS_Hud.showInspectionProgress(ratio, textKey)
     if RMS_Main.hud ~= nil then
-        RMS_Main.hud:setInspectionProgress(ratio)
+        RMS_Main.hud:setInspectionProgress(ratio, textKey)
     end
 end
 
@@ -281,9 +282,10 @@ end
 
 ---Stores the progress the inspection ring draws, absent to hide it
 -- @param float? ratio progress, 0 to 1, nil to hide it
-function RMS_Hud:setInspectionProgress(ratio)
+-- @param string? textKey l10n key of what goes on, the inspection by default
+function RMS_Hud:setInspectionProgress(ratio, textKey)
     local progress = self.inspectionProgress
-    progress.ratio = ratio
+    progress.ratio, progress.textKey = ratio, textKey or "rms_footcheck_run_progress"
 
     if progress.ratio ~= nil then
         progress.messageText = nil
@@ -328,7 +330,7 @@ function RMS_Hud:drawInspectionProgress()
 
     local percentSize = ringHeight * RMS_Hud.INSPECTION_PERCENT_SHARE
     renderText(centerX, centerY - percentSize * 0.4, percentSize, string.format("%d%%", math.floor(ratio * 100 + 1e-6)))
-    renderText(centerX, centerY + ringHeight * 0.5 + labelSize * 0.6, labelSize, g_i18n:getText("rms_field_inspection_progress"))
+    renderText(centerX, centerY + ringHeight * 0.5 + labelSize * 0.6, labelSize, g_i18n:getText(progress.textKey))
 end
 
 ---Sizes the icon of a card, in a square of px reference pixels
@@ -392,7 +394,7 @@ end
 -- @param table spec RMS specialization of the vehicle
 -- @return boolean isCalling true while it waits
 function RMS_Hud.getIsParticulateFilterCalling(spec)
-    return spec.fuelState.particulateFilterLevel >= 1 and not spec.fuelState.isParticulateFilterRegenerating
+    return spec.fuelReading.particulateFilterLevel >= 1 and not spec.fuelReading.isParticulateFilterRegenerating
 end
 
 ---Returns the foot and the height of a lamp's ink about the middle of its cell
@@ -435,7 +437,7 @@ function RMS_Hud.getLitLampColor(id, color, vehicle)
     if color == colors.DEFAULT or color == colors.COOL then
         return color
     elseif id == "fanReversal" then
-        return RMS_Hud.COLOR_GAME_GREEN
+        return RMS_Hud.GAME_GREEN_TINT
     elseif id == "transmission" then
         return spec.isTruck and colors.WARNING or colors.CRITICAL
     elseif id == "coolant" and RMS_Thermal.getCoolantTelltaleState(spec) == nil
@@ -450,15 +452,16 @@ end
 -- @param table vehicle vehicle
 -- @param integer motorState MotorState
 -- @param table cvtFaultColor rgba color of the gearbox fault CVT Addon reports
+-- @param table? nextService next service
 -- @param table lampColors colors by lamp, filled
 -- @param table isRoutine routine lamps by lamp, filled
 -- @param boolean? isUnpowered no current in the circuit, read when nil
 -- @return table lampColors colors by lamp
 -- @return table isRoutine routine lamps by lamp
-function RMS_Hud.getLampColors(vehicle, motorState, cvtFaultColor, lampColors, isRoutine, isUnpowered)
+function RMS_Hud.getLampColors(vehicle, motorState, cvtFaultColor, nextService, lampColors, isRoutine, isUnpowered)
     local spec = vehicle.spec_RealisticMechanicalSystems
     local colors = RMS_Breakdowns.COLORS
-    local priority = RMS_Breakdowns.COLOR_PRIORITY
+    local priority = RMS_Breakdowns.COLOR_RANK
     if isUnpowered == nil then
         isUnpowered = RMS_Electrical.getIsUnpowered(vehicle)
     end
@@ -468,14 +471,14 @@ function RMS_Hud.getLampColors(vehicle, motorState, cvtFaultColor, lampColors, i
     for _, id in ipairs(RMS_Hud.INDICATOR_ORDER) do
         lampColors[id] = colors.DEFAULT
         isRoutine[id] = nil
-        local light = spec.activeIndicators[id]
+        local light = spec.faultLamps[id]
         if light ~= nil then
-            light.isActive = not isOff and not light.switchOff(vehicle) and (light.isActive or light.switchOn(vehicle))
+            light.isActive = not isOff and not light.darkWhen(vehicle) and (light.isActive or light.litWhen(vehicle))
             if light.isActive then
                 lampColors[id] = light.color
             end
-            for breakdownId, color in pairs(light.seenColors) do
-                if not isOff and spec.seenBreakdowns[breakdownId] and priority[color] > priority[lampColors[id]] then
+            for faultId, color in pairs(light.seenColors) do
+                if not isOff and spec.seenBreakdowns[faultId] and priority[color] > priority[lampColors[id]] then
                     lampColors[id] = color
                 end
             end
@@ -504,7 +507,7 @@ function RMS_Hud.getLampColors(vehicle, motorState, cvtFaultColor, lampColors, i
     end
 
     if spec.fanReversalTime > 0 then
-        lampColors.fanReversal, isRoutine.fanReversal = RMS_Hud.COLOR_GAME_GREEN, true
+        lampColors.fanReversal, isRoutine.fanReversal = RMS_Hud.GAME_GREEN_TINT, true
     end
     local coolantState = RMS_Thermal.getCoolantTelltaleState(spec)
     if coolantState ~= nil and (coolantState == "CRITICAL" or lampColors.coolant == colors.DEFAULT) then
@@ -512,7 +515,7 @@ function RMS_Hud.getLampColors(vehicle, motorState, cvtFaultColor, lampColors, i
     elseif lampColors.coolant == colors.DEFAULT and RealisticMechanicalSystems.getIsCoolantLevelLow(vehicle) then
         lampColors.coolant = colors.WARNING
     end
-    if spec.isElectricVehicle then
+    if spec.isElectricMachine then
         if spec.tractionBatteryTempC > RMS_Config.ELECTRIC_DRIVE.BATTERY_HOT.WARNING or spec.isTractionBatteryCut then
             lampColors.tractionBattery = colors.WARNING
         end
@@ -523,8 +526,7 @@ function RMS_Hud.getLampColors(vehicle, motorState, cvtFaultColor, lampColors, i
             lampColors.warning = colors.CRITICAL
         end
     end
-    local schedule = vehicle:getServiceSchedule()
-    if schedule ~= nil and schedule.overdue then
+    if nextService ~= nil and nextService.isOverdue then
         lampColors.service = colors.WARNING
     end
     if motorState == MotorState.ON then
@@ -539,7 +541,7 @@ function RMS_Hud.getLampColors(vehicle, motorState, cvtFaultColor, lampColors, i
         lampColors.oil = colors.CRITICAL
     end
     if lampColors.dpf == colors.DEFAULT then
-        if spec.fuelState.isParticulateFilterRegenerating then
+        if spec.fuelReading.isParticulateFilterRegenerating then
             lampColors.dpf, isRoutine.dpf = colors.WARNING, true
         elseif RMS_Hud.getIsParticulateFilterCalling(spec) then
             lampColors.dpf = colors.WARNING
@@ -570,7 +572,7 @@ end
 -- @return table color rgba color of the fault
 function RMS_Hud.getCvtFaultColor(vehicle)
     local colors = RMS_Breakdowns.COLORS
-    if not hasCVTAddon(vehicle) then
+    if not hasAddonGearbox(vehicle) then
         return colors.DEFAULT
     end
     local cvtAddonSpec = vehicle.spec_CVTaddon
@@ -580,19 +582,6 @@ function RMS_Hud.getCvtFaultColor(vehicle)
         return colors.WARNING
     end
     return colors.DEFAULT
-end
-
----Returns the engine speed of the peak torque
--- @param table motor motor
--- @return float rpm engine speed (rpm)
-local function getPeakTorqueRpm(motor)
-    local rpm, torque = 0, 0
-    for _, keyframe in ipairs(motor:getTorqueCurve().keyframes) do
-        if keyframe[1] > torque then
-            rpm, torque = keyframe.time, keyframe[1]
-        end
-    end
-    return rpm
 end
 
 ---Updates the figure of the power gauge, its squares and its warning
@@ -606,7 +595,7 @@ function RMS_Hud:updatePowerReading(vehicle, isRunning)
         self.powerReading = nil
         return 0, "0", false
     end
-    local figure = math.floor(math.clamp(RMS_Utils.getMotorLoad(vehicle), 0, 1) * 100 + 0.5)
+    local figure = math.floor(math.clamp(RMS_Utils.getEngineLoadShare(vehicle), 0, 1) * 100 + 0.5)
     local reading = self.powerReading
     if reading == nil then
         reading = { time = 0, figure = figure }
@@ -621,7 +610,7 @@ function RMS_Hud:updatePowerReading(vehicle, isRunning)
         reading.time, reading.figure = 0, figure
     end
     local isOverloaded = vehicle.spec_RealisticMechanicalSystems.motorDemand > 1
-        or reading.figure == 100 and RMS_Utils.getMotorRpm(vehicle) < getPeakTorqueRpm(vehicle:getMotor())
+        or reading.figure == 100 and RMS_Utils.getMotorRpm(vehicle) < RMS_Utils.getPeakTorqueRpm(vehicle:getMotor())
     return math.floor(reading.figure * RMS_HudLayout.gauges.power.count / 100), string.format("%d", reading.figure), isOverloaded
 end
 
@@ -639,7 +628,7 @@ end
 -- @param boolean isMachine true for a working machine
 -- @return string picto picture
 function RMS_Hud.getDashboardPicto(id, spec, isRoadVehicle, isMachine)
-    if id == "engine" and (isRoadVehicle or spec.isElectricVehicle) then
+    if id == "engine" and (isRoadVehicle or spec.isElectricMachine) then
         return "engineClassic"
     elseif id == "coolant" and isRoadVehicle then
         return "coolantRoad"
@@ -698,9 +687,8 @@ end
 
 ---Returns what a machine's dashboard shows
 -- @param table vehicle vehicle
--- @param boolean isRoadVehicle true for a road vehicle
 -- @return table content screen, windows, readings, drivetrain and panel of the dashboard
-function RMS_Hud.getDashboardContent(vehicle, isRoadVehicle)
+function RMS_Hud.getDashboardContent(vehicle)
     local isFitted = RealisticMechanicalSystems.getIsTelltaleFitted
     local hasScreen = RMS_Hud.getHasScreen(vehicle)
     local family = hasScreen and "screen" or "plain"
@@ -715,7 +703,7 @@ function RMS_Hud.getDashboardContent(vehicle, isRoadVehicle)
     for _, id in ipairs(readingOrder) do
         if isFitted(vehicle, id) then
             -- an electric's reducer has its lamp, no oil reading
-            local isReading = hasScreen and not (id == "transmission" and spec.isElectricVehicle)
+            local isReading = hasScreen and not (id == "transmission" and spec.isElectricMachine)
             local list = isReading and readings or windows
             list[#list + 1] = id
         end
@@ -726,7 +714,6 @@ function RMS_Hud.getDashboardContent(vehicle, isRoadVehicle)
         drivetrain = RMS_Drivetrain.getState(vehicle)
     end
     local hasTile = drivetrain ~= nil and RMS_Drivetrain.getHasCenterDifferential(vehicle)
-    local hasSlip = hasScreen and not isRoadVehicle
     local hasBrakes = isFitted(vehicle, "brakes")
     local hasParkBrake = RMS_Drivetrain.getIsParkBrakeManaged(vehicle)
     local row1 = (hasTile and "T" or "") .. (drivetrain ~= nil and "D" or "")
@@ -735,7 +722,7 @@ function RMS_Hud.getDashboardContent(vehicle, isRoadVehicle)
     if hasScreen then
         row1 = (hasParkBrake and "P" or "") .. (hasBrakes and "B" or "") .. (drivetrain ~= nil and "D" or "")
         local hasPto = RMS_Utils.getHasPtoDisplay(vehicle)
-        row2 = (hasPto and "R" or "") .. (hasTile and "T" or "") .. (hasSlip and "S" or "")
+        row2 = (hasPto and "R" or "") .. (hasTile and "T" or "") .. "S"
     else
         local index = #windows + 1
         if hasBrakes and hasParkBrake and index % 3 == 0 then
@@ -799,17 +786,19 @@ end
 -- @param table vehicle vehicle
 -- @param table spec RMS specialization of the vehicle
 -- @param string id reading
+-- @param table? nextService next service
 -- @return string figure figure
 -- @return string unit unit
-function RMS_Hud.getReading(vehicle, spec, id)
+function RMS_Hud.getReading(vehicle, spec, id, nextService)
     if id == "service" then
-        local used, interval = vehicle:getServiceCountdown()
-        if interval <= 0 then
+        if nextService == nil then
             return "-", ""
+        elseif nextService.isOverdue then
+            return g_i18n:getText("rms_service_due"), ""
         end
-        return formatTenths(used), "/" .. g_i18n:formatNumber(interval, 1) .. " " .. g_i18n:getText("rms_spec_op_hours_short")
+        return formatTenths(nextService.hoursRun), "/" .. RMS_Utils.formatIntervalHours(nextService.interval)
     elseif id == "transmission" then
-        local temperature = math.min(spec.transmissionTemperature, RMS_Config.THERMAL.OIL_GAUGE_MAX)
+        local temperature = math.min(spec.gearboxOilTemp, RMS_Config.THERMAL.OIL_GAUGE_MAX)
         return string.format("%.0f", g_i18n:getTemperature(temperature)), g_i18n:getTemperatureUnit()
     end
     return formatTenths(RMS_Electrical.getCircuitVoltage(vehicle)), "V"
@@ -820,7 +809,7 @@ end
 -- @return string figure figure
 -- @return string unit unit
 function RMS_Hud.getWaterFigure(spec)
-    return string.format("%.0f", g_i18n:getTemperature(spec.engineTemperature)), g_i18n:getTemperatureUnit()
+    return string.format("%.0f", g_i18n:getTemperature(spec.coolantTemp)), g_i18n:getTemperatureUnit()
 end
 
 ---Returns the front-wheel drive lamp's colour
@@ -832,7 +821,7 @@ function RMS_Hud.getFrontWheelDriveColor(state, vehicle)
         return RMS_Breakdowns.COLORS.DEFAULT
     end
     local isWindingUp = state.windupActive and state.windupStress > RMS_Config.DRIVETRAIN.WINDUP_4WD_WARNING_THRESHOLD
-    return isWindingUp and RMS_Breakdowns.COLORS.WARNING or RMS_Hud.COLOR_GAME_GREEN
+    return isWindingUp and RMS_Breakdowns.COLORS.WARNING or RMS_Hud.GAME_GREEN_TINT
 end
 
 ---Returns the diff lock lamp's colour
@@ -863,11 +852,11 @@ end
 ---Tells whether a controller lights a lamp for a fault it sees
 -- @param table spec RMS specialization of the vehicle
 -- @param table? light indicator of the breakdowns
--- @return boolean isLit true when it does
+-- @return boolean isShining true when it does
 local function getIsLitByController(spec, light)
     if light ~= nil then
-        for breakdownId in pairs(light.seenColors) do
-            if spec.seenBreakdowns[breakdownId] then
+        for faultId in pairs(light.seenColors) do
+            if spec.seenBreakdowns[faultId] then
                 return true
             end
         end
@@ -897,7 +886,7 @@ function RMS_Hud:resolveLampColors(spec, lampColors, isRoutine, shown, isMotorOn
                 severity = 1
             end
         end
-        local light = spec.activeIndicators[id]
+        local light = spec.faultLamps[id]
         local blinksWhileLit = light ~= nil and light.blinkWhileActive
         local canBlink = isMotorOn or blinksWhileLit
         self:updateLampAlert(id, severity, isMotorOn, canBlink)
@@ -1816,7 +1805,7 @@ function RMS_Hud:drawDashboardHalo(x, y, color, inkWidth)
     end
     local overlay = self.dashboard.glow
     overlay:setSliceId(RMS_HudLayout.pieces.glow)
-    local alpha = color == RMS_Hud.COLOR_GAME_GREEN and glow.GREEN_ALPHA or glow.ALPHA
+    local alpha = color == RMS_Hud.GAME_GREEN_TINT and glow.GREEN_ALPHA or glow.ALPHA
     drawHalo(overlay, x, y, width, self:scalePixelToScreenHeight(glow.SIZE), color, alpha)
 end
 
@@ -1894,11 +1883,11 @@ end
 -- @param string value figure
 -- @param string unit unit
 -- @param table figureColor rgba color of the figure
--- @param boolean isShown true to show the figure
+-- @param boolean isOnScreen true to show the figure
 -- @param table lamps lamps queued
 -- @param boolean? isLeftAligned true to align it left of the anchor
 -- @param boolean? hasGlow true to light it up
-function RMS_Hud:drawSymbolFigure(anchorX, y, picto, color, value, unit, figureColor, isShown, lamps, isLeftAligned, hasGlow)
+function RMS_Hud:drawSymbolFigure(anchorX, y, picto, color, value, unit, figureColor, isOnScreen, lamps, isLeftAligned, hasGlow)
     local sizes, ink = RMS_HudLayout.sizes, RMS_HudLayout.inks[picto]
     local inkWidth = self:scalePixelToScreenWidth(ink[2] - ink[1] + sizes.textGap)
     local left = anchorX
@@ -1909,7 +1898,7 @@ function RMS_Hud:drawSymbolFigure(anchorX, y, picto, color, value, unit, figureC
         left = left - (inkWidth + self:getFigureRoom(value, unit)) * 0.5
     end
     addLamp(lamps, picto, left + self:scalePixelToScreenWidth(pictoOffset), y, color, nil, hasGlow)
-    if isShown then
+    if isOnScreen then
         local hasModeGlow = picto == "frontWheelDrive" and color ~= RMS_Breakdowns.COLORS.DEFAULT and color ~= FIGURE_COLOR
         self:drawFigure(left + inkWidth, y, value, unit, figureColor, RMS_Hud.DASHBOARD.UNIT_GAP, hasModeGlow)
     end
@@ -1959,9 +1948,9 @@ function RMS_Hud:getVehicleDashboard(vehicle, spec)
         or data.hasPto ~= hasPto or data.filter ~= spec.hasParticulateFilter then
         local isRoad = RMS_Drivetrain.getIsRoadVehicleCategory(vehicle)
         local isMachine = RMS_Drivetrain.getIsMachineCategory(vehicle)
-        local content = RMS_Hud.getDashboardContent(vehicle, isRoad)
-        local leftId = spec.isElectricVehicle and "limitedPower" or "preheat"
-        local rightId = spec.isElectricVehicle and "tractionBattery" or "oil"
+        local content = RMS_Hud.getDashboardContent(vehicle)
+        local leftId = spec.isElectricMachine and "limitedPower" or "preheat"
+        local rightId = spec.isElectricMachine and "tractionBattery" or "oil"
         -- with both side lamps, the warning sits above the middle of the row
         local isWarningAbove = isFitted(vehicle, leftId) and isFitted(vehicle, rightId)
         local rowIds = {}
@@ -2031,14 +2020,15 @@ function RMS_Hud:getVehicleDashboard(vehicle, spec)
         self.vehicleDashboard = data
     end
     data.content.drivetrain = hasDrive and RMS_Drivetrain.getState(vehicle) or nil
+    data.content.nextService = vehicle:getNextService()
     return data
 end
 
 ---Draws the dashboard
-function RMS_Hud:drawDashboard()
+function RMS_Hud:drawGaugePanel()
     local vehicle, speedMeter = self.vehicle, g_currentMission.hud.speedMeter
     local spec = vehicle.spec_RealisticMechanicalSystems
-    if spec == nil or spec.isExcludedVehicle then
+    if spec == nil or spec.isUntracked then
         return
     end
 
@@ -2049,7 +2039,7 @@ function RMS_Hud:drawDashboard()
     local content, isRoadVehicle, isMachine = dashboard.content, dashboard.isRoad, dashboard.isMachine
     local isUnpowered = RMS_Electrical.getIsUnpowered(vehicle)
     local lampColors, isRoutine = RMS_Hud.getLampColors(vehicle, motorState, RMS_Hud.getCvtFaultColor(vehicle),
-        self.lampColors, self.routineLamps, isUnpowered)
+        content.nextService, self.lampColors, self.routineLamps, isUnpowered)
 
     speedMeter.speedTextSize = self:scalePixelToScreenHeight(43)
     local posX, posY = speedMeter.speedBg:getPosition()
@@ -2177,7 +2167,7 @@ function RMS_Hud:drawPodBody(posX, posY, podKey)
     drawFilledRectRound(x0 * pixelX, y0 * pixelY, columns * pixelX, rows * pixelY, rows * pixelY / (2 * corner),
         glass[1], glass[2], glass[3], glass[4])
 
-    local ring, half = RMS_Hud.COLOR_GAME_GREEN, rows / 2
+    local ring, half = RMS_Hud.GAME_GREEN_TINT, rows / 2
     drawFilledRect((x0 + half) * pixelX, y0 * pixelY, (columns - rows) * pixelX, pixelY, ring[1], ring[2], ring[3], 1)
     drawFilledRect((x0 + half) * pixelX, y1 * pixelY, (columns - rows) * pixelX, pixelY, ring[1], ring[2], ring[3], 1)
     for _, pixel in ipairs(getRingEnd(rows)) do
@@ -2195,15 +2185,15 @@ end
 -- @param string value figure
 -- @param string unit unit
 -- @param table figureColor rgba color of the figure
--- @param boolean isShown true to show the figure
+-- @param boolean isOnScreen true to show the figure
 -- @param table lamps lamps queued
-function RMS_Hud:drawPod(posX, posY, podKey, picto, color, value, unit, figureColor, isShown, lamps)
+function RMS_Hud:drawPod(posX, posY, podKey, picto, color, value, unit, figureColor, isOnScreen, lamps)
     local x, y = self:getPodGeometry(posX, posY, podKey)
     if podKey == "plain" then
         addLamp(lamps, picto, x, y, color)
         return
     end
-    self:drawSymbolFigure(x, y, picto, color, value, unit, figureColor, isShown, lamps)
+    self:drawSymbolFigure(x, y, picto, color, value, unit, figureColor, isOnScreen, lamps)
 end
 
 ---Draws a gauge piece turned to its place
@@ -2274,7 +2264,7 @@ function RMS_Hud:buildWaterGauge(hot, cold)
         local t = (index + 0.5) / gauge.count
         local angle = math.rad(gauge.footAngle + (gauge.topAngle - gauge.footAngle) * t)
         local level = scale.LOW + t * (scale.HIGH - scale.LOW)
-        local zone = RMS_Hud.COLOR_GAME_GREEN
+        local zone = RMS_Hud.GAME_GREEN_TINT
         if level > hot then
             zone = colors.CRITICAL
         elseif cold ~= nil and level < cold then
@@ -2297,12 +2287,12 @@ end
 function RMS_Hud:drawWaterGauge(posX, posY, spec, isPowered)
     local scale = RMS_Hud.DASHBOARD.WATER_SCALE
     local hot = RMS_Thermal.getDriveValues(spec).TELLTALE.WARNING
-    local cold = not spec.isElectricVehicle and RMS_Config.CORE.ENGINE_FACTOR_DATA.COLD_MOTOR_TEMP_THRESHOLD or nil
+    local cold = not spec.isElectricMachine and RMS_Config.SYSTEMS.ENGINE.COLD_TEMPERATURE or nil
     local water = self.gaugeGeometry.water
     if water == nil or water.hot ~= hot or water.cold ~= cold then
         water = self:buildWaterGauge(hot, cold)
     end
-    local temperature = spec.engineTemperature
+    local temperature = spec.coolantTemp
     local share = isPowered and math.clamp((temperature - scale.LOW) / (scale.HIGH - scale.LOW), 0, 1) or 0
     local lit = math.floor(share * #water.segments + 1e-9)
     for _, segment in ipairs(water.segments) do
@@ -2378,7 +2368,7 @@ function RMS_Hud:drawEngineBlock(posX, posY, content, lamp, vehicle, spec, isRoa
 
     for row, id in ipairs(content.readings) do
         local picto, color = self:getDashboardLamp(id, lamp, spec, isRoadVehicle, isMachine)
-        local value, unit = RMS_Hud.getReading(vehicle, spec, id)
+        local value, unit = RMS_Hud.getReading(vehicle, spec, id, content.nextService)
         self:drawSymbolFigure(posX + self:scalePixelToScreenWidth(engine.rowStarts[row]), posY + self:scalePixelToScreenHeight(engine.rows[row]),
             picto, color, value, unit, getFigureColor(lamp[id]), isPowered, lamps, true)
     end
@@ -2464,7 +2454,7 @@ function RMS_Hud:drawDriveBlock(posX, posY, content, lamp, vehicle, spec, isPowe
         local isTurning, rpm = RMS_Utils.getPtoDisplay(vehicle)
         local color = isPowered and FIGURE_COLOR or colors.DEFAULT
         if isPowered and isTurning then
-            color = RMS_Hud.COLOR_GAME_GREEN
+            color = RMS_Hud.GAME_GREEN_TINT
         end
         local showRpm = isPowered and (rpm ~= nil or isTurning)
         local value = showRpm and (rpm ~= nil and string.format("%.0f", rpm) or "-") or ""
@@ -2478,7 +2468,7 @@ function RMS_Hud:drawDriveBlock(posX, posY, content, lamp, vehicle, spec, isPowe
             "frontWheelDrive", color, RMS_Hud.getDriveModeText(state), "", getFigureColor(color), isPowered, lamps, true)
     end
     if drive.slip ~= nil then
-        local slip = math.clamp(spec.wheelSlipIntensity, 0, 1)
+        local slip = math.clamp(spec.drivenWheelSlip, 0, 1)
         local x = drive.slip[1] + RMS_Hud.DASHBOARD.SLIP_READING_OFFSET
         self:drawSymbolFigure(posX + self:scalePixelToScreenWidth(x), posY + self:scalePixelToScreenHeight(drive.slip[2]),
             "wheelSlip", isPowered and FIGURE_COLOR or colors.DEFAULT, string.format("%.0f", slip * 100), "%", FIGURE_COLOR,
@@ -2747,7 +2737,7 @@ function RMS_Hud:drawFuelConsumption(cardRightX)
     setCardPiece(pieces, 1, formatConsumptionValue(perHour), true, 0)
     setCardPiece(pieces, 2, perHourUnit, false, unitGap)
     local count = 2
-    if not spec.isExcludedVehicle then
+    if not spec.isUntracked then
         setCardPiece(pieces, 3, g_i18n:getText("rms_hud_fuel_average"), false, separatorGap, true)
         setCardPiece(pieces, 4, formatAverage(RMS_TripFuel.getAveragePerHour(spec)), true, labelGap)
         setCardPiece(pieces, 5, perHourUnit, false, unitGap)
@@ -2787,9 +2777,9 @@ function RMS_Hud:drawLoadMass(cardRightX)
     local totalMass = vehicle:getTotalMass()
     -- a container locked on a hook lift is carried, not towed
     local container = RMS_Utils.getLockedHookLiftContainer(vehicle)
-    local ownMass = vehicle:getTotalMass(true) + (container ~= nil and container:getTotalMass() or 0)
-    local shownOwn = self:getShownMass("own", math.min(ownMass, totalMass))
-    local shownTowed = self:getShownMass("towed", math.max(totalMass - ownMass, 0))
+    local machineMass = vehicle:getTotalMass(true) + (container ~= nil and container:getTotalMass() or 0)
+    local shownOwn = self:getShownMass("own", math.min(machineMass, totalMass))
+    local shownTowed = self:getShownMass("towed", math.max(totalMass - machineMass, 0))
 
     local labelGap, unitGap, separatorGap = self:getTelemetryGaps()
     local unit = g_i18n:getText("unit_tonsShort")
@@ -2812,10 +2802,10 @@ end
 function RMS_Hud.getSelectedDamage(vehicle)
     for _, child in ipairs(vehicle.rootVehicle.childVehicles) do
         if child:getIsSelected() and child.getDamageShowOnHud ~= nil and child:getDamageShowOnHud() then
-            if child.getLastInspectedCondition == nil then
+            if child.getReportedCondition == nil then
                 return child:getDamageAmount()
             end
-            local condition, isComplete = child:getLastInspectedCondition()
+            local condition, isComplete = child:getReportedCondition()
             local bar = RMS_Hud.CONDITION_BAR
             if isComplete == nil then
                 return 1
@@ -2849,7 +2839,7 @@ function RMS_Hud.getSpeedMeterExtension(speedMeter, vehicle)
     end
     local spec = vehicle.spec_RealisticMechanicalSystems
     local power = 0
-    if spec ~= nil and not spec.isExcludedVehicle and RMS_Hud.getHasScreen(vehicle) then
+    if spec ~= nil and not spec.isUntracked and RMS_Hud.getHasScreen(vehicle) then
         power = section
     end
     return adBlue + power, adBlue
@@ -2961,7 +2951,7 @@ function RMS_Hud.drawSpeedMeter(speedMeter, superFunc)
     local isDrawn = vehicle ~= nil and speedMeter.isVehicleDrawSafe
     local spec = isDrawn and vehicle.spec_RealisticMechanicalSystems or nil
     local damage = nil
-    if isDrawn and (spec == nil or not spec.isExcludedVehicle) then
+    if isDrawn and (spec == nil or not spec.isUntracked) then
         damage = RMS_Hud.getSelectedDamage(vehicle)
     end
 
@@ -3018,24 +3008,6 @@ function RMS_Hud.drawFillLevels(display, superFunc)
     display:setPosition(gameX, gameY)
 end
 
----Adds the grease points due, else what is left before the next ones
--- @param table vehicle vehicle
--- @param table box info box
-local function addGreasingLine(vehicle, box)
-    local spec = RMS_Greasing.getSpec(vehicle)
-    if spec == nil or not spec.isVehicleNeedLubricate then
-        return
-    end
-
-    local greasing = RMS_Greasing.read(vehicle)
-    if greasing.due > 0 then
-        box:addLine(g_i18n:getText("rms_inspection_status_grease_due"), tostring(greasing.due), greasing.state == "late")
-    else
-        box:addLine(g_i18n:getText("rms_fleet_greasing_next"), RMS_Greasing.formatNext(greasing)
-            or g_i18n:getText("rms_fleet_greasing_period_day"))
-    end
-end
-
 ---Adds the AdBlue tank the game keeps out of the info box
 -- @param table vehicle vehicle
 -- @param table box info box
@@ -3059,37 +3031,27 @@ end
 
 ---Adds the RMS lines to the game's vehicle info box
 -- @param table box info box
-function RMS_Hud:showInfoVehicle(box)
+function RMS_Hud:addInfoLines(box)
     local spec = self.spec_RealisticMechanicalSystems
-    if spec == nil then
-        addGreasingLine(self, box)
-        return
-    elseif spec.isExcludedVehicle then
+    if spec == nil or spec.isUntracked then
         return
     end
 
     RMS_Hud.addAdBlueLine(self, box)
 
-    local schedule = self:getServiceSchedule()
     local _, isReportOutdated = self:getInspectionReportAge()
-    box:addLine(g_i18n:getText('rms_ws_label_condition'), RMS_Utils.formatCondition(self:getLastInspectedCondition()), isReportOutdated)
-    if schedule ~= nil then
-        -- Native info-box rows cannot resize text
-        box:addLine(RMS_Utils.formatMaintenanceLevel(self, schedule.maintenanceType), RMS_Utils.formatServiceDeadline(schedule), schedule.overdue)
-    end
-    addGreasingLine(self, box)
-
+    box:addLine(g_i18n:getText('rms_garage_label_condition'), RMS_Utils.describeCondition(self:getReportedCondition()), isReportOutdated)
     if spec.batteryIsolated then
         box:addLine(g_i18n:getText("rms_battery_isolator_info"), nil, true)
     end
 
     local state = spec.currentState
     if state ~= RealisticMechanicalSystems.STATUS.READY then
-        box:addLine(string.format(g_i18n:getText("rms_spec_last_maintenance_until_format"), RMS_Utils.formatServiceState(state),
-            RMS_Utils.formatFinishTime(self:getServiceFinishTime())))
+        box:addLine(string.format(g_i18n:getText("rms_machine_last_maintenance_until_format"), RMS_Utils.formatServiceState(state),
+            RMS_Utils.describeFinish(self:getWorkshopFinishTime())))
     end
 end
 
-Vehicle.showInfo = Utils.appendedFunction(Vehicle.showInfo, RMS_Hud.showInfoVehicle)
+Vehicle.showInfo = Utils.appendedFunction(Vehicle.showInfo, RMS_Hud.addInfoLines)
 SpeedMeterDisplay.draw = Utils.overwrittenFunction(SpeedMeterDisplay.draw, RMS_Hud.drawSpeedMeter)
 FillLevelsDisplay.draw = Utils.overwrittenFunction(FillLevelsDisplay.draw, RMS_Hud.drawFillLevels)

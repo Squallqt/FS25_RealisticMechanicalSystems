@@ -28,9 +28,7 @@ function RMS_StartEvent.new(vehicle, state, preheatWasRequired)
 end
 
 
----Writes event data to a stream
--- @param integer streamId stream id
--- @param Connection connection connection the event goes to
+---
 function RMS_StartEvent:writeStream(streamId, connection)
     NetworkUtil.writeNodeObject(streamId, self.vehicle)
     if not connection:getIsServer() then
@@ -40,9 +38,7 @@ function RMS_StartEvent:writeStream(streamId, connection)
 end
 
 
----Reads event data from a stream
--- @param integer streamId stream id
--- @param Connection connection connection the event comes from
+---
 function RMS_StartEvent:readStream(streamId, connection)
     self.vehicle = NetworkUtil.readNodeObject(streamId)
     if connection:getIsServer() then
@@ -53,8 +49,7 @@ function RMS_StartEvent:readStream(streamId, connection)
 end
 
 
----Applies the state on a client, starts the motor on the server
--- @param Connection connection connection the event comes from
+---
 function RMS_StartEvent:run(connection)
     if self.vehicle == nil or not self.vehicle:getIsSynchronized() then
         return

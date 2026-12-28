@@ -13,15 +13,12 @@ RMS_DrumPump.mounted = {}
 
 source(modDirectory .. "events/RMS_DrumPumpEvent.lua")
 
----Checks if all prerequisite specializations are loaded
--- @param table specializations specializations
--- @return boolean hasPrerequisite true if all prerequisite specializations are loaded
+---
 function RMS_DrumPump.prerequisitesPresent(specializations)
     return true
 end
 
----Registers the event listeners of the pump
--- @param table handToolType hand tool type
+---
 function RMS_DrumPump.registerEventListeners(handToolType)
     for _, name in ipairs({ "onLoad", "onUpdate", "onDraw", "onHeldStart", "onHeldEnd", "onRegisterActionEvents" }) do
         SpecializationUtil.registerEventListener(handToolType, name, RMS_DrumPump)

@@ -1,13 +1,15 @@
 -- Copyright © 2026 Squallqt. All rights reserved.
 
----Draws the remap chart curves, band, legend strokes and markers
+---Draws smooth strokes, and the band, legend and markers of the remap chart
 RMS_Chart = {}
+RMS_Chart.MAX_WIDTH = 14 -- px, widest arc the solid columns of the slice fill
 
 -- stroke slice texels
 local SLICE_COLUMNS, SLICE_ROWS = 13, 16
 local EDGE_COLUMN = 8
 local FIRST_COLUMN = 0.5 -- centre of the first solid column
 local CLEAR_COLUMNS = 4.5 -- clear columns read past the edge
+local DISC_EDGE = 62 / 64 -- radius of the disc, share of half its slice
 local SOLID_COLUMN, SOLID_ROW = 4, 8
 local LAST_SOLID_ROW = 11.5 -- centre of the last solid row
 local FADE_ROW = 2.277 -- row of half coverage on the top fade
@@ -71,6 +73,31 @@ function RMS_Chart.newDrawing()
     return { slice = g_overlayManager:getSliceInfoById("rms_ChartLine.stroke"), ids = {}, xs = {}, ys = {}, widths = {}, heights = {} }
 end
 
+---Adds a rectangle of an image in a turned frame
+-- @param table drawing drawing
+-- @param string filename image
+-- @param table corners uvs of the rectangle
+-- @param float x frame origin x (px)
+-- @param float y frame origin y (px)
+-- @param float angle frame angle (radians)
+-- @param float a0 start along (px)
+-- @param float a1 end along (px)
+-- @param float c0 start across (px)
+-- @param float c1 end across (px)
+-- @param table color rgba color
+local function addImage(drawing, filename, corners, x, y, angle, a0, a1, c0, c1, color)
+    local id = createImageOverlay(filename)
+    setOverlayUVs(id, unpack(corners))
+    setOverlayRotation(id, angle, 0, 0)
+    setOverlayColor(id, color[1], color[2], color[3], color[4])
+    local count, cos, sin = #drawing.ids + 1, math.cos(angle), math.sin(angle)
+    drawing.ids[count] = id
+    drawing.xs[count] = (x + cos * a0 - sin * c0) / g_screenWidth
+    drawing.ys[count] = (y + sin * a0 + cos * c0) / g_screenHeight
+    drawing.widths[count] = (a1 - a0) / g_screenWidth
+    drawing.heights[count] = (c1 - c0) / g_screenHeight
+end
+
 ---Adds a rectangle of the stroke slice in a turned frame
 -- @param table drawing drawing
 -- @param float x frame origin x (px)
@@ -96,16 +123,15 @@ local function addCell(drawing, x, y, angle, a0, a1, c0, c1, u, v, color)
         corners[2 * index - 1] = uvs[1] + (uvs[5] - uvs[1]) * column / SLICE_COLUMNS
         corners[2 * index] = uvs[4] + (uvs[2] - uvs[4]) * row / SLICE_ROWS
     end
-    local id = createImageOverlay(drawing.slice.filename)
-    setOverlayUVs(id, unpack(corners))
-    setOverlayRotation(id, angle, 0, 0)
-    setOverlayColor(id, color[1], color[2], color[3], color[4])
-    local count, cos, sin = #drawing.ids + 1, math.cos(angle), math.sin(angle)
-    drawing.ids[count] = id
-    drawing.xs[count] = (x + cos * a0 - sin * c0) / g_screenWidth
-    drawing.ys[count] = (y + sin * a0 + cos * c0) / g_screenHeight
-    drawing.widths[count] = (a1 - a0) / g_screenWidth
-    drawing.heights[count] = (c1 - c0) / g_screenHeight
+    addImage(drawing, drawing.slice.filename, corners, x, y, angle, a0, a1, c0, c1, color)
+end
+
+---Returns the turn from an angle to another
+-- @param float before first angle (radians)
+-- @param float after second angle (radians)
+-- @return float turn turn, between minus pi and pi (radians)
+local function getTurn(before, after)
+    return (after - before + math.pi) % (2 * math.pi) - math.pi
 end
 
 ---Returns how far a side of a stroke runs past a joint
@@ -115,7 +141,7 @@ end
 -- @param float radius half width (px)
 -- @return float reach distance past the joint (px)
 local function getJointReach(before, after, side, radius)
-    local turn = (after - before + math.pi) % (2 * math.pi) - math.pi
+    local turn = getTurn(before, after)
     local half = math.tan(math.abs(turn) / 2)
     if side * turn > 0 then
         return -(radius - 0.5) * half
@@ -211,7 +237,7 @@ local function roundTurns(points, radius)
         local px, py = rounded[#rounded - 1], rounded[#rounded]
         local x, y, nx, ny = points[index], points[index + 1], points[index + 2], points[index + 3]
         local before, after = math.atan2(y - py, x - px), math.atan2(ny - y, nx - x)
-        local turn = (after - before + math.pi) % (2 * math.pi) - math.pi
+        local turn = getTurn(before, after)
         if math.abs(turn) <= MAX_TURN then
             rounded[#rounded + 1], rounded[#rounded + 2] = x, y
         else
@@ -292,6 +318,53 @@ function RMS_Chart.addStroke(drawing, xs, ys, width, color, dash)
         if #run >= 4 then
             addRun(drawing, run, radius, color)
         end
+    end
+end
+
+---Adds an arc up to MAX_WIDTH wide, each end rounded or cut where another arc goes on
+-- @param table drawing drawing
+-- @param table xs x of each point (px)
+-- @param table ys y of each point (px)
+-- @param float width width (px)
+-- @param table color rgba color
+-- @param boolean isStartCut true for a start without a rounded end
+-- @param boolean isEndCut true for an end without a rounded end
+function RMS_Chart.addArc(drawing, xs, ys, width, color, isStartCut, isEndCut)
+    local points, radius = simplify(xs, ys), width / 2
+    local count, angles, lengths = #points / 2, {}, {}
+    for index = 1, count - 1 do
+        local dx, dy = points[2 * index + 1] - points[2 * index - 1], points[2 * index + 2] - points[2 * index]
+        angles[index], lengths[index] = math.atan2(dy, dx), math.sqrt(dx * dx + dy * dy)
+    end
+    -- the halves of a piece, and the pieces at a joint, cover each other a little
+    local cover = math.min(1, EDGE_COLUMN - FIRST_COLUMN - radius)
+    for index, angle in ipairs(angles) do
+        local before, after = isStartCut and 0.5 or 0, isEndCut and 0.5 or 0
+        if index > 1 then
+            before = (radius + 0.5) * math.tan(math.abs(getTurn(angles[index - 1], angle)) / 2)
+        end
+        if index < count - 1 then
+            after = (radius + 0.5) * math.tan(math.abs(getTurn(angle, angles[index + 1])) / 2)
+        end
+        for side = -1, 1, 2 do
+            local near, far = -cover, radius + 0.5
+            if side < 0 then
+                near, far = -far, cover
+            end
+            addCell(drawing, points[2 * index - 1], points[2 * index], angle, -before, lengths[index] + after, near, far,
+                { EDGE_COLUMN - radius, 0, side }, { SOLID_ROW, 0, 0 }, color)
+        end
+    end
+
+    local disc, reach = g_overlayManager:getSliceInfoById("rms_ProgressRing.disc"), radius / DISC_EDGE
+    local uvs = disc.uvs
+    local centre = (uvs[1] + uvs[5]) / 2
+    local half = { centre, uvs[2], centre, uvs[4], uvs[5], uvs[6], uvs[7], uvs[8] }
+    if not isStartCut then
+        addImage(drawing, disc.filename, half, points[1], points[2], angles[1] + math.pi, 0, reach, -reach, reach, color)
+    end
+    if not isEndCut then
+        addImage(drawing, disc.filename, half, points[2 * count - 1], points[2 * count], angles[count - 1], 0, reach, -reach, reach, color)
     end
 end
 

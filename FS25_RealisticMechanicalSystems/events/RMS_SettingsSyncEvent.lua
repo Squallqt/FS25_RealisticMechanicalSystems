@@ -23,12 +23,10 @@ function RMS_SettingsSyncEvent.new()
     return self
 end
 
----Writes the settings in the order of RMS_Config.SHARED_SETTINGS
--- @param integer streamId stream id
--- @param Connection connection connection the event goes to
+---
 function RMS_SettingsSyncEvent:writeStream(streamId, connection)
     for index, setting in ipairs(RMS_Config.SHARED_SETTINGS) do
-        if setting.isFloat then
+        if setting.isDecimal then
             streamWriteFloat32(streamId, self.values[index])
         else
             streamWriteBool(streamId, self.values[index])
@@ -36,13 +34,11 @@ function RMS_SettingsSyncEvent:writeStream(streamId, connection)
     end
 end
 
----Reads the settings in the order of RMS_Config.SHARED_SETTINGS
--- @param integer streamId stream id
--- @param Connection connection connection the event comes from
+---
 function RMS_SettingsSyncEvent:readStream(streamId, connection)
     self.values = {}
     for index, setting in ipairs(RMS_Config.SHARED_SETTINGS) do
-        if setting.isFloat then
+        if setting.isDecimal then
             self.values[index] = streamReadFloat32(streamId)
         else
             self.values[index] = streamReadBool(streamId)
@@ -51,20 +47,25 @@ function RMS_SettingsSyncEvent:readStream(streamId, connection)
     self:run(connection)
 end
 
----Writes the received settings and refreshes what depends on them
+---Writes the received settings and refreshes what depends on them once one has changed
 -- @param table event settings event received
 local function applySettings(event)
+    local hasChanged = false
     for index, setting in ipairs(RMS_Config.SHARED_SETTINGS) do
-        RMS_Config.getSettingTable(setting)[setting.field] = event.values[index]
+        local values = RMS_Config.getSettingTable(setting)
+        hasChanged = hasChanged or values[setting.field] ~= event.values[index]
+        values[setting.field] = event.values[index]
+    end
+    if not hasChanged then
+        return
     end
     RealisticMechanicalSystems.finishInstantServices()
     RMS_Drivetrain.refreshAllParkBrakePedals()
-    RMS_Drivetrain.claimFromOtherMod()
+    RMS_TyreWear.refreshAll()
     RMS_Main:forceWorkshopUpdate(true)
 end
 
----Applies the settings, from a master user only on the server
--- @param Connection connection connection the event comes from
+---
 function RMS_SettingsSyncEvent:run(connection)
     if not connection:getIsServer() then
         if not RMS_Utils.getIsAdminConnection(connection) then
@@ -72,7 +73,8 @@ function RMS_SettingsSyncEvent:run(connection)
         end
 
         applySettings(self)
-        g_server:broadcastEvent(RMS_SettingsSyncEvent.new(), nil, connection)
+        -- the sender too, another admin may have changed the settings before it
+        g_server:broadcastEvent(RMS_SettingsSyncEvent.new())
     else
         applySettings(self)
     end

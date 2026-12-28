@@ -28,8 +28,7 @@ function RMS_BatteryChargerRequestEvent.new(charger, target, disconnect, result,
     return self
 end
 
----Writes event data to a stream
--- @param integer streamId stream id
+---
 function RMS_BatteryChargerRequestEvent:writeStream(streamId)
     NetworkUtil.writeNodeObject(streamId, self.charger)
     NetworkUtil.writeNodeObject(streamId, self.target)
@@ -38,9 +37,7 @@ function RMS_BatteryChargerRequestEvent:writeStream(streamId)
     streamWriteUIntN(streamId, self.mode, 1)
 end
 
----Reads event data from a stream
--- @param integer streamId stream id
--- @param Connection connection connection the event comes from
+---
 function RMS_BatteryChargerRequestEvent:readStream(streamId, connection)
     self.charger = NetworkUtil.readNodeObject(streamId)
     self.target = NetworkUtil.readNodeObject(streamId)
@@ -50,8 +47,7 @@ function RMS_BatteryChargerRequestEvent:readStream(streamId, connection)
     self:run(connection)
 end
 
----Runs the command on the server and answers, or shows the refusal on the client
--- @param Connection connection connection the event comes from
+---
 function RMS_BatteryChargerRequestEvent:run(connection)
     if connection:getIsServer() then
         if self.result ~= "" and self.result ~= "ok" then

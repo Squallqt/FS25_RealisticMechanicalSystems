@@ -26,18 +26,14 @@ function RMS_LogEntrySyncEvent.new(vehicle, serializedEntry)
 end
 
 
----Writes event data to a stream
--- @param integer streamId stream id
--- @param Connection connection connection the event goes to
+---
 function RMS_LogEntrySyncEvent:writeStream(streamId, connection)
     NetworkUtil.writeNodeObject(streamId, self.vehicle)
     streamWriteString(streamId, self.serializedEntry)
 end
 
 
----Reads event data from a stream
--- @param integer streamId stream id
--- @param Connection connection connection the event comes from
+---
 function RMS_LogEntrySyncEvent:readStream(streamId, connection)
     self.vehicle = NetworkUtil.readNodeObject(streamId)
     self.serializedEntry = streamReadString(streamId)
@@ -45,25 +41,30 @@ function RMS_LogEntrySyncEvent:readStream(streamId, connection)
 end
 
 
----Adds the entry to the log, or replaces the entry of the same id
--- @param Connection connection connection the event comes from
+---
 function RMS_LogEntrySyncEvent:run(connection)
     local vehicle = self.vehicle
     if vehicle == nil or not vehicle:getIsSynchronized() then
         return
     end
 
-    local spec = vehicle.spec_RealisticMechanicalSystems
+    RMS_LogEntrySyncEvent.storeEntry(vehicle, self.serializedEntry)
+end
 
-    local entry = RMS_Utils.deserializeMaintenanceLogEntry(self.serializedEntry)
-    for i, existingEntry in ipairs(spec.maintenanceLog) do
-        if existingEntry.id == entry.id then
-            spec.maintenanceLog[i] = entry
+
+---Puts an entry received in the log, in the place of the one with its number
+-- @param table vehicle vehicle
+-- @param string serializedEntry serialized log entry
+function RMS_LogEntrySyncEvent.storeEntry(vehicle, serializedEntry)
+    local log = vehicle.spec_RealisticMechanicalSystems.serviceRecords
+    local entry = RMS_Utils.deserializeMaintenanceLogEntry(serializedEntry)
+    for index, known in ipairs(log) do
+        if known.id == entry.id then
+            log[index] = entry
             return
         end
     end
-
-    table.insert(spec.maintenanceLog, entry)
+    table.insert(log, entry)
 end
 
 

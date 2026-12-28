@@ -50,18 +50,18 @@ RMS_FluidWorkshop.REMAP_REFUSALS = { top = "REMAP_TOP", byTuner = "REMAP_BY_TUNE
 ---Returns the share of a repair fluid the warranty does not supply
 -- @param table vehicle vehicle
 -- @param table requirement fluid requirement
--- @param string serviceType RealisticMechanicalSystems.STATUS of the service
--- @param string? workshopType workshop
+-- @param string serviceKind RealisticMechanicalSystems.STATUS of the service
+-- @param string? workshopKind workshop
 -- @return float share share, 0 to 1
-function RMS_FluidWorkshop.getUncoveredFluidShare(vehicle, requirement, serviceType, workshopType)
-    if serviceType ~= RealisticMechanicalSystems.STATUS.REPAIR then return 1 end
-    local ids = requirement.breakdownIds
-    if #ids == 0 then return vehicle:isWarrantyRepairCovered(workshopType) and 0 or 1 end
+function RMS_FluidWorkshop.getUncoveredFluidShare(vehicle, requirement, serviceKind, workshopKind)
+    if serviceKind ~= RealisticMechanicalSystems.STATUS.REPAIR then return 1 end
+    local ids = requirement.listedFaults
+    if #ids == 0 then return vehicle:getIsWarrantyCovered(workshopKind) and 0 or 1 end
     local total, uncovered = 0, 0
     for _, id in ipairs(ids) do
         local debt = vehicle.spec_RealisticMechanicalSystems.fluidLeakLossDebt[id] or 0
         total = total + debt
-        if not vehicle:isWarrantyRepairCovered(workshopType, id) then uncovered = uncovered + debt end
+        if not vehicle:getIsWarrantyCovered(workshopKind, id) then uncovered = uncovered + debt end
     end
     return total > 0 and uncovered / total or 0
 end
@@ -69,15 +69,15 @@ end
 ---Returns the fluid lines the warranty does not supply
 -- @param table vehicle vehicle
 -- @param table requirements fluid requirements
--- @param string serviceType RealisticMechanicalSystems.STATUS of the service
--- @param string? workshopType workshop
+-- @param string serviceKind RealisticMechanicalSystems.STATUS of the service
+-- @param string? workshopKind workshop
 -- @return table lines fluid lines left to the stock
-local function getStockRequirements(vehicle, requirements, serviceType, workshopType)
+local function getStockRequirements(vehicle, requirements, serviceKind, workshopKind)
     local result = {}
     for _, requirement in ipairs(requirements) do
-        local share = RMS_FluidWorkshop.getUncoveredFluidShare(vehicle, requirement, serviceType, workshopType)
+        local share = RMS_FluidWorkshop.getUncoveredFluidShare(vehicle, requirement, serviceKind, workshopKind)
         if share > 0 then
-            local line = RMS_Utils.shallowCopy(requirement)
+            local line = RMS_Utils.copyEntries(requirement)
             line.liters = requirement.liters * share
             table.insert(result, line)
         end
@@ -86,23 +86,23 @@ local function getStockRequirements(vehicle, requirements, serviceType, workshop
 end
 
 ---Tells whether a workshop tops the fluids up
--- @param string? workshopType workshop
+-- @param string? workshopKind workshop
 -- @return boolean isOffered true at the dealer
-function RMS_FluidWorkshop.getIsTopUpOffered(workshopType)
-    return workshopType == RealisticMechanicalSystems.WORKSHOP.DEALER
+function RMS_FluidWorkshop.getIsTopUpOffered(workshopKind)
+    return workshopKind == RealisticMechanicalSystems.WORKSHOP.DEALER
 end
 
 ---Tells whether an overhaul works on a system carrying a high voltage fault
 -- @param table vehicle vehicle
--- @param string? optionOne extent of the overhaul
--- @param string? optionTwo system of a partial overhaul
+-- @param string? firstChoice extent of the overhaul
+-- @param string? secondChoice systems of an overhaul of some, joined by commas
 -- @return boolean isHighVoltage true for such an overhaul
-local function getIsHighVoltageOverhaul(vehicle, optionOne, optionTwo)
-    local isPartial = optionOne == RealisticMechanicalSystems.OVERHAUL_TYPES.PARTIAL
-    for id, operation in pairs(RMS_Config.MAINTENANCE.REPAIR_OPERATIONS) do
-        local definition = RMS_Breakdowns.BreakdownRegistry[id]
-        if operation.mobileRequirement == "MOBILE_HIGH_VOLTAGE" and definition.isApplicable(vehicle)
-            and (not isPartial or definition.system == optionTwo) then
+local function getIsHighVoltageOverhaul(vehicle, firstChoice, secondChoice)
+    local systemKeys = RMS_Utils.getOverhaulSystemKeys(firstChoice, secondChoice)
+    for id, operation in pairs(RMS_Config.SERVICES.REPAIR_OPERATIONS) do
+        local definition = RMS_Breakdowns.DEFINITIONS[id]
+        if operation.mobileRequirement == "MOBILE_HIGH_VOLTAGE" and definition.fitsMachine(vehicle)
+            and (systemKeys == nil or systemKeys[RMS_Utils.getSystemId(RealisticMechanicalSystems.SYSTEMS, definition.system)]) then
             return true
         end
     end
@@ -111,48 +111,48 @@ end
 
 ---Tells whether a workshop may run a service, else why and on which operation
 -- @param table vehicle vehicle
--- @param string serviceType RealisticMechanicalSystems.STATUS of the service
--- @param string? workshopType workshop
--- @param string? optionOne first option of the service
--- @param string? optionTwo system of a partial overhaul
+-- @param string serviceKind RealisticMechanicalSystems.STATUS of the service
+-- @param string? workshopKind workshop
+-- @param string? firstChoice first option of the service
+-- @param string? secondChoice system of a partial overhaul
 -- @param string? diagnosticRefusal why the workshop cannot read the controllers, from getDiagnosticToolRefusal
 -- @return boolean isAllowed true when the workshop may run it
 -- @return string? reason requirement the workshop lacks
 -- @return string? operation option or part key the reason is about
-function RMS_FluidWorkshop.getWorkshopAvailability(vehicle, serviceType, workshopType, optionOne, optionTwo, diagnosticRefusal)
+function RMS_FluidWorkshop.getWorkshopAvailability(vehicle, serviceKind, workshopKind, firstChoice, secondChoice, diagnosticRefusal)
     local workshops = RealisticMechanicalSystems.WORKSHOP
-    if serviceType == RealisticMechanicalSystems.STATUS.REMAP then
-        local isAllowed, refusal = RMS_EngineRemap.getAvailability(vehicle, workshopType, optionOne)
+    if serviceKind == RealisticMechanicalSystems.STATUS.REMAP then
+        local isAllowed, refusal = RMS_EngineRemap.getAvailability(vehicle, workshopKind, firstChoice)
         if refusal ~= nil then return false, RMS_FluidWorkshop.REMAP_REFUSALS[refusal] end
         return isAllowed, not isAllowed and "INVALID" or nil
     end
-    if workshopType ~= workshops.MOBILE and workshopType ~= workshops.OWN
-        or not RMS_Config.WORKSHOP.MOBILE_WORKSHOP_RESTRICTIONS_ENABLED then
+    if workshopKind ~= workshops.MOBILE and workshopKind ~= workshops.OWN
+        or not RMS_Config.WORKSHOPS.MOBILE_LIMITS_ENABLED then
         return true
     end
-    local isMobile = workshopType == workshops.MOBILE
+    local isMobile = workshopKind == workshops.MOBILE
     local states = RealisticMechanicalSystems.STATUS
-    if serviceType == states.MAINTENANCE then return true end
-    if serviceType == states.OVERHAUL then
-        if isMobile then return false, "MOBILE_HEAVY_WORK", optionOne end
-        if getIsHighVoltageOverhaul(vehicle, optionOne, optionTwo) then return false, "MOBILE_HIGH_VOLTAGE", optionOne end
+    if serviceKind == states.MAINTENANCE then return true end
+    if serviceKind == states.OVERHAUL then
+        if isMobile then return false, "MOBILE_HEAVY_WORK", firstChoice end
+        if getIsHighVoltageOverhaul(vehicle, firstChoice, secondChoice) then return false, "MOBILE_HIGH_VOLTAGE", firstChoice end
         return true
     end
-    if serviceType == states.INSPECTION then
-        local types = RealisticMechanicalSystems.INSPECTION_TYPES
-        if diagnosticRefusal ~= nil and (optionOne == types.STANDARD or optionOne == types.COMPLETE) then
-            return false, diagnosticRefusal, optionOne
+    if serviceKind == states.INSPECTION then
+        local types = RealisticMechanicalSystems.INSPECTION_LEVELS
+        if diagnosticRefusal ~= nil and (firstChoice == types.STANDARD or firstChoice == types.COMPLETE) then
+            return false, diagnosticRefusal, firstChoice
         end
         return true
     end
-    if serviceType == states.REPAIR then
-        for _, id in ipairs(RealisticMechanicalSystems.getRepairQueue(vehicle, optionOne, workshopType)) do
-            local requirement = RMS_Config.MAINTENANCE.REPAIR_OPERATIONS[id].mobileRequirement
+    if serviceKind == states.REPAIR then
+        for _, id in ipairs(RealisticMechanicalSystems.getRepairQueue(vehicle, firstChoice, workshopKind)) do
+            local requirement = RMS_Config.SERVICES.REPAIR_OPERATIONS[id].mobileRequirement
             local refusal = requirement == "MOBILE_DIAGNOSTIC" and diagnosticRefusal
                 or requirement ~= "MOBILE_DIAGNOSTIC" and (requirement == "MOBILE_HIGH_VOLTAGE" or requirement ~= nil and isMobile) and requirement
                 or nil
             if refusal ~= nil then
-                return false, refusal, RMS_Utils.getBreakdownPartKey(vehicle, RMS_Breakdowns.BreakdownRegistry[id])
+                return false, refusal, RMS_Utils.getBreakdownPartKey(vehicle, RMS_Breakdowns.DEFINITIONS[id])
             end
         end
     end
@@ -163,33 +163,33 @@ local DIAGNOSTIC_ADVICE = { MOBILE_DIAGNOSTIC = "rms_workshop_diagnostic_missing
 
 ---Returns the text of what a workshop lacks to run a service, empty when it may
 -- @param table vehicle vehicle
--- @param string serviceType RealisticMechanicalSystems.STATUS of the service
--- @param string? workshopType workshop
--- @param string? optionOne first option of the service
--- @param string? optionTwo second option of the service
+-- @param string serviceKind RealisticMechanicalSystems.STATUS of the service
+-- @param string? workshopKind workshop
+-- @param string? firstChoice first option of the service
+-- @param string? secondChoice second option of the service
 -- @param string? diagnosticRefusal why the workshop cannot read the controllers, from getDiagnosticToolRefusal
 -- @return string text restriction
-function RMS_FluidWorkshop.getWorkshopRestrictionText(vehicle, serviceType, workshopType, optionOne, optionTwo, diagnosticRefusal)
-    local allowed, reason, operation = RMS_FluidWorkshop.getWorkshopAvailability(vehicle, serviceType, workshopType, optionOne,
-        optionTwo, diagnosticRefusal)
+function RMS_FluidWorkshop.getWorkshopRestrictionText(vehicle, serviceKind, workshopKind, firstChoice, secondChoice, diagnosticRefusal)
+    local allowed, reason, operation = RMS_FluidWorkshop.getWorkshopAvailability(vehicle, serviceKind, workshopKind, firstChoice,
+        secondChoice, diagnosticRefusal)
     if allowed then return "" end
     local advice = DIAGNOSTIC_ADVICE[reason]
     return string.format(g_i18n:getText(advice ~= nil and "rms_workshop_diagnostic_blocked" or "rms_mobile_workshop_operation_blocked"),
-        g_i18n:getText(operation or serviceType), g_i18n:getText(RMS_FluidWorkshop.RESULT_TEXT_KEYS[reason]),
+        g_i18n:getText(operation or serviceKind), g_i18n:getText(RMS_FluidWorkshop.RESULT_TEXT_KEYS[reason]),
         advice ~= nil and g_i18n:getText(advice) or nil)
 end
 
 ---Returns the exact fluid requirements used by a workshop transaction
 -- @param table vehicle vehicle
--- @param string serviceType RealisticMechanicalSystems.STATUS of the service
--- @param string? workshopType workshop
--- @param string? optionOne first option of the service
--- @param string? optionTwo second option of the service
+-- @param string serviceKind RealisticMechanicalSystems.STATUS of the service
+-- @param string? workshopKind workshop
+-- @param string? firstChoice first option of the service
+-- @param string? secondChoice second option of the service
 -- @return table requirements fluid requirements
-function RMS_FluidWorkshop.getTransactionRequirements(vehicle, serviceType, workshopType, optionOne, optionTwo)
-    local selectedBreakdowns = serviceType == RealisticMechanicalSystems.STATUS.REPAIR
-        and RealisticMechanicalSystems.getRepairQueue(vehicle, optionOne, workshopType) or {}
-    return RMS_Fluids.getServiceRequirements(vehicle, serviceType, optionOne, optionTwo, selectedBreakdowns)
+function RMS_FluidWorkshop.getTransactionRequirements(vehicle, serviceKind, workshopKind, firstChoice, secondChoice)
+    local faultsTreated = serviceKind == RealisticMechanicalSystems.STATUS.REPAIR
+        and RealisticMechanicalSystems.getRepairQueue(vehicle, firstChoice, workshopKind) or {}
+    return RMS_Fluids.getServiceRequirements(vehicle, serviceKind, firstChoice, secondChoice, faultsTreated)
 end
 
 -- Four decimals preserve volumes above EPSILON (0.0001 L)
@@ -248,10 +248,10 @@ function RMS_FluidWorkshop.showResult(result)
 end
 
 ---Tells whether the mobile workshop runs from its screen, without a selling point
--- @param string? workshopType workshop
+-- @param string? workshopKind workshop
 -- @return boolean isScreenOnly true for such a workshop
-local function getIsScreenOnlyMobileWorkshop(workshopType)
-    return workshopType == RealisticMechanicalSystems.WORKSHOP.MOBILE
+local function getIsScreenOnlyMobileWorkshop(workshopKind)
+    return workshopKind == RealisticMechanicalSystems.WORKSHOP.MOBILE
         and g_modIsLoaded["FS25_mobileWorkshop"] == true
 end
 
@@ -325,17 +325,17 @@ end
 
 ---Finds the workshop selling point containing the vehicle
 -- @param table vehicle vehicle
--- @param string? workshopType workshop
+-- @param string? workshopKind workshop
 -- @param table? preferred selling point tried first
 -- @return table? sellingPoint selling point
-function RMS_FluidWorkshop.findSellingPoint(vehicle, workshopType, preferred)
+function RMS_FluidWorkshop.findSellingPoint(vehicle, workshopKind, preferred)
     ---Tells whether a selling point is a workshop of the type looked for
     -- @param table sellingPoint selling point
     -- @return boolean isMatch true for that type
     local function matchesWorkshopType(sellingPoint)
-        return workshopType == RealisticMechanicalSystems.WORKSHOP.DEALER and not sellingPoint.ownWorkshop
-            or workshopType == RealisticMechanicalSystems.WORKSHOP.OWN and sellingPoint.ownWorkshop and not sellingPoint.mobileWorkshop
-            or workshopType == RealisticMechanicalSystems.WORKSHOP.MOBILE and sellingPoint.mobileWorkshop
+        return workshopKind == RealisticMechanicalSystems.WORKSHOP.DEALER and not sellingPoint.ownWorkshop
+            or workshopKind == RealisticMechanicalSystems.WORKSHOP.OWN and sellingPoint.ownWorkshop and not sellingPoint.mobileWorkshop
+            or workshopKind == RealisticMechanicalSystems.WORKSHOP.MOBILE and sellingPoint.mobileWorkshop
     end
 
     if preferred ~= nil and matchesWorkshopType(preferred) then
@@ -352,17 +352,17 @@ end
 
 ---Returns why a workshop cannot read the controllers of a machine: no trolley carrying a PC in its zone, or in reach for a mobile workshop without a zone
 -- @param table vehicle machine
--- @param string? workshopType workshop
+-- @param string? workshopKind workshop
 -- @param table? sellingPoint selling point of the workshop open, nil for the one the vehicle stands in
 -- @return string? refusal RESULT of the missing PC, nil when the workshop reads them
-function RMS_FluidWorkshop.getDiagnosticToolRefusal(vehicle, workshopType, sellingPoint)
+function RMS_FluidWorkshop.getDiagnosticToolRefusal(vehicle, workshopKind, sellingPoint)
     local workshops = RealisticMechanicalSystems.WORKSHOP
-    if workshopType ~= workshops.MOBILE and workshopType ~= workshops.OWN
-        or not RMS_Config.WORKSHOP.MOBILE_WORKSHOP_RESTRICTIONS_ENABLED or not RMS_DiagnosticTool.getHasControllers(vehicle) then
+    if workshopKind ~= workshops.MOBILE and workshopKind ~= workshops.OWN
+        or not RMS_Config.WORKSHOPS.MOBILE_LIMITS_ENABLED or not RMS_DiagnosticTool.getHasControllers(vehicle) then
         return nil
     end
     local objects = {}
-    local zone = RMS_FluidWorkshop.findSellingPoint(vehicle, workshopType, sellingPoint)
+    local zone = RMS_FluidWorkshop.findSellingPoint(vehicle, workshopKind, sellingPoint)
     if zone ~= nil then
         for shapeId, inRange in pairs(zone.vehicleShapesInRange) do
             local object = inRange and getObjectFromShape(shapeId) or nil
@@ -370,7 +370,7 @@ function RMS_FluidWorkshop.getDiagnosticToolRefusal(vehicle, workshopType, selli
                 objects[object] = true
             end
         end
-    elseif getIsScreenOnlyMobileWorkshop(workshopType) then
+    elseif getIsScreenOnlyMobileWorkshop(workshopKind) then
         for _, object in pairs(g_currentMission.vehicleSystem.vehicles) do
             if object[RMS_DiagnosticTool.SPEC_TABLE_NAME] ~= nil
                 and RMS_BatteryCharger.getDistanceToMachine(object, vehicle) <= RMS_BatteryCharger.MAX_DISTANCE then
@@ -478,7 +478,9 @@ function RMS_FluidWorkshop.allocateStock(vehicle, sellingPoint, farmId, requirem
             table.insert(allocations, {
                 container = container.object,
                 index = container.index,
-                liters = amount
+                liters = amount,
+                productKey = container.productKey,
+                circuit = requirement.circuit
             })
             container.available = container.available - amount
             remaining = remaining - amount
@@ -493,26 +495,35 @@ end
 
 ---Tells whether the workshop supplies the fluids itself
 -- @param table vehicle vehicle
--- @param string serviceType RealisticMechanicalSystems.STATUS of the service
--- @param string? workshopType workshop
+-- @param string serviceKind RealisticMechanicalSystems.STATUS of the service
+-- @param string? workshopKind workshop
 -- @return boolean isSupplied true when it supplies them
-local function getIsFluidSupplied(vehicle, serviceType, workshopType)
-    return workshopType == RealisticMechanicalSystems.WORKSHOP.DEALER
-        or serviceType == RealisticMechanicalSystems.STATUS.MAINTENANCE and vehicle:isLeaseMaintenanceCovered(workshopType)
+local function getIsFluidSupplied(vehicle, serviceKind, workshopKind)
+    return workshopKind == RealisticMechanicalSystems.WORKSHOP.DEALER
+        or serviceKind == RealisticMechanicalSystems.STATUS.MAINTENANCE and vehicle:isLeaseMaintenanceCovered(workshopKind)
+end
+
+---Tells whether a workshop takes the fluids of an order from the farm's stock
+-- @param table vehicle vehicle
+-- @param string? workshopKind workshop
+-- @param string serviceKind RealisticMechanicalSystems.STATUS of the service
+-- @return boolean drawsStock true when it takes them from the stock
+function RMS_FluidWorkshop.getDrawsStock(vehicle, workshopKind, serviceKind)
+    return not getIsFluidSupplied(vehicle, serviceKind, workshopKind)
 end
 
 ---Tells whether the order needs fluid from the farm's stock
 -- @param table vehicle vehicle
--- @param string? workshopType workshop
--- @param string serviceType RealisticMechanicalSystems.STATUS of the service
+-- @param string? workshopKind workshop
+-- @param string serviceKind RealisticMechanicalSystems.STATUS of the service
 -- @param table requirements fluid requirements
 -- @return boolean needsStock true when it needs the stock
-function RMS_FluidWorkshop.getNeedsStock(vehicle, workshopType, serviceType, requirements)
-    if getIsFluidSupplied(vehicle, serviceType, workshopType) then
+function RMS_FluidWorkshop.getNeedsStock(vehicle, workshopKind, serviceKind, requirements)
+    if getIsFluidSupplied(vehicle, serviceKind, workshopKind) then
         return false
     end
     for _, requirement in ipairs(requirements) do
-        if RMS_FluidWorkshop.getUncoveredFluidShare(vehicle, requirement, serviceType, workshopType) > 0 then
+        if RMS_FluidWorkshop.getUncoveredFluidShare(vehicle, requirement, serviceKind, workshopKind) > 0 then
             return true
         end
     end
@@ -522,14 +533,14 @@ end
 ---Tells what a farm or mobile workshop zone lacks to run a service
 -- @param table vehicle vehicle
 -- @param table? sellingPoint selling point of the workshop
--- @param string? workshopType workshop
--- @param table jobs in their order, each { serviceType, requirements }
+-- @param string? workshopKind workshop
+-- @param table jobs in their order, each { serviceKind, requirements }
 -- @return table shortages missing liters by circuit
-function RMS_FluidWorkshop.getStockShortages(vehicle, sellingPoint, workshopType, jobs)
+function RMS_FluidWorkshop.getStockShortages(vehicle, sellingPoint, workshopKind, jobs)
     local lines = {}
     for _, job in ipairs(jobs) do
-        if not getIsFluidSupplied(vehicle, job.serviceType, workshopType) then
-            for _, line in ipairs(getStockRequirements(vehicle, job.requirements, job.serviceType, workshopType)) do
+        if not getIsFluidSupplied(vehicle, job.serviceKind, workshopKind) then
+            for _, line in ipairs(getStockRequirements(vehicle, job.requirements, job.serviceKind, workshopKind)) do
                 table.insert(lines, line)
             end
         end
@@ -538,7 +549,7 @@ function RMS_FluidWorkshop.getStockShortages(vehicle, sellingPoint, workshopType
         return {}
     end
     local _, shortages = RMS_FluidWorkshop.allocateStock(vehicle,
-        RMS_FluidWorkshop.findSellingPoint(vehicle, workshopType, sellingPoint), vehicle:getOwnerFarmId(), lines)
+        RMS_FluidWorkshop.findSellingPoint(vehicle, workshopKind, sellingPoint), vehicle:getOwnerFarmId(), lines)
     return shortages
 end
 
@@ -546,20 +557,57 @@ end
 -- @param table vehicle vehicle
 -- @param string circuit fluid circuit
 -- @return float? price price per litre, nil without a drum
+-- @return string? productKey product of that drum
 local function getDealerPricePerLiter(vehicle, circuit)
-    local cheapestPerLiter = nil
+    local cheapestPerLiter, cheapestProduct = nil, nil
     for productKey, product in pairs(RMS_Fluids.PRODUCTS) do
         if product.compatibleCircuits[circuit]
             and RMS_Fluids.getIsProductSuited(vehicle, productKey, circuit) then
             for _, capacity in ipairs(product.capacities) do
                 if capacity >= 200 then
                     local perLiter = product.storePrices[capacity] / capacity
-                    cheapestPerLiter = cheapestPerLiter == nil and perLiter or math.min(cheapestPerLiter, perLiter)
+                    if cheapestPerLiter == nil or perLiter < cheapestPerLiter then
+                        cheapestPerLiter, cheapestProduct = perLiter, productKey
+                    end
                 end
             end
         end
     end
-    return cheapestPerLiter ~= nil and RMS_Utils.getGamePrice(cheapestPerLiter) or nil
+    return cheapestPerLiter ~= nil and RMS_Utils.getGamePrice(cheapestPerLiter) or nil, cheapestProduct
+end
+
+---Returns the winter grade of the engine oil the dealer pours in a machine
+-- @param table vehicle vehicle
+-- @return float grade winter grade
+function RMS_FluidWorkshop.getDealerWinterGrade(vehicle)
+    local _, productKey = getDealerPricePerLiter(vehicle, "crankcaseOil")
+    return RMS_Fluids.getWinterGrade(productKey)
+end
+
+---Sets the winter grade of the engine oil a service pours: the drums it draws from, the dealer's oil for the rest
+-- @param table vehicle vehicle
+-- @param table requirements fluid requirements of the running service
+-- @param table allocations litres drawn from the drums of the farm
+local function setPouredWinterGrade(vehicle, requirements, allocations)
+    local liters = 0
+    for _, requirement in ipairs(requirements) do
+        if requirement.circuit == "crankcaseOil" then
+            liters = liters + requirement.liters
+        end
+    end
+
+    local grade = RMS_FluidWorkshop.getDealerWinterGrade(vehicle)
+    local poured = grade
+    for _, allocation in ipairs(allocations) do
+        if allocation.circuit == "crankcaseOil" then
+            poured = poured + (RMS_Fluids.getWinterGrade(allocation.productKey) - grade) * allocation.liters / liters
+        end
+    end
+    for _, requirement in ipairs(requirements) do
+        if requirement.circuit == "crankcaseOil" then
+            requirement.winterGrade = poured
+        end
+    end
 end
 
 ---Returns the dealer price of the reserved fluids
@@ -580,38 +628,56 @@ end
 
 ---Builds the invoice lines of a service
 -- @param table vehicle vehicle
--- @param string serviceType RealisticMechanicalSystems.STATUS of the service
--- @param string? workshopType workshop
--- @param string? optionOne first option of the service
--- @param string? optionTwo second option of the service
--- @param float servicePrice price of the service, fluids left out
+-- @param string serviceKind RealisticMechanicalSystems.STATUS of the service
+-- @param string? workshopKind workshop
+-- @param string? firstChoice first option of the service
+-- @param string? secondChoice second option of the service
+-- @param float workPrice price of the service, fluids left out
 -- @param table requirements fluid requirements
 -- @param boolean isFluidBilled true when the fluids are billed
 -- @param boolean readsCodes true when the workshop reads the fault codes
 -- @return table lines kind, key, mode, liters and price of each line
-function RMS_FluidWorkshop.buildInvoice(vehicle, serviceType, workshopType, optionOne, optionTwo, servicePrice, requirements, isFluidBilled,
+function RMS_FluidWorkshop.buildInvoice(vehicle, serviceKind, workshopKind, firstChoice, secondChoice, workPrice, requirements, isFluidBilled,
     readsCodes)
     local lines = {}
+    local callOut = (serviceKind == RealisticMechanicalSystems.STATUS.INSPECTION or serviceKind == RealisticMechanicalSystems.STATUS.REPAIR
+        or serviceKind == RealisticMechanicalSystems.STATUS.TYRES) and RealisticMechanicalSystems.getCallOutPrice(workshopKind) or 0
 
-    if serviceType == RealisticMechanicalSystems.STATUS.REPAIR then
-        for _, repairLine in ipairs(vehicle:getRepairPriceLines(optionOne, optionTwo, workshopType)) do
-            table.insert(lines, { kind = repairLine.isPreventive and "preventive" or "repair", key = repairLine.breakdownId, liters = 0,
+    if serviceKind == RealisticMechanicalSystems.STATUS.REPAIR then
+        for _, repairLine in ipairs(vehicle:getRepairPriceLines(firstChoice, secondChoice, workshopKind)) do
+            table.insert(lines, { kind = repairLine.isPreventive and "preventive" or "repair", key = repairLine.faultId, liters = 0,
                 price = repairLine.price,
                 warrantyReason = repairLine.warrantyReason, labour = repairLine.labour, hours = repairLine.labourHours,
                 parts = repairLine.parts, kit = repairLine.kit, worn = repairLine.worn, gross = repairLine.gross,
-                partType = repairLine.partType, repairType = repairLine.repairType, ownParts = repairLine.ownParts,
+                partQuality = repairLine.partQuality, repairMethod = repairLine.repairMethod, ownParts = repairLine.ownParts,
                 kitParts = repairLine.kitParts, wornParts = repairLine.wornParts, months = repairLine.warrantyReason == "part"
-                    and vehicle.spec_RealisticMechanicalSystems.partWarranty[repairLine.breakdownId] - vehicle.age or nil })
+                    and vehicle.spec_RealisticMechanicalSystems.partWarranty[repairLine.faultId] - vehicle.age or nil })
         end
         if readsCodes and RMS_FaultMemory.hasEntries(vehicle) then
             table.insert(lines, { kind = "clearCodes", key = "", liters = 0, price = 0 })
         end
-    elseif serviceType == RealisticMechanicalSystems.STATUS.MAINTENANCE then
-        for _, maintenanceLine in ipairs(vehicle:getMaintenancePriceLines(optionOne, optionTwo, workshopType)) do
+    elseif serviceKind == RealisticMechanicalSystems.STATUS.OVERHAUL then
+        for _, overhaulLine in ipairs(vehicle:getOverhaulPriceLines(firstChoice, secondChoice, workshopKind)) do
+            table.insert(lines, { kind = "overhaul", key = overhaulLine.system or "", liters = 0, price = overhaulLine.price,
+                labour = overhaulLine.labour, hours = overhaulLine.hours, parts = overhaulLine.parts, kit = 0, worn = 0,
+                gross = overhaulLine.price, partQuality = RealisticMechanicalSystems.PART_QUALITIES.OEM, repairMethod = firstChoice, ownParts = {},
+                kitParts = {}, wornParts = {} })
+        end
+    elseif serviceKind == RealisticMechanicalSystems.STATUS.MAINTENANCE then
+        for _, maintenanceLine in ipairs(vehicle:getMaintenancePriceLines(firstChoice, secondChoice, workshopKind)) do
             table.insert(lines, { kind = maintenanceLine.kind, key = maintenanceLine.key or "", liters = 0, price = maintenanceLine.price })
         end
-    elseif serviceType ~= RealisticMechanicalSystems.STATUS.REFILL then
-        table.insert(lines, { kind = "service", key = "", liters = 0, price = servicePrice })
+    elseif serviceKind == RealisticMechanicalSystems.STATUS.TYRES then
+        for _, tyreLine in ipairs(RMS_TyreWorkshop.getPriceLines(vehicle, firstChoice, workshopKind, secondChoice)) do
+            table.insert(lines, { kind = "tyres", key = tyreLine.group, mode = tyreLine.mode, liters = 0, price = tyreLine.price, labour = tyreLine.labour,
+                hours = tyreLine.hours, parts = tyreLine.parts, kit = 0, worn = 0, gross = tyreLine.price, ownParts = {}, kitParts = {},
+                wornParts = {} })
+        end
+    elseif serviceKind ~= RealisticMechanicalSystems.STATUS.REFILL then
+        table.insert(lines, { kind = "service", key = "", liters = 0, price = workPrice - callOut })
+    end
+    if callOut > 0 then
+        table.insert(lines, { kind = "callOut", key = "", liters = 0, price = callOut })
     end
 
     for _, requirement in ipairs(requirements) do
@@ -622,7 +688,7 @@ function RMS_FluidWorkshop.buildInvoice(vehicle, serviceType, workshopType, opti
             mode = requirement.mode,
             liters = liters,
             price = isFluidBilled and liters * RMS_FluidWorkshop.getUncoveredFluidShare(
-                vehicle, requirement, serviceType, workshopType) * getDealerPricePerLiter(vehicle, requirement.circuit) or 0
+                vehicle, requirement, serviceKind, workshopKind) * getDealerPricePerLiter(vehicle, requirement.circuit) or 0
         })
     end
 
@@ -631,78 +697,79 @@ end
 
 ---Returns the price of the service, fluids left out
 -- @param table vehicle vehicle
--- @param string serviceType RealisticMechanicalSystems.STATUS of the service
--- @param string? workshopType workshop
--- @param string? optionOne first option of the service
--- @param string? optionTwo second option of the service
+-- @param string serviceKind RealisticMechanicalSystems.STATUS of the service
+-- @param string? workshopKind workshop
+-- @param string? firstChoice first option of the service
+-- @param string? secondChoice second option of the service
 -- @return float price price
-local function getTransactionServicePrice(vehicle, serviceType, workshopType, optionOne, optionTwo)
-    if serviceType == RealisticMechanicalSystems.STATUS.REFILL then
+local function getTransactionServicePrice(vehicle, serviceKind, workshopKind, firstChoice, secondChoice)
+    if serviceKind == RealisticMechanicalSystems.STATUS.REFILL then
         return 0
     end
-    return math.max(vehicle:getServicePrice(serviceType, optionOne, optionTwo, workshopType), 0)
+    return math.max(vehicle:getWorkshopPrice(serviceKind, firstChoice, secondChoice, workshopKind), 0)
 end
 
 ---Tells whether the dealer bills the fluids
 -- @param table vehicle vehicle
--- @param string serviceType RealisticMechanicalSystems.STATUS of the service
--- @param string? workshopType workshop
+-- @param string serviceKind RealisticMechanicalSystems.STATUS of the service
+-- @param string? workshopKind workshop
 -- @return boolean isBilled true when the fluids are billed
-local function getIsFluidBilled(vehicle, serviceType, workshopType)
-    return workshopType == RealisticMechanicalSystems.WORKSHOP.DEALER
-        and not (serviceType == RealisticMechanicalSystems.STATUS.REPAIR and vehicle:isWarrantyRepairCovered(workshopType))
-        and not (serviceType == RealisticMechanicalSystems.STATUS.MAINTENANCE and vehicle:isLeaseMaintenanceCovered(workshopType))
+local function getIsFluidBilled(vehicle, serviceKind, workshopKind)
+    return workshopKind == RealisticMechanicalSystems.WORKSHOP.DEALER
+        and not (serviceKind == RealisticMechanicalSystems.STATUS.REPAIR and vehicle:getIsWarrantyCovered(workshopKind))
+        and not (serviceKind == RealisticMechanicalSystems.STATUS.MAINTENANCE and vehicle:isLeaseMaintenanceCovered(workshopKind))
 end
 
 ---Returns the displayed transaction price, dealer fluids included
 -- @param table vehicle vehicle
--- @param string serviceType RealisticMechanicalSystems.STATUS of the service
--- @param string? workshopType workshop
--- @param string? optionOne first option of the service
--- @param string? optionTwo second option of the service
+-- @param string serviceKind RealisticMechanicalSystems.STATUS of the service
+-- @param string? workshopKind workshop
+-- @param string? firstChoice first option of the service
+-- @param string? secondChoice second option of the service
 -- @return float? price price, nil when a fluid has no dealer price
-function RMS_FluidWorkshop.getTransactionPrice(vehicle, serviceType, workshopType, optionOne, optionTwo)
-    local servicePrice = getTransactionServicePrice(vehicle, serviceType, workshopType, optionOne, optionTwo)
-    if not getIsFluidBilled(vehicle, serviceType, workshopType) then
-        return servicePrice
+function RMS_FluidWorkshop.getTransactionPrice(vehicle, serviceKind, workshopKind, firstChoice, secondChoice)
+    local workPrice = getTransactionServicePrice(vehicle, serviceKind, workshopKind, firstChoice, secondChoice)
+    if not getIsFluidBilled(vehicle, serviceKind, workshopKind) then
+        return workPrice
     end
 
-    local requirements = RMS_FluidWorkshop.getTransactionRequirements(vehicle, serviceType, workshopType, optionOne, optionTwo)
+    local requirements = RMS_FluidWorkshop.getTransactionRequirements(vehicle, serviceKind, workshopKind, firstChoice, secondChoice)
     if RMS_FluidWorkshop.getDealerFluidPrice(vehicle, requirements) == nil then return nil end
     local total = 0
     -- only the dealer bills the fluids, and it reads the fault codes with its own tool
-    for _, line in ipairs(RMS_FluidWorkshop.buildInvoice(vehicle, serviceType, workshopType, optionOne, optionTwo,
-        servicePrice, requirements, true, true)) do total = total + line.price end
+    for _, line in ipairs(RMS_FluidWorkshop.buildInvoice(vehicle, serviceKind, workshopKind, firstChoice, secondChoice,
+        workPrice, requirements, true, true)) do total = total + line.price end
     return total
 end
 
 ---Returns the bill a service would charge, line by line
 -- @param table vehicle vehicle
--- @param string serviceType RealisticMechanicalSystems.STATUS of the service
--- @param string? workshopType workshop
--- @param string? optionOne first option of the service
--- @param string? optionTwo second option of the service
+-- @param string serviceKind RealisticMechanicalSystems.STATUS of the service
+-- @param string? workshopKind workshop
+-- @param string? firstChoice first option of the service
+-- @param string? secondChoice second option of the service
 -- @param boolean readsCodes true when the workshop reads the fault codes
+-- @param table? requirements fluid requirements the server counted, the vehicle's own when nil
 -- @return table? lines invoice lines, nil when the price is unknown
-function RMS_FluidWorkshop.getTransactionInvoice(vehicle, serviceType, workshopType, optionOne, optionTwo, readsCodes)
-    local requirements = RMS_FluidWorkshop.getTransactionRequirements(vehicle, serviceType, workshopType, optionOne, optionTwo)
-    local isFluidBilled = getIsFluidBilled(vehicle, serviceType, workshopType)
+function RMS_FluidWorkshop.getTransactionInvoice(vehicle, serviceKind, workshopKind, firstChoice, secondChoice, readsCodes, requirements)
+    requirements = requirements or RMS_FluidWorkshop.getTransactionRequirements(vehicle, serviceKind, workshopKind, firstChoice, secondChoice)
+    local isFluidBilled = getIsFluidBilled(vehicle, serviceKind, workshopKind)
     if isFluidBilled and RMS_FluidWorkshop.getDealerFluidPrice(vehicle, requirements) == nil then
         return nil
     end
-    return RMS_FluidWorkshop.buildInvoice(vehicle, serviceType, workshopType, optionOne, optionTwo,
-        getTransactionServicePrice(vehicle, serviceType, workshopType, optionOne, optionTwo), requirements, isFluidBilled, readsCodes)
+    return RMS_FluidWorkshop.buildInvoice(vehicle, serviceKind, workshopKind, firstChoice, secondChoice,
+        getTransactionServicePrice(vehicle, serviceKind, workshopKind, firstChoice, secondChoice), requirements, isFluidBilled, readsCodes)
 end
 
 local WARRANTY_STATUS = {
-    factory = "rms_ws_quote_warranty_covered", part = "rms_ws_quote_warranty_covered", used = "rms_ws_quote_warranty_used",
-    expired = "rms_ws_quote_warranty_expired", own = "rms_ws_quote_warranty_own", lease = "rms_ws_quote_warranty_lease",
-    remapped = "rms_ws_quote_warranty_remapped"
+    factory = "rms_garage_quote_warranty_covered", part = "rms_garage_quote_warranty_covered", used = "rms_garage_quote_warranty_used",
+    expired = "rms_garage_quote_warranty_expired", own = "rms_garage_quote_warranty_own", lease = "rms_garage_quote_warranty_lease",
+    remapped = "rms_garage_quote_warranty_remapped"
 }
 local WARRANTY_PAYS = { factory = true, part = true, used = true }
 -- reasons the warranty repairs the part for, its own way
 local COVERING = { factory = true, part = true }
-local WARRANTY_LABELS = { factory = "rms_ws_quote_warranty_label_factory", part = "rms_ws_quote_warranty_label_part" }
+local WARRANTY_LABELS = { factory = "rms_garage_quote_warranty_label_factory", part = "rms_garage_quote_warranty_label_part" }
 
 ---Returns what the warranty does for a repaired part
 -- @param string reason warranty reason of its line
@@ -710,30 +777,30 @@ local WARRANTY_LABELS = { factory = "rms_ws_quote_warranty_label_factory", part 
 -- @return boolean isCovered true when the warranty pays for the part
 -- @return string label the warranty the status speaks of
 function RMS_FluidWorkshop.getWarrantyStatus(reason)
-    local label = g_i18n:getText(WARRANTY_LABELS[reason] or "rms_ws_quote_warranty_label")
+    local label = g_i18n:getText(WARRANTY_LABELS[reason] or "rms_garage_quote_warranty_label")
     if RealisticMechanicalSystems.getIsWarrantyRefusal(reason) then
-        return string.format(g_i18n:getText("rms_ws_quote_warranty_refused"), g_i18n:getText("rms_warranty_" .. reason)), false, label
+        return string.format(g_i18n:getText("rms_garage_quote_warranty_refused"), g_i18n:getText("rms_warranty_" .. reason)), false, label
     end
     return g_i18n:getText(WARRANTY_STATUS[reason]), WARRANTY_PAYS[reason] == true, label
 end
 
-local COVER_NAMES = { factory = "rms_ws_quote_cover_factory", part = "rms_ws_quote_cover_part", used = "rms_ws_quote_cover_used" }
+local COVER_NAMES = { factory = "rms_garage_quote_cover_factory", part = "rms_garage_quote_cover_part", used = "rms_garage_quote_cover_used" }
 
-local CONSUMABLE_QUALITY_KEYS = { USED = "rms_spec_consumable_types_used", AFTERMARKET = "rms_spec_consumable_types_aftermarket",
-    OEM = "rms_spec_consumable_types_oem" }
+local CONSUMABLE_QUALITY_KEYS = { USED = "rms_machine_consumable_types_used", AFTERMARKET = "rms_machine_consumable_types_aftermarket",
+    OEM = "rms_machine_consumable_types_oem" }
 
 ---Returns the text key of a quality of filters and fluids, nil for none
--- @param string? partType RealisticMechanicalSystems.PART_TYPES
+-- @param string? partQuality RealisticMechanicalSystems.PART_QUALITIES
 -- @return string? textKey l10n key
-function RMS_FluidWorkshop.getConsumableQualityKey(partType)
-    return CONSUMABLE_QUALITY_KEYS[RMS_Utils.getKeyByValue(RealisticMechanicalSystems.PART_TYPES, partType) or ""]
+function RMS_FluidWorkshop.getConsumableQualityKey(partQuality)
+    return CONSUMABLE_QUALITY_KEYS[RMS_Utils.getEnumKey(RealisticMechanicalSystems.PART_QUALITIES, partQuality) or ""]
 end
 
----Returns the labour text of a quote line, its hours to a tenth under ten
+---Returns the labour text of a quote line, its hours to a tenth under ten, to a hundredth under a tenth
 -- @param float hours labour hours
 -- @return string text labour
 function RMS_FluidWorkshop.formatLabour(hours)
-    return string.format(g_i18n:getText("rms_ws_quote_labour"), g_i18n:formatNumber(hours, hours < 10 and 1 or 0))
+    return string.format(g_i18n:getText("rms_garage_quote_labour"), g_i18n:formatNumber(hours, hours < 0.1 and 2 or hours < 10 and 1 or 0))
 end
 
 ---Adds to a repair group what its fault costs, then its warranty
@@ -741,8 +808,7 @@ end
 -- @param table group quote group
 -- @param table line invoice line of the fault
 -- @param float price price of the line
--- @param string? workshopType workshop
-local function addRepairLines(vehicle, group, line, price, workshopType)
+local function addRepairLines(vehicle, group, line, price)
     local R = RealisticMechanicalSystems
     ---Adds a priced line under the group
     -- @param string label label of the line
@@ -761,28 +827,27 @@ local function addRepairLines(vehicle, group, line, price, workshopType)
     local reason = line.warrantyReason
     -- a bill logged before the quote split its costs keeps its price alone
     if line.labour ~= nil then
-        local quality = g_i18n:getText(RMS_Utils.getSystemLabel(vehicle, line.partType))
+        local quality = g_i18n:getText(RMS_Utils.getSystemLabel(vehicle, line.partQuality))
         if line.labour > 0 then
             sub(RMS_FluidWorkshop.formatLabour(line.hours), line.labour)
         end
-        if line.repairType == R.REPAIR_TYPES.LOW then
-            sub(g_i18n:getText("rms_ws_quote_supplies"), line.parts)
-        elseif not RMS_Breakdowns.BreakdownRegistry[line.key].isPartFault then
-            -- a state fits no part
+        -- a quick fix fits no part, nor does a state but for its flat rate
+        local isQuickFix = line.repairMethod == R.REPAIR_METHODS.LOW
+        if not isQuickFix and not RMS_Breakdowns.DEFINITIONS[line.key].isPartFault then
             if line.parts > 0 then
-                sub(g_i18n:getText("rms_log_invoice_workshop_flat_rate"), line.parts)
+                sub(g_i18n:getText("rms_record_invoice_workshop_flat_rate"), line.parts)
             end
-        else
-            sub(string.format(g_i18n:getText(line.kind == "preventive" and "rms_ws_quote_preventive" or "rms_ws_quote_parts_fault"), quality),
+        elseif not isQuickFix then
+            sub(string.format(g_i18n:getText(line.kind == "preventive" and "rms_garage_quote_preventive" or "rms_garage_quote_parts_fault"), quality),
                 line.parts)
             bullets(line.ownParts)
             if #line.kitParts > 0 then
                 local kit = R.getRenewalGroup(line.key)
-                sub(string.format(g_i18n:getText("rms_ws_quote_rebuild_" .. kit.key), quality), line.kit)
+                sub(string.format(g_i18n:getText("rms_garage_quote_rebuild_" .. kit.key), quality), line.kit)
                 bullets(line.kitParts)
             end
             if #line.wornParts > 0 then
-                sub(string.format(g_i18n:getText("rms_ws_quote_worn_parts"), quality), line.worn)
+                sub(string.format(g_i18n:getText("rms_garage_quote_worn_parts"), quality), line.worn)
                 bullets(line.wornParts)
             end
         end
@@ -795,9 +860,8 @@ local function addRepairLines(vehicle, group, line, price, workshopType)
                     or "rms_service_months"), line.months))
             end
             sub(name, -covered, true)
-            local key = reason == "used" and "rms_ws_quote_cover_part_only"
-                or (price > 0 and workshopType == R.WORKSHOP.MOBILE) and "rms_warranty_mobile" or "rms_ws_quote_cover_full"
-            table.insert(group.lines, { kind = "note", label = g_i18n:getText(key), isCovered = key == "rms_ws_quote_cover_full" })
+            local key = reason == "used" and "rms_garage_quote_cover_part_only" or "rms_garage_quote_cover_full"
+            table.insert(group.lines, { kind = "note", label = g_i18n:getText(key), isCovered = key == "rms_garage_quote_cover_full" })
             return
         end
     end
@@ -810,13 +874,13 @@ end
 
 ---Builds the quote of a service from its bill, as each page shows it
 -- @param table vehicle vehicle
--- @param string serviceType RealisticMechanicalSystems.STATUS of the service
--- @param string? optionOne first option of the service
--- @param string? optionTwo second option of the service
+-- @param string serviceKind RealisticMechanicalSystems.STATUS of the service
+-- @param string? firstChoice first option of the service
+-- @param string? secondChoice second option of the service
 -- @param table? invoice bill of the service
--- @param string? workshopType workshop that does or did the work
+-- @param string? workshopKind workshop that does or did the work
 -- @return table groups label, price, isFree and lines (kind sub, bullet or note) of each group
-function RMS_FluidWorkshop.getQuoteGroups(vehicle, serviceType, optionOne, optionTwo, invoice, workshopType)
+function RMS_FluidWorkshop.getQuoteGroups(vehicle, serviceKind, firstChoice, secondChoice, invoice, workshopKind)
     local R = RealisticMechanicalSystems
     local groups, maintenance, fluids = {}, nil, nil
     local hasCovered, hasPaid = false, false
@@ -828,32 +892,38 @@ function RMS_FluidWorkshop.getQuoteGroups(vehicle, serviceType, optionOne, optio
     end
     for _, line in ipairs(invoice or {}) do
         local price = line.price
-        if (line.kind == "repair" or line.kind == "preventive") and serviceType == R.STATUS.REPAIR then
+        if (line.kind == "repair" or line.kind == "preventive") and serviceKind == R.STATUS.REPAIR then
             local group = { label = RMS_Utils.getBreakdownPartName(line.key, vehicle), price = price, lines = {} }
             -- the terms the warranty imposes go under the part, its name keeps the whole head
             if hasCovered and hasPaid and COVERING[line.warrantyReason] then
-                local terms = g_i18n:getText(R.REPAIR_TYPES.MEDIUM)
-                if RMS_Breakdowns.BreakdownRegistry[line.key].isPartFault then
-                    terms = string.format("%s · %s", terms, g_i18n:getText(R.PART_TYPES.OEM))
+                local terms = g_i18n:getText(R.REPAIR_METHODS.MEDIUM)
+                if RMS_Breakdowns.DEFINITIONS[line.key].isPartFault then
+                    terms = string.format("%s · %s", terms, g_i18n:getText(R.PART_QUALITIES.OEM))
                 end
                 table.insert(group.lines, { kind = "note", label = terms })
             end
             table.insert(groups, group)
-            addRepairLines(vehicle, group, line, price, workshopType)
+            addRepairLines(vehicle, group, line, price)
         elseif line.kind == "labour" or line.kind == "filters" or line.kind == "repair" then
             if maintenance == nil then
-                maintenance = { label = RMS_Utils.formatServiceOption(vehicle, serviceType, optionOne, workshopType), price = 0, lines = {} }
+                maintenance = { label = RMS_Utils.formatServiceOption(vehicle, serviceKind, firstChoice, workshopKind), price = 0, lines = {} }
                 table.insert(groups, maintenance)
             end
             maintenance.price = maintenance.price + price
             if line.kind == "labour" then
-                table.insert(maintenance.lines, { kind = "sub", label = RMS_FluidWorkshop.formatLabour(R.getServiceWorkHours(vehicle, serviceType, optionOne)),
+                table.insert(maintenance.lines, { kind = "sub", label = RMS_FluidWorkshop.formatLabour(R.getServiceWorkHours(vehicle, serviceKind, firstChoice)),
                     price = price })
+                if RMS_TyreWorkshop.getCheckHours(vehicle) > 0 then
+                    table.insert(maintenance.lines, { kind = "bullet", label = g_i18n:getText("rms_tyre_quote_check") })
+                end
+                if RMS_TyreWorkshop.getIsLeaking(vehicle) then
+                    table.insert(maintenance.lines, { isAlert = true, label = g_i18n:getText("rms_tyre_quote_leaking") })
+                end
             elseif line.kind == "filters" then
-                local qualityKey = RMS_FluidWorkshop.getConsumableQualityKey(optionTwo)
+                local qualityKey = RMS_FluidWorkshop.getConsumableQualityKey(secondChoice)
                 table.insert(maintenance.lines, { kind = "sub", price = price, label = qualityKey ~= nil
-                    and string.format(g_i18n:getText("rms_ws_quote_filters"), g_i18n:getText(qualityKey)) or g_i18n:getText("rms_log_invoice_filters") })
-                for _, name in ipairs(RMS_WorkshopOrders.getFittedFilters(vehicle, optionOne)) do
+                    and string.format(g_i18n:getText("rms_garage_quote_filters"), g_i18n:getText(qualityKey)) or g_i18n:getText("rms_record_invoice_filters") })
+                for _, name in ipairs(RMS_WorkshopOrders.getFittedFilters(vehicle, firstChoice)) do
                     table.insert(maintenance.lines, { kind = "bullet", label = name })
                 end
             else
@@ -861,7 +931,7 @@ function RMS_FluidWorkshop.getQuoteGroups(vehicle, serviceType, optionOne, optio
             end
         elseif line.kind == "fluid" then
             if fluids == nil then
-                fluids = { label = g_i18n:getText("rms_ws_section_fluids"), lines = {}, priced = 0 }
+                fluids = { label = g_i18n:getText("rms_garage_section_fluids"), lines = {}, priced = 0 }
                 table.insert(groups, fluids)
             end
             table.insert(fluids.lines, { kind = "sub", label = RMS_FluidWorkshop.formatRequirement(vehicle, line.key, line.liters, line.mode, true),
@@ -869,11 +939,24 @@ function RMS_FluidWorkshop.getQuoteGroups(vehicle, serviceType, optionOne, optio
             if price > 0 then
                 fluids.price, fluids.priced = (fluids.price or 0) + price, fluids.priced + 1
             end
+        elseif line.kind == "overhaul" then
+            local group = { label = line.key ~= "" and g_i18n:getText(RMS_Utils.getSystemLabel(vehicle, line.key))
+                or g_i18n:getText(firstChoice), price = price, lines = { { kind = "sub", label = RMS_FluidWorkshop.formatLabour(line.hours) } } }
+            -- the spark plugs are no tracked part, the quote names them apart
+            local plugs = RMS_Consumables.getFilterOfBreakdown("SPARK_PLUG_WEAR")
+            if (line.key == "" or line.key == R.SYSTEMS.ELECTRICAL) and RMS_Consumables.getHasFilter(vehicle, plugs) then
+                table.insert(group.lines, { kind = "bullet", label = RMS_Utils.getBreakdownPartName("SPARK_PLUG_WEAR", vehicle) })
+            end
+            table.insert(groups, group)
+        elseif line.kind == "tyres" then
+            table.insert(groups, RMS_TyreWorkshop.getQuoteGroup(line))
         elseif line.kind == "service" then
-            local labelKey = (serviceType == R.STATUS.BODYWORK or serviceType == R.STATUS.REMAP) and optionOne or "rms_log_invoice_workshop_flat_rate"
+            local labelKey = (serviceKind == R.STATUS.BODYWORK or serviceKind == R.STATUS.REMAP) and firstChoice or "rms_record_invoice_workshop_flat_rate"
             table.insert(groups, { label = g_i18n:getText(labelKey), price = price, lines = {} })
+        elseif line.kind == "callOut" then
+            table.insert(groups, { label = g_i18n:getText("rms_garage_quote_call_out"), price = price, lines = {} })
         elseif line.kind == "clearCodes" then
-            table.insert(groups, { label = g_i18n:getText("rms_diagnostic_clear_log_title"), value = g_i18n:getText("rms_ws_quote_included"), lines = {} })
+            table.insert(groups, { label = g_i18n:getText("rms_diagnostic_clear_log_title"), value = g_i18n:getText("rms_garage_quote_included"), lines = {} })
         end
     end
     -- a flat rate alone repeats the price
@@ -881,7 +964,7 @@ function RMS_FluidWorkshop.getQuoteGroups(vehicle, serviceType, optionOne, optio
         return {}
     end
     -- a fluid billed alone or by a repair leaves its amount to its head
-    if fluids ~= nil and (fluids.priced == 1 or serviceType == R.STATUS.REPAIR) then
+    if fluids ~= nil and (fluids.priced == 1 or serviceKind == R.STATUS.REPAIR) then
         for _, line in ipairs(fluids.lines) do
             line.price = nil
         end
@@ -908,7 +991,7 @@ end
 function RMS_FluidWorkshop.getQuoteRows(groups)
     local rows, height = {}, 0
     for index, group in ipairs(groups) do
-        table.insert(rows, { isHead = true, isFirst = index == 1, label = group.label, price = group.price, value = group.value,
+        table.insert(rows, { isHeading = true, isFirst = index == 1, label = group.label, price = group.price, value = group.value,
             isLoss = group.isLoss, isFree = group.isFree })
         height = height + QUOTE_HEAD + (index == 1 and 0 or QUOTE_HEAD_GAP)
         for _, line in ipairs(group.lines) do
@@ -925,7 +1008,7 @@ end
 function RMS_FluidWorkshop.getQuoteCellType(row)
     if row == nil then
         return "quoteLine"
-    elseif row.isHead then
+    elseif row.isHeading then
         return row.isFirst and "quoteHead" or "quoteHeadGap"
     elseif row.isAlert then
         return "quoteAlert"
@@ -955,17 +1038,17 @@ function RMS_FluidWorkshop.populateQuoteCell(cell, row, ux, width)
         return
     end
     local name, amount = cell:getAttribute("quoteName"), cell:getAttribute("quoteAmount")
-    local nameX = row.isHead and 0 or QUOTE_INDENT
-    if row.isHead and not row.isFirst then
+    local nameX = row.isHeading and 0 or QUOTE_INDENT
+    if row.isHeading and not row.isFirst then
         cell:getAttribute("quoteRule"):setSize(width * ux, nil)
     end
-    if row.isHead then
+    if row.isHeading then
         amount:setTextColor(unpack(row.isLoss and RMS_Utils.COLOR.ALERT or row.isFree and green or RMS_Utils.COLOR.TEXT))
     else
         name:setTextColor(unpack(row.isCovered and green or RMS_Utils.COLOR.QUOTE_LINE))
         amount:setTextColor(unpack((row.isCovered or row.isFree) and green or RMS_Utils.COLOR.QUOTE_LINE))
     end
-    local amountRoom = (row.isHead or row.price ~= nil or row.value ~= nil) and QUOTE_AMOUNT + QUOTE_GAP or 0
+    local amountRoom = (row.isHeading or row.price ~= nil or row.value ~= nil) and QUOTE_AMOUNT + QUOTE_GAP or 0
     name:setSize((width - nameX - amountRoom) * ux, nil)
     name:setText(row.label)
     amount:setPosition((width - QUOTE_AMOUNT) * ux, nil)
@@ -975,16 +1058,16 @@ end
 ---Starts, consumes and charges one service as a single server transaction
 -- @param table vehicle vehicle
 -- @param table? sellingPoint selling point of the workshop
--- @param string serviceType RealisticMechanicalSystems.STATUS of the service
--- @param string? workshopType workshop
--- @param string? optionOne first option of the service
--- @param string? optionTwo second option of the service
+-- @param string serviceKind RealisticMechanicalSystems.STATUS of the service
+-- @param string? workshopKind workshop
+-- @param string? firstChoice first option of the service
+-- @param string? secondChoice second option of the service
 -- @param integer requestingFarmId farm ordering the service
 -- @return boolean isStarted true once started
 -- @return string result RMS_FluidWorkshop.RESULT
-function RMS_FluidWorkshop.tryStartService(vehicle, sellingPoint, serviceType, workshopType, optionOne, optionTwo, requestingFarmId)
+function RMS_FluidWorkshop.tryStartService(vehicle, sellingPoint, serviceKind, workshopKind, firstChoice, secondChoice, requestingFarmId)
     if RealisticMechanicalSystems.isMissionVehicle(vehicle)
-        or vehicle:getCurrentStatus() ~= RealisticMechanicalSystems.STATUS.READY then
+        or vehicle:getWorkshopStatus() ~= RealisticMechanicalSystems.STATUS.READY then
         return false, RMS_FluidWorkshop.RESULT.SERVICE_REFUSED
     end
 
@@ -992,36 +1075,28 @@ function RMS_FluidWorkshop.tryStartService(vehicle, sellingPoint, serviceType, w
         return false, RMS_FluidWorkshop.RESULT.SERVICE_REFUSED
     end
 
-    if serviceType == RealisticMechanicalSystems.STATUS.OVERHAUL then
-        local eligibleSystems = RMS_Utils.getEligibleOverhaulSystems(vehicle)
-        if #eligibleSystems == 0 or (optionOne == RealisticMechanicalSystems.OVERHAUL_TYPES.PARTIAL
-            and RMS_Utils.getKeyByValue(eligibleSystems, optionTwo) == nil) then
-            return false, RMS_FluidWorkshop.RESULT.SERVICE_REFUSED
-        end
-    end
-
-    if serviceType == RealisticMechanicalSystems.STATUS.BODYWORK
-        and not RMS_Bodywork.isAllowed(vehicle, workshopType, optionOne, optionTwo) then
+    if serviceKind == RealisticMechanicalSystems.STATUS.BODYWORK
+        and not RMS_Bodywork.isAllowed(vehicle, workshopKind, firstChoice, secondChoice) then
         return false, RMS_FluidWorkshop.RESULT.SERVICE_REFUSED
     end
 
-    sellingPoint = RMS_FluidWorkshop.findSellingPoint(vehicle, workshopType, sellingPoint)
-    if sellingPoint == nil and not getIsScreenOnlyMobileWorkshop(workshopType) then
+    sellingPoint = RMS_FluidWorkshop.findSellingPoint(vehicle, workshopKind, sellingPoint)
+    if sellingPoint == nil and not getIsScreenOnlyMobileWorkshop(workshopKind) then
         return false, RMS_FluidWorkshop.RESULT.WORKSHOP_NOT_FOUND
     end
 
-    local diagnosticRefusal = RMS_FluidWorkshop.getDiagnosticToolRefusal(vehicle, workshopType, sellingPoint)
+    local diagnosticRefusal = RMS_FluidWorkshop.getDiagnosticToolRefusal(vehicle, workshopKind, sellingPoint)
     local readsCodes = diagnosticRefusal == nil
-    local isAllowed, refusal = RMS_FluidWorkshop.getWorkshopAvailability(vehicle, serviceType, workshopType, optionOne, optionTwo,
+    local isAllowed, refusal = RMS_FluidWorkshop.getWorkshopAvailability(vehicle, serviceKind, workshopKind, firstChoice, secondChoice,
         diagnosticRefusal)
     if not isAllowed then return false, RMS_FluidWorkshop.RESULT[refusal] end
 
     local farmId = vehicle:getOwnerFarmId()
-    local requirements = RMS_FluidWorkshop.getTransactionRequirements(vehicle, serviceType, workshopType, optionOne, optionTwo)
+    local requirements = RMS_FluidWorkshop.getTransactionRequirements(vehicle, serviceKind, workshopKind, firstChoice, secondChoice)
     local allocations = {}
-    local isFluidBilled = getIsFluidBilled(vehicle, serviceType, workshopType)
+    local isFluidBilled = getIsFluidBilled(vehicle, serviceKind, workshopKind)
 
-    if getIsFluidSupplied(vehicle, serviceType, workshopType) then
+    if getIsFluidSupplied(vehicle, serviceKind, workshopKind) then
         if isFluidBilled then
             if RMS_FluidWorkshop.getDealerFluidPrice(vehicle, requirements) == nil then
                 return false, RMS_FluidWorkshop.RESULT.PRICE_UNAVAILABLE
@@ -1029,16 +1104,16 @@ function RMS_FluidWorkshop.tryStartService(vehicle, sellingPoint, serviceType, w
         end
     else
         allocations = RMS_FluidWorkshop.allocateStock(vehicle, sellingPoint, farmId,
-            getStockRequirements(vehicle, requirements, serviceType, workshopType))
+            getStockRequirements(vehicle, requirements, serviceKind, workshopKind))
         if allocations == nil then
             return false, RMS_FluidWorkshop.RESULT.STOCK_INSUFFICIENT
         end
     end
 
-    local servicePrice = getTransactionServicePrice(vehicle, serviceType, workshopType, optionOne, optionTwo)
+    local workPrice = getTransactionServicePrice(vehicle, serviceKind, workshopKind, firstChoice, secondChoice)
     local totalPrice = 0
-    local invoice = RMS_FluidWorkshop.buildInvoice(vehicle, serviceType, workshopType, optionOne, optionTwo,
-        servicePrice, requirements, isFluidBilled, readsCodes)
+    local invoice = RMS_FluidWorkshop.buildInvoice(vehicle, serviceKind, workshopKind, firstChoice, secondChoice,
+        workPrice, requirements, isFluidBilled, readsCodes)
     for _, line in ipairs(invoice) do totalPrice = totalPrice + line.price end
     if totalPrice > 0 and g_currentMission:getMoney(farmId) < totalPrice then
         return false, RMS_FluidWorkshop.RESULT.NOT_ENOUGH_MONEY
@@ -1052,7 +1127,7 @@ function RMS_FluidWorkshop.tryStartService(vehicle, sellingPoint, serviceType, w
         end
     end
 
-    local started = vehicle:initService(serviceType, workshopType, optionOne, optionTwo, readsCodes)
+    local started = vehicle:beginWorkshopService(serviceKind, workshopKind, firstChoice, secondChoice, readsCodes)
     if not started then
         for container in pairs(touched) do
             container:endRMSFluidTransaction(false)
@@ -1065,7 +1140,7 @@ function RMS_FluidWorkshop.tryStartService(vehicle, sellingPoint, serviceType, w
         for container in pairs(touched) do
             container:endRMSFluidTransaction(false)
         end
-        vehicle:cancelService()
+        vehicle:abortWorkshopService()
         return false, RMS_FluidWorkshop.RESULT.SERVICE_REFUSED
     end
 
@@ -1091,14 +1166,15 @@ function RMS_FluidWorkshop.tryStartService(vehicle, sellingPoint, serviceType, w
         for container in pairs(touched) do
             container:endRMSFluidTransaction(false)
         end
-        vehicle:cancelService()
+        vehicle:abortWorkshopService()
         return false, RMS_FluidWorkshop.RESULT.CONSUMPTION_FAILED
     end
 
     for container in pairs(touched) do
         container:endRMSFluidTransaction(true)
     end
-    vehicle.spec_RealisticMechanicalSystems.pendingServicePrice = totalPrice
+    setPouredWinterGrade(vehicle, vehicle.spec_RealisticMechanicalSystems.pendingFluidRequirements, allocations)
+    vehicle.spec_RealisticMechanicalSystems.agreedPrice = totalPrice
     vehicle.spec_RealisticMechanicalSystems.pendingServiceInvoice = invoice
     if totalPrice > 0 then
         g_currentMission:addMoney(-totalPrice, farmId, MoneyType.VEHICLE_RUNNING_COSTS, true, true)

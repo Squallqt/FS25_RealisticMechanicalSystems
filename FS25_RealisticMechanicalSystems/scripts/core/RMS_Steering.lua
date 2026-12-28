@@ -8,7 +8,7 @@ local FULL_TURN = 2 * math.pi
 local GRAVITY = 9.81 * 3.6
 local STANDSTILL_KMH = 0.5
 
-local TARGET_EFFECTS = { "STEERING_STATIC_BIAS_EFFECT", "STEERING_WHEEL_FREE_EFFECT", "BRAKE_PULL_EFFECT" }
+local TARGET_EFFECTS = { "STEERING_STATIC_BIAS_SYMPTOM", "STEERING_WHEEL_FREE_SYMPTOM", "BRAKE_PULL_SYMPTOM" }
 
 ---Returns the play and pull in rad of the steering faults, and whether a wheel steers freely
 -- @param table vehicle vehicle
@@ -17,15 +17,15 @@ local TARGET_EFFECTS = { "STEERING_STATIC_BIAS_EFFECT", "STEERING_WHEEL_FREE_EFF
 -- @return float pull pull (rad)
 -- @return boolean isFree true when a wheel steers freely
 local function getFaults(vehicle, spec)
-    local effects = spec.activeEffects
-    local play = effects.STEERING_PLAY_EFFECT
-    local pull = effects.STEERING_STATIC_BIAS_EFFECT
+    local effects = spec.faultEffects
+    local play = effects.STEERING_PLAY_SYMPTOM
+    local pull = effects.STEERING_STATIC_BIAS_SYMPTOM
     local pullAngle = pull ~= nil and pull.value or 0
-    if effects.BRAKE_PULL_EFFECT ~= nil and vehicle.spec_wheels.brakePedal > 0
+    if effects.BRAKE_PULL_SYMPTOM ~= nil and vehicle.spec_wheels.brakePedal > 0
         and vehicle:getLastSpeed() > STANDSTILL_KMH then
-        pullAngle = pullAngle + effects.BRAKE_PULL_EFFECT.value
+        pullAngle = pullAngle + effects.BRAKE_PULL_SYMPTOM.value
     end
-    return (play ~= nil and play.value or 0) * DEG, pullAngle * DEG, effects.STEERING_WHEEL_FREE_EFFECT ~= nil
+    return (play ~= nil and play.value or 0) * DEG, pullAngle * DEG, effects.STEERING_WHEEL_FREE_SYMPTOM ~= nil
 end
 
 ---Returns 1 for a wheel on the right of the machine, -1 on the left
@@ -54,8 +54,8 @@ end
 local function resolveTarget(vehicle, state)
     local spec = vehicle.spec_RealisticMechanicalSystems
     local breakdown = nil
-    for _, effectId in ipairs(TARGET_EFFECTS) do
-        breakdown = breakdown or RMS_Breakdowns.getBreakdownCarryingEffect(spec, effectId)
+    for _, effectKey in ipairs(TARGET_EFFECTS) do
+        breakdown = breakdown or RMS_Breakdowns.getBreakdownCarryingEffect(spec, effectKey)
     end
 
     state.isTargetResolved = true
@@ -83,11 +83,11 @@ end
 -- @param table vehicle vehicle
 function RMS_Steering.refreshFaults(vehicle)
     local spec = vehicle.spec_RealisticMechanicalSystems
-    local effects = spec.activeEffects
-    local isActive = effects.STEERING_PLAY_EFFECT ~= nil
-        or effects.STEERING_STATIC_BIAS_EFFECT ~= nil
-        or effects.STEERING_WHEEL_FREE_EFFECT ~= nil
-        or effects.BRAKE_PULL_EFFECT ~= nil
+    local effects = spec.faultEffects
+    local isActive = effects.STEERING_PLAY_SYMPTOM ~= nil
+        or effects.STEERING_STATIC_BIAS_SYMPTOM ~= nil
+        or effects.STEERING_WHEEL_FREE_SYMPTOM ~= nil
+        or effects.BRAKE_PULL_SYMPTOM ~= nil
 
     if isActive then
         if spec.steeringFault == nil then
@@ -140,7 +140,7 @@ end
 -- @param float dt time since the last frame (ms)
 -- @return float offset offset in the play (rad)
 local function updatePlay(partState, command, kick, play, speed, dt)
-    local C = RMS_Config.CORE.CHASSIS_FACTOR_DATA
+    local C = RMS_Config.SYSTEMS.CHASSIS
     local speedShare = math.min(speed / C.STEER_PLAY_FULL_SPEED, 1)
     local offset = partState.offset - (command - partState.command) + kick * C.STEER_PLAY_KICK_GAIN * speedShare * play
     local trailed = -math.clamp(command, -play, play)
@@ -156,7 +156,7 @@ end
 -- @param float speed speed (km/h)
 -- @return float shimmy angle added (rad)
 local function getShimmy(play, speed)
-    local C = RMS_Config.CORE.CHASSIS_FACTOR_DATA
+    local C = RMS_Config.SYSTEMS.CHASSIS
     if play < C.STEER_SHIMMY_MIN_PLAY * DEG then
         return 0
     end
@@ -177,7 +177,7 @@ end
 -- @return float share share kept, 0 to 1
 local function getStopShare(command, rotMin, rotMax)
     local margin = math.min(rotMax - command, command - rotMin)
-    return math.clamp(margin / (RMS_Config.CORE.CHASSIS_FACTOR_DATA.STEER_STOP_BLEND * DEG), 0, 1)
+    return math.clamp(margin / (RMS_Config.SYSTEMS.CHASSIS.STEER_STOP_BLEND * DEG), 0, 1)
 end
 
 ---Returns the angle of a wheel trailing freely, fluttering at speed
@@ -189,7 +189,7 @@ end
 -- @param float dt time since the last frame (ms)
 -- @return float angle angle of the wheel (rad)
 local function getFreeWheelAngle(vehicle, wheel, partState, command, speed, dt)
-    local C = RMS_Config.CORE.CHASSIS_FACTOR_DATA
+    local C = RMS_Config.SYSTEMS.CHASSIS
     local physics = wheel.physics
 
     if vehicle.isServer then
@@ -274,7 +274,7 @@ function RMS_Steering.updateArticulatedAxisRotation(vehicle, superFunc, steering
 
     local play, pull, isFree = getFaults(vehicle, spec)
     if isFree then
-        play = RMS_Config.CORE.CHASSIS_FACTOR_DATA.STEER_FREE_ARTICULATION_PLAY * DEG
+        play = RMS_Config.SYSTEMS.CHASSIS.STEER_FREE_ARTICULATION_PLAY * DEG
     end
 
     local wheels = vehicle.spec_wheels.wheels
@@ -324,11 +324,11 @@ end
 -- @param table vehicle vehicle
 -- @param float speedLoss speed lost (km/h)
 local function applyImpact(vehicle, speedLoss)
-    local C = RMS_Config.CORE.CHASSIS_FACTOR_DATA
+    local C = RMS_Config.SYSTEMS.CHASSIS
     local spec = vehicle.spec_RealisticMechanicalSystems
     local damage = math.min(speedLoss * C.TERRAIN_IMPACT_DAMAGE_PER_KMH, C.TERRAIN_IMPACT_MAX_DAMAGE)
 
-    vehicle:applyInstantDamageToSystem(RealisticMechanicalSystems.SYSTEMS.CHASSIS, damage, "terrainImpactFactor", "impact")
+    vehicle:wearSystemAtOnce(RealisticMechanicalSystems.SYSTEMS.CHASSIS, damage, "terrainImpactFactor", "impact")
     spec.terrainImpacts.count = spec.terrainImpacts.count + 1
     spec.terrainImpacts.lastSpeedLoss = speedLoss
 end
@@ -342,7 +342,7 @@ function RMS_Steering.updateTerrainImpacts(vehicle, dt)
         return
     end
 
-    local C = RMS_Config.CORE.CHASSIS_FACTOR_DATA
+    local C = RMS_Config.SYSTEMS.CHASSIS
     local impacts = spec.terrainImpacts
 
     local velocityX, _, velocityZ = getLocalLinearVelocity(vehicle.components[1].node)

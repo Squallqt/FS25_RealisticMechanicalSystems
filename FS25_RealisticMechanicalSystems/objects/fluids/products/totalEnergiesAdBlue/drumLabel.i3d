@@ -7,12 +7,11 @@
 
   <Files>
     <File fileId="1" filename="drum_label.png"/>
-    <File fileId="2" filename="$data/shaders/decalShader.xml"/>
   </Files>
 
 
   <Materials>
-    <Material name="drumLabel_mat" materialId="1" customShaderId="2">
+    <Material name="drumLabel_mat" materialId="1">
       <Texture fileId="1"/>
     </Material>
   </Materials>

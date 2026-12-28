@@ -6,14 +6,12 @@ RMS_GreaseCartridge.SPEC_NAME = "FS25_RealisticMechanicalSystems.rmsGreaseCartri
 RMS_GreaseCartridge.SPEC_TABLE_NAME = "spec_" .. RMS_GreaseCartridge.SPEC_NAME
 RMS_GreaseCartridge.COUNT_BITS = 8
 
----Checks if all prerequisite specializations are loaded
--- @param table specializations specializations
--- @return boolean hasPrerequisite true if all prerequisite specializations are loaded
+---
 function RMS_GreaseCartridge.prerequisitesPresent(specializations)
     return true
 end
 
----Registers the cartridge nodes and the saved count
+---
 function RMS_GreaseCartridge.initSpecialization()
     local schema = Vehicle.xmlSchema
     schema:setXMLSpecializationType("RMSGreaseCartridge")
@@ -24,23 +22,20 @@ function RMS_GreaseCartridge.initSpecialization()
         "vehicles.vehicle(?)." .. RMS_GreaseCartridge.SPEC_NAME .. "#count", "Cartridges left")
 end
 
----Registers the functions of the cartridges
--- @param table vehicleType vehicle type
+---
 function RMS_GreaseCartridge.registerFunctions(vehicleType)
     SpecializationUtil.registerFunction(vehicleType, "getRMSGreaseCartridgeCount", RMS_GreaseCartridge.getRMSGreaseCartridgeCount)
     SpecializationUtil.registerFunction(vehicleType, "takeRMSGreaseCartridge", RMS_GreaseCartridge.takeRMSGreaseCartridge)
     SpecializationUtil.registerFunction(vehicleType, "getHandsJointBreakForceFactor", RMS_GreaseCartridge.getHandsJointBreakForceFactor)
 end
 
----Registers the overwritten functions of the cartridges
--- @param table vehicleType vehicle type
+---
 function RMS_GreaseCartridge.registerOverwrittenFunctions(vehicleType)
     SpecializationUtil.registerOverwrittenFunction(vehicleType, "showInfo", RMS_GreaseCartridge.showInfo)
     SpecializationUtil.registerOverwrittenFunction(vehicleType, "getMeshNodes", RMS_GreaseCartridge.getMeshNodes)
 end
 
----Registers the event listeners of the cartridges
--- @param table vehicleType vehicle type
+---
 function RMS_GreaseCartridge.registerEventListeners(vehicleType)
     for _, name in ipairs({ "onLoad", "saveToXMLFile", "onReadStream", "onWriteStream", "onReadUpdateStream", "onWriteUpdateStream" }) do
         SpecializationUtil.registerEventListener(vehicleType, name, RMS_GreaseCartridge)
@@ -74,10 +69,7 @@ function RMS_GreaseCartridge:onLoad(savegame)
     applyCount(self)
 end
 
----Saves the cartridges left
--- @param table xmlFile savegame file
--- @param string key key of the specialization
--- @param table usedModNames mods used
+---
 function RMS_GreaseCartridge:saveToXMLFile(xmlFile, key, usedModNames)
     xmlFile:setValue(key .. "#count", self[RMS_GreaseCartridge.SPEC_TABLE_NAME].count)
 end

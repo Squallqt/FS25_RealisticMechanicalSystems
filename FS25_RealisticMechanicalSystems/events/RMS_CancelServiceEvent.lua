@@ -24,25 +24,20 @@ function RMS_CancelServiceEvent.new(vehicle)
 end
 
 
----Writes event data to a stream
--- @param integer streamId stream id
--- @param Connection connection connection the event goes to
+---
 function RMS_CancelServiceEvent:writeStream(streamId, connection)
     NetworkUtil.writeNodeObject(streamId, self.vehicle)
 end
 
 
----Reads event data from a stream
--- @param integer streamId stream id
--- @param Connection connection connection the event comes from
+---
 function RMS_CancelServiceEvent:readStream(streamId, connection)
     self.vehicle = NetworkUtil.readNodeObject(streamId)
     self:run(connection)
 end
 
 
----Cancels the service on the server for a player of the owning farm
--- @param Connection connection connection the event comes from
+---
 function RMS_CancelServiceEvent:run(connection)
     if self.vehicle ~= nil and self.vehicle:getIsSynchronized() then
         local userId = g_currentMission.userManager:getUserIdByConnection(connection)
@@ -56,7 +51,7 @@ function RMS_CancelServiceEvent:run(connection)
             return
         end
 
-        self.vehicle:cancelService()
+        self.vehicle:abortWorkshopService()
     end
 end
 

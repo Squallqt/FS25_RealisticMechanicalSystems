@@ -104,8 +104,8 @@
           <Shape name="LOD2_gunHose" shapeId="15" clipDistance="60" nodeId="41" castsShadows="true" receiveShadows="true" materialIds="5" />
         </TransformGroup>
       </TransformGroup>
-      <TransformGroup name="handNode" translation="0.035 0.146385462 -0.047410993" rotation="20.8901898 11.1857344 85.2558276" nodeId="42">
-        <TransformGroup name="raycastNode" translation="-0.49676023 -0.07632974 -0.176392466" rotation="-56.5724728 -21.7369588 -84.9890239" nodeId="43" />
+      <TransformGroup name="handNode" translation="0.02664 0.136746 0.030923" rotation="14.664489 -12.263408 89.127209" nodeId="42">
+        <TransformGroup name="raycastNode" translation="-0.538625 0.003708 -0.060131" rotation="-78.420815 -14.47745 -89.119154" nodeId="43" />
       </TransformGroup>
       <TransformGroup name="firstPersonNode" translation="-0.214000002 0.669550725 0.194525826" nodeId="44" rotation="-127.064195 -0 180" />
     </TransformGroup>

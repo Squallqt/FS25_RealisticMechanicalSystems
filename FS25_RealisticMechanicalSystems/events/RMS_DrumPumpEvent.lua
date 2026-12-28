@@ -26,9 +26,7 @@ function RMS_DrumPumpEvent.new(container, handTool, index)
     return self
 end
 
----Writes event data to a stream
--- @param integer streamId stream id
--- @param Connection connection connection the event goes to
+---
 function RMS_DrumPumpEvent:writeStream(streamId, connection)
     NetworkUtil.writeNodeObject(streamId, self.container)
     streamWriteUInt8(streamId, self.index)
@@ -37,9 +35,7 @@ function RMS_DrumPumpEvent:writeStream(streamId, connection)
     end
 end
 
----Reads event data from a stream
--- @param integer streamId stream id
--- @param Connection connection connection the event comes from
+---
 function RMS_DrumPumpEvent:readStream(streamId, connection)
     self.container = NetworkUtil.readNodeObject(streamId)
     self.index = streamReadUInt8(streamId)
@@ -50,8 +46,7 @@ function RMS_DrumPumpEvent:readStream(streamId, connection)
     self:run(connection)
 end
 
----Sets or takes back the pump on the server for the requesting player
--- @param Connection connection connection the event comes from
+---
 function RMS_DrumPumpEvent:run(connection)
     if self.container == nil then
         return

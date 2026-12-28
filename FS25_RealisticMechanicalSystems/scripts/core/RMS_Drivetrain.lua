@@ -17,6 +17,9 @@ RMS_Drivetrain.PARK_KIND = {
 
 local PARK_THROTTLE_THRESHOLD = 0.2
 local PARK_STANDSTILL_KMH = 1.0
+local PARK_STILL_KMH = 0.2
+local PARK_SETTLE_MS = 1000
+local PARK_LOCK_PEDAL = 10
 
 local DIRECTION_CHANGE_SPEED = 0.0003 -- m/ms, below which a pedal changes direction
 local TRACK_STEER_INPUT_EPSILON = 0.001
@@ -24,34 +27,12 @@ local AXLE_RATIO_MIN_SPEED = 0.05 -- rad/s
 local AXLE_RATIO_MAX = 99
 local DIFF_LOCK_RELEASE_KMH = 10
 
-local sanitizeNumber = RealisticMechanicalSystems.sanitizeNumber
+local toFiniteNumber = RealisticMechanicalSystems.toFiniteNumber
 
 ---Returns the drivetrain settings
 -- @return table config drivetrain settings
 local function getConfig()
     return RMS_Config.DRIVETRAIN
-end
-
----Asks the other drivetrain mod to switch off the functions RMS drives
-function RMS_Drivetrain.claimFromOtherMod()
-    if not g_modIsLoaded["FS25_EnhancedVehicle"] then
-        return
-    end
-
-    local otherMod = FS25_EnhancedVehicle.FS25_EnhancedVehicle
-    if otherMod == nil or otherMod.functionEnable == nil then
-        return
-    end
-
-    if getConfig().ENABLED and otherMod:functionStatus("differential") then
-        otherMod:functionEnable("differential", false)
-    end
-    if getConfig().PARKBRAKE_ENABLED and otherMod:functionStatus("park") then
-        otherMod:functionEnable("park", false)
-    end
-    if otherMod:functionStatus("odometer") then
-        otherMod:functionEnable("odometer", false)
-    end
 end
 
 ---Returns what a table gives the first store category of an item it names
@@ -134,7 +115,7 @@ function RMS_Drivetrain.getHarvestKind(vehicle)
     if vehicle.spec_combine == nil or vehicle.spec_motorized == nil then
         return nil
     end
-    return RMS_Drivetrain.getCategoryValue(vehicle, RMS_Config.CORE.HARVEST_FACTOR_DATA.KINDS)
+    return RMS_Drivetrain.getCategoryValue(vehicle, RMS_Config.SYSTEMS.HARVEST.KINDS)
 end
 
 ---Tells whether a wheel steers, on its rotation range or its rotation speed
@@ -171,11 +152,11 @@ end
 -- @param table wheelIndices wheels collected
 -- @param table visited differentials already followed
 local function collectWheelIndices(differentials, diffIndex0, wheelIndices, visited)
-    local runtimeIndex = diffIndex0 + 1
-    if runtimeIndex < 1 or visited[runtimeIndex] then return end
-    local differential = differentials[runtimeIndex]
+    local physicsIndex = diffIndex0 + 1
+    if physicsIndex < 1 or visited[physicsIndex] then return end
+    local differential = differentials[physicsIndex]
     if differential == nil then return end
-    visited[runtimeIndex] = true
+    visited[physicsIndex] = true
 
     if differential.diffIndex1IsWheel then
         wheelIndices[#wheelIndices + 1] = differential.diffIndex1
@@ -415,7 +396,7 @@ end
 
 ---Creates the drivetrain state on the vehicle spec
 -- @param table vehicle vehicle
-function RMS_Drivetrain.initSpec(vehicle)
+function RMS_Drivetrain.prepareState(vehicle)
     local spec = vehicle.spec_RealisticMechanicalSystems
     spec.drivetrain = {
         layout = nil,
@@ -443,6 +424,7 @@ function RMS_Drivetrain.initSpec(vehicle)
         _windupWarningCooldown = 0,
         _parkWarningCooldown = 0,
         _parkStandstillMs = 0,
+        _parkSettleMs = 0,
         _parkWasAIActive = false,
         _parkGamePedal = 1,
         isDriverBraking = false
@@ -537,12 +519,13 @@ function RMS_Drivetrain.onVehiclePhysicsUpdate(vehicle, brakePedal, automaticBra
         and math.abs(currentSpeed) > DIRECTION_CHANGE_SPEED
 end
 
----Tells whether the driver brakes the machine
+---Tells whether the driver brakes the machine, as the game lights its brake lights
 -- @param table vehicle vehicle
 -- @return boolean isBraking true while the driver brakes
-local function getIsDriverBraking(vehicle)
-    return RMS_Drivetrain.getState(vehicle).isDriverBraking
+function RMS_Drivetrain.getIsDriverBraking(vehicle)
+    return RMS_Drivetrain.getState(vehicle).isDriverBraking == true
 end
+local getIsDriverBraking = RMS_Drivetrain.getIsDriverBraking
 
 ---Returns the brake pedal the driver of a towed machine presses, read as the game reads it with the engine off
 -- @param table vehicle towed vehicle
@@ -564,7 +547,7 @@ end
 -- @param table vehicle vehicle
 -- @return float angle steering angle (rad)
 local function getSteeringAngle(vehicle)
-    return vehicle.spec_RealisticMechanicalSystems.chassisSteerState.angleMagnitude
+    return vehicle.spec_RealisticMechanicalSystems.steeringReading.angleMagnitude
 end
 
 ---Returns the full steering lock of the machine
@@ -602,7 +585,7 @@ local function getEffectiveFourWheelDrive(vehicle, state)
     if not state.hasCenterDiff then
         return true
     end
-    local effects = vehicle.spec_RealisticMechanicalSystems.activeEffects
+    local effects = vehicle.spec_RealisticMechanicalSystems.faultEffects
     if effects.FOUR_WD_STUCK_ENGAGED ~= nil then
         return true
     elseif effects.FOUR_WD_ENGAGE_FAILURE ~= nil then
@@ -635,7 +618,7 @@ end
 -- @return boolean isChosen true when chosen by hand
 function RMS_Drivetrain.getIsWindupChosen(vehicle)
     local state = RMS_Drivetrain.getState(vehicle)
-    local effects = vehicle.spec_RealisticMechanicalSystems.activeEffects
+    local effects = vehicle.spec_RealisticMechanicalSystems.faultEffects
     if state.diffLockEngaged then
         return state.diffLockRequested and effects.DIFF_LOCK_STUCK_ENGAGED == nil
     end
@@ -928,10 +911,10 @@ function RMS_Drivetrain.addToPhysics(vehicle, superFunc)
     local spec = vehicle.spec_RealisticMechanicalSystems
     local state = spec.drivetrain
     state._wasAddedToPhysics = vehicle.isAddedToPhysics
-    RMS_Drivetrain.restoreFreeRolling(vehicle)
+    RMS_Drivetrain.refreshParkBrakePedal(vehicle)
 
     if vehicle.isServer
-        and not spec.isExcludedVehicle
+        and not spec.isUntracked
         and getConfig().ENABLED
         and ensureLayout(vehicle, state)
         and state.hasControl then
@@ -980,7 +963,7 @@ end
 -- @param table vehicle vehicle
 -- @return boolean isManaged true when RMS runs it
 function RMS_Drivetrain.getIsParkBrakeManaged(vehicle)
-    return getConfig().PARKBRAKE_ENABLED and not vehicle.spec_RealisticMechanicalSystems.isExcludedVehicle
+    return getConfig().PARKBRAKE_ENABLED and not vehicle.spec_RealisticMechanicalSystems.isUntracked
 end
 
 ---Returns the brake pedal the park brake holds by its kind
@@ -1034,7 +1017,7 @@ end
 -- @return boolean isSelfActing true when it does
 local function getIsParkBrakeSelfActing(vehicle, state)
     return state.parkKind == RMS_Drivetrain.PARK_KIND.AUTOMATIC
-        and vehicle.spec_RealisticMechanicalSystems.activeEffects.PARK_BRAKE_AUTO_FAILURE == nil
+        and vehicle.spec_RealisticMechanicalSystems.faultEffects.PARK_BRAKE_AUTO_FAILURE == nil
 end
 
 ---Tells whether a gear holds the machine with the engine off
@@ -1046,10 +1029,10 @@ local function getIsHeldInGear(vehicle)
         and not vehicle:getIsMotorInNeutral()
 end
 
----Tells whether nothing holds the machine
+---Tells whether only its tyres can hold the machine
 -- @param table vehicle vehicle
--- @return boolean isRollingFree true when nothing holds it
-function RMS_Drivetrain.getIsRollingFree(vehicle)
+-- @return boolean isLeftFree true without a driver, a gear or a park brake holding it
+local function getIsLeftFree(vehicle)
     local state = getActingParkState(vehicle)
     if state == nil or state.parkBrake or getIsParkBrakeSelfActing(vehicle, state) or getIsHeldInGear(vehicle) then
         return false
@@ -1058,24 +1041,43 @@ function RMS_Drivetrain.getIsRollingFree(vehicle)
     return not vehicle:getIsControlled() or vehicle:getMotor().lowBrakeForceLocked == true
 end
 
+---Tells whether nothing holds the machine
+-- @param table vehicle vehicle
+-- @return boolean isRollingFree true when nothing holds it, its tyres included
+function RMS_Drivetrain.getIsRollingFree(vehicle)
+    return getIsLeftFree(vehicle) and RMS_Drivetrain.getState(vehicle)._parkSettleMs < PARK_SETTLE_MS
+end
+
+---Returns the brake pedal that stands for the rolling resistance of a machine and its tools
+-- @param table vehicle vehicle
+-- @return float pedal brake pedal, 0 to 1
+local function getRollingPedal(vehicle)
+    local brakingForce = RealisticMechanicalSystems.getBrakingForce(vehicle, 1)
+    return brakingForce > 0 and math.min(RealisticMechanicalSystems.getMissingDragForce(vehicle) / brakingForce, 1) or 0
+end
+
 ---Returns the brake pedal the park brake makes of the one the game asks for
 -- @param table vehicle vehicle
 -- @param float brakePedal brake pedal the game asks for
--- @return float pedal brake pedal
+-- @return float pedal brake pedal, over 1 on a machine parked at rest
 function RMS_Drivetrain.getParkBrakePedal(vehicle, brakePedal)
     if RMS_TowBar.getTowingBar(vehicle) ~= nil then
-        return math.max(getTowedDriverBrakePedal(vehicle), getConfig().PARKBRAKE_ROLLING_RESISTANCE)
+        return math.max(getTowedDriverBrakePedal(vehicle), getRollingPedal(vehicle))
     end
     local state = getActingParkState(vehicle)
     if state == nil then
         return brakePedal
-    elseif state.parkBrake then
-        return math.max(brakePedal, getParkBrakeHold(state))
     elseif RMS_Drivetrain.getIsRollingFree(vehicle) then
-        return getConfig().PARKBRAKE_ROLLING_RESISTANCE
+        return getRollingPedal(vehicle)
     end
 
-    return brakePedal
+    local pedal = state.parkBrake and math.max(brakePedal, getParkBrakeHold(state)) or brakePedal
+    local isParked = state.parkBrake or not vehicle:getIsControlled()
+    if isParked and pedal >= 1 and vehicle:getLastSpeed() < PARK_STANDSTILL_KMH then
+        -- a full pedal lets a loaded wheel creep
+        return PARK_LOCK_PEDAL
+    end
+    return pedal
 end
 
 ---Applies the brake pedal the park brake leaves
@@ -1124,21 +1126,23 @@ function RMS_Drivetrain.updateVehiclePhysics(vehicle, superFunc, axisForward, ax
     return acceleration
 end
 
----Puts a free rolling machine back on its rolling resistance
+---Locks the wheels of a machine parked at rest, the rear ones alone under a front loader: locked, those of the front axle the game blocks push it
 -- @param table vehicle vehicle
-function RMS_Drivetrain.restoreFreeRolling(vehicle)
-    if not vehicle.isServer or not vehicle.isAddedToPhysics or not RMS_Drivetrain.getIsRollingFree(vehicle) then
-        return
+local function lockWheels(vehicle)
+    local joint, axleNode = RMS_TyreAir.getBlockedAxle(vehicle), nil
+    for _, index in ipairs(joint ~= nil and joint.componentIndices or {}) do
+        local node = vehicle.components[index].node
+        axleNode = node ~= vehicle.rootNode and node or axleNode
     end
-
-    local brakePedal = math.max(getConfig().PARKBRAKE_ROLLING_RESISTANCE, getParkBrakeDragPedal(vehicle))
     for _, wheel in ipairs(vehicle.spec_wheels.wheels) do
-        wheel:setBrakePedal(brakePedal)
+        local pedal = wheel.node == axleNode and 0 or PARK_LOCK_PEDAL
+        if wheel.brakePedal ~= pedal then
+            wheel:setBrakePedal(pedal)
+        end
     end
-    SpecializationUtil.raiseEvent(vehicle, "onBrake", brakePedal)
 end
 
----Passes the last brake request through the park brake again
+---Passes the last brake request through the park brake again, then to the wheels and tools, that the game also brakes by itself
 -- @param table vehicle vehicle
 function RMS_Drivetrain.refreshParkBrakePedal(vehicle)
     if not vehicle.isServer or not vehicle.isAddedToPhysics then
@@ -1146,7 +1150,18 @@ function RMS_Drivetrain.refreshParkBrakePedal(vehicle)
     end
 
     vehicle:brake(RMS_Drivetrain.getState(vehicle)._parkGamePedal)
-    RMS_Drivetrain.restoreFreeRolling(vehicle)
+    if getActingParkState(vehicle) == nil then
+        return
+    end
+
+    local brakePedal = vehicle.spec_wheels.brakePedal
+    for _, wheel in ipairs(vehicle.spec_wheels.wheels) do
+        wheel:setBrakePedal(brakePedal)
+    end
+    if brakePedal == PARK_LOCK_PEDAL then
+        lockWheels(vehicle)
+    end
+    SpecializationUtil.raiseEvent(vehicle, "onBrake", brakePedal)
 end
 
 ---Passes every tracked machine through the park brake again
@@ -1207,7 +1222,7 @@ function RMS_Drivetrain.onDriverLeft(vehicle, wasEntered)
         if isAutomatic and not state.parkBrake and vehicle:getLastSpeed() < PARK_STANDSTILL_KMH then
             RMS_Drivetrain.setParkBrake(vehicle, true)
         end
-        RMS_Drivetrain.restoreFreeRolling(vehicle)
+        RMS_Drivetrain.refreshParkBrakePedal(vehicle)
     end
 
     if wasEntered and not isAutomatic and not state.parkBrake then
@@ -1355,7 +1370,7 @@ end
 -- @param table vehicle vehicle
 -- @param table state drivetrain state
 local function updateDiffLockState(vehicle, state)
-    local effects = vehicle.spec_RealisticMechanicalSystems.activeEffects
+    local effects = vehicle.spec_RealisticMechanicalSystems.faultEffects
     if effects.DIFF_LOCK_STUCK_ENGAGED ~= nil or effects.DIFF_LOCK_ENGAGE_FAILURE ~= nil then
         state.diffLockEngaged = effects.DIFF_LOCK_STUCK_ENGAGED ~= nil
         return
@@ -1380,14 +1395,14 @@ end
 -- @param table vehicle vehicle
 -- @return boolean isTurning true while turning
 function RMS_Drivetrain.getIsTurning(vehicle)
-    local steerState = vehicle.spec_RealisticMechanicalSystems.chassisSteerState
-    local steeringAngle = steerState.angleMagnitude
+    local steerNow = vehicle.spec_RealisticMechanicalSystems.steeringReading
+    local steeringAngle = steerNow.angleMagnitude
     if steeringAngle > getConfig().WINDUP_STEER_THRESHOLD then
         return true
     end
 
     return getIsTwinTrack(vehicle)
-        and steerState.inputMagnitude > TRACK_STEER_INPUT_EPSILON
+        and steerNow.inputMagnitude > TRACK_STEER_INPUT_EPSILON
 end
 
 ---Builds and releases the windup of a locked driveline
@@ -1398,7 +1413,7 @@ end
 local function updateWindupModel(vehicle, state, spec, dt)
     local C = getConfig()
     local fourWheelDrive = state.hasCenterDiff and getEffectiveFourWheelDrive(vehicle, state)
-        and (state.driveMode ~= RMS_Drivetrain.MODE.AUTO or spec.activeEffects.FOUR_WD_STUCK_ENGAGED ~= nil)
+        and (state.driveMode ~= RMS_Drivetrain.MODE.AUTO or spec.faultEffects.FOUR_WD_STUCK_ENGAGED ~= nil)
     local windupFactor = 0
 
     if state.diffLockEngaged then
@@ -1419,14 +1434,14 @@ local function updateWindupModel(vehicle, state, spec, dt)
     end
 
     local speed = vehicle:getLastSpeed()
-    local friction = sanitizeNumber(spec.avgTireGroundFrictionCoeff, 0, 0, 3)
-    local steerState = spec.chassisSteerState
-    local steering = steerState.angleMagnitude
-    local trackSteeringInput = sanitizeNumber(steerState.inputMagnitude, 0, 0, 1)
+    local friction = toFiniteNumber(spec.meanTyreGrip, 0, 0, 3)
+    local steerNow = spec.steeringReading
+    local steering = steerNow.angleMagnitude
+    local trackSteeringInput = toFiniteNumber(steerNow.inputMagnitude, 0, 0, 1)
     local isTwinTrack = state.layout ~= nil and state.layout.isTwinTrack
     local isSteering = (isTwinTrack and trackSteeringInput > TRACK_STEER_INPUT_EPSILON)
         or steering > C.WINDUP_STEER_THRESHOLD
-    local surfaceFactor = state.diffLockEngaged and 1 or sanitizeNumber(spec.avgGroundSurfaceFactor, 0, 0, 1)
+    local surfaceFactor = state.diffLockEngaged and 1 or toFiniteNumber(spec.avgGroundSurfaceFactor, 0, 0, 1)
 
     local isWindingUp = speed > 1.0
         and isSteering
@@ -1457,7 +1472,7 @@ local function updateWindupModel(vehicle, state, spec, dt)
 
     if state.diffLockEngaged and state.windupStress >= 1.0 and not state._windupDamageLatched then
         if spec.systems.transmission.enabled then
-            vehicle:applyInstantDamageToSystem(RealisticMechanicalSystems.SYSTEMS.TRANSMISSION, C.WINDUP_INSTANT_DAMAGE, nil,
+            vehicle:wearSystemAtOnce(RealisticMechanicalSystems.SYSTEMS.TRANSMISSION, C.WINDUP_INSTANT_DAMAGE, nil,
                 RMS_Drivetrain.getIsWindupChosen(vehicle) and "windup" or nil)
             state._windupDamageLatched = true
             state.windupStress = 0.5
@@ -1557,6 +1572,25 @@ local function updateParkBrakeState(vehicle, state, dt)
             or not isMotorStarted
             or state._parkStandstillMs >= getConfig().PARKBRAKE_AUTO_STANDSTILL_MS) then
         RMS_Drivetrain.setParkBrake(vehicle, true)
+    end
+end
+
+---Lets a machine left free roll until its tyres stop it, and locks one nobody drives as it comes to rest
+-- @param table vehicle vehicle
+-- @param table state drivetrain state
+-- @param float dt time of the step (ms)
+local function updateFreeRolling(vehicle, state, dt)
+    local isStill = getIsLeftFree(vehicle) and vehicle:getLastSpeed() < PARK_STILL_KMH
+    state._parkSettleMs = isStill and state._parkSettleMs + dt or 0
+
+    if RMS_Drivetrain.getIsRollingFree(vehicle) then
+        vehicle:wakeUp()
+    end
+    if not vehicle:getIsControlled() then
+        vehicle:brake(state._parkGamePedal)
+    end
+    if vehicle.spec_wheels.brakePedal == PARK_LOCK_PEDAL then
+        lockWheels(vehicle)
     end
 end
 
@@ -1663,6 +1697,7 @@ function RMS_Drivetrain.updateDrivetrain(vehicle, dt)
 
     if vehicle.isServer then
         updateParkBrakeState(vehicle, state, dt)
+        updateFreeRolling(vehicle, state, dt)
         updateManagedGraph(vehicle, state, spec, dt)
     end
 
@@ -1796,7 +1831,7 @@ function RMS_Drivetrain.registerActionEvents(vehicle, isActiveForInputIgnoreSele
 
     local isActiveForInputWithAI = vehicle:getIsActiveForInput(false, true)
     if not isActiveForInputIgnoreSelection and not isActiveForInputWithAI then return end
-    if spec.isExcludedVehicle then return end
+    if spec.isUntracked then return end
 
     if getConfig().ENABLED and state.hasControl then
         if state.hasCenterDiff or not state.layoutAnalyzed then

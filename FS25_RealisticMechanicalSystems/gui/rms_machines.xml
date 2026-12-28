@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<texture>
+    <meta>
+        <filename>rms_machines.png</filename>
+        <size width="1024" height="1024" />
+    </meta>
+    <slices>
+        <slice id="tractor" uvs="0px 0px 256px 512px" />
+        <slice id="harvester" uvs="256px 0px 256px 512px" />
+        <slice id="selfPropelled" uvs="512px 0px 256px 512px" />
+        <slice id="trailer" uvs="768px 0px 256px 512px" />
+        <slice id="articulated" uvs="0px 512px 256px 512px" />
+        <slice id="telehandler" uvs="256px 512px 256px 512px" />
+        <slice id="truck" uvs="512px 512px 256px 512px" />
+        <slice id="implement" uvs="768px 512px 256px 512px" />
+    </slices>
+</texture>

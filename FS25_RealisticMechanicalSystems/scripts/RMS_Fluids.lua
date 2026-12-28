@@ -6,62 +6,69 @@ RMS_Fluids = {}
 RMS_Fluids.EPSILON = 0.0001
 
 RMS_Fluids.CIRCUIT_ORDER = {
-    "engineOil",
+    "crankcaseOil",
     "coolant",
-    "transmissionOil",
-    "hydraulicFluid"
+    "gearboxOil",
+    "hydraulicOil"
 }
 
 RMS_Fluids.CIRCUITS = {
-    engineOil = {
+    crankcaseOil = {
         levelKey = "engineOilLevel",
-        systemKey = "engine",
+        systemId = "engine",
+        leakEffectId = "ENGINE_OIL_LEAK_RATE",
         icon = "rms_workshopFluidIconEngineOil"
     },
     coolant = {
         levelKey = "coolantLevel",
-        systemKey = "cooling",
+        systemId = "cooling",
         leakEffectId = "COOLANT_LEAK_RATE",
         icon = "rms_workshopFluidIconCoolant"
     },
-    transmissionOil = {
+    gearboxOil = {
         levelKey = "transmissionOilLevel",
-        systemKey = "transmission",
+        systemId = "transmission",
         leakEffectId = "TRANSMISSION_OIL_LEAK_RATE",
         icon = "rms_workshopFluidIconTransmissionOil"
     },
-    hydraulicFluid = {
+    hydraulicOil = {
         levelKey = "hydraulicFluidLevel",
-        systemKey = "hydraulics",
+        systemId = "hydraulics",
         leakEffectId = "HYDRAULIC_FLUID_LEAK_RATE",
         icon = "rms_workshopFluidIconHydraulicFluid"
     }
 }
 
+-- true by the effect of a circuit's leak
+RMS_Fluids.LEAK_EFFECTS = {}
+for _, circuitDefinition in pairs(RMS_Fluids.CIRCUITS) do
+    RMS_Fluids.LEAK_EFFECTS[circuitDefinition.leakEffectId] = true
+end
+
 RMS_Fluids.SYSTEM_TO_CIRCUIT = {
-    engine = "engineOil",
+    engine = "crankcaseOil",
     cooling = "coolant",
-    transmission = "transmissionOil",
-    hydraulics = "hydraulicFluid"
+    transmission = "gearboxOil",
+    hydraulics = "hydraulicOil"
 }
 
 -- litres at PROFILE_REFERENCE_POWER hp, maxPower in hp
 RMS_Fluids.PROFILES = {
-    ROAD_LIGHT =          { engineOil = 5.9,  coolant = 11.0, transmissionOil = 7.1,  hydraulicFluid = 0.0,   maxPower = 950,
-                            exponents = { engineOil = 0.4, coolant = 0.55, transmissionOil = 0.3 } },
-    ROAD_HEAVY =          { engineOil = 11.0, coolant = 15.2, transmissionOil = 4.6,  hydraulicFluid = 9.5,   maxPower = 1220 },
-    TRACTOR =             { engineOil = 9.7,  coolant = 15.0, transmissionOil = 23.0, hydraulicFluid = 34.5,  maxPower = 1384 },
-    HARVESTER =           { engineOil = 10.2, coolant = 16.8, transmissionOil = 6.2,  hydraulicFluid = 17.4,  maxPower = 1580 },
-    FORAGE_HARVESTER =    { engineOil = 11.8, coolant = 23.1, transmissionOil = 3.4,  hydraulicFluid = 13.5,  maxPower = 2312 },
-    ROOT_HARVESTER =      { engineOil = 12.0, coolant = 15.8, transmissionOil = 2.5,  hydraulicFluid = 75.7,  maxPower = 1252 },
-    SPECIALTY_HARVESTER = { engineOil = 11.4, coolant = 18.5, transmissionOil = 5.0,  hydraulicFluid = 49.9,  maxPower = 1180 },
-    SUGARCANE_HARVESTER = { engineOil = 13.6, coolant = 28.4, transmissionOil = 2.9,  hydraulicFluid = 165.4, maxPower = 660 },
-    SPRAYER =             { engineOil = 11.0, coolant = 13.4, transmissionOil = 3.5,  hydraulicFluid = 34.8,  maxPower = 800 },
-    MOWER =               { engineOil = 13.6, coolant = 17.5, transmissionOil = 5.3,  hydraulicFluid = 35.7,  maxPower = 898 },
-    LOADER_COMPACT =      { engineOil = 12.3, coolant = 14.9, transmissionOil = 41.3, hydraulicFluid = 51.8,  maxPower = 192 },
-    TELEHANDLER =         { engineOil = 10.3, coolant = 16.7, transmissionOil = 7.5,  hydraulicFluid = 94.0,  maxPower = 312 },
-    WHEEL_LOADER =        { engineOil = 12.4, coolant = 17.2, transmissionOil = 10.6, hydraulicFluid = 81.7,  maxPower = 666 },
-    FORESTRY =            { engineOil = 15.6, coolant = 19.4, transmissionOil = 6.6,  hydraulicFluid = 123.2, maxPower = 584 }
+    ROAD_LIGHT =          { crankcaseOil = 5.9,  coolant = 11.0, gearboxOil = 7.1,  hydraulicOil = 0.0,   maxPower = 950,
+                            exponents = { crankcaseOil = 0.4, coolant = 0.55, gearboxOil = 0.3 } },
+    ROAD_HEAVY =          { crankcaseOil = 11.0, coolant = 15.2, gearboxOil = 4.6,  hydraulicOil = 9.5,   maxPower = 1220 },
+    TRACTOR =             { crankcaseOil = 9.7,  coolant = 15.0, gearboxOil = 23.0, hydraulicOil = 34.5,  maxPower = 1384 },
+    HARVESTER =           { crankcaseOil = 10.2, coolant = 16.8, gearboxOil = 6.2,  hydraulicOil = 17.4,  maxPower = 1580 },
+    FORAGE_HARVESTER =    { crankcaseOil = 11.8, coolant = 23.1, gearboxOil = 3.4,  hydraulicOil = 13.5,  maxPower = 2312 },
+    ROOT_HARVESTER =      { crankcaseOil = 12.0, coolant = 15.8, gearboxOil = 2.5,  hydraulicOil = 75.7,  maxPower = 1252 },
+    SPECIALTY_HARVESTER = { crankcaseOil = 11.4, coolant = 18.5, gearboxOil = 5.0,  hydraulicOil = 49.9,  maxPower = 1180 },
+    SUGARCANE_HARVESTER = { crankcaseOil = 13.6, coolant = 28.4, gearboxOil = 2.9,  hydraulicOil = 165.4, maxPower = 660 },
+    SPRAYER =             { crankcaseOil = 11.0, coolant = 13.4, gearboxOil = 3.5,  hydraulicOil = 34.8,  maxPower = 800 },
+    MOWER =               { crankcaseOil = 13.6, coolant = 17.5, gearboxOil = 5.3,  hydraulicOil = 35.7,  maxPower = 898 },
+    LOADER_COMPACT =      { crankcaseOil = 12.3, coolant = 14.9, gearboxOil = 41.3, hydraulicOil = 51.8,  maxPower = 192 },
+    TELEHANDLER =         { crankcaseOil = 10.3, coolant = 16.7, gearboxOil = 7.5,  hydraulicOil = 94.0,  maxPower = 312 },
+    WHEEL_LOADER =        { crankcaseOil = 12.4, coolant = 17.2, gearboxOil = 10.6, hydraulicOil = 81.7,  maxPower = 666 },
+    FORESTRY =            { crankcaseOil = 15.6, coolant = 19.4, gearboxOil = 6.6,  hydraulicOil = 123.2, maxPower = 584 }
 }
 
 RMS_Fluids.PROFILE_REFERENCE_POWER = 100
@@ -118,64 +125,76 @@ RMS_Fluids.COMMON_SUMP_TEXT_KEY = "rms_fluid_circuit_transmissionHydraulic"
 RMS_Fluids.PRODUCTS = {
     MOTOREX_FARMER_PRO_10W40 = {
         brand = "MOTOREX", name = "Farmer Pro SAE 10W/40", grade = "10W-40",
+        hoseColor = { 0.6, 0.29, 0.035 },
         storePrices = { [5] = 47, [20] = 123, [200] = 1076 },
         isLowAsh = true,
-        compatibleCircuits = { engineOil = true }, capacities = { 5, 20, 200 }
+        compatibleCircuits = { crankcaseOil = true }, capacities = { 5, 20, 200 }
     },
     MOTOREX_FARMER_UNI_15W40 = {
         brand = "MOTOREX", name = "Farmer UNI SAE 15W/40", grade = "15W-40",
+        hoseColor = { 0.6, 0.29, 0.035 },
         storePrices = { [5] = 37, [20] = 96, [200] = 836 },
-        compatibleCircuits = { engineOil = true }, capacities = { 5, 20, 200 }
+        compatibleCircuits = { crankcaseOil = true }, capacities = { 5, 20, 200 }
     },
     MOTOREX_FARMER_POLY_604 = {
         brand = "MOTOREX", name = "Farmer Poly 604",
+        hoseColor = { 0.9, 0.56, 0.055 },
         storePrices = { [5] = 50, [20] = 133, [200] = 902 },
-        compatibleCircuits = { transmissionOil = true, hydraulicFluid = true }, capacities = { 5, 20, 200 }
+        compatibleCircuits = { gearboxOil = true, hydraulicOil = true }, capacities = { 5, 20, 200 }
     },
     MOTOREX_COOLANT_M30_RTU = {
         brand = "MOTOREX", name = "Coolant M3.0 Ready To Use",
+        hoseColor = { 0.85, 0.22, 0.32 },
         storePrices = { [5] = 29, [20] = 91, [200] = 794 },
         compatibleCircuits = { coolant = true }, capacities = { 5, 20, 200 }
     },
     MOTUL_AGRI_TEKNO_15W40 = {
         brand = "MOTUL", name = "AGRI TEKNO 15W-40", grade = "15W-40",
+        hoseColor = { 0.6, 0.29, 0.035 },
         storePrices = { [5] = 29, [20] = 91, [208] = 827 },
-        compatibleCircuits = { engineOil = true }, capacities = { 5, 20, 208 }
+        compatibleCircuits = { crankcaseOil = true }, capacities = { 5, 20, 208 }
     },
     MOTUL_AGRI_TEKNO_LA_10W40 = {
         brand = "MOTUL", name = "AGRI TEKNO LA 10W-40", grade = "10W-40",
+        hoseColor = { 0.6, 0.29, 0.035 },
         storePrices = { [5] = 43, [20] = 134, [208] = 1217 },
         isLowAsh = true,
-        compatibleCircuits = { engineOil = true }, capacities = { 5, 20, 208 }
+        compatibleCircuits = { crankcaseOil = true }, capacities = { 5, 20, 208 }
     },
     MOTUL_TRH_97 = {
         brand = "MOTUL", name = "TRH 97",
+        hoseColor = { 0.9, 0.56, 0.055 },
         storePrices = { [5] = 31, [20] = 114, [208] = 888 },
-        compatibleCircuits = { transmissionOil = true, hydraulicFluid = true }, capacities = { 5, 20, 208 }
+        compatibleCircuits = { gearboxOil = true, hydraulicOil = true }, capacities = { 5, 20, 208 }
     },
     MOTUL_AUTO_COOL_EXPERT_37C = {
         brand = "MOTUL", name = "AUTO COOL EXPERT -37°C",
+        hoseColor = { 0.05, 0.42, 0.4 },
         storePrices = { [5] = 16, [20] = 74, [208] = 788 },
         compatibleCircuits = { coolant = true }, capacities = { 5, 20, 208 }
     },
     FUCHS_AGRIFARM_MOT_XLA_10W40 = {
         brand = "FUCHS", name = "Agrifarm MOT X-LA 10W40", grade = "10W-40",
+        hoseColor = { 0.6, 0.29, 0.035 },
         storePrices = { [5] = 35, [20] = 109, [205] = 973 },
         isLowAsh = true,
-        compatibleCircuits = { engineOil = true }, capacities = { 5, 20, 205 }
+        compatibleCircuits = { crankcaseOil = true }, capacities = { 5, 20, 205 }
     },
     FUCHS_AGRIFARM_MOT_15W40 = {
         brand = "FUCHS", name = "Agrifarm MOT 15W-40", grade = "15W-40",
+        hoseColor = { 0.6, 0.29, 0.035 },
         storePrices = { [5] = 25, [20] = 95, [205] = 834 },
-        compatibleCircuits = { engineOil = true }, capacities = { 5, 20, 205 }
+        compatibleCircuits = { crankcaseOil = true }, capacities = { 5, 20, 205 }
     },
     FUCHS_AGRIFARM_UTTO_MP = {
         brand = "FUCHS", name = "Agrifarm UTTO MP",
+        hoseColor = { 0.9, 0.56, 0.055 },
         storePrices = { [5] = 30, [20] = 95, [205] = 883 },
-        compatibleCircuits = { transmissionOil = true, hydraulicFluid = true }, capacities = { 5, 20, 205 }
+        compatibleCircuits = { gearboxOil = true, hydraulicOil = true }, capacities = { 5, 20, 205 }
     },
     FUCHS_FRICOFIN_LD50 = {
         brand = "FUCHS", name = "Fricofin LD50",
+        hoseColor = { 0.95, 0.34, 0.05 },
         storePrices = { [5] = 22, [20] = 69, [205] = 601 },
         compatibleCircuits = { coolant = true }, capacities = { 5, 20, 205 }
     },
@@ -198,12 +217,12 @@ RMS_Fluids._warnedUnknownVehicles = {}
 local leakCircuits = nil
 
 ---Returns the circuit a breakdown drains, from the leak effect of its stages
--- @param string? breakdownId breakdown
+-- @param string? faultId breakdown
 -- @return string? circuit fluid circuit, nil for a breakdown without a leak
-local function getLeakCircuit(breakdownId)
+local function getLeakCircuit(faultId)
     if leakCircuits == nil then
         leakCircuits = {}
-        for id, definition in pairs(RMS_Breakdowns.BreakdownRegistry) do
+        for id, definition in pairs(RMS_Breakdowns.DEFINITIONS) do
             for _, stage in ipairs(definition.stages) do
                 for _, effect in ipairs(stage.effects) do
                     for circuit, circuitDefinition in pairs(RMS_Fluids.CIRCUITS) do
@@ -215,7 +234,7 @@ local function getLeakCircuit(breakdownId)
             end
         end
     end
-    return leakCircuits[breakdownId]
+    return leakCircuits[faultId]
 end
 
 ---Returns the circuit holding a circuit's oil, the common sump taking the hydraulics
@@ -223,8 +242,8 @@ end
 -- @param string circuit fluid circuit
 -- @return string circuit circuit holding the oil
 local function getSpecSumpCircuit(spec, circuit)
-    if circuit == "hydraulicFluid" and spec.hasCommonSump then
-        return "transmissionOil"
+    if circuit == "hydraulicOil" and spec.hasCommonSump then
+        return "gearboxOil"
     end
     return circuit
 end
@@ -339,7 +358,7 @@ end
 -- @return string textKey l10n key
 function RMS_Fluids.getCircuitTextKey(vehicle, circuit, isShort)
     local spec = vehicle ~= nil and vehicle.spec_RealisticMechanicalSystems or nil
-    if spec ~= nil and spec.hasCommonSump and getSpecSumpCircuit(spec, circuit) == "transmissionOil" then
+    if spec ~= nil and spec.hasCommonSump and getSpecSumpCircuit(spec, circuit) == "gearboxOil" then
         return isShort and "rms_fluid_hud_transmissionHydraulic" or RMS_Fluids.COMMON_SUMP_TEXT_KEY
     end
     return "rms_fluid_circuit_" .. circuit
@@ -351,7 +370,7 @@ end
 -- @return string textKey l10n key
 function RMS_Fluids.getIncompatibleMessageKey(vehicle, circuit)
     local spec = vehicle.spec_RealisticMechanicalSystems
-    if spec.hasCommonSump and getSpecSumpCircuit(spec, circuit) == "transmissionOil" then
+    if spec.hasCommonSump and getSpecSumpCircuit(spec, circuit) == "gearboxOil" then
         return "rms_fluid_incompatible_message_transmissionHydraulic"
     end
     return "rms_fluid_incompatible_message_" .. circuit
@@ -379,8 +398,8 @@ function RMS_Fluids.getProfileName(vehicle)
     local profileName = RMS_Fluids.CATEGORY_PROFILES[category]
     if profileName == nil then
         profileName = "TRACTOR"
-        local filename = vehicle.configFileName
-        if not vehicle.spec_RealisticMechanicalSystems.isExcludedVehicle and not RMS_Fluids._warnedUnknownVehicles[filename] then
+        local filename, spec = vehicle.configFileName, vehicle.spec_RealisticMechanicalSystems
+        if spec ~= nil and not spec.isUntracked and not RMS_Fluids._warnedUnknownVehicles[filename] then
             RMS_Fluids._warnedUnknownVehicles[filename] = true
             Logging.warning("RMS: no fluid capacity profile for category '%s' (%s); using TRACTOR", category, filename)
         end
@@ -396,8 +415,8 @@ end
 function RMS_Fluids.resolveCapacities(vehicle)
     local profileName = RMS_Fluids.getProfileName(vehicle)
     local capacities = RMS_Fluids.getProfileCapacities(RMS_Fluids.PROFILES[profileName], RMS_Fluids.getEnginePower(vehicle))
-    if vehicle.spec_RealisticMechanicalSystems.isElectricVehicle then
-        capacities.engineOil = 0
+    if vehicle.spec_RealisticMechanicalSystems.isElectricMachine then
+        capacities.crankcaseOil = 0
     end
     return capacities
 end
@@ -410,14 +429,14 @@ function RMS_Fluids.initializeVehicle(vehicle)
     spec.hasCommonSump = RMS_Fluids.getHasCommonSump(vehicle)
     if spec.hasCommonSump then
         if spec.systems.hydraulics.enabled then
-            resolved.transmissionOil = resolved.transmissionOil + resolved.hydraulicFluid
+            resolved.gearboxOil = resolved.gearboxOil + resolved.hydraulicOil
         end
-        resolved.hydraulicFluid = 0
+        resolved.hydraulicOil = 0
     end
     -- a new table: the service clocks are rebuilt on it
     spec.fluidCapacities = {}
     for _, circuit in ipairs(RMS_Fluids.CIRCUIT_ORDER) do
-        local isPresent = spec.systems[RMS_Fluids.CIRCUITS[circuit].systemKey].enabled
+        local isPresent = spec.systems[RMS_Fluids.CIRCUITS[circuit].systemId].enabled
         spec.fluidCapacities[circuit] = isPresent and resolved[circuit] or 0
     end
 
@@ -477,10 +496,10 @@ function RMS_Fluids.getGaugeFill(level, green)
 end
 
 -- circuit = part an air-drawing pump of that sump fails
-RMS_Fluids.PICKUP_PARTS = { engineOil = "MAIN_BEARINGS", transmissionOil = "TRANSMISSION_PUMP_MALFUNCTION",
-    hydraulicFluid = "HYDRAULIC_PUMP_MALFUNCTION" }
+RMS_Fluids.PICKUP_PARTS = { crankcaseOil = "MAIN_BEARINGS", gearboxOil = "TRANSMISSION_PUMP_MALFUNCTION",
+    hydraulicOil = "HYDRAULIC_PUMP_WEAR" }
 -- order of the pumps sent to the clients
-RMS_Fluids.PICKUP_CIRCUITS = { "engineOil", "transmissionOil", "hydraulicFluid" }
+RMS_Fluids.PICKUP_CIRCUITS = { "crankcaseOil", "gearboxOil", "hydraulicOil" }
 
 ---Returns the tangent of the lean a sump keeps its pump covered to
 -- @param float level level, 0 to 1
@@ -509,7 +528,7 @@ end
 -- @return boolean isUncovered true while the pump draws air
 function RMS_Fluids.getIsPickupUncovered(vehicle, circuit, lean, wasUncovered)
     local partId = RMS_Fluids.PICKUP_PARTS[circuit]
-    if not RMS_Fluids.hasCircuit(vehicle, circuit) or not RMS_Breakdowns.BreakdownRegistry[partId].isApplicable(vehicle) then
+    if not RMS_Fluids.hasCircuit(vehicle, circuit) or not RMS_Breakdowns.DEFINITIONS[partId].fitsMachine(vehicle) then
         return false
     end
     local level = RMS_Fluids.getLevel(vehicle, circuit)
@@ -566,18 +585,28 @@ local function getOilViscosity(temperature)
     return 10 ^ 10 ^ (low - slope * math.log10((temperature + KELVIN) / (40 + KELVIN))) - 0.7
 end
 
----Returns the pressure the oil pump keeps in the engine
+---Returns the share of its thickness the engine oil has lost with age
+-- @param table vehicle vehicle
+-- @return float thinning share lost
+local function getEngineOilThinning(vehicle)
+    local age = RealisticMechanicalSystems.getEngineOilAgeProgress(vehicle) / RMS_Config.MACHINE.OVERDUE_SERVICE_KNEE.engine[1]
+    return RMS_Config.FLUIDS.ENGINE_OIL_AGE.THINNING * math.min(age, 1)
+end
+
+---Returns the pressure the oil pump keeps in the engine, with its oil and with the same oil new
 -- @param table vehicle vehicle
 -- @return float pressure oil pressure (kPa), 0 with the engine still or its pump drawing air
+-- @return float newOilPressure pressure with the oil new (kPa)
 local function getEngineOilPressure(vehicle)
     local spec = vehicle.spec_RealisticMechanicalSystems
-    if not vehicle:getIsMotorStarted() or spec.pickupUncovered.engineOil then
-        return 0
+    if not vehicle:getIsMotorStarted() or spec.pickupUncovered.crankcaseOil then
+        return 0, 0
     end
     local C = RMS_Config.FLUIDS.OIL_PRESSURE
     local flow = RMS_Utils.getMotorRpm(vehicle) / vehicle:getMotor().minRpm
-    local thickening = getOilViscosity(spec.engineTemperature) / getOilViscosity(C.REFERENCE_TEMP)
-    return math.clamp(C.IDLE_KPA * flow * thickening / (1 + spec.oilPressureLoss), 0, C.RELIEF_KPA)
+    local thickening = getOilViscosity(spec.coolantTemp) / getOilViscosity(C.REFERENCE_TEMP)
+    local pressure = C.IDLE_KPA * flow * thickening / (1 + spec.oilPressureLoss)
+    return math.clamp(pressure * (1 - getEngineOilThinning(vehicle)), 0, C.RELIEF_KPA), math.clamp(pressure, 0, C.RELIEF_KPA)
 end
 
 ---Returns the pressure under which the oil lamp of a machine lights at its engine speed
@@ -596,14 +625,14 @@ end
 -- @param table vehicle vehicle
 -- @param float dt ms of the RMS tick
 function RMS_Fluids.updateOilPressure(vehicle, dt)
-    if not RMS_Fluids.hasCircuit(vehicle, "engineOil") then
+    if not RMS_Fluids.hasCircuit(vehicle, "crankcaseOil") then
         return
     end
     local spec = vehicle.spec_RealisticMechanicalSystems
     local C = RMS_Config.FLUIDS.OIL_PRESSURE
     local isRunning = vehicle:getIsMotorStarted()
     local hasController = RMS_Utils.getUsesEngineECUProfile(vehicle)
-    local pressure = getEngineOilPressure(vehicle)
+    local pressure, newOilPressure = getEngineOilPressure(vehicle)
     spec.oilPressure = pressure
 
     local alert = 0
@@ -619,10 +648,10 @@ function RMS_Fluids.updateOilPressure(vehicle, dt)
         end
     end
 
-    -- air drawn by an uncovered pickup is already counted by updatePickups
-    if vehicle.isServer and isRunning and pressure < C.SWITCH_KPA and not spec.pickupUncovered.engineOil
+    -- air drawn by an uncovered pickup is already counted by updatePickups, aged oil by the overdue service
+    if vehicle.isServer and isRunning and newOilPressure < C.SWITCH_KPA and not spec.pickupUncovered.crankcaseOil
         and not RealisticMechanicalSystems.isMissionVehicle(vehicle) then
-        local partId = RMS_Fluids.PICKUP_PARTS.engineOil
+        local partId = RMS_Fluids.PICKUP_PARTS.crankcaseOil
         spec.pickupAirTime[partId] = (spec.pickupAirTime[partId] or 0) + dt / 1000
     end
 end
@@ -674,12 +703,20 @@ function RMS_Fluids.getProductTitle(productKey)
     return g_brandManager:getBrandByName(product.brand).title .. " " .. product.name
 end
 
----Tells whether AdBlue or a particulate filter asks for low ash oil
+---Tells whether the exhaust treatment or a particulate filter asks for low ash oil
 -- @param table vehicle vehicle
 -- @return boolean needsLowAsh true when low ash oil is needed
 function RMS_Fluids.getNeedsLowAshOil(vehicle)
     return vehicle.spec_RealisticMechanicalSystems.hasParticulateFilter == true
-        or vehicle.spec_motorized.consumersByFillTypeName.DEF ~= nil
+        or vehicle.spec_RealisticMechanicalSystems.hasExhaustTreatment == true
+end
+
+---Returns the winter grade of an engine oil, the 10 of a 10W-40
+-- @param string productKey catalogue product
+-- @return float? grade winter grade, nil for a product without one
+function RMS_Fluids.getWinterGrade(productKey)
+    local grade = RMS_Fluids.PRODUCTS[productKey].grade
+    return grade ~= nil and tonumber(string.match(grade, "^(%d+)W")) or nil
 end
 
 ---Tells whether a product is the oil the machine asks for
@@ -688,7 +725,7 @@ end
 -- @param string circuit fluid circuit
 -- @return boolean isSuited true when it suits
 function RMS_Fluids.getIsProductSuited(vehicle, productKey, circuit)
-    return circuit ~= "engineOil" or RMS_Fluids.PRODUCTS[productKey].isLowAsh == true or not RMS_Fluids.getNeedsLowAshOil(vehicle)
+    return circuit ~= "crankcaseOil" or RMS_Fluids.PRODUCTS[productKey].isLowAsh == true or not RMS_Fluids.getNeedsLowAshOil(vehicle)
 end
 
 ---Returns the grades of the engine oils that suit a machine
@@ -697,7 +734,7 @@ end
 function RMS_Fluids.getEngineOilGrades(vehicle)
     local grades = {}
     for productKey, product in pairs(RMS_Fluids.PRODUCTS) do
-        if product.grade ~= nil and RMS_Fluids.getIsProductSuited(vehicle, productKey, "engineOil")
+        if product.grade ~= nil and RMS_Fluids.getIsProductSuited(vehicle, productKey, "crankcaseOil")
             and not table.hasElement(grades, product.grade) then
             table.insert(grades, product.grade)
         end
@@ -721,11 +758,11 @@ end
 function RMS_Fluids.reduceLeakDebt(spec, circuit, liters)
     local matching = {}
     local total = 0
-    for breakdownId, debt in pairs(spec.fluidLeakLossDebt) do
-        local leakCircuit = getLeakCircuit(breakdownId)
+    for faultId, debt in pairs(spec.fluidLeakLossDebt) do
+        local leakCircuit = getLeakCircuit(faultId)
         -- a share split between tied leaks can stay under the epsilon
         if leakCircuit ~= nil and getSpecSumpCircuit(spec, leakCircuit) == circuit and debt > RMS_Fluids.EPSILON then
-            matching[breakdownId] = debt
+            matching[faultId] = debt
             total = total + debt
         end
     end
@@ -735,9 +772,9 @@ function RMS_Fluids.reduceLeakDebt(spec, circuit, liters)
     end
 
     local reduction = math.min(liters, total)
-    for breakdownId, amount in pairs(matching) do
+    for faultId, amount in pairs(matching) do
         local remaining = math.max(amount - reduction * amount / total, 0)
-        spec.fluidLeakLossDebt[breakdownId] = remaining > RMS_Fluids.EPSILON and remaining or nil
+        spec.fluidLeakLossDebt[faultId] = remaining > RMS_Fluids.EPSILON and remaining or nil
     end
 end
 
@@ -747,8 +784,9 @@ end
 -- @param float liters liters to add
 -- @param string? productKey nil for compatible workshop fluid
 -- @param boolean? skipDebtReduction true to leave the leak debts as they are
+-- @param float? winterGrade winter grade of the workshop's engine oil, the dealer's when nil
 -- @return float accepted liters added
-function RMS_Fluids.addLiters(vehicle, circuit, liters, productKey, skipDebtReduction)
+function RMS_Fluids.addLiters(vehicle, circuit, liters, productKey, skipDebtReduction, winterGrade)
     if RMS_Fluids.TANKS[circuit] ~= nil then
         return RMS_Fluids.addTankLiters(vehicle, circuit, liters)
     end
@@ -766,10 +804,23 @@ function RMS_Fluids.addLiters(vehicle, circuit, liters, productKey, skipDebtRedu
     local newLiters = oldLiters + accepted
     spec[RMS_Fluids.CIRCUITS[circuit].levelKey] = math.clamp(newLiters / capacity, 0, 1)
     spec.fluidCompatibility[circuit] = math.clamp((oldLiters * oldCompatibility + accepted * incomingCompatibility) / newLiters, 0, 1)
-    if circuit == "engineOil" then
+    if circuit == "crankcaseOil" then
         local isSuited = productKey == nil or RMS_Fluids.getIsProductSuited(vehicle, productKey, circuit)
         spec.engineOilSuitedShare = math.clamp((oldLiters * spec.engineOilSuitedShare + accepted * (isSuited and 1 or 0))
             / newLiters, 0, 1)
+        local grade = winterGrade
+        if productKey ~= nil then
+            grade = RMS_Fluids.getWinterGrade(productKey)
+        elseif grade == nil then
+            grade = RMS_FluidWorkshop.getDealerWinterGrade(vehicle)
+        end
+        -- a product that is no engine oil has no grade and renews nothing
+        if grade ~= nil then
+            local oldShare = oldLiters * oldCompatibility / (oldLiters * oldCompatibility + accepted)
+            spec.engineOilWinterGrade = grade + (spec.engineOilWinterGrade - grade) * oldShare
+            spec.engineOilAge = spec.engineOilAge * oldShare
+            spec.serviceCalendar.engineOil = vehicle.age + (spec.serviceCalendar.engineOil - vehicle.age) * oldShare
+        end
     end
 
     if not skipDebtReduction then
@@ -814,60 +865,46 @@ end
 ---Replaces the complete circuit with compatible fluid and clears its leak debts, on the server
 -- @param table vehicle vehicle
 -- @param string circuit fluid circuit
-function RMS_Fluids.replaceCircuit(vehicle, circuit)
+-- @param float? winterGrade winter grade of the workshop's engine oil, the dealer's when nil
+function RMS_Fluids.replaceCircuit(vehicle, circuit, winterGrade)
     local spec = vehicle.spec_RealisticMechanicalSystems
     circuit = getSpecSumpCircuit(spec, circuit)
     spec[RMS_Fluids.CIRCUITS[circuit].levelKey] = RMS_Fluids.getCapacity(vehicle, circuit) > 0 and 1 or 0
     spec.fluidCompatibility[circuit] = 1
-    if circuit == "engineOil" then
+    if circuit == "crankcaseOil" then
         spec.engineOilSuitedShare = 1
+        spec.engineOilWinterGrade = winterGrade or RMS_FluidWorkshop.getDealerWinterGrade(vehicle)
+        spec.engineOilAge = 0
+        spec.serviceCalendar.engineOil = vehicle.age
     end
-    for breakdownId in pairs(spec.fluidLeakLossDebt) do
-        local leakCircuit = getLeakCircuit(breakdownId)
+    for faultId in pairs(spec.fluidLeakLossDebt) do
+        local leakCircuit = getLeakCircuit(faultId)
         if leakCircuit ~= nil and getSpecSumpCircuit(spec, leakCircuit) == circuit then
-            spec.fluidLeakLossDebt[breakdownId] = nil
+            spec.fluidLeakLossDebt[faultId] = nil
         end
     end
     RMS_Fluids.updateEffects(vehicle)
     RealisticMechanicalSystems.raiseRMSDirty(vehicle, RealisticMechanicalSystems.SYNC_GROUP.FIELDCARE)
 end
 
----Returns the leak rate of an active breakdown on its way
--- @param string breakdownId breakdown
--- @param table breakdown state of the breakdown
--- @param string circuit fluid circuit it drains
--- @return float rate normalized circuit share per hour
-function RMS_Fluids.getBreakdownLeakRate(breakdownId, breakdown, circuit)
-    local leakEffectId = RMS_Fluids.CIRCUITS[circuit].leakEffectId
-    local stage = RMS_Breakdowns.BreakdownRegistry[breakdownId].stages[breakdown.stage]
-    for _, effect in ipairs(RMS_Utils.getBranchItems(stage.effects, breakdown)) do
-        if effect.id == leakEffectId then
-            return effect.value
-        end
-    end
-    return 0
-end
-
----Assigns actual lost liters to the active leak or tied dominant leaks
+---Assigns lost liters to the leak draining its circuit the most, shared between leaks draining it alike
 -- @param table vehicle vehicle
 -- @param string circuit fluid circuit
 -- @param float liters liters lost
 function RMS_Fluids.recordLeakLoss(vehicle, circuit, liters)
-    local spec = vehicle.spec_RealisticMechanicalSystems
-    if liters <= RMS_Fluids.EPSILON then
+    if liters <= 0 then
         return
     end
 
-    local dominantRate = 0
-    local dominantIds = {}
-    for breakdownId, breakdown in pairs(spec.activeBreakdowns) do
-        if getLeakCircuit(breakdownId) == circuit and breakdown.isActive then
-            local rate = RMS_Fluids.getBreakdownLeakRate(breakdownId, breakdown, circuit)
-            if rate > dominantRate + RMS_Fluids.EPSILON then
-                dominantRate = rate
-                dominantIds = { breakdownId }
-            elseif rate > RMS_Fluids.EPSILON and math.abs(rate - dominantRate) <= RMS_Fluids.EPSILON then
-                table.insert(dominantIds, breakdownId)
+    local spec = vehicle.spec_RealisticMechanicalSystems
+    local dominantRate, dominantIds = 0, {}
+    for faultId, breakdown in pairs(spec.machineFaults) do
+        if getLeakCircuit(faultId) == circuit and breakdown.isActive then
+            local rate = breakdown.leakRate or 0
+            if rate > dominantRate then
+                dominantRate, dominantIds = rate, { faultId }
+            elseif rate > 0 and rate == dominantRate then
+                table.insert(dominantIds, faultId)
             end
         end
     end
@@ -878,27 +915,28 @@ function RMS_Fluids.recordLeakLoss(vehicle, circuit, liters)
 
     table.sort(dominantIds)
     local share = liters / #dominantIds
-    for _, breakdownId in ipairs(dominantIds) do
-        spec.fluidLeakLossDebt[breakdownId] = (spec.fluidLeakLossDebt[breakdownId] or 0) + share
+    for _, faultId in ipairs(dominantIds) do
+        spec.fluidLeakLossDebt[faultId] = (spec.fluidLeakLossDebt[faultId] or 0) + share
     end
 end
 
 ---Restores the unreplenished loss belonging to repaired leak breakdowns
 -- @param table vehicle vehicle
--- @param table breakdownIds breakdowns repaired
-function RMS_Fluids.restoreRepairedLeakLosses(vehicle, breakdownIds)
+-- @param table listedFaults breakdowns repaired
+-- @param float? winterGrade winter grade of the workshop's engine oil, the dealer's when nil
+function RMS_Fluids.restoreRepairedLeakLosses(vehicle, listedFaults, winterGrade)
     local spec = vehicle.spec_RealisticMechanicalSystems
     local requestedByCircuit = {}
-    for _, breakdownId in ipairs(breakdownIds) do
-        local circuit = getLeakCircuit(breakdownId)
+    for _, faultId in ipairs(listedFaults) do
+        local circuit = getLeakCircuit(faultId)
         if circuit ~= nil then
-            requestedByCircuit[circuit] = (requestedByCircuit[circuit] or 0) + (spec.fluidLeakLossDebt[breakdownId] or 0)
-            spec.fluidLeakLossDebt[breakdownId] = nil
+            requestedByCircuit[circuit] = (requestedByCircuit[circuit] or 0) + (spec.fluidLeakLossDebt[faultId] or 0)
+            spec.fluidLeakLossDebt[faultId] = nil
         end
     end
 
     for circuit, requested in pairs(requestedByCircuit) do
-        RMS_Fluids.addLiters(vehicle, circuit, math.min(requested, RMS_Fluids.getMissingLiters(vehicle, circuit)), nil, true)
+        RMS_Fluids.addLiters(vehicle, circuit, math.min(requested, RMS_Fluids.getMissingLiters(vehicle, circuit)), nil, true, winterGrade)
     end
 end
 
@@ -937,11 +975,11 @@ end
 -- @param table vehicle vehicle
 function RMS_Fluids.updateEffects(vehicle)
     local spec = vehicle.spec_RealisticMechanicalSystems
-    local _, engineHeat = RMS_Fluids.getCompatibilityConsequences(RMS_Fluids.getCompatibility(vehicle, "engineOil"))
+    local _, oilFrictionHeat = RMS_Fluids.getCompatibilityConsequences(RMS_Fluids.getCompatibility(vehicle, "crankcaseOil"))
     local _, coolantHeat = RMS_Fluids.getCompatibilityConsequences(RMS_Fluids.getCompatibility(vehicle, "coolant"))
-    local _, transmissionHeat = RMS_Fluids.getCompatibilityConsequences(RMS_Fluids.getCompatibility(vehicle, "transmissionOil"))
-    local _, hydraulicHeat, hydraulicSpeed = RMS_Fluids.getCompatibilityConsequences(RMS_Fluids.getCompatibility(vehicle, "hydraulicFluid"))
-    spec.fluidEngineHeat = engineHeat + coolantHeat
+    local _, transmissionHeat = RMS_Fluids.getCompatibilityConsequences(RMS_Fluids.getCompatibility(vehicle, "gearboxOil"))
+    local _, hydraulicHeat, hydraulicSpeed = RMS_Fluids.getCompatibilityConsequences(RMS_Fluids.getCompatibility(vehicle, "hydraulicOil"))
+    spec.fluidEngineHeat = oilFrictionHeat + coolantHeat
     spec.fluidTransmissionHeat = transmissionHeat
     spec.fluidHydraulicHeat = hydraulicHeat
     spec.fluidHydraulicSpeedModifier = hydraulicSpeed
@@ -949,10 +987,10 @@ end
 
 ---Returns the targeted wear multiplier for a system
 -- @param table vehicle vehicle
--- @param string systemKey key of the system
+-- @param string systemId key of the system
 -- @return float multiplier wear multiplier
-function RMS_Fluids.getSystemWearMultiplier(vehicle, systemKey)
-    local circuit = RMS_Fluids.SYSTEM_TO_CIRCUIT[systemKey]
+function RMS_Fluids.getSystemWearMultiplier(vehicle, systemId)
+    local circuit = RMS_Fluids.SYSTEM_TO_CIRCUIT[systemId]
     if circuit == nil then
         return 1
     end
@@ -967,7 +1005,7 @@ end
 function RMS_Fluids.getHydraulicSpeedModifier(vehicle, breakdownModifier)
     local spec = vehicle.spec_RealisticMechanicalSystems
     local fluidModifier = spec.fluidHydraulicSpeedModifier
-    if spec.pickupUncovered.hydraulicFluid then
+    if spec.pickupUncovered.hydraulicOil then
         fluidModifier = fluidModifier - (1 - RMS_Config.FLUIDS.PICKUP_HYDRAULIC_SPEED)
     end
     return math.max(breakdownModifier + fluidModifier, -1)
@@ -978,16 +1016,16 @@ end
 -- @return string serialized serialized debts
 function RMS_Fluids.serializeLeakDebt(debts)
     local ids = {}
-    for breakdownId, debt in pairs(debts) do
-        if debt > RMS_Fluids.EPSILON then
-            table.insert(ids, breakdownId)
+    for faultId, debt in pairs(debts) do
+        if debt > 0 then
+            table.insert(ids, faultId)
         end
     end
     table.sort(ids)
 
     local values = {}
-    for _, breakdownId in ipairs(ids) do
-        table.insert(values, string.format("%s:%.6f", breakdownId, debts[breakdownId]))
+    for _, faultId in ipairs(ids) do
+        table.insert(values, string.format("%s:%.10f", faultId, debts[faultId]))
     end
     return table.concat(values, ";")
 end
@@ -998,38 +1036,40 @@ end
 function RMS_Fluids.deserializeLeakDebt(serialized)
     local debts = {}
     for item in string.gmatch(serialized, "[^;]+") do
-        local breakdownId, valueStr = string.match(item, "^([^:]+):([%+%-%.%d]+)$")
+        local faultId, valueStr = string.match(item, "^([^:]+):([%+%-%.%d]+)$")
         local value = valueStr ~= nil and tonumber(valueStr) or nil
-        if breakdownId ~= nil and value ~= nil and value > RMS_Fluids.EPSILON then
-            debts[breakdownId] = value
+        if faultId ~= nil and value ~= nil and value > 0 then
+            debts[faultId] = value
         end
     end
     return debts
 end
 
 local MAINTENANCE_CHANGES = {
-    STANDARD = { engineOil = true },
-    EXTENDED = { engineOil = true, transmissionOil = true, hydraulicFluid = true },
-    PREVENTIVE = { engineOil = true, transmissionOil = true, hydraulicFluid = true, coolant = true }
+    STANDARD = { crankcaseOil = "always" },
+    EXTENDED = { crankcaseOil = "always", gearboxOil = "always", hydraulicOil = "always" },
+    PREVENTIVE = { crankcaseOil = "always", gearboxOil = "whenDue", hydraulicOil = "whenDue", coolant = "always" }
 }
 
 ---Returns what a maintenance level does to a circuit
--- @param string maintenanceType RealisticMechanicalSystems.MAINTENANCE_TYPES
+-- @param table vehicle vehicle
+-- @param string maintenanceLevel RealisticMechanicalSystems.MAINTENANCE_LEVELS
 -- @param string circuit fluid circuit
 -- @return string mode "replace" or "topUp"
-function RMS_Fluids.getMaintenanceMode(maintenanceType, circuit)
-    local level = RMS_Utils.getKeyByValue(RealisticMechanicalSystems.MAINTENANCE_TYPES, maintenanceType)
-    return MAINTENANCE_CHANGES[level][circuit] and "replace" or "topUp"
+function RMS_Fluids.getMaintenanceMode(vehicle, maintenanceLevel, circuit)
+    local change = MAINTENANCE_CHANGES[RMS_Utils.getEnumKey(RealisticMechanicalSystems.MAINTENANCE_LEVELS, maintenanceLevel)][circuit]
+    local isChanged = change == "always" or change == "whenDue" and RealisticMechanicalSystems.getIsFluidChangeDue(vehicle, circuit)
+    return isChanged and "replace" or "topUp"
 end
 
 ---Builds the exact physical fluid requirements for a service
 -- @param table vehicle vehicle
--- @param string serviceType RealisticMechanicalSystems.STATUS of the service
--- @param string? optionOne first option of the service
--- @param string? optionTwo second option of the service
--- @param table? selectedBreakdowns breakdowns a repair fixes
+-- @param string serviceKind RealisticMechanicalSystems.STATUS of the service
+-- @param string? firstChoice first option of the service
+-- @param string? secondChoice second option of the service
+-- @param table? faultsTreated breakdowns a repair fixes
 -- @return table requirements fluid requirements
-function RMS_Fluids.getServiceRequirements(vehicle, serviceType, optionOne, optionTwo, selectedBreakdowns)
+function RMS_Fluids.getServiceRequirements(vehicle, serviceKind, firstChoice, secondChoice, faultsTreated)
     local requirements = {}
     local states = RealisticMechanicalSystems.STATUS
 
@@ -1037,15 +1077,15 @@ function RMS_Fluids.getServiceRequirements(vehicle, serviceType, optionOne, opti
     -- @param string circuit fluid circuit
     -- @param string mode "topUp", "replace" or "repair"
     -- @param float liters liters
-    -- @param table? breakdownIds breakdowns of a repair
-    local function append(circuit, mode, liters, breakdownIds)
+    -- @param table? listedFaults breakdowns of a repair
+    local function append(circuit, mode, liters, listedFaults)
         circuit = RMS_Fluids.getSumpCircuit(vehicle, circuit)
         if RMS_Fluids.getCapacity(vehicle, circuit) > 0 and liters > RMS_Fluids.EPSILON then
             table.insert(requirements, {
                 circuit = circuit,
                 mode = mode,
                 liters = liters,
-                breakdownIds = breakdownIds or {}
+                listedFaults = listedFaults or {}
             })
         end
     end
@@ -1063,23 +1103,23 @@ function RMS_Fluids.getServiceRequirements(vehicle, serviceType, optionOne, opti
         end
     end
 
-    if serviceType == states.REFILL then
+    if serviceKind == states.REFILL then
         appendAll(function()
             return "topUp"
         end)
-    elseif serviceType == states.MAINTENANCE then
+    elseif serviceKind == states.MAINTENANCE then
         appendAll(function(circuit)
-            return RMS_Fluids.getMaintenanceMode(optionOne, circuit)
+            return RMS_Fluids.getMaintenanceMode(vehicle, firstChoice, circuit)
         end)
-    elseif serviceType == states.REPAIR then
+    elseif serviceKind == states.REPAIR then
         local spec = vehicle.spec_RealisticMechanicalSystems
         local idsByCircuit = {}
-        for _, breakdownId in ipairs(selectedBreakdowns or {}) do
-            local circuit = getLeakCircuit(breakdownId)
+        for _, faultId in ipairs(faultsTreated or {}) do
+            local circuit = getLeakCircuit(faultId)
             if circuit ~= nil then
                 circuit = RMS_Fluids.getSumpCircuit(vehicle, circuit)
                 idsByCircuit[circuit] = idsByCircuit[circuit] or {}
-                table.insert(idsByCircuit[circuit], breakdownId)
+                table.insert(idsByCircuit[circuit], faultId)
             end
         end
 
@@ -1088,17 +1128,22 @@ function RMS_Fluids.getServiceRequirements(vehicle, serviceType, optionOne, opti
             if ids ~= nil then
                 table.sort(ids)
                 local debt = 0
-                for _, breakdownId in ipairs(ids) do
-                    debt = debt + (spec.fluidLeakLossDebt[breakdownId] or 0)
+                for _, faultId in ipairs(ids) do
+                    debt = debt + (spec.fluidLeakLossDebt[faultId] or 0)
                 end
                 append(circuit, "repair", math.min(debt, RMS_Fluids.getMissingLiters(vehicle, circuit)), ids)
             end
         end
-    elseif serviceType == states.OVERHAUL then
-        if optionOne == RealisticMechanicalSystems.OVERHAUL_TYPES.PARTIAL then
-            local circuit = RMS_Fluids.SYSTEM_TO_CIRCUIT[RMS_Utils.getSystemKey(RealisticMechanicalSystems.SYSTEMS, optionTwo)]
-            if circuit ~= nil then
-                append(circuit, "replace", RMS_Fluids.getCapacity(vehicle, circuit))
+    elseif serviceKind == states.OVERHAUL then
+        if firstChoice == RealisticMechanicalSystems.OVERHAUL_EXTENTS.PARTIAL then
+            local changed = {}
+            for _, systemTitle in ipairs(RMS_Utils.getOverhaulSystemNames(secondChoice)) do
+                local circuit = RMS_Fluids.SYSTEM_TO_CIRCUIT[RMS_Utils.getSystemId(RealisticMechanicalSystems.SYSTEMS, systemTitle)]
+                local sump = circuit ~= nil and RMS_Fluids.getSumpCircuit(vehicle, circuit) or nil
+                if sump ~= nil and not changed[sump] then
+                    changed[sump] = true
+                    append(sump, "replace", RMS_Fluids.getCapacity(vehicle, sump))
+                end
             end
         else
             appendAll(function()
@@ -1116,11 +1161,11 @@ end
 function RMS_Fluids.applyServiceRequirements(vehicle, requirements)
     for _, requirement in ipairs(requirements) do
         if requirement.mode == "replace" then
-            RMS_Fluids.replaceCircuit(vehicle, requirement.circuit)
+            RMS_Fluids.replaceCircuit(vehicle, requirement.circuit, requirement.winterGrade)
         elseif requirement.mode == "topUp" then
-            RMS_Fluids.addLiters(vehicle, requirement.circuit, requirement.liters, nil)
+            RMS_Fluids.addLiters(vehicle, requirement.circuit, requirement.liters, nil, nil, requirement.winterGrade)
         else
-            RMS_Fluids.restoreRepairedLeakLosses(vehicle, requirement.breakdownIds)
+            RMS_Fluids.restoreRepairedLeakLosses(vehicle, requirement.listedFaults, requirement.winterGrade)
         end
     end
 end
@@ -1142,8 +1187,8 @@ end
 function RMS_Fluids.serializeServiceRequirements(requirements)
     local values = {}
     for _, requirement in ipairs(requirements) do
-        table.insert(values, string.format("%s|%s|%.6f|%s", requirement.circuit, requirement.mode, requirement.liters,
-            table.concat(requirement.breakdownIds, ",")))
+        table.insert(values, string.format("%s|%s|%.6f|%s|%s", requirement.circuit, requirement.mode, requirement.liters,
+            table.concat(requirement.listedFaults, ","), requirement.winterGrade ~= nil and string.format("%.3f", requirement.winterGrade) or ""))
     end
     return table.concat(values, ";")
 end
@@ -1154,20 +1199,21 @@ end
 function RMS_Fluids.deserializeServiceRequirements(serialized)
     local requirements = {}
     for item in string.gmatch(serialized, "[^;]+") do
-        local circuit, mode, litersString, idsString = string.match(item, "^([^|]+)|([^|]+)|([%+%-%.%d]+)|(.*)$")
+        local circuit, mode, litersString, idsString, gradeString = string.match(item, "^([^|]+)|([^|]+)|([%+%-%.%d]+)|([^|]*)|?([%.%d]*)$")
         local liters = litersString ~= nil and tonumber(litersString) or nil
         if RMS_Fluids.CIRCUITS[circuit] ~= nil
             and (mode == "replace" or mode == "topUp" or mode == "repair")
             and liters ~= nil and liters > RMS_Fluids.EPSILON then
             local ids = {}
-            for breakdownId in string.gmatch(idsString, "[^,]+") do
-                table.insert(ids, breakdownId)
+            for faultId in string.gmatch(idsString, "[^,]+") do
+                table.insert(ids, faultId)
             end
             table.insert(requirements, {
                 circuit = circuit,
                 mode = mode,
                 liters = liters,
-                breakdownIds = ids
+                listedFaults = ids,
+                winterGrade = tonumber(gradeString)
             })
         end
     end

@@ -21,23 +21,18 @@ function RMS_TripResetEvent.new(vehicle)
     return self
 end
 
----Writes event data to a stream
--- @param integer streamId stream id
--- @param Connection connection connection the event goes to
+---
 function RMS_TripResetEvent:writeStream(streamId, connection)
     NetworkUtil.writeNodeObject(streamId, self.vehicle)
 end
 
----Reads event data from a stream
--- @param integer streamId stream id
--- @param Connection connection connection the event comes from
+---
 function RMS_TripResetEvent:readStream(streamId, connection)
     self.vehicle = NetworkUtil.readNodeObject(streamId)
     self:run(connection)
 end
 
----Resets the meter, the server passing the reset on to the other players
--- @param Connection connection connection the event comes from
+---
 function RMS_TripResetEvent:run(connection)
     if self.vehicle == nil or not self.vehicle:getIsSynchronized() then
         return

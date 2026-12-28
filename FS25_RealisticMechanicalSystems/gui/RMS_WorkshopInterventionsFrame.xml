@@ -12,10 +12,10 @@
                     <RoundCorner profile="rms_workshopSurfaceStrong" />
                     <GuiElement profile="rms_workshopBlock" position="20px -16px" size="310px 32px">
                         <RoundCorner profile="rms_workshopSectionAccent" />
-                        <Text profile="rms_workshopSectionTitle" position="16px 0px" size="294px 32px" text="$l10n_rms_ws_section_choose_intervention" />
-                        <RoundCorner profile="rms_workshopSectionLine" position="16px 0px" size="294px 1px" />
+                        <Text profile="rms_workshopSectionTitle" position="16px 0px" size="294px 32px" text="$l10n_rms_garage_section_choose_intervention" />
+                        <Bitmap profile="rms_workshopSectionLine" position="16px 0px" size="294px 1px" />
                     </GuiElement>
-                    <BoxLayout profile="rms_workshopActionList" position="20px -62px" size="310px 422px">
+                    <BoxLayout profile="rms_workshopActionList" position="20px -62px" size="310px 484px">
                         <Button profile="rms_workshopActionChoice" id="actionButtonTemplate" size="310px 50px" onClick="onClickAction">
                             <RoundCorner profile="rms_workshopActionBg" name="background" />
                             <Bitmap profile="rms_workshopActionIcon" name="icon" />
@@ -27,8 +27,8 @@
                     <RoundCorner profile="rms_workshopSurfaceStrong" />
                     <GuiElement profile="rms_workshopBlock" position="20px -16px" size="647px 32px">
                         <RoundCorner profile="rms_workshopSectionAccent" />
-                        <Text profile="rms_workshopSectionTitle" position="16px 0px" size="631px 32px" text="$l10n_rms_ws_section_work_order" />
-                        <RoundCorner profile="rms_workshopSectionLine" position="16px 0px" size="631px 1px" />
+                        <Text profile="rms_workshopSectionTitle" position="16px 0px" size="631px 32px" text="$l10n_rms_garage_section_work_order" />
+                        <Bitmap profile="rms_workshopSectionLine" position="16px 0px" size="631px 1px" />
                     </GuiElement>
 
                     <GuiElement profile="rms_workshopBlock" id="readyPanel" size="687px 566px">
@@ -51,7 +51,7 @@
                             <Text profile="rms_workshopLevelCornerName" id="cornerName" position="0px -30px" size="212px 22px" />
                             <Text profile="rms_workshopLevelCornerReason" id="cornerReason" position="0px -56px" size="212px 34px" />
                             <GuiElement profile="rms_workshopBlock" id="rowTemplate" size="220px 44px">
-                                <RoundCorner profile="rms_workshopRule" name="rule" position="0px 0px" size="220px 1px" />
+                                <Bitmap profile="rms_workshopRule" name="rule" position="0px 0px" size="220px 1px" />
                                 <Bitmap profile="rms_workshopFluidIconEngineOil" name="icon" position="0px -9px" size="26px 26px" />
                                 <Text profile="rms_workshopLevelRowName" name="name" position="34px -5px" size="186px 20px" />
                                 <Text profile="rms_workshopLevelRowDetail" name="detail" position="34px -24px" size="186px 16px" />
@@ -66,7 +66,7 @@
                                 <Text profile="rms_workshopLevelPrice" name="price" position="4px -66px" size="117px 24px" />
                                 <Text profile="rms_workshopLevelDuration" name="duration" position="4px -90px" size="117px 18px" />
                                 <GuiElement profile="rms_workshopBlock" name="cell" size="125px 44px">
-                                    <RoundCorner profile="rms_workshopRule" name="rule" position="10px 0px" size="105px 1px" />
+                                    <Bitmap profile="rms_workshopRule" name="rule" position="10px 0px" size="105px 1px" />
                                     <Text profile="rms_workshopLevelCellDone" name="text" position="4px -12px" size="117px 20px" />
                                 </GuiElement>
                             </Button>
@@ -79,11 +79,12 @@
                         <Text profile="rms_workshopConfigAutoText" id="restriction" size="619px 72px" />
 
                         <Text profile="rms_workshopConfigPrompt" id="secondPrompt" size="619px 24px" />
-                        <GuiElement profile="rms_workshopBlock" id="systemRow" size="619px 105px">
-                            <Button profile="rms_workshopSystemCard" id="systemTemplate" size="148px 48px" onClick="onClickSystem">
-                                <RoundCorner profile="rms_workshopLevelColumnFrame" name="frame" position="0px 0px" size="148px 48px" />
-                                <RoundCorner profile="rms_workshopLevelColumnBg" name="background" position="2px -2px" size="144px 44px" />
-                                <Text profile="rms_workshopSystemCardName" name="name" position="6px 0px" size="136px 48px" />
+                        <GuiElement profile="rms_workshopBlock" id="systemRow" size="619px 141px">
+                            <Button profile="rms_workshopSystemCard" id="systemTemplate" size="148px 66px" onClick="onClickSystem">
+                                <RoundCorner profile="rms_workshopLevelColumnFrame" name="frame" position="0px 0px" size="148px 66px" />
+                                <RoundCorner profile="rms_workshopLevelColumnBg" name="background" position="2px -2px" size="144px 62px" />
+                                <Text profile="rms_workshopSystemCardName" name="name" position="12px -12px" size="124px 27px" />
+                                <Text profile="rms_workshopQualityDelta" name="price" position="12px -41px" size="124px 14px" />
                             </Button>
                         </GuiElement>
                         <GuiElement profile="rms_workshopBlock" id="qualityRow" size="619px 146px">
@@ -92,14 +93,14 @@
                                 <RoundCorner profile="rms_workshopLevelColumnBg" name="background" position="2px -2px" size="197px 142px" />
                                 <Text profile="rms_workshopQualityName" name="name" position="6px -9px" size="189px 20px" />
                                 <Text profile="rms_workshopLevelPrice" name="price" position="6px -30px" size="189px 24px" />
-                                <Text profile="rms_workshopQualityRiskLabel" name="wearLabel" position="12px -55px" size="141px 16px" text="$l10n_rms_ws_quality_part_wear" />
+                                <Text profile="rms_workshopQualityRiskLabel" name="wearLabel" position="12px -55px" size="141px 16px" text="$l10n_rms_garage_quality_part_wear" />
                                 <Text profile="rms_workshopQualityRiskValue" name="wear" position="153px -55px" size="36px 16px" />
                                 <RoundCorner profile="rms_workshopQualityGaugeTrack" name="gaugeTrack" position="12px -72px" size="177px 4px" />
                                 <RoundCorner profile="rms_workshopQualityGaugeFill" name="gauge" position="12px -72px" size="177px 4px" />
                                 <Text profile="rms_workshopQualityOrigin" name="origin" position="6px -78px" size="189px 16px" />
                                 <Text profile="rms_workshopQualityWarranty" name="warranty" position="6px -94px" size="189px 16px" />
                                 <Text profile="rms_workshopQualityWarranty" name="factory" position="6px -110px" size="189px 16px" />
-                                <RoundCorner profile="rms_workshopRule" name="rule" position="12px -126px" size="177px 1px" />
+                                <Bitmap profile="rms_workshopRule" name="rule" position="12px -126px" size="177px 1px" />
                                 <Text profile="rms_workshopQualityDelta" name="delta" position="6px -129px" size="189px 16px" />
                             </Button>
                         </GuiElement>
@@ -147,9 +148,44 @@
                             <Text profile="rms_workshopCenteredDetail" position="20px -16px" size="579px 48px" text="$l10n_rms_bodywork_no_colors" />
                         </GuiElement>
                     </ScrollingLayout>
-                    <ThreePartBitmap profile="rms_listSliderBox" id="orderSliderBox" position="-20px -60px" size="6px 486px">
+                    <ThreePartBitmap profile="rms_listScrollTrack" id="orderSliderBox" position="-20px -60px" size="6px 486px">
                         <Slider profile="fs25_listSlider" dataElementId="orderScroll" id="orderSlider" />
                     </ThreePartBitmap>
+
+                    <!-- Tyres and tracks -->
+                    <GuiElement profile="rms_workshopBlock" id="tyrePanel" size="687px 566px" visible="false">
+                        <GuiElement profile="rms_workshopBlock" id="tyreVehicle" position="20px -60px" size="176px 328px" onDraw="onDrawTyreVehicle" />
+                        <Button profile="rms_workshopLevelColumn" id="tyreCardTemplate" position="212px -60px" size="455px 136px" onClick="onClickTyreCard">
+                            <RoundCorner profile="rms_workshopTyreCardFrame" name="frame" position="0px 0px" size="455px 136px" />
+                            <RoundCorner profile="rms_workshopTyreCardBg" name="background" position="2px -2px" size="451px 132px" />
+                            <Text profile="rms_workshopTyreName" name="name" position="16px -8px" size="270px 24px" />
+                            <Text profile="rms_workshopTyreDetail" name="tyre" position="16px -32px" size="423px 18px" />
+                            <Text profile="rms_workshopTyrePrice" name="price" position="293px -8px" size="146px 24px" />
+                            <GuiElement profile="rms_workshopBlock" name="sides" position="16px -54px" size="430px 74px" onDraw="onDrawTyreSides" />
+                        </Button>
+                        <Button profile="rms_workshopLevelColumn" id="tyreAllButton" position="212px -348px" size="455px 40px" onClick="onClickTyreAll">
+                            <RoundCorner profile="rms_workshopTyreCardFrame" name="frame" position="0px 0px" size="455px 40px" />
+                            <RoundCorner profile="rms_workshopTyreCardBg" name="background" position="2px -2px" size="451px 36px" />
+                            <Text profile="rms_workshopTyreName" name="name" position="16px -8px" size="260px 24px" />
+                            <Text profile="rms_workshopTyrePrice" name="price" position="293px -8px" size="146px 24px" />
+                        </Button>
+                        <GuiElement profile="rms_workshopBlock" id="tyreJobRow" position="20px -398px" size="647px 128px">
+                            <Button profile="rms_workshopQualityCard" id="tyreJobTemplate" size="155.75px 128px" onClick="onClickTyreJob">
+                                <RoundCorner profile="rms_workshopLevelColumnFrame" name="frame" position="0px 0px" size="155.75px 128px" />
+                                <RoundCorner profile="rms_workshopLevelColumnBg" name="background" position="2px -2px" size="151.75px 124px" />
+                                <Text profile="rms_workshopQualityName" name="name" position="7px -9px" size="141.75px 20px" />
+                                <Text profile="rms_workshopLevelPrice" name="price" position="7px -30px" size="141.75px 24px" />
+                                <Text profile="rms_workshopQualityRiskLabel" name="wearLabel" position="12px -55px" size="91px 16px" text="$l10n_rms_tyre_job_wear" />
+                                <Text profile="rms_workshopQualityRiskValue" name="wear" position="103px -55px" size="40.75px 16px" />
+                                <RoundCorner profile="rms_workshopQualityGaugeTrack" name="gaugeTrack" position="12px -72px" size="131.75px 4px" />
+                                <RoundCorner profile="rms_workshopQualityGaugeFill" name="gauge" position="12px -72px" size="131.75px 4px" />
+                                <Text profile="rms_workshopQualityOrigin" name="line" position="7px -79px" size="141.75px 16px" />
+                                <Bitmap profile="rms_workshopRule" name="rule" position="12px -101px" size="131.75px 1px" />
+                                <Text profile="rms_workshopQualityDelta" name="detail" position="7px -105px" size="141.75px 16px" />
+                            </Button>
+                        </GuiElement>
+                        <Text profile="rms_workshopTyreNote" id="tyreNote" position="20px -533px" size="647px 20px" />
+                    </GuiElement>
 
                     <GuiElement profile="rms_workshopBlock" id="remapPanel" size="687px 566px" visible="false">
                         <GuiElement profile="rms_workshopBlock" id="remapTiles" position="20px -60px" size="647px 84px">
@@ -182,8 +218,8 @@
                     <RoundCorner profile="rms_workshopSurfaceStrong" />
                     <GuiElement profile="rms_workshopBlock" position="20px -16px" size="372px 32px">
                         <RoundCorner profile="rms_workshopSectionAccent" />
-                        <Text profile="rms_workshopSectionTitle" position="16px 0px" size="356px 32px" text="$l10n_rms_ws_section_recap" />
-                        <RoundCorner profile="rms_workshopSectionLine" position="16px 0px" size="356px 1px" />
+                        <Text profile="rms_workshopSectionTitle" position="16px 0px" size="356px 32px" text="$l10n_rms_garage_section_recap" />
+                        <Bitmap profile="rms_workshopSectionLine" position="16px 0px" size="356px 1px" />
                     </GuiElement>
                     <GuiElement profile="rms_workshopBlock" position="20px -60px" size="372px 62px">
                         <RoundCorner profile="rms_workshopSurfaceSoft" />
@@ -204,7 +240,7 @@
                     </GuiElement>
                     <GuiElement profile="rms_workshopBlock" id="quoteBlock" position="20px -208px" size="372px 202px">
                         <RoundCorner profile="rms_workshopSurfaceSoft" />
-                        <Text profile="rms_workshopRecapLabel" position="12px -6px" size="348px 18px" text="$l10n_rms_ws_quote_title" />
+                        <Text profile="rms_workshopRecapLabel" position="12px -6px" size="348px 18px" text="$l10n_rms_garage_quote_title" />
                         <Text profile="rms_workshopRecapEmptyTitle" id="quoteEmptyTitle" position="12px -76px" size="348px 22px" />
                         <Text profile="rms_remapTileNote" id="quoteEmptyText" position="12px -100px" size="348px 18px" />
                         <SmoothList profile="rms_workshopPackedList" id="quoteList" position="12px -28px" size="334px 166px" handleFocus="false">
@@ -213,7 +249,7 @@
                                 <Text profile="rms_workshopRecapQuoteHeadAmount" name="quoteAmount" position="272px 0px" size="62px 20px" />
                             </ListItem>
                             <ListItem profile="rms_workshopRecapQuoteHeadGapRow" name="quoteHeadGap" size="334px 27px">
-                                <RoundCorner profile="rms_workshopRule" name="quoteRule" position="0px -3px" size="334px 1px" />
+                                <Bitmap profile="rms_workshopRule" name="quoteRule" position="0px -3px" size="334px 1px" />
                                 <Text profile="rms_workshopRecapQuoteHead" name="quoteName" position="0px -7px" size="266px 20px" />
                                 <Text profile="rms_workshopRecapQuoteHeadAmount" name="quoteAmount" position="272px -7px" size="62px 20px" />
                             </ListItem>
@@ -229,7 +265,7 @@
                                 <Text profile="rms_workshopRecapQuoteAlert" name="quoteAlertText" position="12px 0px" size="322px 16px" />
                             </ListItem>
                         </SmoothList>
-                        <ThreePartBitmap profile="rms_listSliderBox" id="quoteSliderBox" position="-12px -28px" size="6px 166px">
+                        <ThreePartBitmap profile="rms_listScrollTrack" id="quoteSliderBox" position="-12px -28px" size="6px 166px">
                             <Slider profile="fs25_listSlider" dataElementId="quoteList" />
                         </ThreePartBitmap>
                     </GuiElement>
@@ -240,7 +276,7 @@
                             <Text profile="rms_workshopRecapAmount" id="recapPrice" size="372px 32px" />
                         </BoxLayout>
                     </GuiElement>
-                    <Button profile="rms_workshopPrimaryButton" id="startButton" position="20px -496px" size="372px 50px" text="$l10n_rms_option_menu_start_text" onClick="onClickStart">
+                    <Button profile="rms_workshopPrimaryButton" id="startButton" position="20px -496px" size="372px 50px" text="$l10n_rms_order_start_text" onClick="onClickStart">
                         <RoundCorner profile="rms_workshopPrimaryButtonBg" />
                     </Button>
                 </GuiElement>

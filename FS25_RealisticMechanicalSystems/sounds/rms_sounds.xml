@@ -105,23 +105,29 @@
         <volume indoor="1.0" outdoor="1.0" />
     </warning>
     <!-- Transmission -->
-    <transmissionShiftFailed file="sounds/transmissionShiftFailed.ogg" linkNode="0>" innerRadius="1.0" outerRadius="3.0" isLocalSound="true" supportsReverb="false" volumeScale="0.85" >
-        <volume indoor="8.00" outdoor="0.30" />
+    <gearGrind file="sounds/transmissionShiftFailed.ogg" linkNode="0>" innerRadius="7.0" outerRadius="70.0" volumeScale="5.62" >
+        <volume indoor="0.7" outdoor="1" />
+        <lowpassGain indoor="0.3" outdoor="1" />
+        <lowpassCutoffFrequency indoor="250" outdoor="20000" />
         <randomization minVolume="-0.2" maxVolume="0.1" minPitch="-0.1" maxPitch="0.4" isInside="true" isOutside="false" />
         <randomization minVolume="-0.1" maxVolume="0.1" minPitch="-0.1" maxPitch="0.1" isInside="false" isOutside="true" />
-    </transmissionShiftFailed>
-    <gearDisengage file="$data/sounds/vehicles/gearShift/vehGearDisengaged_01.wav" linkNode="0>" innerRadius="1.0" outerRadius="3.0" isLocalSound="true" supportsReverb="false" >
+    </gearGrind>
+    <gearDisengage file="$data/sounds/vehicles/gearShift/vehGearDisengaged_01.wav" linkNode="0>" innerRadius="7.0" outerRadius="70.0" volumeScale="8.69" >
         <sourceRandomization file="$data/sounds/vehicles/gearShift/vehGearDisengaged_02.wav" />
         <sourceRandomization file="$data/sounds/vehicles/gearShift/vehGearDisengaged_03.wav" />
         <sourceRandomization file="$data/sounds/vehicles/gearShift/vehGearDisengaged_04.wav" />
         <sourceRandomization file="$data/sounds/vehicles/gearShift/vehGearDisengaged_05.wav" />
-        <volume indoor="8.00" outdoor="0.30" />
+        <volume indoor="0.7" outdoor="1" />
+        <lowpassGain indoor="0.3" outdoor="1" />
+        <lowpassCutoffFrequency indoor="250" outdoor="20000" />
         <pitch indoor="0.5" outdoor="0.7" />
         <randomization minVolume="-0.2" maxVolume="0.1" minPitch="-0.1" maxPitch="0.4" isInside="true" isOutside="false" />
         <randomization minVolume="-0.1" maxVolume="0.1" minPitch="-0.1" maxPitch="0.1" isInside="false" isOutside="true" />
     </gearDisengage>
-    <powershiftClunk file="sounds/powershiftClunk.ogg" linkNode="0>" innerRadius="1.0" outerRadius="3.0" isLocalSound="true" supportsReverb="false" volumeScale="1.43" >
-        <volume indoor="8.00" outdoor="0.30" />
+    <powershiftClunk file="sounds/powershiftClunk.ogg" linkNode="0>" innerRadius="7.0" outerRadius="70.0" volumeScale="11.13" >
+        <volume indoor="0.7" outdoor="1" />
+        <lowpassGain indoor="0.3" outdoor="1" />
+        <lowpassCutoffFrequency indoor="250" outdoor="20000" />
         <randomization minVolume="-0.2" maxVolume="0.1" minPitch="-0.1" maxPitch="0.4" isInside="true" isOutside="false" />
         <randomization minVolume="-0.1" maxVolume="0.1" minPitch="-0.1" maxPitch="0.1" isInside="false" isOutside="true" />
     </powershiftClunk>
@@ -182,25 +188,34 @@
         <volume indoor="0.25" outdoor="1.00" />
         <lowpassGain indoor="0.50" outdoor="1.0" />
     </parkBrakeTruckRelease>
+    <!-- Tyre leaks -->
+    <tyreLeak file="sounds/tyreAir.ogg" linkNode="0>" innerRadius="0.5" outerRadius="8.0" volumeScale="0.52" >
+        <volume indoor="0.25" outdoor="1.00" />
+        <lowpassGain indoor="0.50" outdoor="1.0" />
+    </tyreLeak>
+    <tyreCut file="sounds/tyreAir.ogg" linkNode="0>" innerRadius="2.0" outerRadius="25.0" volumeScale="1.50" >
+        <volume indoor="0.25" outdoor="1.00" />
+        <lowpassGain indoor="0.50" outdoor="1.0" />
+    </tyreCut>
     <!-- Machine noises -->
-    <engineKnocking file="sounds/engineKnocking.ogg" linkNode="0>" innerRadius="1.0" outerRadius="30.0" fadeOut="0.2" volumeScale="2.499" >
+    <engineKnock file="sounds/engineKnocking.ogg" linkNode="0>" innerRadius="1.0" outerRadius="30.0" fadeOut="0.2" volumeScale="2.499" >
         <volume indoor="0.75" outdoor="1.00" />
         <lowpassGain indoor="0.35" outdoor="1.0" />
         <lowpassCutoffFrequency indoor="250" outdoor="20000.0" />
         <lowpassResonance indoor="1.0" outdoor="1.0" />
-    </engineKnocking>
+    </engineKnock>
     <pistonSlap file="sounds/pistonSlap.ogg" linkNode="0>" innerRadius="1.0" outerRadius="30.0" fadeOut="0.2" volumeScale="9.775" >
         <volume indoor="0.75" outdoor="1.00" />
         <lowpassGain indoor="0.35" outdoor="1.0" />
         <lowpassCutoffFrequency indoor="250" outdoor="20000.0" />
         <lowpassResonance indoor="1.0" outdoor="1.0" />
     </pistonSlap>
-    <valveTrainNoise file="sounds/valveTrainNoise.ogg" linkNode="0>" innerRadius="1.0" outerRadius="30.0" fadeOut="0.2" volumeScale="4.097" >
+    <valveClatter file="sounds/valveTrainNoise.ogg" linkNode="0>" innerRadius="1.0" outerRadius="30.0" fadeOut="0.2" volumeScale="4.097" >
         <volume indoor="0.75" outdoor="1.00" />
         <lowpassGain indoor="0.35" outdoor="1.0" />
         <lowpassCutoffFrequency indoor="250" outdoor="20000.0" />
         <lowpassResonance indoor="1.0" outdoor="1.0" />
-    </valveTrainNoise>
+    </valveClatter>
     <injectorKnock file="sounds/injectorKnock.ogg" linkNode="0>" innerRadius="1.0" outerRadius="30.0" fadeOut="0.2" volumeScale="2.567" >
         <volume indoor="0.75" outdoor="1.00" />
         <lowpassGain indoor="0.35" outdoor="1.0" />
@@ -213,18 +228,18 @@
         <lowpassCutoffFrequency indoor="250" outdoor="20000.0" />
         <lowpassResonance indoor="1.0" outdoor="1.0" />
     </highPressurePump>
-    <turboWhistle file="$data/sounds/vehicles/turbo/turbo_loop_2.ogg" linkNode="0>" innerRadius="10" outerRadius="50" isLocalSound="true" volumeScale="0.55" >
+    <turboWhine file="$data/sounds/vehicles/turbo/turbo_loop_2.ogg" linkNode="0>" innerRadius="10" outerRadius="50" isLocalSound="true" volumeScale="0.55" >
         <volume indoor="0.85" outdoor="1.00" />
         <lowpassGain indoor="0.15" outdoor="1.00" />
         <lowpassCutoffFrequency indoor="12000" outdoor="15000" />
-    </turboWhistle>
-    <fanNoice file="$data/sounds/vehicles/fan/vehFanLoop_01.wav" linkNode="0>" innerRadius="0.5" outerRadius="20.0" fadeIn="2" fadeOut="1.0" volumeScale="0.60" >
+    </turboWhine>
+    <fanClutchRoar file="$data/sounds/vehicles/fan/vehFanLoop_01.wav" linkNode="0>" innerRadius="0.5" outerRadius="20.0" fadeIn="2" fadeOut="1.0" volumeScale="0.60" >
         <volume indoor="0.30" outdoor="1.00" />
         <lowpassGain indoor="0.4" outdoor="1.00" />
         <lowpassCutoffFrequency indoor="100" outdoor="15000" />
         <lowpassResonance indoor="0" outdoor="0" />
         <pitch indoor="1.0" outdoor="1.0" />
-    </fanNoice>
+    </fanClutchRoar>
     <fanBladeImbalance file="sounds/fanBladeImbalance.ogg" linkNode="0>" innerRadius="0.5" outerRadius="20.0" fadeIn="2" fadeOut="1.0" volumeScale="1.218" >
         <volume indoor="0.30" outdoor="1.00" />
         <lowpassGain indoor="0.4" outdoor="1.00" />
@@ -314,16 +329,16 @@
         <volume indoor="1.00" outdoor="1.0" />
         <lowpassGain indoor="1.00" outdoor="1.00" />
     </steeringOrbitrol>
-    <wheelHubBearingNoise file="sounds/wheelHubBearingNoise.ogg" linkNode="0>" innerRadius="7.0" outerRadius="70.0" priority="HIGH" volumeScale="8.505" >
+    <hubBearingRumble file="sounds/wheelHubBearingNoise.ogg" linkNode="0>" innerRadius="7.0" outerRadius="70.0" priority="HIGH" volumeScale="8.505" >
         <volume indoor="0.7" outdoor="1" />
         <lowpassGain indoor="0.3" outdoor="1" />
         <lowpassCutoffFrequency indoor="250" outdoor="20000" />
-    </wheelHubBearingNoise>
-    <wheelSeizureGrind file="sounds/wheelSeizureGrind.ogg" linkNode="0>" innerRadius="1.0" outerRadius="60.0" fadeOut="0.3" volumeScale="1.07" >
+    </hubBearingRumble>
+    <lockedWheelGrind file="sounds/wheelSeizureGrind.ogg" linkNode="0>" innerRadius="1.0" outerRadius="60.0" fadeOut="0.3" volumeScale="1.07" >
         <volume indoor="0.4" outdoor="1.6" />
         <lowpassGain indoor="0.50" outdoor="1.00" />
         <randomization minVolume="-0.01" maxVolume="0.2" isInside="true" isOutside="true" />
-    </wheelSeizureGrind>
+    </lockedWheelGrind>
     <trackRoller file="sounds/trackRoller.ogg" linkNode="0>" innerRadius="7.0" outerRadius="70.0" priority="HIGH" volumeScale="5.895" >
         <volume indoor="0.30" outdoor="1.0" />
         <lowpassGain indoor="0.25" outdoor="1.0" />
@@ -383,26 +398,26 @@
         <randomization minVolume="-0.01" maxVolume="0.1" minPitch="-0.1" maxPitch="0.1" isInside="true" isOutside="true" />
     </ptoShaftBreak>
     <!-- Hand tools -->
-    <airBlowerTool file="sounds/airBlower.ogg" linkNode="raycastNode" innerRadius="5.0" outerRadius="30.0" fadeOut="0.1" volumeScale="1.49" >
+    <blowerMotor file="sounds/airBlower.ogg" linkNode="raycastNode" innerRadius="5.0" outerRadius="30.0" fadeOut="0.1" volumeScale="1.49" >
         <volume indoor="0.1" outdoor="0.50" />
         <lowpassGain indoor="0.50" outdoor="1.00" />
-    </airBlowerTool>
-    <airBlowerAirResistanceTool file="sounds/airBlowerAirResistance.ogg" linkNode="raycastNode" innerRadius="5.0" outerRadius="30.0" fadeOut="0.1" volumeScale="1.52" >
+    </blowerMotor>
+    <blowerAirflow file="sounds/airBlowerAirResistance.ogg" linkNode="raycastNode" innerRadius="5.0" outerRadius="30.0" fadeOut="0.1" volumeScale="1.52" >
         <volume indoor="0.1" outdoor="0.50" />
         <lowpassGain indoor="0.50" outdoor="1.00" />
-    </airBlowerAirResistanceTool>
-    <greaseGunTool file="sounds/greaseGun_1.ogg" linkNode="raycastNode" innerRadius="1.0" outerRadius="2.0" supportsReverb="false" volumeScale="0.74" >
+    </blowerAirflow>
+    <greaseStroke file="sounds/greaseGun_1.ogg" linkNode="raycastNode" innerRadius="1.0" outerRadius="2.0" supportsReverb="false" volumeScale="0.74" >
         <sourceRandomization file="sounds/greaseGun_2.ogg" />
         <sourceRandomization file="sounds/greaseGun_3.ogg" />
         <sourceRandomization file="sounds/greaseGun_4.ogg" />
         <volume indoor="1.0" outdoor="1.0" />
-    </greaseGunTool>
-    <jumperCablesConnectTool file="sounds/jumperCablesConnect.ogg" linkNode="raycastNode" innerRadius="1.0" outerRadius="2.0" supportsReverb="false" volumeScale="0.80" >
+    </greaseStroke>
+    <clampFastened file="sounds/jumperCablesConnect.ogg" innerRadius="1.0" outerRadius="15.0" supportsReverb="false" volumeScale="0.80" >
         <volume indoor="1.0" outdoor="1.0" />
-    </jumperCablesConnectTool>
-    <jumperCablesDisconnectTool file="sounds/jumperCablesDisconnect.ogg" linkNode="raycastNode" innerRadius="1.0" outerRadius="2.0" supportsReverb="false" volumeScale="0.73" >
+    </clampFastened>
+    <clampReleased file="sounds/jumperCablesDisconnect.ogg" innerRadius="1.0" outerRadius="15.0" supportsReverb="false" volumeScale="0.73" >
         <volume indoor="1.0" outdoor="1.0" />
-    </jumperCablesDisconnectTool>
+    </clampReleased>
     <!-- Fluid pouring -->
     <fluidPourOil file="sounds/fluidPourOil.ogg" linkNode="0>" innerRadius="5.0" outerRadius="60.0" fadeOut="0.1" volumeScale="0.51" >
         <volume indoor="0.3" outdoor="1.00" />
@@ -417,6 +432,23 @@
         <volume indoor="0.3" outdoor="1.00" />
         <lowpassGain indoor="0.50" outdoor="1.00" />
     </drumPump>
+    <!-- Tyre inflator -->
+    <inflatorFlow file="sounds/tyreAir.ogg" linkNode="valveHandle" innerRadius="1.0" outerRadius="12.0" fadeOut="0.1" volumeScale="0.43" >
+        <volume indoor="0.1" outdoor="1.0" />
+        <lowpassGain indoor="0.40" outdoor="0.60" />
+    </inflatorFlow>
+    <inflatorPurge file="sounds/tyreAir.ogg" linkNode="valveHandle" innerRadius="2.0" outerRadius="25.0" fadeOut="0.1" volumeScale="1.00" >
+        <volume indoor="0.1" outdoor="1.0" />
+        <lowpassGain indoor="0.50" outdoor="1.00" />
+    </inflatorPurge>
+    <airHosePlug file="sounds/airHosePlug.ogg" innerRadius="1.0" outerRadius="15.0" >
+        <volume indoor="0.1" outdoor="1.0" />
+        <lowpassGain indoor="0.50" outdoor="1.00" />
+    </airHosePlug>
+    <airHoseUnplug file="sounds/airHoseUnplug.ogg" innerRadius="1.0" outerRadius="15.0" >
+        <volume indoor="0.1" outdoor="1.0" />
+        <lowpassGain indoor="0.50" outdoor="1.00" />
+    </airHoseUnplug>
     <!-- Battery isolator -->
     <batteryIsolator file="sounds/batteryIsolator.ogg" linkNode="0>" innerRadius="1.0" outerRadius="30.0" volumeScale="2.57" >
         <volume indoor="0.1" outdoor="1.0" />
@@ -429,5 +461,35 @@
         <lowpassGain indoor="0.50" outdoor="1.00" />
         <randomization minVolume="0.0" maxVolume="0.1" isInside="true" isOutside="true" />
     </inspection>
-    <maintenanceCompleted2D file="$data/sounds/ui/uiConfigWrench.ogg" volume="1.0" pitch="1.0" />
+    <toolCheckJoint file="$data/sounds/animations/impacts/aniHingeImp_01.ogg" linkNode="0>" innerRadius="3.0" outerRadius="30.0" volumeScale="0.93" >
+        <volume indoor="0.1" outdoor="1.0" />
+        <pitch indoor="1.0" outdoor="1.0" />
+        <lowpassGain indoor="0.50" outdoor="1.00" />
+        <randomization minPitch="-0.02" maxPitch="0.02" isInside="true" isOutside="true" />
+    </toolCheckJoint>
+    <toolCheckShake file="$data/sounds/animations/rattles/aniRattleSoft_01.ogg" linkNode="0>" innerRadius="3.0" outerRadius="30.0" volumeScale="1.28" >
+        <volume indoor="0.1" outdoor="1.0" />
+        <pitch indoor="1.0" outdoor="1.0" />
+        <lowpassGain indoor="0.50" outdoor="1.00" />
+        <randomization minPitch="-0.02" maxPitch="0.02" isInside="true" isOutside="true" />
+    </toolCheckShake>
+    <toolCheckPanel file="$data/sounds/animations/impacts/aniSheetImp_04.ogg" linkNode="0>" innerRadius="3.0" outerRadius="30.0" volumeScale="0.95" >
+        <volume indoor="0.1" outdoor="1.0" />
+        <pitch indoor="1.0" outdoor="1.0" />
+        <lowpassGain indoor="0.50" outdoor="1.00" />
+        <randomization minPitch="-0.02" maxPitch="0.02" isInside="true" isOutside="true" />
+    </toolCheckPanel>
+    <toolCheckSheet file="$data/sounds/animations/impacts/aniSheetImp_01.ogg" linkNode="0>" innerRadius="3.0" outerRadius="30.0" volumeScale="0.76" >
+        <volume indoor="0.1" outdoor="1.0" />
+        <pitch indoor="1.05" outdoor="1.05" />
+        <lowpassGain indoor="0.50" outdoor="1.00" />
+        <randomization minPitch="-0.02" maxPitch="0.02" isInside="true" isOutside="true" />
+    </toolCheckSheet>
+    <toolCheckSpanner file="$data/sounds/animations/levers/aniMetalHandleRatchet_01.ogg" linkNode="0>" innerRadius="3.0" outerRadius="30.0" volumeScale="0.88" >
+        <volume indoor="0.1" outdoor="1.0" />
+        <pitch indoor="1.0" outdoor="1.0" />
+        <lowpassGain indoor="0.50" outdoor="1.00" />
+        <randomization minPitch="-0.02" maxPitch="0.02" isInside="true" isOutside="true" />
+    </toolCheckSpanner>
+    <serviceDone2D file="$data/sounds/ui/uiConfigWrench.ogg" volume="1.0" pitch="1.0" />
 </sounds>

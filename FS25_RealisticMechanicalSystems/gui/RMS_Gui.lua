@@ -6,21 +6,26 @@ RMS_Gui = {}
 local modDirectory = g_currentModDirectory
 
 RMS_Gui.ATLASES = {
-    { "rms_MenuIcon", "images/menuIcon.xml" },
+    { "rms_pageIcon", "images/menuIcon.xml" },
     { "rms_WorkshopFluids", "gui/rms_workshopFluids.xml" },
     { "rms_LevelGauge", "gui/rms_levelGauge.xml" },
+    { "rms_Tyres", "gui/rms_tyres.xml" },
+    { "rms_Gauge", "gui/rms_gauge.xml" },
+    { "rms_Machines", "gui/rms_machines.xml" },
     { "rms_Diagnostic", "gui/rms_diagnostic.xml" },
     { "rms_DiagnosticPc", "gui/rms_diagnosticPc.xml" },
     { "rms_Hud", "hud/rms_hud.xml" },
     { "rms_HudGlass", "hud/rms_hudGlass.xml" },
     { "rms_LampGlow", "hud/rms_lampGlow.xml" },
     { "rms_ProgressRing", "hud/rms_progressRing.xml" },
-    { "rms_ChartLine", "gui/rms_chartLine.xml" }
+    { "rms_ChartLine", "gui/rms_chartLine.xml" },
+    { "rms_GreasePin", "gui/rms_greasePin.xml" }
 }
 
 -- a frame loads before anything that references it
 RMS_Gui.FRAMES = {
     { RMS_ConditionCardFrame, "gui/RMS_ConditionCardFrame.xml" },
+    { RMS_GreasePinFrame, "gui/RMS_GreasePinFrame.xml" },
     { RMS_WorkshopStatusFrame, "gui/RMS_WorkshopStatusFrame.xml" },
     { RMS_ReportFrame, "gui/RMS_ReportFrame.xml" },
     { RMS_WorkshopSummaryFrame, "gui/RMS_WorkshopSummaryFrame.xml" },
@@ -30,11 +35,11 @@ RMS_Gui.FRAMES = {
 }
 
 RMS_Gui.DIALOGS = {
-    { RMS_WorkshopDialog, "gui/RMS_WorkshopDialog.xml" },
-    { RMS_InspectionDialog, "gui/RMS_InspectionDialog.xml" },
-    { RMS_SellItemDialog, "gui/RMS_SellItemDialog.xml" },
-    { RMS_DiagnosticScreen, "gui/RMS_DiagnosticScreen.xml" },
-    { RMS_DebugScreen, "gui/RMS_DebugScreen.xml" }
+    { RMS_WorkshopWindow, "gui/RMS_WorkshopWindow.xml" },
+    { RMS_FootCheckWindow, "gui/RMS_FootCheckWindow.xml" },
+    { RMS_TyreWindow, "gui/RMS_TyreWindow.xml" },
+    { RMS_LeaseReturnWindow, "gui/RMS_LeaseReturnWindow.xml" },
+    { RMS_DiagnosticScreen, "gui/RMS_DiagnosticScreen.xml" }
 }
 
 ---Returns the file name of a layout, without its folder and extension
@@ -67,6 +72,8 @@ function RMS_Gui.loadScreens()
         entry[1].INSTANCE = dialog
     end
     RMS_ProgressRing.createOverlays()
+    RMS_TyrePanel.createOverlays()
+    RMS_DebugCanvas.createOverlays()
     RMS_Chart.createOverlays()
 end
 
@@ -85,5 +92,7 @@ function RMS_Gui.deleteScreens()
         end
     end
     RMS_ProgressRing.deleteOverlays()
+    RMS_TyrePanel.deleteOverlays()
+    RMS_DebugCanvas.deleteOverlays()
     RMS_Chart.deleteOverlays()
 end

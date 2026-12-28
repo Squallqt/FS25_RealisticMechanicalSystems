@@ -34,9 +34,7 @@ function RMS_GreaseGunEvent.new(handTool, kind, target, greaseMl, isStroke)
     return self
 end
 
----Writes event data to a stream
--- @param integer streamId stream id
--- @param Connection connection connection the event goes to
+---
 function RMS_GreaseGunEvent:writeStream(streamId, connection)
     NetworkUtil.writeNodeObject(streamId, self.handTool)
     streamWriteUIntN(streamId, self.kind, RMS_GreaseGunEvent.KIND_BITS)
@@ -48,9 +46,7 @@ function RMS_GreaseGunEvent:writeStream(streamId, connection)
     end
 end
 
----Reads event data from a stream
--- @param integer streamId stream id
--- @param Connection connection connection the event comes from
+---
 function RMS_GreaseGunEvent:readStream(streamId, connection)
     self.handTool = NetworkUtil.readNodeObject(streamId)
     self.kind = streamReadUIntN(streamId, RMS_GreaseGunEvent.KIND_BITS)
@@ -63,8 +59,7 @@ function RMS_GreaseGunEvent:readStream(streamId, connection)
     self:run(connection)
 end
 
----Serves a request on the server, applies a gun state on a client
--- @param Connection connection connection the event comes from
+---
 function RMS_GreaseGunEvent:run(connection)
     if self.handTool == nil then
         return

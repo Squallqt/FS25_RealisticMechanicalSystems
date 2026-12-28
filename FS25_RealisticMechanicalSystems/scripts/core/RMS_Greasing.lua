@@ -10,6 +10,17 @@ function RMS_Greasing.getSpec(vehicle)
     return vehicle.spec_RealisticMechanicalSystems or vehicle.spec_rmsImplementGreasing
 end
 
+---Returns the specialization a player leaves a vehicle out of RMS with, nil on one that has neither grease points nor tyres to follow
+-- @param table vehicle vehicle
+-- @return table? spec specialization, nil when RMS has nothing to leave out
+function RMS_Greasing.getExclusionSpec(vehicle)
+    if vehicle.spec_rmsImplementGreasing ~= nil and RMS_Greasing.getTiers(vehicle) == nil
+        and (vehicle.spec_rmsTyreWear == nil or #vehicle.spec_rmsTyreWear.parts == 0) then
+        return nil
+    end
+    return RMS_Greasing.getSpec(vehicle)
+end
+
 ---Returns what an interval counts: worked days, months or bales
 -- @param table tier greasing interval
 -- @return string unit "day", "months" or "bales"
@@ -87,6 +98,54 @@ local function getArmCount(vehicle)
         end
     end
     return count
+end
+
+---Returns the larger of the arms and the rams of an implement
+-- @param table vehicle implement
+-- @return integer arms arms or rams
+local function getHydraulicArmCount(vehicle)
+    local rams = 0
+    for _, part in ipairs(vehicle.spec_cylindered ~= nil and vehicle.spec_cylindered.movingParts or {}) do
+        if (part.numTranslatingParts or 0) > 0 then
+            rams = rams + 1
+        end
+    end
+    return math.max(getArmCount(vehicle), rams)
+end
+
+local LOADER_JOINTS = { "frontloader", "telehandler", "wheelLoader", "skidSteer" }
+
+---Tells whether every hitch of the implement is a loader's
+-- @param table vehicle implement
+-- @return boolean isLoaderMounted true with loader hitches only
+local function getIsLoaderMounted(vehicle)
+    local joints = vehicle.spec_attachable.inputAttacherJoints
+    for _, joint in ipairs(joints) do
+        local isLoaderJoint = false
+        for _, name in ipairs(LOADER_JOINTS) do
+            isLoaderJoint = isLoaderJoint or joint.jointType == AttacherJoints.jointTypeNameToInt[name]
+        end
+        if not isLoaderJoint then
+            return false
+        end
+    end
+    return #joints > 0
+end
+
+---Tells whether the implement asks a PTO speed and hitches to something else than a loader
+-- @param table vehicle implement
+-- @return boolean hasCardan true when it does
+local function getHasCardan(vehicle)
+    local powerConsumer = vehicle.spec_powerConsumer
+    return powerConsumer ~= nil and powerConsumer.ptoRpm > 0 and not getIsLoaderMounted(vehicle)
+end
+
+---Tells whether the implement has a turning animation once turned on and no cardan
+-- @param table vehicle implement
+-- @return boolean isRotor true when it does
+local function getIsHydraulicRotor(vehicle)
+    return vehicle.spec_turnOnVehicle ~= nil and not getHasCardan(vehicle)
+        and vehicle.xmlFile:hasProperty("vehicle.turnOnVehicle.animationNodes.animationNode(0)")
 end
 
 ---Tells whether a trailer tips to the left and the right as well as to the rear
@@ -181,13 +240,20 @@ local function getIsBeetChopper(vehicle)
     return false
 end
 
+---Returns the name of the vehicle type without the mod or DLC it comes from
+-- @param table vehicle implement
+-- @return string typeName vehicle type
+local function getTypeName(vehicle)
+    return (string.gsub(vehicle.typeName, "^.*%.", ""))
+end
+
 ---Returns the rating and the implement family
 -- @param table vehicle implement
 -- @return integer? rpm PTO rating, 540 or 1000, nil when it takes none
 -- @return string family implement family
 local function resolvePtoRating(vehicle)
     if vehicle.spec_baler ~= nil then
-        if vehicle.spec_baleWrapper ~= nil or vehicle.typeName == "cuttingBaler" then
+        if vehicle.spec_baleWrapper ~= nil or getTypeName(vehicle) == "cuttingBaler" then
             return 1000, vehicle.spec_baleWrapper ~= nil and "balerWrapper" or "cuttingBaler"
         end
         local baleTypes = vehicle.spec_baler.baleTypes
@@ -242,14 +308,14 @@ local function resolvePtoRating(vehicle)
         elseif category == "BIGBAGS" then
             return nil, "grainBag"
         elseif category == "ONIONHARVESTING" then
-            if vehicle.typeName == "attachableDropHarvester" then
+            if getTypeName(vehicle) == "attachableDropHarvester" then
                 return 1000, "onionTopper"
             elseif vehicle.spec_combine ~= nil and vehicle.spec_fruitPreparer ~= nil then
                 return 1000, "rowCropHarvester"
-            elseif vehicle.typeName == "tedderExtended" then
+            elseif getTypeName(vehicle) == "tedderExtended" then
                 return 540, "onionLifter"
             end
-        elseif category == "BELTS" and vehicle.typeName == "conveyorBeltUnpowered" then
+        elseif category == "BELTS" and getTypeName(vehicle) == "conveyorBeltUnpowered" then
             return 540, "auger"
         elseif category == "BALINGMISC" and getIsPelletHarvester(vehicle) then
             return 1000, "pelletHarvester"
@@ -315,6 +381,15 @@ local function resolveFamily(vehicle, entry)
         return getIsSmallBaler(vehicle) and entry.smallBales or entry.bigBales
     elseif entry.belts ~= nil then
         return entry[getRakeBuild(vehicle) or "rotors"]
+    elseif entry.pellets ~= nil and getIsPelletHarvester(vehicle) then
+        return entry.pellets
+    elseif entry.byPto ~= nil then
+        local _, family = resolvePtoRating(vehicle)
+        return entry.byPto[family]
+    elseif entry.rotor ~= nil and getIsHydraulicRotor(vehicle) then
+        return entry.rotor
+    elseif entry.hydraulic ~= nil then
+        return resolveFamily(vehicle, getHydraulicArmCount(vehicle) > 0 and entry.hydraulic or entry.fixed)
     end
     return resolveFamily(vehicle, getArmCount(vehicle) > 0 and entry.moving or entry.fixed)
 end
@@ -335,7 +410,7 @@ end
 -- @param table vehicle implement
 -- @param table tier interval of the family
 -- @param integer wheels wheels of its chassis
--- @param integer arms arms its cylinders move
+-- @param integer arms arms or rams of its cylinders
 -- @return integer points of the organs the implement carries
 local function getOrganPoints(vehicle, tier, wheels, arms)
     if tier.organ == "chassis" and wheels == 0 or tier.organ == "tandem" and wheels < 4 then
@@ -369,9 +444,8 @@ end
 -- @return string|boolean? family greasing family, false or nil for none
 local function getImplementFamily(vehicle)
     local C = RMS_Config.GREASING
-    local powerConsumer = vehicle.spec_powerConsumer
-    local isDriven = powerConsumer ~= nil and powerConsumer.ptoRpm > 0
-    local wheels, arms = getChassisWheels(vehicle), getArmCount(vehicle)
+    local isDriven = getHasCardan(vehicle)
+    local wheels, arms = getChassisWheels(vehicle), getHydraulicArmCount(vehicle)
     local entry = RMS_Drivetrain.getCategoryValue(vehicle, C.IMPLEMENT_CATEGORY_FAMILIES)
     if entry ~= nil then
         local family = resolveFamily(vehicle, entry)
@@ -384,7 +458,14 @@ local function getImplementFamily(vehicle)
             end
         end
     end
-    if wheels > 0 then
+    for specName, family in pairs(C.SPECIALIZATION_FAMILIES) do
+        if vehicle[specName] ~= nil then
+            return family
+        end
+    end
+    if getIsHydraulicRotor(vehicle) then
+        return "IMP_ROTOR_FEEDER"
+    elseif wheels > 0 then
         return "IMP_TRAILER"
     elseif arms > 0 then
         return "IMP_LOADER_TOOL"
@@ -413,7 +494,7 @@ end
 local function getImplementTiers(vehicle)
     local C = RMS_Config.GREASING
     local family = getImplementFamily(vehicle)
-    local wheels, arms = getChassisWheels(vehicle), getArmCount(vehicle)
+    local wheels, arms = getChassisWheels(vehicle), getHydraulicArmCount(vehicle)
     local tiers = {}
     for _, tier in ipairs(family and C.FAMILIES[family] or {}) do
         local points = getOrganPoints(vehicle, tier, wheels, arms)
@@ -421,8 +502,7 @@ local function getImplementTiers(vehicle)
             addTier(tiers, { points = points, hours = tier.hours, months = tier.months, bales = tier.bales, isDriveline = tier.isDriveline })
         end
     end
-    local powerConsumer = vehicle.spec_powerConsumer
-    if family and powerConsumer ~= nil and powerConsumer.ptoRpm > 0 and not C.CARDAN_INCLUDED[family] then
+    if family and getHasCardan(vehicle) and not C.CARDAN_INCLUDED[family] then
         for _, cardanTier in ipairs(C.CARDAN) do
             local merged = false
             for index, tier in ipairs(tiers) do
@@ -452,7 +532,8 @@ function RMS_Greasing.getTiers(vehicle)
                 or C.CATEGORY_FAMILIES[RMS_Fluids.getVehicleCategory(vehicle)]
             spec.greasingTiers = family ~= nil and C.FAMILIES[family] or false
         else
-            spec.greasingTiers = getImplementTiers(vehicle)
+            -- late greasing wears an implement through the game's own wear, which a few types lack
+            spec.greasingTiers = vehicle.spec_attachable ~= nil and vehicle.spec_wearable ~= nil and getImplementTiers(vehicle)
         end
     end
     return spec.greasingTiers or nil
@@ -493,7 +574,7 @@ end
 -- @param boolean? isCounted true once a day, month or bale counted, or a service
 local function refresh(vehicle, isCounted)
     local spec = RMS_Greasing.getSpec(vehicle)
-    local state, tiers = getState(vehicle), spec.isVehicleNeedLubricate and RMS_Greasing.getTiers(vehicle) or {}
+    local state, tiers = getState(vehicle), spec.needsGreasing and RMS_Greasing.getTiers(vehicle) or {}
     local duePoints, totalPoints, lateShare, dryPoints = 0, 0, 0, 0
     for index, tier in ipairs(tiers) do
         duePoints = duePoints + state.due[index]
@@ -506,10 +587,10 @@ local function refresh(vehicle, isCounted)
     end
 
     spec.greasingWearFactor = totalPoints > 0 and 1 + dryPoints / totalPoints * (RMS_Config.GREASING.DRY_WEAR_FACTOR - 1) or 1
-    local lubricationLevel = 1 - math.min(lateShare, 1)
-    if isCounted or duePoints ~= spec.greasingDuePoints or lubricationLevel ~= (spec.lubricationLevel or 1) then
+    local greaseShare = 1 - math.min(lateShare, 1)
+    if isCounted or duePoints ~= spec.greasingDuePoints or greaseShare ~= (spec.greaseShare or 1) then
         spec.greasingDuePoints = duePoints
-        spec.lubricationLevel = lubricationLevel
+        spec.greaseShare = greaseShare
         if vehicle.spec_RealisticMechanicalSystems ~= nil then
             RealisticMechanicalSystems.raiseRMSDirty(vehicle, RealisticMechanicalSystems.SYNC_GROUP.FIELDCARE)
         elseif vehicle.isServer then
@@ -522,8 +603,8 @@ end
 -- @param table vehicle machine or implement
 function RMS_Greasing.initialize(vehicle)
     local implementSpec = vehicle.spec_rmsImplementGreasing
-    local isExcluded = implementSpec ~= nil and implementSpec.isExcludedVehicle
-    RMS_Greasing.getSpec(vehicle).isVehicleNeedLubricate = RMS_Greasing.getTiers(vehicle) ~= nil and not isExcluded
+    local isExcluded = implementSpec ~= nil and implementSpec.isUntracked
+    RMS_Greasing.getSpec(vehicle).needsGreasing = RMS_Greasing.getTiers(vehicle) ~= nil and not isExcluded
     refresh(vehicle)
 end
 
@@ -542,7 +623,7 @@ function RMS_Greasing.getStatus(vehicle)
     if (spec.greasingDuePoints or 0) == 0 then
         return "done"
     end
-    return (spec.lubricationLevel or 1) < 1 and "late" or "due"
+    return (spec.greaseShare or 1) < 1 and "late" or "due"
 end
 
 ---Counts a unit: delay on due intervals, run on the others
@@ -550,7 +631,7 @@ end
 -- @param string unit day, months or bales
 -- @param float amount amount counted
 local function advance(vehicle, unit, amount)
-    if not RMS_Greasing.getSpec(vehicle).isVehicleNeedLubricate then
+    if not RMS_Greasing.getSpec(vehicle).needsGreasing then
         return
     end
 
@@ -575,9 +656,8 @@ end
 
 ---Marks the day worked, telling the clients once a day
 -- @param table vehicle machine or implement
--- @param float operatingDt running time since last call in ms
-function RMS_Greasing.update(vehicle, operatingDt)
-    if RMS_Greasing.getSpec(vehicle).isVehicleNeedLubricate and operatingDt > 0 and not getState(vehicle).workedToday then
+function RMS_Greasing.setWorkedToday(vehicle)
+    if RMS_Greasing.getSpec(vehicle).needsGreasing and not getState(vehicle).workedToday then
         getState(vehicle).workedToday = true
         refresh(vehicle, true)
     end
@@ -633,10 +713,10 @@ end
 
 ---Marks the day worked while the machine or what follows it works
 -- @param table vehicle machine
--- @param float operatingDt running time since last call in ms
-function RMS_Greasing.updateMachine(vehicle, operatingDt)
-    if operatingDt > 0 and RMS_Greasing.getTiers(vehicle) ~= nil and not getState(vehicle).workedToday and getIsMachineWorking(vehicle) then
-        RMS_Greasing.update(vehicle, operatingDt)
+-- @param float engineRunMs running time since last call in ms
+function RMS_Greasing.updateMachine(vehicle, engineRunMs)
+    if engineRunMs > 0 and RMS_Greasing.getTiers(vehicle) ~= nil and not getState(vehicle).workedToday and getIsMachineWorking(vehicle) then
+        RMS_Greasing.setWorkedToday(vehicle)
     end
 end
 
@@ -682,7 +762,7 @@ end
 -- @return boolean isSeized true once seized
 function RMS_Greasing.getIsLimiterSeized(header)
     local spec = RMS_Greasing.getSpec(header)
-    return spec ~= nil and spec.isVehicleNeedLubricate and spec.isLimiterSeized == true
+    return spec ~= nil and spec.needsGreasing and spec.isLimiterSeized == true
 end
 
 ---Returns how many times faster a header wears for its greasing
@@ -697,12 +777,12 @@ end
 -- @param table vehicle implement
 function RMS_Greasing.onHourChanged(vehicle)
     local spec, index = RMS_Greasing.getSpec(vehicle), getDrivelineTier(vehicle)
-    if not spec.isVehicleNeedLubricate or index == nil or spec.isLimiterSeized or spec.headerTurnedHour == nil then
+    if not spec.needsGreasing or index == nil or spec.isLimiterSeized or spec.headerTurnedHour == nil then
         return
     end
     -- SEIZE_DAYS of the calendar, a month lasting the days set per period
-    local C = RMS_Config.CORE.HEADER_DRIVE
-    if getGameHour() - spec.headerTurnedHour > C.SEIZE_DAYS / RMS_Config.CORE.DAYS_PER_MONTH * g_currentMission.environment.daysPerPeriod * 24 then
+    local C = RMS_Config.MACHINE.HEADER_DRIVE
+    if getGameHour() - spec.headerTurnedHour > C.SEIZE_DAYS / RMS_Config.MACHINE.DAYS_PER_MONTH * g_currentMission.environment.daysPerPeriod * 24 then
         spec.isLimiterSeized = true
         local state = getState(vehicle)
         state.due[index], state.late[index] = RMS_Greasing.getTiers(vehicle)[index].points, 0
@@ -724,7 +804,7 @@ end
 -- @param table vehicle machine or implement
 function RMS_Greasing.onDayChanged(vehicle)
     local state = getState(vehicle)
-    if RMS_Greasing.getSpec(vehicle).isVehicleNeedLubricate and state.workedToday then
+    if RMS_Greasing.getSpec(vehicle).needsGreasing and state.workedToday then
         state.workedToday = false
         advance(vehicle, "day", 1)
     end
@@ -774,6 +854,7 @@ function RMS_Greasing.setIntervalLeft(vehicle, share)
         state.due[index], state.late[index] = share == 0 and tier.points or 0, 0
         state.elapsed[index] = share == 0 and 0 or (1 - share) * RMS_Greasing.getInterval(tier)
     end
+    releaseLimiter(vehicle)
     refresh(vehicle, true)
 end
 
@@ -798,6 +879,13 @@ local UNIT_RANK = { day = 1, months = 2, bales = 3 }
 function RMS_Greasing.read(vehicle)
     local greasing = { tiers = RMS_Greasing.getTierStates(vehicle), total = RMS_Greasing.getTotalPoints(vehicle),
         due = RMS_Greasing.getDuePoints(vehicle), state = RMS_Greasing.getStatus(vehicle), nextByUnit = {}, progress = 0 }
+    -- the most frequent first
+    table.sort(greasing.tiers, function(a, b)
+        if a.unit ~= b.unit then
+            return UNIT_RANK[a.unit] < UNIT_RANK[b.unit]
+        end
+        return a.interval < b.interval
+    end)
     for _, tier in ipairs(greasing.tiers) do
         if tier.due > 0 then
             if greasing.latest == nil or tier.late / tier.interval > greasing.latest.late / greasing.latest.interval then
@@ -832,6 +920,102 @@ function RMS_Greasing.formatNext(greasing)
         end
     end
     return text
+end
+
+---Tells whether the next points fall due soon, none being due
+-- @param table greasing reading of read
+-- @return boolean isDueSoon true near the end of an interval
+function RMS_Greasing.getIsDueSoon(greasing)
+    return greasing.due == 0 and greasing.progress >= RMS_Config.MACHINE.DUE_SOON_RATIO
+end
+
+---Returns the status of an interval
+-- @param table tier interval of read
+-- @return string status "done", "due" or "late"
+function RMS_Greasing.getTierStatus(tier)
+    return tier.due == 0 and "done" or tier.late > 0 and "late" or "due"
+end
+
+---Returns the colour of a greasing status
+-- @param string status "done", "due" or "late"
+-- @return table color rgba color
+function RMS_Greasing.getColor(status)
+    if status == "late" then
+        return RMS_Utils.COLOR.ALERT
+    elseif status == "due" then
+        return RMS_Breakdowns.COLORS.WARNING
+    end
+    return RMS_Utils.COLOR.HIGHLIGHT
+end
+
+---Formats how often an interval comes back
+-- @param table tier interval of read
+-- @return string text interval
+function RMS_Greasing.formatPeriod(tier)
+    if tier.unit == "months" then
+        return tier.interval == 1 and g_i18n:getText("rms_fleet_greasing_period_month")
+            or string.format(g_i18n:getText("rms_fleet_greasing_period_months"), tier.interval)
+    elseif tier.unit == "bales" then
+        return string.format(g_i18n:getText("rms_fleet_greasing_period_bales"), tier.interval)
+    elseif tier.interval > 1 then
+        return string.format(g_i18n:getText("rms_fleet_greasing_period_days"), tier.interval)
+    end
+    return g_i18n:getText("rms_fleet_greasing_period_day")
+end
+
+---Formats how late an interval is
+-- @param table tier interval of read
+-- @return string text delay
+function RMS_Greasing.formatDelay(tier)
+    local count = math.ceil(tier.late)
+    if tier.unit == "months" then
+        return string.format(g_i18n:getText("rms_fleet_months_late"), count)
+    elseif tier.unit == "bales" then
+        return string.format(g_i18n:getText("rms_fleet_bales_late"), count)
+    end
+    return string.format(g_i18n:getText(count == 1 and "rms_fleet_day_late" or "rms_fleet_days_late"), count)
+end
+
+---Formats the countdown to the next greasing
+-- @param string? amount time until next greasing
+-- @return string text time left or the daily interval
+function RMS_Greasing.formatCountdown(amount)
+    return amount ~= nil and string.format(g_i18n:getText("rms_fleet_greasing_in"), amount)
+        or g_i18n:getText("rms_fleet_greasing_period_day")
+end
+
+---Formats what an interval calls: its points to grease, else the time left before them
+-- @param table tier interval of read
+-- @return string text points or time left
+function RMS_Greasing.formatTier(tier)
+    if tier.due > 0 then
+        return string.format(g_i18n:getText("rms_fleet_greasing_to_do"), tier.due)
+    elseif tier.unit == "day" and tier.interval == 1 then
+        return g_i18n:getText("rms_grease_hud_done")
+    end
+    return RMS_Greasing.formatCountdown(RMS_Utils.formatGreasingLeft(tier))
+end
+
+---Reads the condition of an implement and how fast its greasing lets it wear
+-- @param table vehicle implement with the game's wear
+-- @return table wear condition, percent, factor, rateText and color
+function RMS_Greasing.readWear(vehicle)
+    local wear = { condition = math.clamp(1 - vehicle:getDamageAmount(), 0, 1), factor = RMS_Greasing.getWearFactor(vehicle) }
+    local status = RMS_Greasing.getStatus(vehicle)
+    wear.percent = MathUtil.round(wear.condition * 100)
+    wear.color = wear.percent == 0 and RMS_Utils.COLOR.ALERT or RMS_Greasing.getColor(status)
+    if wear.percent == 0 then
+        wear.rateText = g_i18n:getText("rms_fleet_wear_worn_out")
+    elseif wear.factor >= 1.5 then
+        local decimals = MathUtil.round(wear.factor, 1) < 2 and 1 or 0
+        wear.rateText = string.format(g_i18n:getText("rms_fleet_wear_faster"),
+            g_i18n:formatNumber(MathUtil.round(wear.factor, decimals), decimals))
+    elseif status == "late" then
+        wear.rateText = g_i18n:getText("rms_fleet_wear_slightly_faster")
+    else
+        wear.rateText = g_i18n:getText(status == "due" and "rms_footcheck_status_grease_due" or "rms_fleet_wear_normal")
+    end
+    return wear
 end
 
 ---Returns all the grease points of a machine, every interval together

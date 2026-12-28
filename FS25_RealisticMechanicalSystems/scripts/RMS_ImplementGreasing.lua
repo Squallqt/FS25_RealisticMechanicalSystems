@@ -3,12 +3,9 @@
 ---Implement greasing, counted on the days the implement worked
 RMS_ImplementGreasing = {}
 
----Checks if all prerequisite specializations are loaded
--- @param table specializations specializations
--- @return boolean hasPrerequisite true if all prerequisite specializations are loaded
+---
 function RMS_ImplementGreasing.prerequisitesPresent(specializations)
-    return SpecializationUtil.hasSpecialization(Attachable, specializations)
-        and SpecializationUtil.hasSpecialization(Wearable, specializations)
+    return true
 end
 
 ---
@@ -28,8 +25,7 @@ function RMS_ImplementGreasing.registerFunctions(vehicleType)
     SpecializationUtil.registerFunction(vehicleType, "setRMSUserExcluded", RMS_ImplementGreasing.setRMSUserExcluded)
 end
 
----Registers the overwritten functions of the greasing
--- @param table vehicleType vehicle type
+---
 function RMS_ImplementGreasing.registerOverwrittenFunctions(vehicleType)
     SpecializationUtil.registerOverwrittenFunction(vehicleType, "setOperatingTime", RMS_ImplementGreasing.setOperatingTime)
     SpecializationUtil.registerOverwrittenFunction(vehicleType, "updateDamageAmount", RMS_ImplementGreasing.updateDamageAmount)
@@ -42,10 +38,10 @@ function RMS_ImplementGreasing.registerOverwrittenFunctions(vehicleType)
     end
 end
 
----Registers the event listeners of the greasing
--- @param table vehicleType vehicle type
+---
 function RMS_ImplementGreasing.registerEventListeners(vehicleType)
-    for _, name in ipairs({ "onLoad", "onPostLoad", "onReadStream", "onWriteStream", "onReadUpdateStream", "onWriteUpdateStream" }) do
+    for _, name in ipairs({ "onLoad", "onPostLoad", "onDelete", "onReadStream", "onWriteStream", "onReadUpdateStream", "onWriteUpdateStream",
+        "onFoldStateChanged" }) do
         SpecializationUtil.registerEventListener(vehicleType, name, RMS_ImplementGreasing)
     end
 end
@@ -54,7 +50,7 @@ end
 function RMS_ImplementGreasing:onLoad(savegame)
     local spec = self.spec_rmsImplementGreasing
     spec.dirtyFlag = self:getNextDirtyFlag()
-    spec.isExcludedVehicle = savegame ~= nil
+    spec.isUntracked = savegame ~= nil
         and savegame.xmlFile:getValue(savegame.key .. ".rmsImplementGreasing#userExclusion", false)
 end
 
@@ -74,9 +70,17 @@ function RMS_ImplementGreasing:onPostLoad(savegame)
 end
 
 ---
+function RMS_ImplementGreasing:onDelete()
+    RMS_ToolCheckSound.delete(self)
+end
+
+---
 function RMS_ImplementGreasing:saveToXMLFile(xmlFile, key, usedModNames)
+    local spec = self.spec_rmsImplementGreasing
+    if spec.isUntracked then
+        xmlFile:setValue(key .. "#userExclusion", true)
+    end
     if RMS_Greasing.getTiers(self) ~= nil then
-        local spec = self.spec_rmsImplementGreasing
         xmlFile:setValue(key .. "#greasing", RMS_Greasing.serialize(self))
         if spec.headerTurnedHour ~= nil then
             xmlFile:setValue(key .. "#headerTurnedHour", spec.headerTurnedHour)
@@ -84,22 +88,23 @@ function RMS_ImplementGreasing:saveToXMLFile(xmlFile, key, usedModNames)
         if spec.isLimiterSeized then
             xmlFile:setValue(key .. "#limiterSeized", true)
         end
-        if spec.isExcludedVehicle then
-            xmlFile:setValue(key .. "#userExclusion", true)
-        end
     end
 end
 
 ---
 function RMS_ImplementGreasing:onReadStream(streamId, connection)
-    self.spec_rmsImplementGreasing.isExcludedVehicle = streamReadBool(streamId)
+    local spec = self.spec_rmsImplementGreasing
+    spec.isUntracked, spec.isLimiterSeized = streamReadBool(streamId), streamReadBool(streamId)
     RMS_Greasing.initialize(self)
     RMS_Greasing.deserialize(self, streamReadString(streamId))
+    RMS_TyreWear.refresh(self)
 end
 
 ---
 function RMS_ImplementGreasing:onWriteStream(streamId, connection)
-    streamWriteBool(streamId, self.spec_rmsImplementGreasing.isExcludedVehicle)
+    local spec = self.spec_rmsImplementGreasing
+    streamWriteBool(streamId, spec.isUntracked)
+    streamWriteBool(streamId, spec.isLimiterSeized == true)
     streamWriteString(streamId, RMS_Greasing.serialize(self))
 end
 
@@ -124,12 +129,21 @@ function RMS_ImplementGreasing:onWriteUpdateStream(streamId, connection, dirtyMa
     end
 end
 
+---
+function RMS_ImplementGreasing:onFoldStateChanged(direction)
+    -- attaching a saved implement folds it while the game loads
+    if self.isServer and direction ~= 0 and g_currentMission.isMissionStarted and self.propertyState ~= VehiclePropertyState.MISSION then
+        RMS_Greasing.setWorkedToday(self)
+    end
+end
+
 ---Leaves the implement out of RMS or takes it back, on the server
 -- @param boolean isExcluded true to leave it out
 function RMS_ImplementGreasing:setRMSUserExcluded(isExcluded)
     local spec = self.spec_rmsImplementGreasing
-    spec.isExcludedVehicle = isExcluded
+    spec.isUntracked = isExcluded
     RMS_Greasing.initialize(self)
+    RMS_TyreWear.refresh(self)
     self:raiseDirtyFlags(spec.dirtyFlag)
 end
 
@@ -137,7 +151,7 @@ end
 -- @param table vehicle implement
 -- @return boolean isTurning true while it turns
 local function getIsTurningHeader(vehicle)
-    local harvester = vehicle:getAttacherVehicle()
+    local harvester = vehicle.getAttacherVehicle ~= nil and vehicle:getAttacherVehicle() or nil
     local spec = harvester ~= nil and harvester.spec_RealisticMechanicalSystems or nil
     return spec ~= nil and spec.headerDrive ~= nil and harvester.spec_combine.attachedCutters[vehicle] ~= nil
         and vehicle.getIsTurnedOn ~= nil and vehicle:getIsTurnedOn()
@@ -149,8 +163,8 @@ function RMS_ImplementGreasing:setOperatingTime(superFunc, operatingTime, isLoad
         if getIsTurningHeader(self) then
             RMS_Greasing.onHeaderTurned(self)
         end
-        if self.propertyState ~= VehiclePropertyState.MISSION and RMS_Greasing.getIsWorking(self) then
-            RMS_Greasing.update(self, operatingTime - self.operatingTime)
+        if self.propertyState ~= VehiclePropertyState.MISSION and operatingTime > self.operatingTime and RMS_Greasing.getIsWorking(self) then
+            RMS_Greasing.setWorkedToday(self)
         end
     end
     self.spec_rmsImplementGreasing.isFeeding = false

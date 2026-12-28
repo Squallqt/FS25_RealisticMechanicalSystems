@@ -23,7 +23,7 @@ function RMS_Welcome.setSeen(uniqueUserId)
 end
 
 ---Writes the players who saw the welcome
--- @param integer xmlFile savegame file
+-- @param XMLFile xmlFile settings file of the savegame
 -- @param string key key of the welcome
 function RMS_Welcome.saveToXMLFile(xmlFile, key)
     local userIds = {}
@@ -33,23 +33,17 @@ function RMS_Welcome.saveToXMLFile(xmlFile, key)
     table.sort(userIds)
 
     for index, uniqueUserId in ipairs(userIds) do
-        setXMLString(xmlFile, string.format("%s.player(%d)#uniqueUserId", key, index - 1), uniqueUserId)
+        xmlFile:setString(string.format("%s.player(%d)#uniqueUserId", key, index - 1), uniqueUserId)
     end
 end
 
 ---Reads the players who saw the welcome
--- @param integer xmlFile savegame file
+-- @param XMLFile xmlFile settings file of the savegame
 -- @param string key key of the welcome
 function RMS_Welcome.loadFromXMLFile(xmlFile, key)
-    local index = 0
-    while true do
-        local uniqueUserId = getXMLString(xmlFile, string.format("%s.player(%d)#uniqueUserId", key, index))
-        if uniqueUserId == nil then
-            break
-        end
-        RMS_Welcome.setSeen(uniqueUserId)
-        index = index + 1
-    end
+    xmlFile:iterate(key .. ".player", function(_, playerKey)
+        RMS_Welcome.setSeen(xmlFile:getString(playerKey .. "#uniqueUserId"))
+    end)
 end
 
 ---Shows the welcome to the local player who has not seen it
