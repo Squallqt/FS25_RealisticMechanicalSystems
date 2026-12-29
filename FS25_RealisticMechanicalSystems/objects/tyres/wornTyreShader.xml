@@ -1452,6 +1452,15 @@ float getCracks(float2 position, float width, float footprint, float crossing){
 float getWearFootprint(float2 stepX, float2 stepY){
     return max(length(stepX), length(stepY));
 }
+// Turns the detail normal of projected uvs into the frame of the mesh, some installations of the game having no such function
+float3 getWearNormalDelta(float2 delta, float3 normal, float3 tangent, float side){
+    float3 size = abs(normal);
+    bool isSide = size.x > size.y && size.x > size.z;
+    bool isTop = size.x <= size.y && size.y > size.z;
+    float3 moved = isSide ? float3(0.0, delta.y, delta.x) : (isTop ? float3(delta.y, 0.0, delta.x) : float3(delta.x, delta.y, 0.0));
+    float3 along = normalize(tangent);
+    return float3(dot(moved, along), dot(moved, cross(normal, along) * side), dot(moved, normal));
+}
 // Extra functions related to the vehicleShader only
 
 #if defined(STATIC_LIGHT) || defined(STATIC_LIGHT_PER_VERTEX)
@@ -1719,7 +1728,7 @@ float getWearFootprint(float2 stepX, float2 stepY){
         // the detail layers are sampled with projected uvs - convert their delta from the projection
         // plane frame into the mesh tangent frame, otherwise mirrored parts shade differently
         globals.gDetailNormal = globals.gOriginalNormal;
-        globals.gDetailNormal += getProjectedUVsLocalNormalDelta(mDetailNormal.xy - 0.5, In.vs.localNormal, In.vs.localTangent, In.vs.worldTangent.w);
+        globals.gDetailNormal += getWearNormalDelta(mDetailNormal.xy - 0.5, In.vs.localNormal, In.vs.localTangent, In.vs.worldTangent.w);
         float3 weightedSnowDirtDiffuse = mSnowDiffuse * snowWeight + mDirtDiffuse * dirtWeight;
         if (globals.gWetnessMask > 0.0f) {
             // Wetness
@@ -1727,7 +1736,7 @@ float getWearFootprint(float2 stepX, float2 stepY){
             mWaterDroplets = fixMirroredUVsNormalMap(mWaterDroplets-0.5)+0.5;
             // droplets are sampled with projected uvs - convert their delta into the mesh tangent
             // frame (same reasoning as the detail normal above), instead of makeWetNormal's plain xy add
-            float3 mDropletsDelta = getProjectedUVsLocalNormalDelta(mWaterDroplets.xy - 0.5, In.vs.localNormal, In.vs.localTangent, In.vs.worldTangent.w);
+            float3 mDropletsDelta = getWearNormalDelta(mWaterDroplets.xy - 0.5, In.vs.localNormal, In.vs.localTangent, In.vs.worldTangent.w);
             if (globals.gIsClearCoatActivated){
                 // make ClearCoat wet
                 globals.gClearCoatSmoothness = makeWetSmoothness(globals.gClearCoatSmoothness,globals.gWetnessMask * clearCoatWetnessIntensity);
