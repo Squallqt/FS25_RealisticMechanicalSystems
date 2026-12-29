@@ -886,7 +886,7 @@ local function readEffortSources(tool, items)
     end
 end
 
----Reads the implements attached, their greasing and their effort, through the chain
+---Reads the implements attached, their greasing, their effort and their couplings, through the chain
 -- @param table vehicle vehicle
 -- @param table tools implements read
 -- @return table tools implements read
@@ -904,6 +904,9 @@ local function readTools(vehicle, tools)
                 item("day worked", yesNo(RMS_Greasing.getIsWorkedToday(tool)))}
         end
         readEffortSources(tool, items)
+        for _, coupling in ipairs(RMS_Hitch.readCouplings(tool)) do
+            table.insert(items, item(coupling.name, coupling.isPlugged and "plugged" or "unplugged", not coupling.isPlugged))
+        end
         table.insert(tools, {name = tool:getFullName(), items = items})
         readTools(tool, tools)
     end

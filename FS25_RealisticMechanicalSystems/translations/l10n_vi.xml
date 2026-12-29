@@ -75,6 +75,25 @@
         <text name="rms_toolPowerEnabled_tooltip" text="Quyết định nông cụ có đòi hỏi sức kéo như nông cụ thật hay không, càng lớn khi tốc độ, bề rộng và khối lượng công việc tăng. Khi tắt, mỗi nông cụ cần công suất do trò chơi hoặc bản mod của nó quy định."/>
         <text name="rms_tyreWearEnabled_label" text="Độ mòn lốp và xích"/>
         <text name="rms_tyreWearEnabled_tooltip" text="Quyết định lốp và xích có mòn trên đồng và trên đường, mất độ bám và được thay tại xưởng hay không. Khi tắt, chúng hoạt động như mới và độ mòn vẫn được lưu."/>
+        <text name="rms_hitch_hitch" text="Điểm móc"/>
+        <text name="rms_hitch_pto" text="Trục các-đăng"/>
+        <text name="rms_hitch_hydraulic" text="Thủy lực"/>
+        <text name="rms_hitch_electric" text="Phích điện"/>
+        <text name="rms_hitch_air" text="Khí nén"/>
+        <text name="rms_hitch_plug" text="Nối"/>
+        <text name="rms_hitch_unplug" text="Tháo"/>
+        <text name="rms_hitch_attach_on_foot" text="Hãy xuống xe để gắn nông cụ."/>
+        <text name="rms_hitch_detach_on_foot" text="Hãy xuống xe để tháo nông cụ."/>
+        <text name="rms_hitch_unplug_first" text="Hãy tháo trước: %s"/>
+        <text name="rms_hitch_stop_engine" text="Hãy tắt máy trước khi chạm vào trục các-đăng."/>
+        <text name="rms_hitch_missing_pto" text="Hãy nối trục các-đăng trước."/>
+        <text name="rms_hitch_missing_hydraulic" text="Hãy nối thủy lực trước."/>
+        <text name="rms_hitch_missing_air" text="Hãy nối khí nén của rơ-moóc trước."/>
+        <text name="rms_hitchOnFoot_label" text="Gắn nông cụ khi đi bộ"/>
+        <text name="rms_hitchOnFoot_tooltip" text="Quyết định nông cụ ba điểm và gầu xúc trước có được gắn và tháo khi đi bộ hay không. Khi tắt, chúng được gắn và tháo từ cabin."/>
+        <text name="rms_manualCouplings_label" text="Nối bằng tay"/>
+        <text name="rms_manualCouplings_tooltip" text="Quyết định trục các-đăng, thủy lực, phích điện và khí nén có được nối khi đi bộ sau khi gắn và tháo ra trước khi tháo nông cụ hay không. Khi tắt, mọi thứ tự nối."/>
+        <text name="rms_hitch_locked" text="Một bản mod khác đã quản lý việc gắn bằng tay. Hãy gỡ mod đó để dùng việc gắn của RMS."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Khói xả"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Xác định xem khói xả có theo tình trạng thực của động cơ hay không: đen khi thiếu không khí, xanh khi đốt dầu, trắng khi nhiên liệu thoát ra chưa cháy, đặc hơn khi chịu tải. Máy cũ thải nhiều khói hơn hẳn máy hiện đại."/>
         <text name="rms_drivetrainEnabled_label" text="Quản lý 4WD và khóa vi sai"/>

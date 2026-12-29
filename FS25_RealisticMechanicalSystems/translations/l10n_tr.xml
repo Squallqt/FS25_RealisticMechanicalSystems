@@ -75,6 +75,25 @@
         <text name="rms_toolPowerEnabled_tooltip" text="Ekipmanların gerçekleri kadar güç isteyip istemeyeceğini belirler; yük hız, genişlik ve yapılan işle artar. Kapalıyken her ekipman, oyunun veya kendi modunun belirlediği gücü ister."/>
         <text name="rms_tyreWearEnabled_label" text="Lastik ve Palet Aşınması"/>
         <text name="rms_tyreWearEnabled_tooltip" text="Lastiklerin ve paletlerin tarlada ve yolda aşınıp aşınmayacağını, tutunma kaybedip atölyede değiştirilip değiştirilmeyeceğini belirler. Kapalıyken yeni gibi davranırlar ve aşınmaları bellekte kalır."/>
+        <text name="rms_hitch_hitch" text="Bağlantı"/>
+        <text name="rms_hitch_pto" text="Kardan mili"/>
+        <text name="rms_hitch_hydraulic" text="Hidrolik"/>
+        <text name="rms_hitch_electric" text="Elektrik fişi"/>
+        <text name="rms_hitch_air" text="Hava"/>
+        <text name="rms_hitch_plug" text="Bağla"/>
+        <text name="rms_hitch_unplug" text="Ayır"/>
+        <text name="rms_hitch_attach_on_foot" text="Ekipmanı bağlamak için inin."/>
+        <text name="rms_hitch_detach_on_foot" text="Ekipmanı ayırmak için inin."/>
+        <text name="rms_hitch_unplug_first" text="Önce şunları ayırın: %s"/>
+        <text name="rms_hitch_stop_engine" text="Kardan miline dokunmadan önce motoru durdurun."/>
+        <text name="rms_hitch_missing_pto" text="Önce kardan milini bağlayın."/>
+        <text name="rms_hitch_missing_hydraulic" text="Önce hidroliği bağlayın."/>
+        <text name="rms_hitch_missing_air" text="Önce römorkun havasını bağlayın."/>
+        <text name="rms_hitchOnFoot_label" text="Yaya Olarak Bağlama"/>
+        <text name="rms_hitchOnFoot_tooltip" text="Üç nokta ekipmanlarının ve ön yükleyicilerin yaya olarak bağlanıp ayrılacağını belirler. Kapalıyken kabinden bağlanır ve ayrılırlar."/>
+        <text name="rms_manualCouplings_label" text="Elle Bağlantılar"/>
+        <text name="rms_manualCouplings_tooltip" text="Kardan milinin, hidroliğin, elektrik fişinin ve havanın bağlamadan sonra yaya olarak takılıp ayırmadan önce sökülüp sökülmeyeceğini belirler. Kapalıyken her şey kendiliğinden takılır."/>
+        <text name="rms_hitch_locked" text="Elle bağlamayı zaten başka bir mod yönetiyor. RMS'ninkini kullanmak için onu kaldırın."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Egzoz Dumanı"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Egzoz dumanının motorun gerçek durumunu izleyip izlemeyeceğini belirler: hava eksikliğinde siyah, yağ yakarken mavi, yakıt yanmadan çıkarken beyaz, yük altında daha yoğun. Eski makineler modern olanlardan çok daha fazla duman çıkarır."/>
         <text name="rms_drivetrainEnabled_label" text="4WD ve Diferansiyel Kilidi Yönetimi"/>

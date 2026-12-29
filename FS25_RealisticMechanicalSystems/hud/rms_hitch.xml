@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<texture>
+    <meta>
+        <filename>rms_hitch.dds</filename>
+        <size width="512" height="512"/>
+    </meta>
+    <slices>
+        <slice id="air" uvs="8px 8px 160px 160px"/>
+        <slice id="electric" uvs="176px 8px 160px 160px"/>
+        <slice id="hook" uvs="344px 8px 160px 160px"/>
+        <slice id="hydraulic" uvs="8px 176px 160px 160px"/>
+        <slice id="pto" uvs="176px 176px 160px 160px"/>
+        <slice id="ring" uvs="344px 176px 160px 160px"/>
+        <slice id="threePoint" uvs="8px 344px 160px 160px"/>
+    </slices>
+</texture>

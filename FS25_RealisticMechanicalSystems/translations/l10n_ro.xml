@@ -75,6 +75,25 @@
         <text name="rms_toolPowerEnabled_tooltip" text="Stabilește dacă utilajele cer efortul unora reale, mai mare odată cu viteza, lățimea și munca depusă. Dezactivat, fiecare utilaj cere puterea prevăzută de joc sau de modul său."/>
         <text name="rms_tyreWearEnabled_label" text="Uzura anvelopelor și șenilelor"/>
         <text name="rms_tyreWearEnabled_tooltip" text="Stabilește dacă anvelopele și șenilele se uzează pe câmp și pe drum, pierd aderență și se înlocuiesc la atelier. Dezactivată, acestea se comportă ca noi, iar uzura lor rămâne memorată."/>
+        <text name="rms_hitch_hitch" text="Cuplă"/>
+        <text name="rms_hitch_pto" text="Cardan"/>
+        <text name="rms_hitch_hydraulic" text="Hidraulică"/>
+        <text name="rms_hitch_electric" text="Priză electrică"/>
+        <text name="rms_hitch_air" text="Aer"/>
+        <text name="rms_hitch_plug" text="Conectare"/>
+        <text name="rms_hitch_unplug" text="Deconectare"/>
+        <text name="rms_hitch_attach_on_foot" text="Coborâți pentru a cupla utilajul."/>
+        <text name="rms_hitch_detach_on_foot" text="Coborâți pentru a decupla utilajul."/>
+        <text name="rms_hitch_unplug_first" text="Deconectați mai întâi: %s"/>
+        <text name="rms_hitch_stop_engine" text="Opriți motorul înainte de a atinge cardanul."/>
+        <text name="rms_hitch_missing_pto" text="Conectați mai întâi cardanul."/>
+        <text name="rms_hitch_missing_hydraulic" text="Conectați mai întâi hidraulica."/>
+        <text name="rms_hitch_missing_air" text="Conectați mai întâi aerul remorcii."/>
+        <text name="rms_hitchOnFoot_label" text="Cuplare pe jos"/>
+        <text name="rms_hitchOnFoot_tooltip" text="Stabilește dacă utilajele în trei puncte și încărcătoarele frontale se cuplează și se decuplează pe jos. Dezactivat, se cuplează și se decuplează din cabină."/>
+        <text name="rms_manualCouplings_label" text="Conexiuni manuale"/>
+        <text name="rms_manualCouplings_tooltip" text="Stabilește dacă cardanul, hidraulica, priza electrică și aerul se conectează pe jos după cuplare și se deconectează înainte de decuplare. Dezactivat, totul se conectează singur."/>
+        <text name="rms_hitch_locked" text="Un alt mod gestionează deja cuplarea manuală. Eliminați-l pentru a o folosi pe cea din RMS."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Fum de eșapament"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Stabilește dacă fumul de evacuare urmează starea reală a motorului: negru când lipsește aerul, albastru când arde ulei, alb când iese combustibil nears, mai dens sub sarcină. Utilajele vechi scot mult mai mult fum decât cele moderne."/>
         <text name="rms_drivetrainEnabled_label" text="Gestionarea 4x4 și a blocării diferențialului"/>

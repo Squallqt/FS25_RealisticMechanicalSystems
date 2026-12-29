@@ -75,6 +75,25 @@
         <text name="rms_toolPowerEnabled_tooltip" text="作業機が実物と同じ負荷をかけるかどうかを決めます。負荷は速度、作業幅、作業量に応じて大きくなります。オフの場合、各作業機はゲームまたはそのMODで設定された出力を必要とします。"/>
         <text name="rms_tyreWearEnabled_label" text="タイヤとクローラーの摩耗"/>
         <text name="rms_tyreWearEnabled_tooltip" text="タイヤとクローラーが畑や道路で摩耗し、グリップが落ち、整備工場で交換するかどうかを決めます。オフの場合は新品同様に働き、摩耗は記録されたままです。"/>
+        <text name="rms_hitch_hitch" text="連結部"/>
+        <text name="rms_hitch_pto" text="PTOシャフト"/>
+        <text name="rms_hitch_hydraulic" text="油圧"/>
+        <text name="rms_hitch_electric" text="電源プラグ"/>
+        <text name="rms_hitch_air" text="エア"/>
+        <text name="rms_hitch_plug" text="接続する"/>
+        <text name="rms_hitch_unplug" text="取り外す"/>
+        <text name="rms_hitch_attach_on_foot" text="作業機を連結するには降りてください。"/>
+        <text name="rms_hitch_detach_on_foot" text="作業機を切り離すには降りてください。"/>
+        <text name="rms_hitch_unplug_first" text="先に取り外してください：%s"/>
+        <text name="rms_hitch_stop_engine" text="PTOシャフトに触れる前にエンジンを止めてください。"/>
+        <text name="rms_hitch_missing_pto" text="先にPTOシャフトを接続してください。"/>
+        <text name="rms_hitch_missing_hydraulic" text="先に油圧を接続してください。"/>
+        <text name="rms_hitch_missing_air" text="先にトレーラーのエアを接続してください。"/>
+        <text name="rms_hitchOnFoot_label" text="徒歩での連結"/>
+        <text name="rms_hitchOnFoot_tooltip" text="3点リンク作業機とフロントローダーを徒歩で連結・切り離しするかどうかを決めます。オフの場合、キャビンから連結・切り離しします。"/>
+        <text name="rms_manualCouplings_label" text="手作業での接続"/>
+        <text name="rms_manualCouplings_tooltip" text="PTOシャフト、油圧、電源プラグ、エアを、連結後に徒歩で接続し、切り離し前に取り外すかどうかを決めます。オフの場合、すべて自動で接続されます。"/>
+        <text name="rms_hitch_locked" text="手動連結は別のMODが管理しています。RMS の連結を使うには、このMODを外してください。"/>
         <text name="rms_exhaustSmokeEnabled_label" text="排気煙"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="排気煙をエンジンの実際の状態に合わせるか設定します。空気不足では黒、オイルが燃えると青、未燃焼の燃料が出ると白になり、負荷がかかると濃くなります。古い機械は新しい機械よりはるかに多く煙を出します。"/>
         <text name="rms_drivetrainEnabled_label" text="4駆・デフロック管理"/>

@@ -864,6 +864,11 @@ RMS_Config = {
         }
     },
 
+    HITCH = {
+        ON_FOOT = true,
+        MANUAL_COUPLINGS = true
+    },
+
     TYRES = {
         ENABLED = true,
         STEP_MS = 500,
@@ -1950,6 +1955,8 @@ RMS_Config.SHARED_SETTINGS = {
     { name = "drivetrainEnabled", group = "DRIVETRAIN", field = "ENABLED" },
     { name = "parkBrakeEnabled", group = "DRIVETRAIN", field = "PARKBRAKE_ENABLED" },
     { name = "tyreWearEnabled", group = "TYRES", field = "ENABLED" },
+    { name = "hitchOnFoot", group = "HITCH", field = "ON_FOOT" },
+    { name = "manualCouplings", group = "HITCH", field = "MANUAL_COUPLINGS" },
     { name = "detailedLog", field = "DETAILED_LOG" }
 }
 

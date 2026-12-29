@@ -75,6 +75,25 @@
         <text name="rms_toolPowerEnabled_tooltip" text="Określa, czy narzędzia wymagają takiej siły jak prawdziwe, tym większej, im większa prędkość, szerokość i ilość pracy. Po wyłączeniu każde narzędzie wymaga mocy ustalonej przez grę lub jego mod."/>
         <text name="rms_tyreWearEnabled_label" text="Zużycie opon i gąsienic"/>
         <text name="rms_tyreWearEnabled_tooltip" text="Określa, czy opony i gąsienice zużywają się w polu i na drodze, tracą przyczepność i są wymieniane w warsztacie. Po wyłączeniu zachowują się jak nowe, a ich zużycie pozostaje zapisane."/>
+        <text name="rms_hitch_hitch" text="Zaczep"/>
+        <text name="rms_hitch_pto" text="Wał przegubowy"/>
+        <text name="rms_hitch_hydraulic" text="Hydraulika"/>
+        <text name="rms_hitch_electric" text="Wtyczka elektryczna"/>
+        <text name="rms_hitch_air" text="Powietrze"/>
+        <text name="rms_hitch_plug" text="Podłącz"/>
+        <text name="rms_hitch_unplug" text="Odłącz"/>
+        <text name="rms_hitch_attach_on_foot" text="Wysiądź, aby zaczepić narzędzie."/>
+        <text name="rms_hitch_detach_on_foot" text="Wysiądź, aby odczepić narzędzie."/>
+        <text name="rms_hitch_unplug_first" text="Najpierw odłącz: %s"/>
+        <text name="rms_hitch_stop_engine" text="Wyłącz silnik, zanim dotkniesz wału przegubowego."/>
+        <text name="rms_hitch_missing_pto" text="Najpierw podłącz wał przegubowy."/>
+        <text name="rms_hitch_missing_hydraulic" text="Najpierw podłącz hydraulikę."/>
+        <text name="rms_hitch_missing_air" text="Najpierw podłącz powietrze przyczepy."/>
+        <text name="rms_hitchOnFoot_label" text="Zaczepianie pieszo"/>
+        <text name="rms_hitchOnFoot_tooltip" text="Określa, czy narzędzia trzypunktowe i ładowacze czołowe zaczepia się i odczepia pieszo. Po wyłączeniu zaczepia się je i odczepia z kabiny."/>
+        <text name="rms_manualCouplings_label" text="Ręczne podłączanie"/>
+        <text name="rms_manualCouplings_tooltip" text="Określa, czy wał przegubowy, hydraulikę, wtyczkę elektryczną i powietrze podłącza się pieszo po zaczepieniu i odłącza przed odczepieniem. Po wyłączeniu wszystko podłącza się samo."/>
+        <text name="rms_hitch_locked" text="Inny mod już obsługuje ręczne zaczepianie. Usuń go, aby używać tego z RMS."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Dym z wydechu"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Określa, czy dym z wydechu odpowiada rzeczywistemu stanowi silnika: czarny przy braku powietrza, niebieski przy spalaniu oleju, biały przy wydostawaniu się niespalonego paliwa, gęstszy pod obciążeniem. Stare maszyny dymią znacznie bardziej niż nowoczesne."/>
         <text name="rms_drivetrainEnabled_label" text="Sterowanie 4WD i blokadą mechanizmu różnicowego"/>

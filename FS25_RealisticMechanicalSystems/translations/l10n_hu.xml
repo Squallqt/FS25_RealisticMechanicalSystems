@@ -75,6 +75,25 @@
         <text name="rms_toolPowerEnabled_tooltip" text="Meghatározza, hogy a munkagépek erőigénye megegyezik-e a valódiakéval: a sebességgel, a szélességgel és az elvégzett munkával nő. Kikapcsolva minden munkagép a játék vagy a saját modja által megadott teljesítményt igényli."/>
         <text name="rms_tyreWearEnabled_label" text="Gumik és lánctalpak kopása"/>
         <text name="rms_tyreWearEnabled_tooltip" text="Meghatározza, hogy a gumiabroncsok és a lánctalpak kopnak-e a földön és az úton, veszítenek-e a tapadásukból, és a műhelyben cserélendők-e. Kikapcsolva újként viselkednek, kopásuk pedig megőrződik."/>
+        <text name="rms_hitch_hitch" text="Függesztés"/>
+        <text name="rms_hitch_pto" text="Kardántengely"/>
+        <text name="rms_hitch_hydraulic" text="Hidraulika"/>
+        <text name="rms_hitch_electric" text="Elektromos csatlakozó"/>
+        <text name="rms_hitch_air" text="Levegő"/>
+        <text name="rms_hitch_plug" text="Csatlakoztatás"/>
+        <text name="rms_hitch_unplug" text="Leválasztás"/>
+        <text name="rms_hitch_attach_on_foot" text="Szállj ki a munkagép felkapcsolásához."/>
+        <text name="rms_hitch_detach_on_foot" text="Szállj ki a munkagép lekapcsolásához."/>
+        <text name="rms_hitch_unplug_first" text="Előbb válaszd le: %s"/>
+        <text name="rms_hitch_stop_engine" text="Állítsd le a motort, mielőtt a kardántengelyhez nyúlsz."/>
+        <text name="rms_hitch_missing_pto" text="Előbb csatlakoztasd a kardántengelyt."/>
+        <text name="rms_hitch_missing_hydraulic" text="Előbb csatlakoztasd a hidraulikát."/>
+        <text name="rms_hitch_missing_air" text="Előbb csatlakoztasd a pótkocsi levegőjét."/>
+        <text name="rms_hitchOnFoot_label" text="Felkapcsolás gyalog"/>
+        <text name="rms_hitchOnFoot_tooltip" text="Meghatározza, hogy a hárompontos munkagépeket és a homlokrakodókat gyalog kell-e fel- és lekapcsolni. Kikapcsolva a fülkéből kapcsolhatók fel és le."/>
+        <text name="rms_manualCouplings_label" text="Kézi csatlakoztatás"/>
+        <text name="rms_manualCouplings_tooltip" text="Meghatározza, hogy a kardántengelyt, a hidraulikát, az elektromos csatlakozót és a levegőt felkapcsolás után gyalog kell-e csatlakoztatni, és lekapcsolás előtt leválasztani. Kikapcsolva minden magától csatlakozik."/>
+        <text name="rms_hitch_locked" text="Egy másik mod már kezeli a kézi felkapcsolást. Távolítsd el, ha az RMS-ét szeretnéd használni."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Kipufogófüst"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Meghatározza, hogy a kipufogófüst kövesse-e a motor valós állapotát: levegőhiánynál fekete, olajégetésnél kék, elégetlen üzemanyagnál fehér, terhelés alatt sűrűbb. A régi gépek sokkal jobban füstölnek a moderneknél."/>
         <text name="rms_drivetrainEnabled_label" text="Az összkerékhajtás és a differenciálzár kezelése"/>

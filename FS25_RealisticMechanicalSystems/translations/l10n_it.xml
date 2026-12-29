@@ -75,6 +75,25 @@
         <text name="rms_toolPowerEnabled_tooltip" text="Stabilisce se gli attrezzi richiedono lo sforzo di quelli reali, maggiore con la velocità, la larghezza e il lavoro svolto. Se disattivato, ogni attrezzo richiede la potenza prevista dal gioco o dalla sua mod."/>
         <text name="rms_tyreWearEnabled_label" text="Usura di pneumatici e cingoli"/>
         <text name="rms_tyreWearEnabled_tooltip" text="Stabilisce se pneumatici e cingoli si usurano in campo e su strada, perdono aderenza e si sostituiscono in officina. Se disattivata, si comportano come nuovi e la loro usura resta in memoria."/>
+        <text name="rms_hitch_hitch" text="Attacco"/>
+        <text name="rms_hitch_pto" text="Cardano"/>
+        <text name="rms_hitch_hydraulic" text="Idraulica"/>
+        <text name="rms_hitch_electric" text="Presa elettrica"/>
+        <text name="rms_hitch_air" text="Aria"/>
+        <text name="rms_hitch_plug" text="Collegare"/>
+        <text name="rms_hitch_unplug" text="Scollegare"/>
+        <text name="rms_hitch_attach_on_foot" text="Scendi per agganciare l'attrezzo."/>
+        <text name="rms_hitch_detach_on_foot" text="Scendi per sganciare l'attrezzo."/>
+        <text name="rms_hitch_unplug_first" text="Scollega prima: %s"/>
+        <text name="rms_hitch_stop_engine" text="Spegni il motore prima di toccare il cardano."/>
+        <text name="rms_hitch_missing_pto" text="Collega prima il cardano."/>
+        <text name="rms_hitch_missing_hydraulic" text="Collega prima l'idraulica."/>
+        <text name="rms_hitch_missing_air" text="Collega prima l'aria del rimorchio."/>
+        <text name="rms_hitchOnFoot_label" text="Aggancio a piedi"/>
+        <text name="rms_hitchOnFoot_tooltip" text="Stabilisce se gli attrezzi a tre punti e i caricatori frontali si agganciano e si sganciano a piedi. Se disattivato, si agganciano e si sganciano dalla cabina."/>
+        <text name="rms_manualCouplings_label" text="Collegamenti a mano"/>
+        <text name="rms_manualCouplings_tooltip" text="Stabilisce se il cardano, l'idraulica, la presa elettrica e l'aria si collegano a piedi dopo l'aggancio e si scollegano prima dello sgancio. Se disattivato, tutto si collega da solo."/>
+        <text name="rms_hitch_locked" text="Un'altra mod gestisce già l'aggancio manuale. Rimuovila per usare quello di RMS."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Fumo di scarico"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Stabilisce se il fumo di scarico segue lo stato reale del motore: nero quando manca aria, blu quando brucia olio, bianco quando esce carburante incombusto, più denso sotto sforzo. Le macchine vecchie fumano molto più di quelle moderne."/>
         <text name="rms_drivetrainEnabled_label" text="Gestione della trazione integrale e del blocco del differenziale"/>

@@ -18,6 +18,7 @@ RMS_Gui.ATLASES = {
     { "rms_HudGlass", "hud/rms_hudGlass.xml" },
     { "rms_LampGlow", "hud/rms_lampGlow.xml" },
     { "rms_ProgressRing", "hud/rms_progressRing.xml" },
+    { "rms_Hitch", "hud/rms_hitch.xml" },
     { "rms_ChartLine", "gui/rms_chartLine.xml" },
     { "rms_GreasePin", "gui/rms_greasePin.xml" }
 }
@@ -72,6 +73,7 @@ function RMS_Gui.loadScreens()
         entry[1].INSTANCE = dialog
     end
     RMS_ProgressRing.createOverlays()
+    RMS_HitchAim.createOverlays()
     RMS_TyrePanel.createOverlays()
     RMS_DebugCanvas.createOverlays()
     RMS_Chart.createOverlays()
@@ -92,6 +94,7 @@ function RMS_Gui.deleteScreens()
         end
     end
     RMS_ProgressRing.deleteOverlays()
+    RMS_HitchAim.deleteOverlays()
     RMS_TyrePanel.deleteOverlays()
     RMS_DebugCanvas.deleteOverlays()
     RMS_Chart.deleteOverlays()

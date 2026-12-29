@@ -30,6 +30,10 @@ Machines of Their Era
 
 Each machine is equipped as its year allows: engine controllers and the lamps of their time, viscous then electronic fans, automatic four-wheel drive from 1993, an automatic parking brake on recent CVT and powershift machines, AdBlue with its lamp on the engines that use it and a power reduction when it runs very low on Stage IV and V engines, and a particulate filter on Stage V diesels. Diesels need longer preheating in the cold. Battery, alternator and starter are sized for each machine, in 12 or 24 volts, and the battery ages with the calendar. Electric machines have an electric motor, a traction battery and power electronics, whose power depends on their temperature.
 
+Attaching by Hand
+
+Three-point implements and front loaders are attached and detached on foot, at the hitch; trailers, headers and loader tools from the cab as before. Once attached, the PTO shaft, the hydraulic hoses, the electrical plug and the air lines the tractor has a socket for are left to connect. On foot, a pictogram of the real part marks each of them, orange while it is left to connect and green once done: hold the attach key on it to connect or disconnect it, the PTO shaft with the engine stopped. An implement does not start with its PTO shaft off; with its hydraulic hoses off you can neither fold it, tip it nor turn it over, nor lift or lower one that does so on its own cylinders, while the linkage of the tractor still lifts the others; with its plug off its lights stay off, and a trailer with its air lines off keeps its brakes applied. All of them are disconnected before detaching. Transfer pipes connect by themselves, and a hose the tractor has no socket for is not asked for: the implement works with it as in the game. Workers connect what is missing by themselves, contract implements stay as in the game, and two settings turn attaching on foot and manual connections off.
+
 Driving
 
 Two- or four-wheel drive, differential locks and the parking brake are yours to handle, and the drivetrain strains when both axles fight in a tight turn. Worn steering shows play, pulling and shimmy. The RMS dashboard shows coolant and power gauges, the lamps of the machine and a trip computer with fuel use, worked area and mass. Implements ask the effort of real ones, or the power set by the game, as you choose in the settings.
@@ -44,7 +48,7 @@ Hired workers, including AutoDrive and Courseplay drivers, slow down when the en
 
 Compatibility
 
-CVT Addon, Extended Leasing, AutoDrive, Courseplay, Mobile Workshop, Realistic Harvesting, Red Tape, Use Up Your Tyres and Variable Tire Pressure.
+Attach Implements Manually, CVT Addon, Extended Leasing, AutoDrive, Courseplay, Manual Attach, Mobile Workshop, Realistic Harvesting, Red Tape, Use Up Your Tyres and Variable Tire Pressure.
 
 Maintenance Shop Category
 
@@ -88,6 +92,10 @@ Maschinen ihrer Zeit
 
 Jede Maschine ist so ausgestattet, wie es ihr Baujahr erlaubt: Steuergeräte und Kontrollleuchten ihrer Zeit, erst Visco-, dann elektronische Lüfter, automatischer Allradantrieb ab 1993, automatische Feststellbremse an neueren Maschinen mit stufenlosem Getriebe oder Lastschaltgetriebe, AdBlue mit Warnleuchte an den Motoren, die es benötigen, und Leistungsminderung bei fast leerem Tank an Stage-IV- und Stage-V-Motoren, und Partikelfilter an Stage-V-Dieseln. Dieselmotoren brauchen bei Kälte länger zum Vorglühen. Batterie, Lichtmaschine und Anlasser sind für jede Maschine ausgelegt, mit 12 oder 24 Volt, und die Batterie altert mit dem Kalender. Elektrische Maschinen haben einen Elektromotor, eine Traktionsbatterie und eine Leistungselektronik, deren Leistung von ihrer Temperatur abhängt.
 
+Ankuppeln von Hand
+
+Dreipunktgeräte und Frontlader werden zu Fuß am Anbau an- und abgekuppelt, Anhänger, Schneidwerke und Laderwerkzeuge wie bisher aus der Kabine. Nach dem Ankuppeln bleiben die Gelenkwelle, die Hydraulikschläuche, der Stromstecker und die Druckluftleitungen anzuschließen, für die der Traktor einen Anschluss hat. Zu Fuß markiert ein Piktogramm des echten Teils jeden davon, orange, solange er offen ist, und grün, sobald er sitzt: Haltet die Ankuppeltaste darauf, um ihn anzuschließen oder zu trennen, die Gelenkwelle bei abgestelltem Motor. Mit getrennter Gelenkwelle läuft ein Gerät nicht an; mit getrennten Hydraulikschläuchen könnt ihr es weder klappen, kippen noch drehen, und ein Gerät, das sich mit eigenen Zylindern hebt, weder heben noch senken, die anderen hebt das Hubwerk des Traktors weiterhin; mit getrenntem Stecker bleiben seine Lichter aus, und ein Anhänger mit getrennter Druckluft bleibt gebremst. Vor dem Abkuppeln werden sie alle getrennt. Überladerohre schließen sich von selbst an, und ein Schlauch, für den der Traktor keinen Anschluss hat, wird nicht verlangt: Das Gerät arbeitet damit wie im Spiel. Helfer schließen Fehlendes selbst an, Auftragsgeräte bleiben wie im Spiel, und zwei Einstellungen schalten das Ankuppeln zu Fuß und die Anschlüsse von Hand ab.
+
 Fahren
 
 Zwei- oder Allradantrieb, Differenzialsperren und Feststellbremse liegen in eurer Hand, und der Antriebsstrang wird belastet, wenn beide Achsen in einer engen Kurve gegeneinander arbeiten. Eine verschlissene Lenkung zeigt Spiel, Ziehen und Flattern. Das RMS-Armaturenbrett zeigt Kühlmittel- und Leistungsanzeige, die Kontrollleuchten der Maschine und einen Bordcomputer mit Verbrauch, bearbeiteter Fläche und Masse. Geräte verlangen so viel Kraft wie echte oder die Leistung, die das Spiel vorsieht: Das wählt ihr in den Einstellungen.
@@ -102,7 +110,7 @@ Helfer, auch die Fahrer von AutoDrive und Courseplay, werden langsamer, wenn der
 
 Kompatibilität
 
-CVT Addon, Extended Leasing, AutoDrive, Courseplay, Mobile Workshop, Realistic Harvesting, Red Tape, Use Up Your Tyres und Variable Tire Pressure.
+Attach Implements Manually, CVT Addon, Extended Leasing, AutoDrive, Courseplay, Manual Attach, Mobile Workshop, Realistic Harvesting, Red Tape, Use Up Your Tyres und Variable Tire Pressure.
 
 Shopkategorie Wartung
 
@@ -146,6 +154,10 @@ Des machines de leur époque
 
 Chaque machine est équipée comme son année le permet : calculateurs et voyants de son temps, ventilateur visqueux puis électronique, quatre roues motrices automatiques à partir de 1993, frein de parking automatique sur les machines récentes à variation continue et powershift, AdBlue avec son voyant sur les moteurs qui en utilisent et perte de puissance quand il est presque épuisé sur les Stage IV et V, filtre à particules sur les diesels Stage V. Les diesels demandent un préchauffage plus long par temps froid. Batterie, alternateur et démarreur sont dimensionnés pour chaque machine, en 12 ou 24 volts, et la batterie vieillit avec le calendrier. Les machines électriques ont un moteur électrique, une batterie de traction et une électronique de puissance, dont la puissance dépend de leur température.
 
+Attelage manuel
+
+Les outils trois points et les chargeurs frontaux s'attellent et se détellent à pied, à l'attelage ; les remorques, les coupes et les outils de chargeur toujours depuis la cabine. Une fois l'outil attelé, il reste à brancher le cardan, les flexibles hydrauliques, la prise électrique et l'air pour lesquels le tracteur a une prise. À pied, un pictogramme de la vraie pièce marque chacun d'eux, orange tant qu'il reste à faire et vert une fois fait : maintenez la touche d'attelage dessus pour le brancher ou le débrancher, le cardan moteur arrêté. Cardan débranché, un outil ne démarre pas ; flexibles hydrauliques débranchés, vous ne pouvez ni le déplier, ni le faire basculer, ni le retourner, ni lever ou baisser un outil qui le fait par ses propres vérins, et le relevage du tracteur lève toujours les autres ; prise débranchée, ses feux restent éteints, et une remorque à l'air débranché garde ses freins serrés. Tous se débranchent avant de dételer. Les tuyaux de transfert se branchent seuls, et un flexible pour lequel le tracteur n'a pas de prise n'est pas demandé : l'outil fonctionne avec lui comme dans le jeu. Les ouvriers branchent seuls ce qui manque, les outils de contrat restent comme dans le jeu, et deux paramètres coupent l'attelage à pied et les branchements à la main.
+
 Conduite
 
 Deux ou quatre roues motrices, blocages de différentiel et frein de parking sont entre vos mains, et la transmission force quand les deux ponts se contrarient dans un virage serré. Une direction usée prend du jeu, tire d'un côté et fait flotter les roues avant. Le tableau de bord RMS affiche les jauges de température et de puissance, les voyants de la machine et un ordinateur de bord avec consommation, surface travaillée et masse. Les outils demandent l'effort de vrais outils ou la puissance prévue par le jeu, au choix dans les paramètres.
@@ -160,7 +172,7 @@ Les ouvriers, y compris les chauffeurs d'AutoDrive et de Courseplay, ralentissen
 
 Compatibilité
 
-CVT Addon, Extended Leasing, AutoDrive, Courseplay, Mobile Workshop, Realistic Harvesting, Red Tape, Use Up Your Tyres et Variable Tire Pressure.
+Attach Implements Manually, CVT Addon, Extended Leasing, AutoDrive, Courseplay, Manual Attach, Mobile Workshop, Realistic Harvesting, Red Tape, Use Up Your Tyres et Variable Tire Pressure.
 
 Catégorie Entretien du magasin
 

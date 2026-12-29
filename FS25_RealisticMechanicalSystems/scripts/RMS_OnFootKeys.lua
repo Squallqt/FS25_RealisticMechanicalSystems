@@ -172,19 +172,19 @@ local function showIsolatorAction(machine)
     end
 end
 
----Follows the machine faced, the held key and the running inspection
--- @param table component input component of the player
--- @param function superFunc original function
--- @param float dt time since the last frame (ms)
+---
 local function update(component, superFunc, dt)
     superFunc(component, dt)
 
     local player = component.player
     if g_inputBinding:getContextName() ~= PlayerInputComponent.INPUT_CONTEXT_NAME then
         RMS_TyreAim.clear()
+        RMS_HitchAim.clear()
         return
     end
-    RMS_TyreAim.update(player, dt, getCanLook(player))
+    RMS_HitchAim.update(player, dt, state.inspected == nil and getIsFreeOnFoot(player))
+    -- a coupling looked at comes before the tyre behind it
+    RMS_TyreAim.update(player, dt, getCanLook(player) and not RMS_HitchAim.getIsLooking())
 
     if state.inspected ~= nil then
         g_inputBinding:setActionEventActive(inspectionEventId, true)
@@ -209,8 +209,7 @@ local function update(component, superFunc, dt)
     end
 end
 
----Registers the inspection and the isolator keys of the player on foot
--- @param table inputComponent input component of the player
+---
 local function registerActionEvents(inputComponent)
     local _
     g_inputBinding:beginActionEventsModification(PlayerInputComponent.INPUT_CONTEXT_NAME)
@@ -223,6 +222,7 @@ local function registerActionEvents(inputComponent)
         false, true, false, true, nil, true)
     g_inputBinding:setActionEventActive(isolatorEventId, false)
     g_inputBinding:setActionEventTextPriority(isolatorEventId, GS_PRIO_NORMAL)
+    RMS_HitchAim.registerActionEvents(inputComponent)
     g_inputBinding:endActionEventsModification()
 end
 

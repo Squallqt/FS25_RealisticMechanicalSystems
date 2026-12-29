@@ -75,6 +75,25 @@
         <text name="rms_toolPowerEnabled_tooltip" text="Визначає, чи потребують знаряддя такого ж зусилля, як справжні: воно зростає зі швидкістю, шириною та обсягом роботи. Якщо вимкнено, кожне знаряддя потребує потужності, заданої грою або його модом."/>
         <text name="rms_tyreWearEnabled_label" text="Знос шин і гусениць"/>
         <text name="rms_tyreWearEnabled_tooltip" text="Визначає, чи зношуються шини й гусениці в полі та на дорозі, чи втрачають зчеплення і чи замінюються в майстерні. Якщо вимкнено, вони поводяться як нові, а їхній знос зберігається."/>
+        <text name="rms_hitch_hitch" text="Зчіпка"/>
+        <text name="rms_hitch_pto" text="Карданний вал"/>
+        <text name="rms_hitch_hydraulic" text="Гідравліка"/>
+        <text name="rms_hitch_electric" text="Електророз'єм"/>
+        <text name="rms_hitch_air" text="Повітря"/>
+        <text name="rms_hitch_plug" text="Під'єднати"/>
+        <text name="rms_hitch_unplug" text="Від'єднати"/>
+        <text name="rms_hitch_attach_on_foot" text="Вийдіть із кабіни, щоб причепити знаряддя."/>
+        <text name="rms_hitch_detach_on_foot" text="Вийдіть із кабіни, щоб відчепити знаряддя."/>
+        <text name="rms_hitch_unplug_first" text="Спочатку від'єднайте: %s"/>
+        <text name="rms_hitch_stop_engine" text="Заглушіть двигун, перш ніж торкатися карданного вала."/>
+        <text name="rms_hitch_missing_pto" text="Спочатку під'єднайте карданний вал."/>
+        <text name="rms_hitch_missing_hydraulic" text="Спочатку під'єднайте гідравліку."/>
+        <text name="rms_hitch_missing_air" text="Спочатку під'єднайте повітря причепа."/>
+        <text name="rms_hitchOnFoot_label" text="Зчіпка пішки"/>
+        <text name="rms_hitchOnFoot_tooltip" text="Визначає, чи причіплюються та відчіплюються триточкові знаряддя й фронтальні навантажувачі пішки. Якщо вимкнено, вони причіплюються та відчіплюються з кабіни."/>
+        <text name="rms_manualCouplings_label" text="Ручне під'єднання"/>
+        <text name="rms_manualCouplings_tooltip" text="Визначає, чи під'єднуються карданний вал, гідравліка, електророз'єм і повітря пішки після зчіпки та чи від'єднуються перед відчіплюванням. Якщо вимкнено, усе під'єднується само."/>
+        <text name="rms_hitch_locked" text="Інший мод уже відповідає за ручну зчіпку. Видаліть його, щоб увімкнути зчіпку RMS."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Вихлопний дим"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Визначає, чи відповідає вихлопний дим фактичному стану двигуна: чорний за браку повітря, синій при спалюванні оливи, білий при виході незгорілого палива, густіший під навантаженням. Стара техніка димить значно більше за сучасну."/>
         <text name="rms_drivetrainEnabled_label" text="Керування 4WD і блокуванням диференціала"/>

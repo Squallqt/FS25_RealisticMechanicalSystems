@@ -75,6 +75,25 @@
         <text name="rms_toolPowerEnabled_tooltip" text="Määrittää, vaativatko työkoneet saman verran voimaa kuin oikeat: sitä enemmän, mitä suurempi on nopeus, leveys ja työmäärä. Pois päältä jokainen työkone vaatii pelin tai sen modin määrittämän tehon."/>
         <text name="rms_tyreWearEnabled_label" text="Renkaiden ja telojen kuluminen"/>
         <text name="rms_tyreWearEnabled_tooltip" text="Määrittää, kuluvatko renkaat ja telat pellolla ja tiellä, menettävätkö ne pitoa ja vaihdetaanko ne korjaamolla. Pois päältä ne toimivat kuin uudet ja niiden kuluma säilyy muistissa."/>
+        <text name="rms_hitch_hitch" text="Kytkentä"/>
+        <text name="rms_hitch_pto" text="Nivelakseli"/>
+        <text name="rms_hitch_hydraulic" text="Hydrauliikka"/>
+        <text name="rms_hitch_electric" text="Sähköpistoke"/>
+        <text name="rms_hitch_air" text="Paineilma"/>
+        <text name="rms_hitch_plug" text="Kytke"/>
+        <text name="rms_hitch_unplug" text="Irrota"/>
+        <text name="rms_hitch_attach_on_foot" text="Nouse ulos kytkeäksesi työkoneen."/>
+        <text name="rms_hitch_detach_on_foot" text="Nouse ulos irrottaaksesi työkoneen."/>
+        <text name="rms_hitch_unplug_first" text="Irrota ensin: %s"/>
+        <text name="rms_hitch_stop_engine" text="Sammuta moottori ennen kuin kosket nivelakseliin."/>
+        <text name="rms_hitch_missing_pto" text="Kytke ensin nivelakseli."/>
+        <text name="rms_hitch_missing_hydraulic" text="Kytke ensin hydrauliikka."/>
+        <text name="rms_hitch_missing_air" text="Kytke ensin perävaunun paineilma."/>
+        <text name="rms_hitchOnFoot_label" text="Kytkentä jalan"/>
+        <text name="rms_hitchOnFoot_tooltip" text="Määrittää, kytketäänkö ja irrotetaanko kolmipistetyökoneet ja etukuormaimet jalan. Pois päältä ne kytketään ja irrotetaan ohjaamosta."/>
+        <text name="rms_manualCouplings_label" text="Liitännät käsin"/>
+        <text name="rms_manualCouplings_tooltip" text="Määrittää, kytketäänkö nivelakseli, hydrauliikka, sähköpistoke ja paineilma jalan kytkennän jälkeen ja irrotetaanko ne ennen irrotusta. Pois päältä kaikki kytkeytyy itsestään."/>
+        <text name="rms_hitch_locked" text="Toinen modi hoitaa jo käsin kytkemisen. Poista se, jos haluat käyttää RMS:n kytkentää."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Pakokaasusavu"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Määrittää, seuraako pakokaasusavu moottorin todellista kuntoa: mustaa ilman puuttuessa, sinistä öljyn palaessa, valkoista polttoaineen poistuessa palamatta, paksumpaa kuormitettuna. Vanhat koneet savuttavat paljon enemmän kuin nykyaikaiset."/>
         <text name="rms_drivetrainEnabled_label" text="Nelivedon ja tasauspyörästön lukon hallinta"/>

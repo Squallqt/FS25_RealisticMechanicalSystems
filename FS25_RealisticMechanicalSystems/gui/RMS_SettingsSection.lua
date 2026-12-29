@@ -31,6 +31,12 @@ local function hasTyreWear()
     return not RMS_TyreWear.getIsWornByOtherMod()
 end
 
+---Tells whether attaching by hand is up to RMS
+-- @return boolean isNeeded false while another mod attaches by hand
+local function hasHitch()
+    return not RMS_Hitch.getIsHandledByOtherMod()
+end
+
 local SETTINGS = {
     { row = "rmsDebugWindow", key = "debugWindow", isPersonal = true },
     { row = "rmsDebugLog", key = "debugLog", field = "DETAILED_LOG" },
@@ -41,6 +47,10 @@ local SETTINGS = {
     { row = "rmsToolPowerEnabled", key = "toolPowerEnabled", group = "MACHINE", field = "REALISTIC_TOOL_POWER" },
     { row = "rmsTyreWearEnabled", key = "tyreWearEnabled", group = "TYRES", field = "ENABLED",
         isNeeded = hasTyreWear, lockReason = "rms_tyreWear_locked" },
+    { row = "rmsHitchOnFoot", key = "hitchOnFoot", group = "HITCH", field = "ON_FOOT",
+        isNeeded = hasHitch, lockReason = "rms_hitch_locked" },
+    { row = "rmsManualCouplings", key = "manualCouplings", group = "HITCH", field = "MANUAL_COUPLINGS",
+        isNeeded = hasHitch, lockReason = "rms_hitch_locked" },
     { row = "rmsExhaustSmokeEnabled", key = "exhaustSmokeEnabled", group = "EXHAUST", field = "ENABLED", isPlayerSetting = true },
     { row = "rmsInstantInspection", key = "inspectsAtOnce", group = "SERVICES", field = "IMMEDIATE_INSPECTION" },
     { row = "rmsInstantMaintenanceRepair", key = "instantMaintenanceRepair", group = "SERVICES", field = "IMMEDIATE_MAINTENANCE_REPAIR" },
@@ -258,6 +268,9 @@ function RMS_SettingsSection.applyChanges()
     end
     if changed.TYRES then
         RMS_TyreWear.refreshAll()
+    end
+    if changed.HITCH then
+        RMS_Hitch.refreshAll()
     end
     if isShared then
         RMS_SettingsSyncEvent.share()

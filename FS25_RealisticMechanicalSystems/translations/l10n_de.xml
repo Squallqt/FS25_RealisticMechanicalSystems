@@ -75,6 +75,25 @@
         <text name="rms_toolPowerEnabled_tooltip" text="Legt fest, ob Geräte so viel Kraft verlangen wie echte, mehr mit der Geschwindigkeit, der Breite und der geleisteten Arbeit. Ausgeschaltet verlangt jedes Gerät die Leistung, die das Spiel oder sein Mod vorsieht."/>
         <text name="rms_tyreWearEnabled_label" text="Reifen- und Raupenverschleiß"/>
         <text name="rms_tyreWearEnabled_tooltip" text="Legt fest, ob Reifen und Raupen auf dem Feld und auf der Straße verschleißen, an Grip verlieren und in der Werkstatt ersetzt werden. Ausgeschaltet verhalten sie sich wie neu und ihr Verschleiß bleibt gespeichert."/>
+        <text name="rms_hitch_hitch" text="Kupplung"/>
+        <text name="rms_hitch_pto" text="Gelenkwelle"/>
+        <text name="rms_hitch_hydraulic" text="Hydraulik"/>
+        <text name="rms_hitch_electric" text="Stromstecker"/>
+        <text name="rms_hitch_air" text="Druckluft"/>
+        <text name="rms_hitch_plug" text="Anschließen"/>
+        <text name="rms_hitch_unplug" text="Trennen"/>
+        <text name="rms_hitch_attach_on_foot" text="Steigt aus, um das Gerät anzukuppeln."/>
+        <text name="rms_hitch_detach_on_foot" text="Steigt aus, um das Gerät abzukuppeln."/>
+        <text name="rms_hitch_unplug_first" text="Trennt zuerst: %s"/>
+        <text name="rms_hitch_stop_engine" text="Stellt den Motor ab, bevor ihr die Gelenkwelle anfasst."/>
+        <text name="rms_hitch_missing_pto" text="Schließt zuerst die Gelenkwelle an."/>
+        <text name="rms_hitch_missing_hydraulic" text="Schließt zuerst die Hydraulik an."/>
+        <text name="rms_hitch_missing_air" text="Schließt zuerst die Druckluft des Anhängers an."/>
+        <text name="rms_hitchOnFoot_label" text="Ankuppeln zu Fuß"/>
+        <text name="rms_hitchOnFoot_tooltip" text="Legt fest, ob Dreipunktgeräte und Frontlader zu Fuß an- und abgekuppelt werden. Ausgeschaltet werden sie aus der Kabine an- und abgekuppelt."/>
+        <text name="rms_manualCouplings_label" text="Anschlüsse von Hand"/>
+        <text name="rms_manualCouplings_tooltip" text="Legt fest, ob Gelenkwelle, Hydraulik, Stromstecker und Druckluft nach dem Ankuppeln zu Fuß angeschlossen und vor dem Abkuppeln getrennt werden. Ausgeschaltet wird alles von selbst angeschlossen."/>
+        <text name="rms_hitch_locked" text="Ein anderer Mod regelt das manuelle Ankuppeln bereits. Entfernt ihn, um das von RMS zu nutzen."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Abgasrauch"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Legt fest, ob die Abgasfahne dem tatsächlichen Motorzustand folgt: schwarz bei Luftmangel, blau beim Verbrennen von Öl, weiß bei unverbrannt austretendem Kraftstoff, dichter unter Last. Alte Maschinen rauchen viel stärker als moderne."/>
         <text name="rms_drivetrainEnabled_label" text="Verwaltung von Allrad und Differentialsperre"/>

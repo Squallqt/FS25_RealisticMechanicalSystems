@@ -75,6 +75,25 @@
         <text name="rms_toolPowerEnabled_tooltip" text="Determina si los aperos exigen el esfuerzo de aperos reales, mayor con la velocidad, la anchura y el trabajo realizado. Si se desactiva, cada apero exige la potencia prevista por el juego o por su mod."/>
         <text name="rms_tyreWearEnabled_label" text="Desgaste de neumáticos y orugas"/>
         <text name="rms_tyreWearEnabled_tooltip" text="Determina si los neumáticos y las orugas se desgastan en el campo y en la carretera, pierden agarre y se sustituyen en el taller. Si se desactiva, se comportan como nuevos y su desgaste queda guardado."/>
+        <text name="rms_hitch_hitch" text="Enganche"/>
+        <text name="rms_hitch_pto" text="Cardán"/>
+        <text name="rms_hitch_hydraulic" text="Hidráulica"/>
+        <text name="rms_hitch_electric" text="Toma eléctrica"/>
+        <text name="rms_hitch_air" text="Aire"/>
+        <text name="rms_hitch_plug" text="Conectar"/>
+        <text name="rms_hitch_unplug" text="Desconectar"/>
+        <text name="rms_hitch_attach_on_foot" text="Baja para enganchar el apero."/>
+        <text name="rms_hitch_detach_on_foot" text="Baja para desenganchar el apero."/>
+        <text name="rms_hitch_unplug_first" text="Desconecta primero: %s"/>
+        <text name="rms_hitch_stop_engine" text="Para el motor antes de tocar el cardán."/>
+        <text name="rms_hitch_missing_pto" text="Conecta primero el cardán."/>
+        <text name="rms_hitch_missing_hydraulic" text="Conecta primero la hidráulica."/>
+        <text name="rms_hitch_missing_air" text="Conecta primero el aire del remolque."/>
+        <text name="rms_hitchOnFoot_label" text="Enganche a pie"/>
+        <text name="rms_hitchOnFoot_tooltip" text="Determina si los aperos de tres puntos y las palas cargadoras frontales se enganchan y se desenganchan a pie. Si se desactiva, se enganchan y se desenganchan desde la cabina."/>
+        <text name="rms_manualCouplings_label" text="Conexiones a mano"/>
+        <text name="rms_manualCouplings_tooltip" text="Determina si el cardán, la hidráulica, la toma eléctrica y el aire se conectan a pie después de enganchar y se desconectan antes de desenganchar. Si se desactiva, todo se conecta solo."/>
+        <text name="rms_hitch_locked" text="Otro mod ya gestiona el enganche manual. Quítalo para usar el de RMS."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Humo de escape"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Establece si el humo del escape sigue el estado real del motor: negro si falta aire, azul si quema aceite, blanco si sale combustible sin quemar, más denso bajo carga. Las máquinas antiguas echan mucho más humo que las modernas."/>
         <text name="rms_drivetrainEnabled_label" text="Gestión del 4x4 y del bloqueo de diferencial"/>

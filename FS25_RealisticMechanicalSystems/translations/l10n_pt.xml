@@ -75,6 +75,25 @@
         <text name="rms_toolPowerEnabled_tooltip" text="Determina se as alfaias exigem o esforço de alfaias reais, maior com a velocidade, a largura e o trabalho feito. Desligado, cada alfaia exige a potência prevista pelo jogo ou pelo seu mod."/>
         <text name="rms_tyreWearEnabled_label" text="Desgaste de pneus e lagartas"/>
         <text name="rms_tyreWearEnabled_tooltip" text="Determina se os pneus e as lagartas se desgastam no campo e na estrada, perdem aderência e são substituídos na oficina. Desligado, comportam-se como novos e o desgaste fica guardado."/>
+        <text name="rms_hitch_hitch" text="Engate"/>
+        <text name="rms_hitch_pto" text="Cardã"/>
+        <text name="rms_hitch_hydraulic" text="Hidráulica"/>
+        <text name="rms_hitch_electric" text="Tomada elétrica"/>
+        <text name="rms_hitch_air" text="Ar"/>
+        <text name="rms_hitch_plug" text="Ligar"/>
+        <text name="rms_hitch_unplug" text="Desligar"/>
+        <text name="rms_hitch_attach_on_foot" text="Desça para engatar a alfaia."/>
+        <text name="rms_hitch_detach_on_foot" text="Desça para desengatar a alfaia."/>
+        <text name="rms_hitch_unplug_first" text="Desligue primeiro: %s"/>
+        <text name="rms_hitch_stop_engine" text="Pare o motor antes de mexer no cardã."/>
+        <text name="rms_hitch_missing_pto" text="Ligue primeiro o cardã."/>
+        <text name="rms_hitch_missing_hydraulic" text="Ligue primeiro a hidráulica."/>
+        <text name="rms_hitch_missing_air" text="Ligue primeiro o ar do reboque."/>
+        <text name="rms_hitchOnFoot_label" text="Engate a pé"/>
+        <text name="rms_hitchOnFoot_tooltip" text="Determina se as alfaias de três pontos e os carregadores frontais são engatados e desengatados a pé. Desligado, são engatados e desengatados a partir da cabina."/>
+        <text name="rms_manualCouplings_label" text="Ligações à mão"/>
+        <text name="rms_manualCouplings_tooltip" text="Determina se o cardã, a hidráulica, a tomada elétrica e o ar são ligados a pé depois do engate e desligados antes do desengate. Desligado, tudo se liga sozinho."/>
+        <text name="rms_hitch_locked" text="Outro mod já trata do engate manual. Remova-o para usar o do RMS."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Fumo do escape"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Define se o fumo do escape segue o estado real do motor: preto quando falta ar, azul quando queima óleo, branco quando sai combustível por queimar, mais denso sob carga. As máquinas antigas deitam muito mais fumo do que as modernas."/>
         <text name="rms_drivetrainEnabled_label" text="Gestão da tração às quatro rodas e do bloqueio de diferencial"/>

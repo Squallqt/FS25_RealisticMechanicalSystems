@@ -624,7 +624,7 @@ function RMS_TowBar.attachImplementFromInfo(vehicle, superFunc, info)
     local bar = info.attachable
     local spec = getSpec(bar)
     if spec == nil or bar:getAttacherVehicle() == nil then
-        return superFunc(vehicle, info)
+        return RMS_Hitch.attachImplementFromInfo(vehicle, superFunc, info)
     end
     if info.attacherVehicle:getRootVehicle() == bar:getRootVehicle() then
         return false

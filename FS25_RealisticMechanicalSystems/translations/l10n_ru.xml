@@ -75,6 +75,25 @@
         <text name="rms_toolPowerEnabled_tooltip" text="Определяет, требуют ли орудия такого же усилия, как настоящие: оно растёт со скоростью, шириной и объёмом работы. Если выключено, каждое орудие требует мощности, заданной игрой или его модом."/>
         <text name="rms_tyreWearEnabled_label" text="Износ шин и гусениц"/>
         <text name="rms_tyreWearEnabled_tooltip" text="Определяет, изнашиваются ли шины и гусеницы в поле и на дороге, теряют ли сцепление и меняются ли в мастерской. Если выключено, они ведут себя как новые, а их износ сохраняется."/>
+        <text name="rms_hitch_hitch" text="Сцепка"/>
+        <text name="rms_hitch_pto" text="Карданный вал"/>
+        <text name="rms_hitch_hydraulic" text="Гидравлика"/>
+        <text name="rms_hitch_electric" text="Электроразъём"/>
+        <text name="rms_hitch_air" text="Воздух"/>
+        <text name="rms_hitch_plug" text="Подключить"/>
+        <text name="rms_hitch_unplug" text="Отключить"/>
+        <text name="rms_hitch_attach_on_foot" text="Выйдите из кабины, чтобы прицепить орудие."/>
+        <text name="rms_hitch_detach_on_foot" text="Выйдите из кабины, чтобы отцепить орудие."/>
+        <text name="rms_hitch_unplug_first" text="Сначала отключите: %s"/>
+        <text name="rms_hitch_stop_engine" text="Заглушите двигатель, прежде чем трогать карданный вал."/>
+        <text name="rms_hitch_missing_pto" text="Сначала подключите карданный вал."/>
+        <text name="rms_hitch_missing_hydraulic" text="Сначала подключите гидравлику."/>
+        <text name="rms_hitch_missing_air" text="Сначала подключите воздух прицепа."/>
+        <text name="rms_hitchOnFoot_label" text="Сцепка пешком"/>
+        <text name="rms_hitchOnFoot_tooltip" text="Определяет, прицепляются и отцепляются ли трёхточечные орудия и фронтальные погрузчики пешком. Если выключено, они прицепляются и отцепляются из кабины."/>
+        <text name="rms_manualCouplings_label" text="Ручное подключение"/>
+        <text name="rms_manualCouplings_tooltip" text="Определяет, подключаются ли карданный вал, гидравлика, электроразъём и воздух пешком после сцепки и отключаются ли перед отцепкой. Если выключено, всё подключается само."/>
+        <text name="rms_hitch_locked" text="Другой мод уже отвечает за ручную сцепку. Удалите его, чтобы включить сцепку RMS."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Выхлопной дым"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Определяет, соответствует ли выхлопной дым реальному состоянию двигателя: чёрный при нехватке воздуха, синий при сгорании масла, белый при выходе несгоревшего топлива, гуще под нагрузкой. Старая техника дымит гораздо сильнее современной."/>
         <text name="rms_drivetrainEnabled_label" text="Управление 4WD и блокировкой дифференциала"/>

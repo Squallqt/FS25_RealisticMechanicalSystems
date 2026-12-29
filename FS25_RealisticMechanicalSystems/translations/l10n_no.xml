@@ -75,6 +75,25 @@
         <text name="rms_toolPowerEnabled_tooltip" text="Bestemmer om redskaper krever like mye som ekte redskaper, mer med hastigheten, bredden og arbeidet som utføres. Når den er av, krever hvert redskap effekten som spillet eller modden angir."/>
         <text name="rms_tyreWearEnabled_label" text="Slitasje på dekk og belter"/>
         <text name="rms_tyreWearEnabled_tooltip" text="Bestemmer om dekk og belter slites på jordet og på veien, mister veigrep og byttes på verkstedet. Når den er av, oppfører de seg som nye, og slitasjen blir lagret."/>
+        <text name="rms_hitch_hitch" text="Kobling"/>
+        <text name="rms_hitch_pto" text="PTO-aksel"/>
+        <text name="rms_hitch_hydraulic" text="Hydraulikk"/>
+        <text name="rms_hitch_electric" text="Strømkontakt"/>
+        <text name="rms_hitch_air" text="Trykkluft"/>
+        <text name="rms_hitch_plug" text="Koble til"/>
+        <text name="rms_hitch_unplug" text="Koble fra"/>
+        <text name="rms_hitch_attach_on_foot" text="Gå ut for å koble til redskapet."/>
+        <text name="rms_hitch_detach_on_foot" text="Gå ut for å koble fra redskapet."/>
+        <text name="rms_hitch_unplug_first" text="Koble fra først: %s"/>
+        <text name="rms_hitch_stop_engine" text="Stopp motoren før du tar i PTO-akselen."/>
+        <text name="rms_hitch_missing_pto" text="Koble til PTO-akselen først."/>
+        <text name="rms_hitch_missing_hydraulic" text="Koble til hydraulikken først."/>
+        <text name="rms_hitch_missing_air" text="Koble til trykkluften på tilhengeren først."/>
+        <text name="rms_hitchOnFoot_label" text="Tilkobling til fots"/>
+        <text name="rms_hitchOnFoot_tooltip" text="Bestemmer om trepunktsredskaper og frontlastere kobles til og fra til fots. Når den er av, kobles de til og fra fra førerhuset."/>
+        <text name="rms_manualCouplings_label" text="Manuelle tilkoblinger"/>
+        <text name="rms_manualCouplings_tooltip" text="Bestemmer om PTO-akselen, hydraulikken, strømkontakten og trykkluften kobles til til fots etter tilkobling og kobles fra før frakobling. Når den er av, kobles alt til av seg selv."/>
+        <text name="rms_hitch_locked" text="En annen modd styrer allerede den manuelle tilkoblingen. Fjern den for å bruke den i RMS."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Eksosrøyk"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Angir hvorvidt eksosrøyken følger motorens faktiske tilstand: svart ved luftmangel, blå når den brenner olje, hvit når drivstoff slipper ut uforbrent, tettere under belastning. Gamle maskiner ryker langt mer enn moderne."/>
         <text name="rms_drivetrainEnabled_label" text="Styring av firehjulstrekk og differensialsperre"/>

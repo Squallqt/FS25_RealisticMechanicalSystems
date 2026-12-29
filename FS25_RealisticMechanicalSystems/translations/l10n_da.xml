@@ -75,6 +75,25 @@
         <text name="rms_toolPowerEnabled_tooltip" text="Afgør, om redskaber kræver lige så meget som rigtige redskaber, mere med hastigheden, bredden og det udførte arbejde. Slået fra kræver hvert redskab den effekt, som spillet eller dets mod angiver."/>
         <text name="rms_tyreWearEnabled_label" text="Slid på dæk og bælter"/>
         <text name="rms_tyreWearEnabled_tooltip" text="Afgør, om dæk og bælter slides i marken og på vejen, mister vejgreb og udskiftes på værkstedet. Slået fra opfører de sig som nye, og deres slid gemmes."/>
+        <text name="rms_hitch_hitch" text="Kobling"/>
+        <text name="rms_hitch_pto" text="PTO-aksel"/>
+        <text name="rms_hitch_hydraulic" text="Hydraulik"/>
+        <text name="rms_hitch_electric" text="Elstik"/>
+        <text name="rms_hitch_air" text="Trykluft"/>
+        <text name="rms_hitch_plug" text="Tilslut"/>
+        <text name="rms_hitch_unplug" text="Frakobl"/>
+        <text name="rms_hitch_attach_on_foot" text="Stig ud for at tilkoble redskabet."/>
+        <text name="rms_hitch_detach_on_foot" text="Stig ud for at frakoble redskabet."/>
+        <text name="rms_hitch_unplug_first" text="Frakobl først: %s"/>
+        <text name="rms_hitch_stop_engine" text="Stop motoren, før du rører PTO-akslen."/>
+        <text name="rms_hitch_missing_pto" text="Tilslut først PTO-akslen."/>
+        <text name="rms_hitch_missing_hydraulic" text="Tilslut først hydraulikken."/>
+        <text name="rms_hitch_missing_air" text="Tilslut først anhængerens trykluft."/>
+        <text name="rms_hitchOnFoot_label" text="Tilkobling til fods"/>
+        <text name="rms_hitchOnFoot_tooltip" text="Afgør, om trepunktsredskaber og frontlæssere til- og frakobles til fods. Slået fra til- og frakobles de fra kabinen."/>
+        <text name="rms_manualCouplings_label" text="Manuelle tilslutninger"/>
+        <text name="rms_manualCouplings_tooltip" text="Afgør, om PTO-akslen, hydraulikken, elstikket og trykluften tilsluttes til fods efter tilkobling og frakobles før frakobling. Slået fra tilsluttes alt af sig selv."/>
+        <text name="rms_hitch_locked" text="En anden mod styrer allerede den manuelle tilkobling. Fjern den for at bruge den i RMS."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Udstødningsrøg"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Afgør, om udstødningsrøgen følger motorens faktiske tilstand: sort ved luftmangel, blå når den brænder olie, hvid når brændstof slipper ud uforbrændt, tættere under belastning. Ældre maskiner ryger langt mere end moderne."/>
         <text name="rms_drivetrainEnabled_label" text="Styring af firehjulstræk og differentialespærre"/>

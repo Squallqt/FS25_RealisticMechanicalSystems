@@ -75,6 +75,25 @@
         <text name="rms_toolPowerEnabled_tooltip" text="Determina se os implementos exigem o esforço de implementos reais, maior com a velocidade, a largura e o trabalho feito. Desligado, cada implemento exige a potência prevista pelo jogo ou pelo seu mod."/>
         <text name="rms_tyreWearEnabled_label" text="Desgaste de pneus e esteiras"/>
         <text name="rms_tyreWearEnabled_tooltip" text="Determina se os pneus e as esteiras se desgastam no campo e na estrada, perdem aderência e são substituídos na oficina. Desligado, eles se comportam como novos e o desgaste fica guardado."/>
+        <text name="rms_hitch_hitch" text="Engate"/>
+        <text name="rms_hitch_pto" text="Cardan"/>
+        <text name="rms_hitch_hydraulic" text="Hidráulica"/>
+        <text name="rms_hitch_electric" text="Tomada elétrica"/>
+        <text name="rms_hitch_air" text="Ar"/>
+        <text name="rms_hitch_plug" text="Conectar"/>
+        <text name="rms_hitch_unplug" text="Desconectar"/>
+        <text name="rms_hitch_attach_on_foot" text="Desça para engatar o implemento."/>
+        <text name="rms_hitch_detach_on_foot" text="Desça para desengatar o implemento."/>
+        <text name="rms_hitch_unplug_first" text="Desconecte primeiro: %s"/>
+        <text name="rms_hitch_stop_engine" text="Desligue o motor antes de mexer no cardan."/>
+        <text name="rms_hitch_missing_pto" text="Conecte primeiro o cardan."/>
+        <text name="rms_hitch_missing_hydraulic" text="Conecte primeiro a hidráulica."/>
+        <text name="rms_hitch_missing_air" text="Conecte primeiro o ar do reboque."/>
+        <text name="rms_hitchOnFoot_label" text="Engate a pé"/>
+        <text name="rms_hitchOnFoot_tooltip" text="Determina se os implementos de três pontos e os carregadores frontais são engatados e desengatados a pé. Desligado, são engatados e desengatados da cabine."/>
+        <text name="rms_manualCouplings_label" text="Conexões manuais"/>
+        <text name="rms_manualCouplings_tooltip" text="Determina se o cardan, a hidráulica, a tomada elétrica e o ar são conectados a pé depois do engate e desconectados antes do desengate. Desligado, tudo se conecta sozinho."/>
+        <text name="rms_hitch_locked" text="Outro mod já cuida do engate manual. Remova-o para usar o do RMS."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Fumaça do escapamento"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Define se a fumaça do escapamento segue o estado real do motor: preta quando falta ar, azul quando queima óleo, branca quando o combustível sai sem queimar, mais densa sob carga. Máquinas antigas fumaçam muito mais que as modernas."/>
         <text name="rms_drivetrainEnabled_label" text="Gestão do 4x4 e do bloqueio do diferencial"/>

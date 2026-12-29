@@ -75,6 +75,25 @@
         <text name="rms_toolPowerEnabled_tooltip" text="Určuje, zda nářadí klade stejný odpor jako skutečné, tím větší, čím vyšší je rychlost, záběr a množství práce. Při vypnutí vyžaduje každé nářadí výkon daný hrou nebo jeho modem."/>
         <text name="rms_tyreWearEnabled_label" text="Opotřebení pneumatik a pásů"/>
         <text name="rms_tyreWearEnabled_tooltip" text="Určuje, zda se pneumatiky a pásy opotřebovávají na poli i na silnici, ztrácejí přilnavost a vyměňují se v dílně. Při vypnutí se chovají jako nové a jejich opotřebení zůstává uložené."/>
+        <text name="rms_hitch_hitch" text="Závěs"/>
+        <text name="rms_hitch_pto" text="Kloubový hřídel"/>
+        <text name="rms_hitch_hydraulic" text="Hydraulika"/>
+        <text name="rms_hitch_electric" text="Elektrická zástrčka"/>
+        <text name="rms_hitch_air" text="Vzduch"/>
+        <text name="rms_hitch_plug" text="Připojit"/>
+        <text name="rms_hitch_unplug" text="Odpojit"/>
+        <text name="rms_hitch_attach_on_foot" text="Vystupte a připojte nářadí."/>
+        <text name="rms_hitch_detach_on_foot" text="Vystupte a odpojte nářadí."/>
+        <text name="rms_hitch_unplug_first" text="Nejprve odpojte: %s"/>
+        <text name="rms_hitch_stop_engine" text="Než se dotknete kloubového hřídele, vypněte motor."/>
+        <text name="rms_hitch_missing_pto" text="Nejprve připojte kloubový hřídel."/>
+        <text name="rms_hitch_missing_hydraulic" text="Nejprve připojte hydrauliku."/>
+        <text name="rms_hitch_missing_air" text="Nejprve připojte vzduch přívěsu."/>
+        <text name="rms_hitchOnFoot_label" text="Připojování pěšky"/>
+        <text name="rms_hitchOnFoot_tooltip" text="Určuje, zda se tříbodové nářadí a čelní nakladače připojují a odpojují pěšky. Při vypnutí se připojují a odpojují z kabiny."/>
+        <text name="rms_manualCouplings_label" text="Ruční zapojování"/>
+        <text name="rms_manualCouplings_tooltip" text="Určuje, zda se kloubový hřídel, hydraulika, elektrická zástrčka a vzduch zapojují pěšky po připojení a odpojují před odpojením nářadí. Při vypnutí se vše zapojí samo."/>
+        <text name="rms_hitch_locked" text="Ruční připojování už řeší jiný mod. Odeberte ho, chcete-li používat připojování z RMS."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Kouř z výfuku"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Určuje, zda kouř z výfuku odpovídá skutečnému stavu motoru: černý při nedostatku vzduchu, modrý při spalování oleje, bílý při úniku nespáleného paliva, hustší při zatížení. Staré stroje kouří mnohem více než moderní."/>
         <text name="rms_drivetrainEnabled_label" text="Správa 4x4 a uzávěrky diferenciálu"/>

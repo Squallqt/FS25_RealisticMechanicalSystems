@@ -75,6 +75,25 @@
         <text name="rms_toolPowerEnabled_tooltip" text="작업기가 실제 작업기와 같은 힘을 요구하는지 정합니다. 속도, 작업 폭, 작업량이 늘수록 부하가 커집니다. 끄면 각 작업기는 게임이나 해당 모드가 정한 출력을 요구합니다."/>
         <text name="rms_tyreWearEnabled_label" text="타이어와 트랙 마모"/>
         <text name="rms_tyreWearEnabled_tooltip" text="타이어와 트랙이 밭과 도로에서 마모되고 접지력을 잃으며 정비소에서 교체되는지 정합니다. 끄면 새것처럼 작동하고 마모 상태는 그대로 저장됩니다."/>
+        <text name="rms_hitch_hitch" text="연결부"/>
+        <text name="rms_hitch_pto" text="PTO 샤프트"/>
+        <text name="rms_hitch_hydraulic" text="유압"/>
+        <text name="rms_hitch_electric" text="전기 플러그"/>
+        <text name="rms_hitch_air" text="에어"/>
+        <text name="rms_hitch_plug" text="연결"/>
+        <text name="rms_hitch_unplug" text="분리"/>
+        <text name="rms_hitch_attach_on_foot" text="작업기를 연결하려면 내리세요."/>
+        <text name="rms_hitch_detach_on_foot" text="작업기를 분리하려면 내리세요."/>
+        <text name="rms_hitch_unplug_first" text="먼저 분리하세요: %s"/>
+        <text name="rms_hitch_stop_engine" text="PTO 샤프트를 만지기 전에 엔진을 끄세요."/>
+        <text name="rms_hitch_missing_pto" text="먼저 PTO 샤프트를 연결하세요."/>
+        <text name="rms_hitch_missing_hydraulic" text="먼저 유압을 연결하세요."/>
+        <text name="rms_hitch_missing_air" text="먼저 트레일러의 에어를 연결하세요."/>
+        <text name="rms_hitchOnFoot_label" text="도보 연결"/>
+        <text name="rms_hitchOnFoot_tooltip" text="3점 링크 작업기와 프런트 로더를 도보로 연결하고 분리할지 정합니다. 끄면 운전실에서 연결하고 분리합니다."/>
+        <text name="rms_manualCouplings_label" text="수동 연결"/>
+        <text name="rms_manualCouplings_tooltip" text="PTO 샤프트, 유압, 전기 플러그, 에어를 작업기 연결 후 도보로 연결하고 분리 전에 해제할지 정합니다. 끄면 모두 저절로 연결됩니다."/>
+        <text name="rms_hitch_locked" text="수동 연결은 이미 다른 모드가 관리합니다. RMS의 연결을 사용하려면 해당 모드를 제거하세요."/>
         <text name="rms_exhaustSmokeEnabled_label" text="배기 연기"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="배기 연기가 실제 엔진 상태를 따를지 설정합니다. 공기가 부족하면 검은색, 오일이 타면 파란색, 연료가 타지 않고 나오면 흰색이며 부하가 걸리면 더 진해집니다. 오래된 기계는 최신 기계보다 훨씬 많은 연기를 냅니다."/>
         <text name="rms_drivetrainEnabled_label" text="4WD / 차동 잠금 관리"/>

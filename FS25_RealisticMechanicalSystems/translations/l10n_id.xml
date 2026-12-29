@@ -75,6 +75,25 @@
         <text name="rms_toolPowerEnabled_tooltip" text="Menentukan apakah implemen membutuhkan tenaga seperti implemen sungguhan, makin besar seiring kecepatan, lebar, dan pekerjaan yang dilakukan. Jika dimatikan, setiap implemen membutuhkan tenaga yang ditetapkan game atau mod-nya."/>
         <text name="rms_tyreWearEnabled_label" text="Keausan Ban dan Trek"/>
         <text name="rms_tyreWearEnabled_tooltip" text="Menentukan apakah ban dan trek aus di ladang dan di jalan, kehilangan daya cengkeram, dan diganti di bengkel. Jika dimatikan, semuanya berperilaku seperti baru dan keausannya tetap tersimpan."/>
+        <text name="rms_hitch_hitch" text="Gandengan"/>
+        <text name="rms_hitch_pto" text="Poros PTO"/>
+        <text name="rms_hitch_hydraulic" text="Hidraulik"/>
+        <text name="rms_hitch_electric" text="Colokan listrik"/>
+        <text name="rms_hitch_air" text="Udara"/>
+        <text name="rms_hitch_plug" text="Sambungkan"/>
+        <text name="rms_hitch_unplug" text="Lepaskan"/>
+        <text name="rms_hitch_attach_on_foot" text="Turun untuk memasang implemen."/>
+        <text name="rms_hitch_detach_on_foot" text="Turun untuk melepas implemen."/>
+        <text name="rms_hitch_unplug_first" text="Lepaskan dulu: %s"/>
+        <text name="rms_hitch_stop_engine" text="Matikan mesin sebelum menyentuh poros PTO."/>
+        <text name="rms_hitch_missing_pto" text="Sambungkan dulu poros PTO."/>
+        <text name="rms_hitch_missing_hydraulic" text="Sambungkan dulu hidraulik."/>
+        <text name="rms_hitch_missing_air" text="Sambungkan dulu udara trailer."/>
+        <text name="rms_hitchOnFoot_label" text="Pemasangan sambil Berjalan Kaki"/>
+        <text name="rms_hitchOnFoot_tooltip" text="Menentukan apakah implemen tiga titik dan front loader dipasang dan dilepas sambil berjalan kaki. Jika dimatikan, keduanya dipasang dan dilepas dari kabin."/>
+        <text name="rms_manualCouplings_label" text="Sambungan Manual"/>
+        <text name="rms_manualCouplings_tooltip" text="Menentukan apakah poros PTO, hidraulik, colokan listrik, dan udara disambungkan sambil berjalan kaki setelah pemasangan dan dilepaskan sebelum pelepasan. Jika dimatikan, semuanya tersambung sendiri."/>
+        <text name="rms_hitch_locked" text="Mod lain sudah mengatur pemasangan manual. Hapus mod itu untuk memakai pemasangan dari RMS."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Asap Knalpot"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Mengatur apakah asap knalpot mengikuti kondisi mesin sebenarnya: hitam saat kekurangan udara, biru saat membakar oli, putih saat bahan bakar keluar tanpa terbakar, lebih pekat saat terbebani. Mesin tua jauh lebih berasap daripada mesin modern."/>
         <text name="rms_drivetrainEnabled_label" text="Pengelolaan 4WD dan Kunci Diferensial"/>

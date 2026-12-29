@@ -75,6 +75,25 @@
         <text name="rms_toolPowerEnabled_tooltip" text="决定农具是否需要与真实农具相同的动力，速度越快、幅宽越大、作业量越多，负荷越高。关闭后，每件农具需要游戏或其模组设定的功率。"/>
         <text name="rms_tyreWearEnabled_label" text="轮胎和履带磨损"/>
         <text name="rms_tyreWearEnabled_tooltip" text="决定轮胎和履带是否会在田间和道路上磨损、抓地力下降并需在维修车间更换。关闭后，它们的表现与全新时相同，磨损程度会保留。"/>
+        <text name="rms_hitch_hitch" text="挂接点"/>
+        <text name="rms_hitch_pto" text="传动轴"/>
+        <text name="rms_hitch_hydraulic" text="液压"/>
+        <text name="rms_hitch_electric" text="电源插头"/>
+        <text name="rms_hitch_air" text="气路"/>
+        <text name="rms_hitch_plug" text="连接"/>
+        <text name="rms_hitch_unplug" text="断开"/>
+        <text name="rms_hitch_attach_on_foot" text="请下车挂接农具。"/>
+        <text name="rms_hitch_detach_on_foot" text="请下车摘下农具。"/>
+        <text name="rms_hitch_unplug_first" text="请先断开：%s"/>
+        <text name="rms_hitch_stop_engine" text="触碰传动轴前请先关闭发动机。"/>
+        <text name="rms_hitch_missing_pto" text="请先连接传动轴。"/>
+        <text name="rms_hitch_missing_hydraulic" text="请先连接液压。"/>
+        <text name="rms_hitch_missing_air" text="请先连接挂车气路。"/>
+        <text name="rms_hitchOnFoot_label" text="步行挂接"/>
+        <text name="rms_hitchOnFoot_tooltip" text="决定三点悬挂农具和前装载机是否需要下车步行挂接和摘下。关闭后，可在驾驶室内挂接和摘下。"/>
+        <text name="rms_manualCouplings_label" text="手动连接"/>
+        <text name="rms_manualCouplings_tooltip" text="决定传动轴、液压、电源插头和气路是否需要在挂接后步行连接，并在摘下前断开。关闭后，一切自动连接。"/>
+        <text name="rms_hitch_locked" text="手动挂接已由另一个模组负责。移除该模组后即可使用 RMS 的挂接。"/>
         <text name="rms_exhaustSmokeEnabled_label" text="可见尾气"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="设置可见尾气是否随发动机实际状态变化：缺气时为黑色，烧机油时为蓝色，燃油未燃烧就排出时为白色，负荷增大时更浓。旧机器的可见尾气远多于现代机器。"/>
         <text name="rms_drivetrainEnabled_label" text="四轮驱动与差速锁管理"/>

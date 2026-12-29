@@ -187,6 +187,7 @@ source(g_currentModDirectory .. "scripts/RMS_HudLayout.lua")
 source(g_currentModDirectory .. "scripts/RMS_Hud.lua")
 source(g_currentModDirectory .. "scripts/RMS_HeldKeys.lua")
 source(g_currentModDirectory .. "scripts/RMS_ToolCheckSound.lua")
+source(g_currentModDirectory .. "scripts/RMS_HitchAim.lua")
 source(g_currentModDirectory .. "scripts/RMS_OnFootKeys.lua")
 source(g_currentModDirectory .. "events/RMS_WorkshopStatusEvent.lua")
 source(g_currentModDirectory .. "events/RMS_ServiceRequestEvent.lua")
@@ -214,6 +215,7 @@ source(g_currentModDirectory .. "events/RMS_DrivetrainEvent.lua")
 source(g_currentModDirectory .. "events/RMS_TripResetEvent.lua")
 source(g_currentModDirectory .. "events/RMS_FanReversalEvent.lua")
 source(g_currentModDirectory .. "events/RMS_DebugReadingEvent.lua")
+source(g_currentModDirectory .. "events/RMS_HitchEvent.lua")
 
 
 
@@ -223,13 +225,14 @@ local SPECIALIZATIONS = {
     rmsHarvestLoad = { "RMS_HarvestLoad", "scripts/RMS_HarvestLoad.lua" },
     rmsToolPower = { "RMS_ToolPower", "scripts/RMS_ToolPower.lua" },
     rmsTyreWear = { "RMS_TyreWear", "scripts/core/RMS_TyreWear.lua" },
+    rmsHitch = { "RMS_Hitch", "scripts/RMS_Hitch.lua" },
     RealisticMechanicalSystems = { "RealisticMechanicalSystems", "scripts/core/RMS_Specialization.lua" }
 }
 
 ---Declares the specializations of the mod, the vehicle types taking theirs once the game has them all
 local function declareSpecializations()
     for _, name in ipairs({ "RealisticMechanicalSystems", "rmsImplementGreasing", "rmsHarvestLoad", "rmsToolPower",
-        "rmsTyreWear" }) do
+        "rmsTyreWear", "rmsHitch" }) do
         local className, filename = unpack(SPECIALIZATIONS[name])
         g_specializationManager:addSpecialization(name, className, modDirectory .. filename, "")
     end
@@ -319,6 +322,9 @@ function RMS_Main.addSpecializationsToTypes()
 		end
 		if vehicleType.specializationsByName.rmsTyreWear == nil and getHasTyreWear(vehicleType.specializationsByName) then
 			addSpecialization(vehicleType, "rmsTyreWear")
+		end
+		if vehicleType.specializationsByName.attachable ~= nil and vehicleType.specializationsByName.rmsHitch == nil then
+			addSpecialization(vehicleType, "rmsHitch")
 		end
 	end
 end
@@ -1204,6 +1210,7 @@ function RMS_Main:update(dt)
         end
     end
 
+    RMS_Hitch.update(dt)
     if not g_currentMission:getIsServer() then
         return
     end

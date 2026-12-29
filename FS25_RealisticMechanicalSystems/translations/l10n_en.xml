@@ -75,6 +75,25 @@
         <text name="rms_toolPowerEnabled_tooltip" text="Determines whether implements demand the effort of real ones, higher with speed, width and the work done. When off, each implement demands the power set by the game or by its mod."/>
         <text name="rms_tyreWearEnabled_label" text="Tyre and Track Wear"/>
         <text name="rms_tyreWearEnabled_tooltip" text="Determines whether tyres and tracks wear in the field and on the road, lose grip and are replaced at the workshop. When off, they behave as new and their wear is kept in memory."/>
+        <text name="rms_hitch_hitch" text="Hitch"/>
+        <text name="rms_hitch_pto" text="PTO shaft"/>
+        <text name="rms_hitch_hydraulic" text="Hydraulics"/>
+        <text name="rms_hitch_electric" text="Electrical plug"/>
+        <text name="rms_hitch_air" text="Air"/>
+        <text name="rms_hitch_plug" text="Connect"/>
+        <text name="rms_hitch_unplug" text="Disconnect"/>
+        <text name="rms_hitch_attach_on_foot" text="Get out to attach the implement."/>
+        <text name="rms_hitch_detach_on_foot" text="Get out to detach the implement."/>
+        <text name="rms_hitch_unplug_first" text="Disconnect first: %s"/>
+        <text name="rms_hitch_stop_engine" text="Stop the engine before handling the PTO shaft."/>
+        <text name="rms_hitch_missing_pto" text="Connect the PTO shaft first."/>
+        <text name="rms_hitch_missing_hydraulic" text="Connect the hydraulics first."/>
+        <text name="rms_hitch_missing_air" text="Connect the air lines of the trailer first."/>
+        <text name="rms_hitchOnFoot_label" text="Attaching on Foot"/>
+        <text name="rms_hitchOnFoot_tooltip" text="Determines whether three-point implements and front loaders are attached and detached on foot. When off, they are attached and detached from the cab."/>
+        <text name="rms_manualCouplings_label" text="Manual Connections"/>
+        <text name="rms_manualCouplings_tooltip" text="Determines whether the PTO shaft, the hydraulics, the electrical plug and the air lines are connected on foot after attaching and disconnected before detaching. When off, everything connects by itself."/>
+        <text name="rms_hitch_locked" text="Another mod already handles manual attaching. Remove it to use the one of RMS."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Exhaust Smoke"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Sets whether the exhaust smoke follows the real state of the engine: black when it lacks air, blue when it burns oil, white when fuel leaves unburnt, thicker under load. Older machines smoke far more than modern ones."/>
         <text name="rms_drivetrainEnabled_label" text="4WD and Differential Lock Management"/>

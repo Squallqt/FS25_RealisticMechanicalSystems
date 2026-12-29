@@ -75,6 +75,25 @@
         <text name="rms_toolPowerEnabled_tooltip" text="Bepaalt of werktuigen evenveel kracht vragen als echte, meer naarmate de snelheid, de breedte en het geleverde werk toenemen. Uitgeschakeld vraagt elk werktuig het vermogen dat het spel of zijn mod voorziet."/>
         <text name="rms_tyreWearEnabled_label" text="Slijtage van banden en rupsen"/>
         <text name="rms_tyreWearEnabled_tooltip" text="Bepaalt of banden en rupsen op het veld en op de weg slijten, grip verliezen en in de werkplaats worden vervangen. Uitgeschakeld gedragen ze zich als nieuw en blijft hun slijtage bewaard."/>
+        <text name="rms_hitch_hitch" text="Koppeling"/>
+        <text name="rms_hitch_pto" text="Aftakas"/>
+        <text name="rms_hitch_hydraulic" text="Hydrauliek"/>
+        <text name="rms_hitch_electric" text="Stekker"/>
+        <text name="rms_hitch_air" text="Lucht"/>
+        <text name="rms_hitch_plug" text="Aansluiten"/>
+        <text name="rms_hitch_unplug" text="Loskoppelen"/>
+        <text name="rms_hitch_attach_on_foot" text="Stap uit om het werktuig aan te koppelen."/>
+        <text name="rms_hitch_detach_on_foot" text="Stap uit om het werktuig af te koppelen."/>
+        <text name="rms_hitch_unplug_first" text="Koppel eerst los: %s"/>
+        <text name="rms_hitch_stop_engine" text="Zet de motor uit voordat je de aftakas aanraakt."/>
+        <text name="rms_hitch_missing_pto" text="Sluit eerst de aftakas aan."/>
+        <text name="rms_hitch_missing_hydraulic" text="Sluit eerst de hydrauliek aan."/>
+        <text name="rms_hitch_missing_air" text="Sluit eerst de lucht van de aanhanger aan."/>
+        <text name="rms_hitchOnFoot_label" text="Aankoppelen te voet"/>
+        <text name="rms_hitchOnFoot_tooltip" text="Bepaalt of driepuntswerktuigen en voorladers te voet worden aan- en afgekoppeld. Uitgeschakeld worden ze vanuit de cabine aan- en afgekoppeld."/>
+        <text name="rms_manualCouplings_label" text="Aansluitingen met de hand"/>
+        <text name="rms_manualCouplings_tooltip" text="Bepaalt of de aftakas, de hydrauliek, de stekker en de lucht na het aankoppelen te voet worden aangesloten en voor het afkoppelen worden losgekoppeld. Uitgeschakeld wordt alles vanzelf aangesloten."/>
+        <text name="rms_hitch_locked" text="Een andere mod regelt het handmatig aankoppelen al. Verwijder die mod om dat van RMS te gebruiken."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Uitlaatrook"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Bepaalt of de uitlaatrook de werkelijke motorconditie volgt: zwart bij luchtgebrek, blauw bij olieverbranding, wit bij onverbrande brandstof, dikker onder belasting. Oude machines roken veel meer dan moderne."/>
         <text name="rms_drivetrainEnabled_label" text="Beheer van vierwielaandrijving en differentieelslot"/>

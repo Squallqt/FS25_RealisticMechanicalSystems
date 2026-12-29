@@ -75,6 +75,25 @@
         <text name="rms_toolPowerEnabled_tooltip" text="Avgör om redskap kräver lika mycket kraft som riktiga, mer med hastigheten, bredden och det utförda arbetet. Avstängt kräver varje redskap den effekt som spelet eller dess modd anger."/>
         <text name="rms_tyreWearEnabled_label" text="Slitage på däck och band"/>
         <text name="rms_tyreWearEnabled_tooltip" text="Avgör om däck och band slits på fältet och på vägen, tappar grepp och byts på verkstaden. Avstängt beter de sig som nya och slitaget sparas."/>
+        <text name="rms_hitch_hitch" text="Koppling"/>
+        <text name="rms_hitch_pto" text="Kraftöverföringsaxel"/>
+        <text name="rms_hitch_hydraulic" text="Hydraulik"/>
+        <text name="rms_hitch_electric" text="Elkontakt"/>
+        <text name="rms_hitch_air" text="Tryckluft"/>
+        <text name="rms_hitch_plug" text="Anslut"/>
+        <text name="rms_hitch_unplug" text="Koppla från"/>
+        <text name="rms_hitch_attach_on_foot" text="Kliv ur för att koppla till redskapet."/>
+        <text name="rms_hitch_detach_on_foot" text="Kliv ur för att koppla från redskapet."/>
+        <text name="rms_hitch_unplug_first" text="Koppla först från: %s"/>
+        <text name="rms_hitch_stop_engine" text="Stäng av motorn innan du rör kraftöverföringsaxeln."/>
+        <text name="rms_hitch_missing_pto" text="Anslut kraftöverföringsaxeln först."/>
+        <text name="rms_hitch_missing_hydraulic" text="Anslut hydrauliken först."/>
+        <text name="rms_hitch_missing_air" text="Anslut släpets tryckluft först."/>
+        <text name="rms_hitchOnFoot_label" text="Tillkoppling till fots"/>
+        <text name="rms_hitchOnFoot_tooltip" text="Avgör om trepunktsredskap och frontlastare kopplas till och från till fots. Avstängt kopplas de till och från från hytten."/>
+        <text name="rms_manualCouplings_label" text="Manuella anslutningar"/>
+        <text name="rms_manualCouplings_tooltip" text="Avgör om kraftöverföringsaxeln, hydrauliken, elkontakten och tryckluften ansluts till fots efter tillkoppling och kopplas från före frånkoppling. Avstängt ansluts allt av sig självt."/>
+        <text name="rms_hitch_locked" text="En annan modd sköter redan den manuella tillkopplingen. Ta bort den för att använda den i RMS."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Avgasrök"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Avgör huruvida avgasröken följer motorns verkliga skick: svart vid luftbrist, blå när olja bränns, vit när bränsle kommer ut oförbränt, tätare under belastning. Gamla maskiner ryker mycket mer än moderna."/>
         <text name="rms_drivetrainEnabled_label" text="Hantering av fyrhjulsdrift och differentialspärr"/>

@@ -715,24 +715,15 @@ local function getIsAugerSwingRefused(vehicle, pipeState)
         and vehicle.spec_pipe.targetState ~= pipeState
 end
 
----Refuses to swing the unloading auger out to the driver
--- @param table vehicle vehicle
--- @param function superFunc original function
--- @param integer pipeState pipe state asked for
--- @return boolean isAllowed true when allowed
+---
 function RMS_Breakdowns.getIsPipeStateChangeAllowed(vehicle, superFunc, pipeState)
-    if getIsAugerSwingRefused(vehicle, pipeState) then
+    if RMS_Hitch.getIsDry(vehicle) or getIsAugerSwingRefused(vehicle, pipeState) then
         return false
     end
     return superFunc(vehicle, pipeState)
 end
 
----Refuses to swing the unloading auger out on the server, the worker included, a joining player still told its state
--- @param table vehicle vehicle
--- @param function superFunc original function
--- @param integer pipeState pipe state asked for
--- @param boolean? noEventSend true when the change came over the network
--- @return any ... what the game's function returns
+---
 function RMS_Breakdowns.setPipeState(vehicle, superFunc, pipeState, noEventSend)
     if vehicle.isServer and getIsAugerSwingRefused(vehicle, pipeState) then
         return
@@ -740,11 +731,7 @@ function RMS_Breakdowns.setPipeState(vehicle, superFunc, pipeState, noEventSend)
     return superFunc(vehicle, pipeState, noEventSend)
 end
 
----Answers a swing-out the server refuses with the state the auger keeps, instead of passing it on to the other players
--- @param table event pipe state event
--- @param function superFunc original function
--- @param table connection connection the event came from
--- @return any ... what the game's function returns
+---
 function RMS_Breakdowns.runSetPipeStateEvent(event, superFunc, connection)
     local vehicle = event.object
     if not connection:getIsServer() and vehicle ~= nil and getIsAugerSwingRefused(vehicle, event.pipeState) then
@@ -1814,14 +1801,12 @@ function RMS_Breakdowns.slowImplementLifts(self, superFunc, dt, ...)
     superFunc(self, dt, ...)
 end
 
----Marks the valve fault of a lift as seen when the driver works the lift
--- @param table self vehicle
--- @param function superFunc original function
--- @param integer jointDescIndex attacher joint
--- @param boolean moveDown true to lower it
--- @param any ... further arguments of the game's function
--- @return boolean success what the game's function returns
-function RMS_Breakdowns.setJointMoveDown(self, superFunc, jointDescIndex, moveDown, ...)
+---
+function RMS_Breakdowns.setJointMoveDown(self, superFunc, jointDescIndex, moveDown, noEventSend)
+    -- what the game or the network sets by itself is obeyed
+    if not noEventSend and RMS_Hitch.getIsLoweringRefused(self, jointDescIndex) then
+        return false
+    end
     local rootVehicle = self:getRootVehicle()
     local spec = getLoadedSpec(rootVehicle)
     local joint = self.spec_attacherJoints.attacherJoints[jointDescIndex]
@@ -1831,7 +1816,7 @@ function RMS_Breakdowns.setJointMoveDown(self, superFunc, jointDescIndex, moveDo
             setHydraulicTargetSeen(rootVehicle, isWorked and joint == getHydraulicTarget(spec, effectKey), effectKey)
         end
     end
-    return superFunc(self, jointDescIndex, moveDown, ...)
+    return superFunc(self, jointDescIndex, moveDown, noEventSend)
 end
 
 ---Slows or stops the hydraulic cylinders by the faults of the machine
@@ -2918,13 +2903,12 @@ local function getTurnOnRefusal(vehicle, rootVehicle, spec)
     return attempt.isRefused and "rms_fault_pto_engagement_blocked_message" or nil
 end
 
----Refuses a broken harvest, or a PTO whose engagement slips
--- @param table vehicle vehicle
--- @param function superFunc original function
--- @return boolean canBeTurnedOn true when it may turn on
--- @return any warning warning of the game's function
+---
 function RMS_Breakdowns.getCanBeTurnedOn(vehicle, superFunc)
     local canBeTurnedOn, warning = superFunc(vehicle)
+    if canBeTurnedOn and not vehicle:getIsTurnedOn() and RMS_Hitch.getTurnOnRefusal(vehicle) ~= nil then
+        return false, warning
+    end
     local rootVehicle = vehicle.rootVehicle
     local spec = getLoadedSpec(rootVehicle)
     if not canBeTurnedOn or spec == nil or vehicle:getIsTurnedOn() then
@@ -3000,24 +2984,25 @@ local function getIsTurnOnHeld(vehicle)
     return spec ~= nil and (spec.faultEffects.ISOBUS_IMPLEMENT_BLOCKED ~= nil or spec.faultEffects.HEADER_ENGAGE_BLOCKED ~= nil)
 end
 
----Refuses the turn on of a machine blocked by a dead ISOBUS or a failed header clutch, whatever asks for it (the driver,
--- the machine that drives it, a seeder its tank): the server judges every order, a player every order of its own and
--- obeys the server's; keeps a PTO turning when its worn clutch does not release
--- @param table vehicle vehicle
--- @param function superFunc original function
--- @param boolean isTurnedOn new state
--- @param boolean? noEventSend true when the change came over the network or from the machine that drives it
--- @return any ... what the game's function returns
+---
 function RMS_Breakdowns.setIsTurnedOn(vehicle, superFunc, isTurnedOn, noEventSend)
     if not isTurnedOn then
         -- an order to stop cancels a turn on still waiting for the end of the hitch
         vehicle.rmsHeldTurnOn = nil
     end
+    -- the server judges every order, a player every order of its own and obeys the server's
+    local isJudged = vehicle.isServer or vehicle ~= networkTurnOnVehicle
+    if isTurnedOn and isJudged and not vehicle:getIsTurnedOn() and RMS_Hitch.getTurnOnRefusal(vehicle) ~= nil then
+        if vehicle.isServer and noEventSend then
+            g_server:broadcastEvent(SetTurnedOnEvent.new(vehicle, false), nil, nil, vehicle)
+        end
+        return
+    end
     local rootVehicle = vehicle.rootVehicle
     local spec = getLoadedSpec(rootVehicle)
     local isStart = isTurnedOn and spec ~= nil and not vehicle:getIsTurnedOn()
     local block = isStart and getTurnOnBlock(vehicle, rootVehicle, spec.faultEffects) or nil
-    if block ~= nil and (vehicle.isServer or vehicle ~= networkTurnOnVehicle) then
+    if block ~= nil and isJudged then
         warnTurnOnRefusal(rootVehicle, spec, block)
         if vehicle.isServer and noEventSend then
             -- players who did not know the fault yet turned it on already: they turn it off again
@@ -3025,7 +3010,7 @@ function RMS_Breakdowns.setIsTurnedOn(vehicle, superFunc, isTurnedOn, noEventSen
         end
         return
     end
-    if isTurnedOn and not vehicle:getIsTurnedOn() and (vehicle.isServer or vehicle ~= networkTurnOnVehicle) and getIsTurnOnHeld(vehicle) then
+    if isTurnedOn and not vehicle:getIsTurnedOn() and isJudged and getIsTurnOnHeld(vehicle) then
         -- asked during its hitch, before its cable is plugged: it waits for the end of the hitch, and starts only if allowed
         vehicle.rmsHeldTurnOn = { noEventSend = noEventSend, isAsked = spec ~= nil and spec.turnOnAttempt ~= nil }
         return
@@ -3046,18 +3031,13 @@ function RMS_Breakdowns.setIsTurnedOn(vehicle, superFunc, isTurnedOn, noEventSen
     return result
 end
 
----Refuses on the server, before passing it on to the other players, the turn on a player asks for a blocked machine; tells
--- the turn on which machine a network event carries while it runs: a player obeys the order the server sent
--- @param table event turn on event of the game
--- @param function superFunc original function
--- @param table connection connection the event came from
--- @return any ... what the game's function returns
+---
 function RMS_Breakdowns.runSetTurnedOnEvent(event, superFunc, connection)
     local vehicle = event.object
     if not connection:getIsServer() and event.isTurnedOn and vehicle ~= nil and not vehicle:getIsTurnedOn() then
         local rootVehicle = vehicle.rootVehicle
         local spec = getLoadedSpec(rootVehicle)
-        if spec ~= nil and getTurnOnBlock(vehicle, rootVehicle, spec.faultEffects) ~= nil then
+        if RMS_Hitch.getTurnOnRefusal(vehicle) ~= nil or spec ~= nil and getTurnOnBlock(vehicle, rootVehicle, spec.faultEffects) ~= nil then
             g_server:broadcastEvent(SetTurnedOnEvent.new(vehicle, false), nil, nil, vehicle)
             return
         end

@@ -75,6 +75,25 @@
         <text name="rms_toolPowerEnabled_tooltip" text="Détermine si les outils demandent l'effort de vrais outils, plus fort avec la vitesse, la largeur et le travail fourni. Coupé, chaque outil demande la puissance prévue par le jeu ou par son mod."/>
         <text name="rms_tyreWearEnabled_label" text="Usure des pneus et des chenilles"/>
         <text name="rms_tyreWearEnabled_tooltip" text="Détermine si les pneus et les chenilles s'usent au champ et sur la route, perdent de l'adhérence et se remplacent à l'atelier. Coupé, ils restent comme neufs et leur usure est gardée en mémoire."/>
+        <text name="rms_hitch_hitch" text="Attelage"/>
+        <text name="rms_hitch_pto" text="Cardan"/>
+        <text name="rms_hitch_hydraulic" text="Hydraulique"/>
+        <text name="rms_hitch_electric" text="Prise électrique"/>
+        <text name="rms_hitch_air" text="Air"/>
+        <text name="rms_hitch_plug" text="Brancher"/>
+        <text name="rms_hitch_unplug" text="Débrancher"/>
+        <text name="rms_hitch_attach_on_foot" text="Descendez pour atteler l'outil."/>
+        <text name="rms_hitch_detach_on_foot" text="Descendez pour dételer l'outil."/>
+        <text name="rms_hitch_unplug_first" text="Débranchez d'abord : %s"/>
+        <text name="rms_hitch_stop_engine" text="Arrêtez le moteur avant de toucher au cardan."/>
+        <text name="rms_hitch_missing_pto" text="Branchez d'abord le cardan."/>
+        <text name="rms_hitch_missing_hydraulic" text="Branchez d'abord l'hydraulique."/>
+        <text name="rms_hitch_missing_air" text="Branchez d'abord l'air de la remorque."/>
+        <text name="rms_hitchOnFoot_label" text="Attelage à pied"/>
+        <text name="rms_hitchOnFoot_tooltip" text="Détermine si les outils trois points et les chargeurs frontaux s'attellent et se détellent à pied. Coupé, ils s'attellent et se détellent depuis la cabine."/>
+        <text name="rms_manualCouplings_label" text="Branchements à la main"/>
+        <text name="rms_manualCouplings_tooltip" text="Détermine si le cardan, l'hydraulique, la prise électrique et l'air se branchent à pied après l'attelage et se débranchent avant le dételage. Coupé, tout se branche seul."/>
+        <text name="rms_hitch_locked" text="Un autre mod gère déjà l'attelage manuel. Retirez-le pour utiliser celui de RMS."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Fumée d'échappement"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Détermine si la fumée d'échappement suit l'état réel du moteur : noire quand il manque d'air, bleue quand il brûle de l'huile, blanche quand du carburant part imbrûlé, plus épaisse sous l'effort. Les machines anciennes fument bien plus que les modernes."/>
         <text name="rms_drivetrainEnabled_label" text="Gestion des 4RM et du blocage de différentiel"/>
