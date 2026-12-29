@@ -302,13 +302,27 @@ end
 local function addSpecialization(vehicleType, specName)
 	local addedSpecialization = g_specializationManager:getSpecializationObjectByName(specName)
 	vehicleType.specializationsByName[specName] = addedSpecialization
+	-- by hand: the function of the game puts the name of the mod before the one savegames and code read
 	table.insert(vehicleType.specializationNames, specName)
 	table.insert(vehicleType.specializations, addedSpecialization)
 end
 
----Adds the RMS specializations to the vehicle types
+---Takes out of a vehicle type the names a mod added without their specialization
+-- @param table vehicleType vehicle type
+local function removeEmptyNames(vehicleType)
+	local names = vehicleType.specializationNames
+	for index = #names, 1, -1 do
+		-- the game gives data to as many names as there are specializations, the last ones getting none
+		if #names > #vehicleType.specializations and vehicleType.specializationsByName[names[index]] == nil then
+			table.remove(names, index)
+		end
+	end
+end
+
+---
 function RMS_Main.addSpecializationsToTypes()
 	for _, vehicleType in pairs(g_vehicleTypeManager.types) do
+		removeEmptyNames(vehicleType)
 		if getIsTypeManagedByRMS(vehicleType) then
 			addSpecialization(vehicleType, "RealisticMechanicalSystems")
 		elseif getIsImplementType(vehicleType) then
