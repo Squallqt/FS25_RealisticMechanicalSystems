@@ -409,6 +409,16 @@ function RMS_Utils.getPtoDisplay(vehicle)
     return getConnectedPtoDisplay(vehicle, profile)
 end
 
+---Tells whether a joint type hitches a towed implement
+-- @param integer jointType AttacherJoints joint type
+-- @return boolean isTowing true for a towing joint
+function RMS_Utils.getIsTowingJoint(jointType)
+    return jointType == AttacherJoints.JOINTTYPE_TRAILER or jointType == AttacherJoints.JOINTTYPE_TRAILERLOW
+        or jointType == AttacherJoints.JOINTTYPE_TRAILERSADDLED or jointType == AttacherJoints.JOINTTYPE_TRAILERCAR
+        or jointType == AttacherJoints.JOINTTYPE_SEMITRAILER or jointType == AttacherJoints.JOINTTYPE_SEMITRAILERHOOK
+        or jointType == AttacherJoints.JOINTTYPE_SEMITRAILERCAR
+end
+
 ---Tells whether an attacher joint lifts hydraulically
 -- @param table jointDesc attacher joint
 -- @return boolean isLift true for a hydraulic lift

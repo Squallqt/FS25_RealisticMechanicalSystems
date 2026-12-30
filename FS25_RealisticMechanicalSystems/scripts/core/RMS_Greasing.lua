@@ -46,16 +46,6 @@ function RMS_Greasing.getInterval(tier)
     return math.max(math.floor(tier.hours / RMS_Config.GREASING.DAY_HOURS + 0.5), 1)
 end
 
----Tells whether a joint type hitches a towed implement
--- @param integer jointType AttacherJoints joint type
--- @return boolean isTowing true for a towing joint
-local function getIsTowingJoint(jointType)
-    return jointType == AttacherJoints.JOINTTYPE_TRAILER or jointType == AttacherJoints.JOINTTYPE_TRAILERLOW
-        or jointType == AttacherJoints.JOINTTYPE_TRAILERSADDLED or jointType == AttacherJoints.JOINTTYPE_TRAILERCAR
-        or jointType == AttacherJoints.JOINTTYPE_SEMITRAILER or jointType == AttacherJoints.JOINTTYPE_SEMITRAILERHOOK
-        or jointType == AttacherJoints.JOINTTYPE_SEMITRAILERCAR
-end
-
 ---Returns the wheels of a towed chassis
 -- @param table vehicle implement
 -- @return integer wheels of its own chassis, 0 when mounted, hooked or set on a carrier
@@ -65,7 +55,7 @@ local function getChassisWheels(vehicle)
         return 0
     end
     for _, joint in ipairs(attachable.inputAttacherJoints) do
-        if getIsTowingJoint(joint.jointType) then
+        if RMS_Utils.getIsTowingJoint(joint.jointType) then
             return #wheels.wheels
         end
     end
@@ -694,7 +684,7 @@ end
 -- @param table child implement
 -- @return boolean isTowed true when towed
 local function getIsTowed(child)
-    return getIsTowingJoint(child:getActiveInputAttacherJoint().jointType)
+    return RMS_Utils.getIsTowingJoint(child:getActiveInputAttacherJoint().jointType)
 end
 
 ---Tells whether the machine or what follows it works, a header trailer on the road not

@@ -1042,6 +1042,9 @@ function RMS_TyreWorkshop.fit(vehicle, choice, job)
                     -- twin tyres follow each other and are fitted together
                     if item.part ~= fitted then
                         RMS_TyreWear.renew(vehicle, item.part, job == JOB.USED and readUsedOffer(vehicle, item.part) or nil)
+                        if item.part.hasAir then
+                            RMS_TyreAir.reweighSupport(item.part)
+                        end
                     end
                     fitted = item.part
                 else

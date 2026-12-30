@@ -12,7 +12,7 @@ local LEAK, SOURCE = RMS_TyreAir.LEAK, RMS_TyreAir.LOAD_SOURCE
 local MS_PER_DAY, MS_PER_HOUR, MS_PER_SECOND, SECONDS_PER_HOUR = 86400000, 3600000, 1000, 3600
 local KMH_PER_METER_MS = 3600
 local HUB_STEP = 0.001 -- m
-local REF_LOAD_STEP = 0.01 -- share
+local FULL_LOAD_STEP = 0.01 -- share
 local SENT_PRESSURE_STEP = 0.1 -- bar
 local GROUND_READ = 0.2 -- m
 local PAIR_GAP = 0.15 -- m, how far from facing each other two wheels of an axle still stand
@@ -202,7 +202,7 @@ end
 -- @param table part tyre part of RMS_TyreWear
 -- @return boolean isWeighed false until it is weighed for the first time
 local function getIsWeighed(part)
-    return part.restLoad ~= nil and part.refLoad ~= nil
+    return part.restLoad ~= nil and part.fullLoad ~= nil
 end
 
 ---Returns the load a tyre is rated for under its wheel, twin tyres sharing it by what each may carry
@@ -212,7 +212,7 @@ end
 -- @return float load load (t)
 local function getRatedLoad(part, tyre, load)
     local share = tyre.loadTable.top / part.allowedLoad
-    return (load or part.refLoad) * share / (#part.tyres > 1 and RMS_Config.TYRES.PRESSURE.DUAL_LOAD_SHARE or 1)
+    return (load or part.fullLoad) * share / (#part.tyres > 1 and RMS_Config.TYRES.PRESSURE.DUAL_LOAD_SHARE or 1)
 end
 
 ---Returns the speed a tyre is rated for on roads
@@ -225,20 +225,36 @@ local function getRoadSpeed(vehicle, tyre)
     return math.min(speed, RMS_TyrePressure.getTopSpeed(tyre.loadTable))
 end
 
+---Returns the pressure of roads of a tyre: the one its load calls for, with some more under a trailer as far as its table and the inflator go
+-- @param table vehicle vehicle
+-- @param table tyre tyre
+-- @param float load load (t)
+-- @return float pressure pressure (bar)
+local function getRoadPressure(vehicle, tyre, load)
+    local C, pressures = RMS_Config.TYRES, tyre.loadTable.pressures
+    local pressure = RMS_TyrePressure.getPressure(tyre.loadTable, load, getRoadSpeed(vehicle, tyre))
+    if not vehicle.spec_rmsTyreWear.isTrailed then
+        return pressure
+    end
+    return math.max(math.min(pressure + C.PRESSURE.TOWED_ROAD_EXTRA, pressures[#pressures], C.AIR.INFLATOR_LIMIT), pressure)
+end
+
 ---Works out the pressures the load of a wheel calls for, a tyre never weighed on roads before then having the one of roads
 -- @param table vehicle vehicle
 -- @param table part tyre part of RMS_TyreWear
 local function updateRightPressures(vehicle, part)
     local C = RMS_Config.TYRES.PRESSURE
     for _, tyre in ipairs(part.tyres) do
-        local load, speed = getRatedLoad(part, tyre), getRoadSpeed(vehicle, tyre)
-        tyre.roadPressure = RMS_TyrePressure.getPressure(tyre.loadTable, load, speed)
+        local load = getRatedLoad(part, tyre)
+        tyre.roadPressure = getRoadPressure(vehicle, tyre, load)
         tyre.fieldPressures = {}
         for index, fieldSpeed in ipairs(C.FIELD_SPEEDS) do
             tyre.fieldPressures[index] = part.isRoadOnly and tyre.roadPressure
                 or math.min(math.max(RMS_TyrePressure.getPressure(tyre.loadTable, load, fieldSpeed), C.FIELD_MIN), tyre.roadPressure)
         end
-        if part.loadSource > SOURCE.GUESS and tyre.pressure == nil then
+        -- some tables start higher at the lowest speed, that never needs more air
+        tyre.fieldPressures[1] = math.min(tyre.fieldPressures[1], tyre.fieldPressures[2])
+        if part.fullSource > SOURCE.GUESS and tyre.pressure == nil then
             tyre.pressure, tyre.lostPressure = getUnsetPressure(tyre), nil
         end
     end
@@ -268,7 +284,7 @@ function RMS_TyreAir.getWearRatios(vehicle, part, speed)
         return RMS_TyrePressure.getLoad(tyre.loadTable, RMS_TyreAir.getPressure(vehicle, part, tyre), speed)
     end)
     -- a wheel without any air is lost as soon as it rolls
-    return part.restLoad / highest, carried > 0 and needed / carried * part.restLoad / math.max(part.refLoad, part.restLoad) or 1
+    return part.restLoad / highest, carried > 0 and needed / carried * part.restLoad / math.max(part.fullLoad, part.restLoad) or 1
 end
 
 ---Returns how the pressure of the tyres of a wheel changes its grip in a field
@@ -728,7 +744,7 @@ end
 -- @param table tyre tyre of the part
 -- @return float? pressure pressure (bar), nil while its load on roads is only guessed: it follows the right one until then
 local function getWorkshopPressure(part, tyre)
-    return part.loadSource > SOURCE.GUESS and tyre.roadPressure or nil
+    return part.fullSource > SOURCE.GUESS and tyre.roadPressure or nil
 end
 
 ---Gives a tyre the pressure of roads, or back the one of the cab, on the server
@@ -741,7 +757,7 @@ end
 ---Has the load of roads of a wheel weighed again
 -- @param table part tyre part of RMS_TyreWear
 local function reweigh(part)
-    part.loadSource, part.roadLoad = math.min(part.loadSource, SOURCE.OTHER_TOOLS), nil
+    part.fullSource, part.roadLoad = math.min(part.fullSource, SOURCE.OTHER_TOOLS), nil
 end
 
 ---Fits whole tyres on a wheel, at the pressure of roads, on the server
@@ -751,7 +767,14 @@ function RMS_TyreAir.renew(part)
         tyre.leak, tyre.leakRate, tyre.leakStart, tyre.isRuined, tyre.isPlugged = nil, nil, nil, false, false
         RMS_TyreAir.setRoadPressure(part, tyre)
     end
-    reweigh(part)
+end
+
+---Has the load of roads of the wheels that share the one of a wheel weighed again, its tyres having changed, on the server
+-- @param table part tyre part of RMS_TyreWear, with air
+function RMS_TyreAir.reweighSupport(part)
+    for _, other in ipairs(part.support.parts) do
+        reweigh(other)
+    end
 end
 
 ---Takes the air the tyres of a vehicle lose in a month, more as their rubber ages, but for those the cab keeps up, on the server
@@ -914,46 +937,78 @@ local function getIsPropped(vehicle, loads)
     return false
 end
 
----Reads the weight of a vehicle, its tools left out
+---Returns where the weight of a part of a vehicle lies
+-- @param table vehicle vehicle
+-- @param entityId node component
+-- @return float place place along the vehicle (m), forward positive
+local function getMassPlace(vehicle, node)
+    local _, _, place = localToLocal(node, vehicle.rootNode, getCenterOfMass(node))
+    return place
+end
+
+---Reads the weight of a vehicle, its tools left out, a towed one full of the heaviest load it takes whatever it holds
 -- @param table vehicle vehicle
 -- @return float mass weight now (t)
 -- @return float cargo weight of its load, its fuel left out (t)
 -- @return float full weight once full (t), as now for a vehicle without a tank
+-- @return boolean hasCargo true for a vehicle with a tank for a load
+-- @return float tankPlace place along the vehicle where its load weighs (m)
 local function readMasses(vehicle)
     local mass, fuelUnits = vehicle:getTotalMass(true), {}
     for _, consumer in ipairs(vehicle.spec_motorized ~= nil and vehicle.spec_motorized.consumers or {}) do
         fuelUnits[consumer.fillUnitIndex] = true
     end
-    local full, cargo, hasCargo = mass, 0, false
+    local isTowed, full, cargo, hasCargo, tankMass, tankPlace = vehicle.spec_rmsTyreWear.topSpeed == nil, mass, 0, false, 0, 0
     for index, unit in ipairs(vehicle.spec_fillUnit ~= nil and vehicle.spec_fillUnit.fillUnits or {}) do
-        if unit.updateMass and unit.capacity < math.huge then
-            local density, loadedDensity = 0, 0
-            if unit.fillType ~= FillType.UNKNOWN then
-                density = g_fillTypeManager:getFillTypeByIndex(unit.fillType).massPerLiter
-                loadedDensity = density
-            else
+        if unit.updateMass and unit.fillMassNode ~= nil and unit.capacity > 0 and unit.capacity < math.huge then
+            local isLoaded = unit.fillType ~= FillType.UNKNOWN
+            local loadedDensity = isLoaded and g_fillTypeManager:getFillTypeByIndex(unit.fillType).massPerLiter or 0
+            local density = loadedDensity
+            if isTowed or not isLoaded then
                 for fillType in pairs(unit.supportedFillTypes) do
                     density = math.max(density, g_fillTypeManager:getFillTypeByIndex(fillType).massPerLiter)
                 end
             end
             full = full + unit.capacity * density - unit.fillLevel * loadedDensity
+            tankMass = tankMass + unit.capacity * density
+            if tankMass > 0 then
+                tankPlace = tankPlace + (getMassPlace(vehicle, unit.fillMassNode) - tankPlace) * unit.capacity * density / tankMass
+            end
             if not fuelUnits[index] then
                 cargo, hasCargo = cargo + unit.fillLevel * loadedDensity, true
             end
         end
     end
-    -- the game never lets a vehicle weigh more than this
-    return mass, cargo, hasCargo and vehicle.maxComponentMass < math.huge and vehicle.maxComponentMass or full
+    if hasCargo and vehicle.maxComponentMass < math.huge then
+        -- the game never lets a vehicle weigh more than this, and the tank of a trailer may be too small to reach it
+        full = isTowed and math.min(full, vehicle.maxComponentMass) or vehicle.maxComponentMass
+    end
+    return mass, cargo, full, hasCargo, tankPlace
 end
 
----Returns the share of its load a vehicle weighs by itself, without the cargo of a trailer nor the tools a tractor or a loader carries
+---Reads the weight of the tools a towed vehicle carries, those the game weighs with it left out
 -- @param table vehicle vehicle
--- @return float? share share, nil for a vehicle the player adds nothing to
-local function getOwnShare(vehicle)
-    local mass, cargo = readMasses(vehicle)
-    if vehicle.spec_rmsTyreWear.topSpeed == nil then
-        return cargo > 0 and (mass - cargo) / mass or nil
+-- @return float mass their weight (t)
+-- @return float moment their weight by its place along the vehicle (t m)
+local function readCarriedTools(vehicle)
+    local mass, moment = 0, 0
+    for _, implement in ipairs(vehicle.getAttachedImplements ~= nil and vehicle:getAttachedImplements() or {}) do
+        local tool = implement.object
+        local joint = tool:getActiveInputAttacherJoint()
+        if joint.allowsLowering and not RMS_Utils.getIsTowingJoint(joint.jointType) and not tool.spec_attachable.isHardAttached then
+            local _, _, place = worldToLocal(vehicle.rootNode, tool:getOverallCenterOfMass())
+            local toolMass = tool:getTotalMass(true)
+            mass, moment = mass + toolMass, moment + toolMass * place
+        end
     end
+    return mass, moment
+end
+
+---Returns the share of its load a machine weighs by itself, without the tools a tractor or a loader carries
+-- @param table vehicle vehicle
+-- @param float mass weight of the machine (t)
+-- @return float? share share, nil for a machine the player adds nothing to
+local function getOwnShare(vehicle, mass)
     local tools, isCarrier = 0, vehicle.getAttachedImplements ~= nil and TOOL_CARRIERS[RMS_Fluids.getProfileName(vehicle)]
     for _, implement in ipairs(isCarrier and vehicle:getAttachedImplements() or {}) do
         tools = tools + (implement.object:getActiveInputAttacherJoint().allowsLowering and implement.object:getTotalMass(true) or 0)
@@ -965,7 +1020,7 @@ end
 -- @param table vehicle vehicle
 -- @param table part tyre part of RMS_TyreWear
 -- @param float load load of the wheel (t)
--- @param float? ownShare share of getOwnShare
+-- @param float? ownShare share of its load the vehicle weighs by itself
 -- @return boolean isChanged true once a tyre is overloaded, or no longer
 local function updateAllowedSpeed(vehicle, part, load, ownShare)
     local isChanged = false
@@ -981,6 +1036,83 @@ local function updateAllowedSpeed(vehicle, part, load, ownShare)
     return isChanged
 end
 
+---Returns where a trailer hangs on its hitch, the first one made for towing while another holds it or none
+-- @param table vehicle vehicle
+-- @return float? place place along the vehicle (m), nil for a vehicle without such a hitch
+-- @return boolean isOnHitch true while it is towed by it
+local function getHitchPlace(vehicle)
+    if not vehicle.spec_rmsTyreWear.isTrailed then
+        return nil, false
+    end
+    local hitch = vehicle:getActiveInputAttacherJoint()
+    local isOnHitch = hitch ~= nil and RMS_Utils.getIsTowingJoint(hitch.jointType)
+    if not isOnHitch then
+        for _, joint in ipairs(vehicle:getInputAttacherJoints()) do
+            if RMS_Utils.getIsTowingJoint(joint.jointType) then
+                hitch = joint
+                break
+            end
+        end
+    end
+    local _, _, place = localToLocal(hitch.node, vehicle.rootNode, 0, 0, 0)
+    return place, isOnHitch
+end
+
+---Returns how far from its hitch the wheels of a trailer carry it
+-- @param table vehicle vehicle
+-- @param float? hitchPlace place of getHitchPlace
+-- @return float? reach distance (m), nil for a vehicle that stands on more than its hitch and a single support
+local function getTrailerReach(vehicle, hitchPlace)
+    local support = vehicle.spec_rmsTyreWear.mainSupport
+    local reach = support ~= nil and hitchPlace ~= nil and hitchPlace - support.place or 0
+    return reach >= MIN_WHEELBASE and reach or nil
+end
+
+---Tells whether a towed vehicle leans on its stand
+-- @param table vehicle vehicle
+-- @return boolean isAlone false behind another vehicle, and for one that is not towed
+local function getIsAlone(vehicle)
+    return vehicle.spec_rmsTyreWear.topSpeed == nil and vehicle.spec_attachable ~= nil and vehicle:getAttacherVehicle() == nil
+end
+
+---Reads what tells the loads of a vehicle on roads, those of the only support of a trailer coming from its weight around its hitch
+-- @param table vehicle vehicle
+-- @return table weights weight once full (t), growth of the loads until then, share of getOwnShare or without the cargo of a trailer, hasCargo,
+-- isAlone, support of a trailer and its load by ton its tyres may carry
+local function readWeights(vehicle)
+    local spec = vehicle.spec_rmsTyreWear
+    local mass, cargo, full, hasCargo, tankPlace = readMasses(vehicle)
+    if spec.topSpeed ~= nil then
+        return { full = full, growth = full / mass, ownShare = getOwnShare(vehicle, mass), isAlone = false }
+    end
+    local toolMass, toolMoment = readCarriedTools(vehicle)
+    local weights = { full = full, growth = (full + toolMass) / (mass + toolMass), ownShare = cargo > 0 and 1 - cargo / (mass + toolMass) or nil,
+        hasCargo = hasCargo, isAlone = getIsAlone(vehicle) }
+    local hitchPlace = getHitchPlace(vehicle)
+    local reach = getTrailerReach(vehicle, hitchPlace)
+    if reach ~= nil then
+        local _, _, massPlace = worldToLocal(vehicle.rootNode, vehicle:getOverallCenterOfMass())
+        local moment = (full + toolMass) * hitchPlace - mass * massPlace - (full - mass) * tankPlace - toolMoment
+        weights.support = spec.mainSupport
+        weights.supportShare = math.max(moment / reach, 0) / spec.mainSupport.allowedLoad
+    end
+    return weights
+end
+
+---Returns the load of a wheel on roads once its vehicle is full
+-- @param table weights weights of readWeights
+-- @param table part tyre part of RMS_TyreWear
+-- @param float load load it carries now (t)
+-- @return float load load (t)
+local function getFullLoad(weights, part, load)
+    if part.support ~= weights.support then
+        return load * weights.growth
+    end
+    local share = weights.supportShare * part.allowedLoad
+    -- bales are no part of the weight of a trailer
+    return (weights.hasCargo or weights.isAlone) and share or math.max(share, load)
+end
+
 ---Works out the pressures of wheels weighed at rest. Until its load of roads is read, the one at rest stands for it, or on a wheel that hangs and
 -- under a machine propped on its tool the share of the weight its tyres may carry
 -- @param table vehicle vehicle
@@ -989,8 +1121,7 @@ function RMS_TyreAir.rate(vehicle, parts)
     if #parts == 0 then
         return
     end
-    local mass, _, full = readMasses(vehicle)
-    local ownShare, restLoads, allowedLoad = getOwnShare(vehicle), {}, 0
+    local weights, restLoads, allowedLoad = readWeights(vehicle), {}, 0
     for _, part in ipairs(vehicle.spec_rmsTyreWear.parts) do
         if part.hasAir then
             restLoads[part], allowedLoad = part.restLoad, allowedLoad + part.allowedLoad
@@ -998,11 +1129,12 @@ function RMS_TyreAir.rate(vehicle, parts)
     end
     local isPropped = getIsPropped(vehicle, restLoads)
     for _, part in ipairs(parts) do
-        if part.loadSource == SOURCE.GUESS then
-            part.refLoad = (isPropped or part.restLoad == 0) and full * part.allowedLoad / allowedLoad or part.restLoad * full / mass
+        if part.fullSource == SOURCE.GUESS then
+            local isLeftOut = (isPropped or part.restLoad == 0) and part.support ~= weights.support
+            part.fullLoad = isLeftOut and weights.full * part.allowedLoad / allowedLoad or getFullLoad(weights, part, part.restLoad)
         end
         updateRightPressures(vehicle, part)
-        updateAllowedSpeed(vehicle, part, part.restLoad, ownShare)
+        updateAllowedSpeed(vehicle, part, part.restLoad, weights.ownShare)
     end
 end
 
@@ -1020,7 +1152,105 @@ function RMS_TyreAir.pairWheels(parts)
     end
 end
 
----Reads the load of each wheel with air, a wheel and the one that faces it carrying half their axle
+---Tells whether two wheels have the same tyres
+-- @param table part tyre part of RMS_TyreWear
+-- @param table other tyre part of another wheel
+-- @return boolean isSame true for the same tyres, as many on each wheel
+local function getHasSameTyres(part, other)
+    for index = 1, math.max(#part.tyres, #other.tyres) do
+        local first, second = part.tyres[index], other.tyres[index]
+        if first == nil or second == nil or first.visualWheel.externalXMLFilename ~= second.visualWheel.externalXMLFilename
+            or first.visualWheel.radius ~= second.visualWheel.radius or first.visualWheel.width ~= second.visualWheel.width then
+            return false
+        end
+    end
+    return true
+end
+
+---Tells whether an axle stands close behind another under the same tyres, a suspension sharing their load
+-- @param table front parts of the axle in front
+-- @param table rear parts of the axle behind it
+-- @return boolean isBogie true for two axles of a bogie
+local function getIsBogie(front, rear)
+    local first, second = front[1], rear[1]
+    return #front == 2 and #rear == 2 and first.partner == front[2] and second.partner == rear[2]
+        and first.place - second.place < RMS_Config.TYRES.PRESSURE.BOGIE_GAP and math.abs(math.abs(first.side) - math.abs(second.side)) < PAIR_GAP
+        and getHasSameTyres(first, front[2]) and getHasSameTyres(first, second) and getHasSameTyres(first, rear[2])
+end
+
+---Lists the axles and the bogies a vehicle stands on, and finds the only one that carries a trailer, wheels too small for it left out
+-- @param table vehicle vehicle
+function RMS_TyreAir.findSupports(vehicle)
+    local spec, axles, hasTrack = vehicle.spec_rmsTyreWear, {}, false
+    spec.isTrailed = false
+    for _, joint in ipairs(spec.topSpeed == nil and vehicle.spec_attachable ~= nil and vehicle:getInputAttacherJoints() or {}) do
+        spec.isTrailed = spec.isTrailed or RMS_Utils.getIsTowingJoint(joint.jointType)
+    end
+    for _, part in ipairs(spec.parts) do
+        hasTrack = hasTrack or part.isTrack == true
+        if part.hasAir then
+            if #axles == 0 or axles[#axles][1].axle ~= part.axle then
+                table.insert(axles, {})
+            end
+            table.insert(axles[#axles], part)
+        end
+    end
+
+    -- the two axles of a short machine share nothing
+    local hasBogies = spec.topSpeed == nil or spec.axleCount > 2
+    spec.supports, spec.mainSupport = {}, nil
+    for index, axle in ipairs(axles) do
+        local support = spec.supports[#spec.supports]
+        if index == 1 or not hasBogies or not getIsBogie(axles[index - 1], axle) then
+            support = { parts = {}, axleCount = 0, place = 0, allowedLoad = 0 }
+            table.insert(spec.supports, support)
+        end
+        support.axleCount = support.axleCount + 1
+        for _, part in ipairs(axle) do
+            table.insert(support.parts, part)
+            support.place = support.place + (part.place - support.place) / #support.parts
+            support.allowedLoad = support.allowedLoad + part.allowedLoad
+            part.support = support
+        end
+    end
+
+    local strongest, count = 0, 0
+    for _, support in ipairs(spec.supports) do
+        strongest = math.max(strongest, support.allowedLoad)
+    end
+    for _, support in ipairs(spec.supports) do
+        if support.allowedLoad >= strongest * RMS_Config.TYRES.PRESSURE.SUPPORT_SHARE then
+            count, spec.mainSupport = count + 1, support
+        end
+    end
+    if count > 1 or hasTrack then
+        spec.mainSupport = nil
+    end
+end
+
+---Gives the wheels of each bogie the same load, the one a level trailer has on its hitch
+-- @param table vehicle vehicle
+-- @param table loads load by part (t)
+local function shareLoads(vehicle, loads)
+    local spec = vehicle.spec_rmsTyreWear
+    for _, support in ipairs(spec.supports) do
+        if support.axleCount > 1 then
+            local hitchPlace, isOnHitch = nil, false
+            if support == spec.mainSupport then
+                hitchPlace, isOnHitch = getHitchPlace(vehicle)
+            end
+            local reach, sum = isOnHitch and getTrailerReach(vehicle, hitchPlace) or nil, 0
+            for _, part in ipairs(support.parts) do
+                sum = sum + loads[part] * (reach ~= nil and (hitchPlace - part.place) / reach or 1)
+            end
+            for _, part in ipairs(support.parts) do
+                loads[part] = sum / #support.parts
+            end
+        end
+    end
+end
+
+---Reads the load of each wheel with air, a wheel and the one that faces it carrying half their axle, those of a bogie the same
 -- @param table vehicle vehicle
 -- @return table? loads load by part (t), nil while the wheels do not stand yet
 local function readLoads(vehicle)
@@ -1044,6 +1274,7 @@ local function readLoads(vehicle)
             loads[part], loads[part.partner] = load, load
         end
     end
+    shareLoads(vehicle, loads)
     return loads
 end
 
@@ -1094,7 +1325,7 @@ local function weighRest(vehicle, loads, elapsed, isResting, isSteady)
     end
     for part, sum in pairs(weighing.sums) do
         part.restLoad = sum / weighing.time
-        if part.loadSource == SOURCE.GUESS then
+        if part.fullSource == SOURCE.GUESS then
             table.insert(guessedParts, part)
         end
     end
@@ -1145,7 +1376,7 @@ local function getIsSteady(spec, loads)
 end
 
 ---Weighs a vehicle with its tools raised, on flat ground, keeping the heaviest load of each wheel since its last tool: as it stands, or once as it
--- drives when it left without having been weighed
+-- drives when it left without having been weighed, a towed vehicle only behind another
 -- @param table vehicle vehicle
 -- @param table loads load by part (t)
 -- @param float elapsed time since the last step (ms)
@@ -1157,17 +1388,17 @@ local function weighRoad(vehicle, loads, elapsed, speed, isResting, isSteady)
     local spec, C = vehicle.spec_rmsTyreWear, RMS_Config.TYRES.PRESSURE
     local source, isUseful = isResting and SOURCE.STANDING or SOURCE.DRIVING, isResting and isSteady and not getIsPropped(vehicle, loads)
     for part, load in pairs(loads) do
-        isUseful = isUseful or not isResting and load > 0 and part.loadSource < source
+        isUseful = isUseful or not isResting and load > 0 and part.fullSource < source
     end
     if not isUseful or getIsToolDown(vehicle) or getSlope(vehicle, loads) > C.FLAT_SLOPE then
         spec.roadLoads = nil
         return false
     end
-    local weighing = spec.roadLoads
-    if weighing == nil or weighing.isResting ~= isResting
+    local weighing, isAlone = spec.roadLoads, getIsAlone(vehicle)
+    if weighing == nil or weighing.isResting ~= isResting or weighing.isAlone ~= isAlone
         or math.max(weighing.high, speed) - math.min(weighing.low, speed) > C.CRUISE_SPREAD then
         weighing = newWeighing()
-        weighing.isResting = isResting
+        weighing.isResting, weighing.isAlone = isResting, isAlone
         spec.roadLoads = weighing
     end
     addLoads(weighing, loads, elapsed, speed)
@@ -1175,20 +1406,19 @@ local function weighRoad(vehicle, loads, elapsed, speed, isResting, isSteady)
         return false
     end
     spec.roadLoads = nil
-    local mass, _, full = readMasses(vehicle)
-    local ownShare, isChanged = getOwnShare(vehicle), false
+    local weights, isChanged = readWeights(vehicle), false
     for part, sum in pairs(weighing.sums) do
         local load = sum / weighing.time
-        local fullLoad = load * full / mass
+        local fullLoad = getFullLoad(weights, part, load)
         -- a wheel that hangs tells nothing
-        if load > 0 and (source > part.loadSource or isResting and fullLoad > part.refLoad * (1 + REF_LOAD_STEP)) then
+        if load > 0 and not weights.isAlone and (source > part.fullSource or isResting and fullLoad > part.fullLoad * (1 + FULL_LOAD_STEP)) then
             isChanged = true
-            part.loadSource, part.refLoad = source, fullLoad
+            part.fullSource, part.fullLoad = source, fullLoad
             updateRightPressures(vehicle, part)
         end
-        if part.roadLoad == nil or math.abs(load - part.roadLoad) > part.roadLoad * REF_LOAD_STEP then
+        if part.roadLoad == nil or math.abs(load - part.roadLoad) > part.roadLoad * FULL_LOAD_STEP then
             part.roadLoad = load
-            isChanged = updateAllowedSpeed(vehicle, part, load, ownShare) or isChanged
+            isChanged = updateAllowedSpeed(vehicle, part, load, weights.ownShare) or isChanged
         end
     end
     return isChanged
@@ -1254,7 +1484,7 @@ end
 -- @param table part tyre part of RMS_TyreWear
 function RMS_TyreAir.write(streamId, vehicle, part)
     writeOptional(streamId, part.restLoad, LOAD_BITS, LOAD_UNITS)
-    writeOptional(streamId, part.refLoad, LOAD_BITS, LOAD_UNITS)
+    writeOptional(streamId, part.fullLoad, LOAD_BITS, LOAD_UNITS)
     for _, tyre in ipairs(part.tyres) do
         -- the pressure of a leaking tyre goes with the time it was read at, so that every player follows it on the clock of the world
         writeOptional(streamId, tyre.leak ~= nil and tyre.pressure or RMS_TyreAir.getPressure(vehicle, part, tyre), PRESSURE_BITS, PRESSURE_UNITS)
@@ -1282,7 +1512,7 @@ end
 function RMS_TyreAir.read(streamId, part, tyreCount)
     part = part or { tyres = {} }
     part.restLoad = readOptional(streamId, LOAD_BITS, LOAD_UNITS)
-    part.refLoad = readOptional(streamId, LOAD_BITS, LOAD_UNITS)
+    part.fullLoad = readOptional(streamId, LOAD_BITS, LOAD_UNITS)
     for index = 1, tyreCount do
         local tyre = part.tyres[index] or {}
         tyre.pressure, tyre.foreseen = readOptional(streamId, PRESSURE_BITS, PRESSURE_UNITS), 0

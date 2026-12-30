@@ -15,7 +15,7 @@ local UTILITY_SIZE, UTILITY_RIM = "^_?%d+x%d", 0.18 -- size in inches, m
 local KEY_KINDS = { "w", "c", "s" } -- wheel, crawler, support wheel
 local TYRE_COUNT_BITS, TREAD_BITS = 3, 7
 local SHARES = { "roadShare", "slipShare", "loadShare", "pressureShare" }
-local SAVED_VALUES = { "wear", "roadShare", "slipShare", "loadShare", "pressureShare", "fittedAge", "usedTread", "restLoad", "refLoad", "loadSource" }
+local SAVED_VALUES = { "wear", "roadShare", "slipShare", "loadShare", "pressureShare", "fittedAge", "usedTread", "restLoad", "fullLoad", "fullSource" }
 local SAVED_TYRE_VALUES = { "pressure", "lostPressure", "leak", "leakRate", "leakStart" }
 local SAVED_TYRE_STATES = { "isRuined", "isPlugged", "isApart" }
 
@@ -35,8 +35,10 @@ function RMS_TyreWear.initSpecialization()
     schema:register(XMLValueType.STRING, SAVEGAME_KEY .. "#pressureShare", "Share of the wear of each tyre its lack of air added")
     schema:register(XMLValueType.STRING, SAVEGAME_KEY .. "#fittedAge", "Age of the vehicle when each tyre and track was fitted, in months")
     schema:register(XMLValueType.STRING, SAVEGAME_KEY .. "#restLoad", "Load of each wheel at rest, in tons")
-    schema:register(XMLValueType.STRING, SAVEGAME_KEY .. "#refLoad", "Heaviest load of each wheel on roads, in tons")
-    schema:register(XMLValueType.STRING, SAVEGAME_KEY .. "#loadSource", "Where the load of each wheel on roads comes from, the best last")
+    schema:register(XMLValueType.STRING, SAVEGAME_KEY .. "#fullLoad", "Heaviest load of each wheel on roads, in tons")
+    schema:register(XMLValueType.STRING, SAVEGAME_KEY .. "#fullSource", "Where the load of each wheel on roads comes from, the best last")
+    schema:register(XMLValueType.STRING, SAVEGAME_KEY .. "#refLoad", "Old name of fullLoad")
+    schema:register(XMLValueType.STRING, SAVEGAME_KEY .. "#loadSource", "Old name of fullSource")
     schema:register(XMLValueType.STRING, SAVEGAME_KEY .. "#pressure", "Pressure of each tyre, when its leak started if it has one, in bar")
     schema:register(XMLValueType.STRING, SAVEGAME_KEY .. "#lostPressure", "Pressure each tyre lost while its load on roads is not known, in bar")
     schema:register(XMLValueType.STRING, SAVEGAME_KEY .. "#leak", "Leak of each tyre, 1 and 2 for a hole, 3 for a cut")
@@ -291,7 +293,7 @@ end
 local function newPart(key, kind, height, isTowed)
     return { key = key, kind = kind, height = height, wornShare = getWornShare(kind, height, isTowed), wheels = {}, tyres = {},
         wear = 0, roadShare = 0, slipShare = 0, loadShare = 0, pressureShare = 0, fittedAge = 0, sentWear = 0, drop = 0, rise = 0,
-        loadSource = RMS_TyreAir.LOAD_SOURCE.GUESS }
+        fullSource = RMS_TyreAir.LOAD_SOURCE.GUESS }
 end
 
 ---Returns where a wheel stands on the vehicle
@@ -662,6 +664,7 @@ local function buildParts(vehicle)
 
     spec.axleCount, spec.hasAir = numberAxles(spec.parts), false
     RMS_TyreAir.pairWheels(spec.parts)
+    RMS_TyreAir.findSupports(vehicle)
     for _, part in ipairs(spec.parts) do
         spec.hasAir = spec.hasAir or part.hasAir == true
     end
@@ -1189,8 +1192,8 @@ end
 -- @param table part tyre part
 -- @param table set wheel set of the savegame
 local function mountAir(part, set)
-    part.restLoad, part.refLoad = set.restLoad[part.key], set.refLoad[part.key]
-    part.loadSource = part.refLoad ~= nil and set.loadSource[part.key] or RMS_TyreAir.LOAD_SOURCE.GUESS
+    part.restLoad, part.fullLoad = set.restLoad[part.key], set.fullLoad[part.key]
+    part.fullSource = part.fullLoad ~= nil and set.fullSource[part.key] or RMS_TyreAir.LOAD_SOURCE.GUESS
     for index, tyre in ipairs(part.tyres) do
         local key = part.key .. "." .. index
         for _, name in ipairs(SAVED_TYRE_VALUES) do
@@ -1238,12 +1241,38 @@ local function mountSavedSet(vehicle)
     spec.savedSets[name] = nil
 end
 
+---Takes the loads a savegame has under their old names, kept only for the set fitted on a machine without a bogie: the others are weighed again. The
+-- tyres of a trailer then lose the pressure those loads gave them, but for a tyre with a hole, an empty or a lost one and one apart from the cab
+-- @param table vehicle vehicle
+-- @param string name wheel configuration of the set
+-- @param table set saved values of the set
+-- @param string loads heaviest load of each wheel on roads
+-- @param string sources where these loads came from
+local function takeOldLoads(vehicle, name, set, loads, sources)
+    local spec = vehicle.spec_rmsTyreWear
+    local isKept = not getIsTowed(vehicle) and name == getConfigurationName(vehicle)
+    for _, support in ipairs(spec.supports) do
+        isKept = isKept and support.axleCount == 1
+    end
+    if isKept then
+        set.fullLoad, set.fullSource = RMS_Utils.numbersFromText(loads), RMS_Utils.numbersFromText(sources)
+        return
+    end
+    set.restLoad = {}
+    for key, pressure in pairs(spec.isTrailed and set.pressure or {}) do
+        if pressure > 0 and set.leak[key] == nil and set.isRuined[key] ~= 1 and set.isApart[key] ~= 1 then
+            set.pressure[key] = nil
+        end
+    end
+end
+
 ---Reads the wheel sets of a savegame
+-- @param table vehicle vehicle
 -- @param table xmlFile savegame file
 -- @param string key key of the specialization
 -- @return table sets saved values of each tyre and track, by wheel configuration
 -- @return string lastName name of the set fitted when saved
-local function readSavedSets(xmlFile, key)
+local function readSavedSets(vehicle, xmlFile, key)
     local sets, lastName = {}, nil
     xmlFile:iterate(key .. ".wheelSet", function(_, setKey)
         local name = xmlFile:getValue(setKey .. "#configuration", "")
@@ -1254,6 +1283,10 @@ local function readSavedSets(xmlFile, key)
                 sets[name][valueName] = RMS_Utils.numbersFromText(xmlFile:getValue(setKey .. "#" .. valueName, ""))
             end
         end
+        local oldSources = xmlFile:getValue(setKey .. "#loadSource")
+        if oldSources ~= nil then
+            takeOldLoads(vehicle, name, sets[name], xmlFile:getValue(setKey .. "#refLoad", ""), oldSources)
+        end
     end)
     return sets, lastName or ""
 end
@@ -1261,7 +1294,7 @@ end
 ---
 function RMS_TyreWear:onLoad(savegame)
     local spec = self.spec_rmsTyreWear
-    spec.parts, spec.partsByKey, spec.groups, spec.savedSets, spec.lastSetName = {}, {}, {}, {}, ""
+    spec.parts, spec.partsByKey, spec.groups, spec.supports, spec.savedSets, spec.lastSetName = {}, {}, {}, {}, {}, ""
     spec.elapsed, spec.restLoads, spec.wheelsLeft, spec.drawnPressures = 0, {}, {}, {}
     spec.isUnseeded = true
     spec.dirtyFlag = self:getNextDirtyFlag()
@@ -1284,7 +1317,7 @@ function RMS_TyreWear:onLoadFinished(savegame)
         part.hourWear, part.distanceWear = getWearRates(self, part)
     end
     if savegame ~= nil then
-        spec.savedSets, spec.lastSetName = readSavedSets(savegame.xmlFile, savegame.key .. ".rmsTyreWear")
+        spec.savedSets, spec.lastSetName = readSavedSets(self, savegame.xmlFile, savegame.key .. ".rmsTyreWear")
     end
     mountSavedSet(self)
     if self.isServer and savegame ~= nil and spec.isUnseeded then
@@ -1304,16 +1337,14 @@ end
 ---
 function RMS_TyreWear:onPostAttachImplement(object, inputJointDescIndex, jointDescIndex, loadFromSavegame)
     RMS_TyreAir.freeAxle(self)
-    if not loadFromSavegame and not getIsTowed(self) then
+    if not loadFromSavegame then
         RMS_TyreAir.onToolChanged(self)
     end
 end
 
 ---
 function RMS_TyreWear:onPostDetachImplement(implementIndex)
-    if not getIsTowed(self) then
-        RMS_TyreAir.onToolChanged(self)
-    end
+    RMS_TyreAir.onToolChanged(self)
 end
 
 ---
@@ -1322,10 +1353,11 @@ function RMS_TyreWear:onSaleItemSet(saleItem)
         return
     end
     local xmlFile = XMLFile.wrap(loadXMLFileFromMemory("rmsSaleTyres", saleItem.rmsState), Vehicle.xmlSchemaSavegame)
-    self.spec_rmsTyreWear.savedSets, self.spec_rmsTyreWear.lastSetName = readSavedSets(xmlFile, RMS_TyreWear.SALE_STATE_KEY)
+    self.spec_rmsTyreWear.savedSets, self.spec_rmsTyreWear.lastSetName = readSavedSets(self, xmlFile, RMS_TyreWear.SALE_STATE_KEY)
     xmlFile:delete()
-    -- the dealer hands it over with its tyres repaired and inflated
+    -- the dealer hands it over with its tyres repaired and inflated, still to be weighed
     for _, set in pairs(self.spec_rmsTyreWear.savedSets) do
+        set.restLoad, set.fullLoad, set.fullSource = {}, {}, {}
         for _, names in ipairs({ SAVED_TYRE_VALUES, SAVED_TYRE_STATES }) do
             for _, name in ipairs(names) do
                 set[name] = {}
@@ -1366,7 +1398,7 @@ function RMS_TyreWear:saveToXMLFile(xmlFile, key, usedModNames)
         fitted[name] = {}
         for _, part in ipairs(spec.parts) do
             -- a load of roads only guessed is guessed again
-            fitted[name][part.key] = (name ~= "refLoad" or part.loadSource > RMS_TyreAir.LOAD_SOURCE.GUESS) and part[name] or nil
+            fitted[name][part.key] = (name ~= "fullLoad" or part.fullSource > RMS_TyreAir.LOAD_SOURCE.GUESS) and part[name] or nil
         end
     end
     for _, names in ipairs({ SAVED_TYRE_VALUES, SAVED_TYRE_STATES }) do

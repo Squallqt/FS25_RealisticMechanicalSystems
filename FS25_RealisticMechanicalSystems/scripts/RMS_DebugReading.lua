@@ -1422,12 +1422,12 @@ local function readTyreAir(vehicle, part)
             cab = RMS_TyreAir.getIsApart(tyre) and "apart" or cab or "set"
         end
     end
-    if lowest == nil or part.restLoad == nil or part.refLoad == nil then
+    if lowest == nil or part.restLoad == nil or part.fullLoad == nil then
         return item("bar/road", "-"), {}
     end
     local items = {
         item("field", part.isRoadOnly and "-" or string.format("%.1f-%.1f bar", lowest.fieldPressures[1], lowest.fieldPressures[2])),
-        item("rest/road", string.format("%.1f/%.1f t", part.restLoad, part.refLoad)),
+        item("rest/road", string.format("%.1f/%.1f t", part.restLoad, part.fullLoad)),
         item("hole", hole or string.format("1 in %.0f h", RMS_TyreAir.getPunctureHours(vehicle)), hole ~= nil)}
     if cab ~= nil then
         table.insert(items, item("cab", cab))
