@@ -89,6 +89,10 @@
         <text name="rms_hitch_missing_pto" text="Conectați mai întâi cardanul."/>
         <text name="rms_hitch_missing_hydraulic" text="Conectați mai întâi hidraulica."/>
         <text name="rms_hitch_missing_air" text="Conectați mai întâi aerul remorcii."/>
+        <text name="rms_hitch_topLink" text="Tirant central"/>
+        <text name="rms_hitch_missing_topLink" text="Montați mai întâi tirantul central."/>
+        <text name="rms_hitch_lower_first" text="Coborâți mai întâi utilajul pe sol."/>
+        <text name="rms_hitch_no_socket" text="Nicio priză liberă pe această mașină."/>
         <text name="rms_hitchOnFoot_label" text="Cuplare pe jos"/>
         <text name="rms_hitchOnFoot_tooltip" text="Stabilește dacă utilajele în trei puncte și încărcătoarele frontale se cuplează și se decuplează pe jos. Dezactivat, se cuplează și se decuplează din cabină."/>
         <text name="rms_manualCouplings_label" text="Conexiuni manuale"/>

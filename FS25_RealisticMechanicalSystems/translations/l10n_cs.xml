@@ -89,6 +89,10 @@
         <text name="rms_hitch_missing_pto" text="请先连接传动轴。"/>
         <text name="rms_hitch_missing_hydraulic" text="请先连接液压。"/>
         <text name="rms_hitch_missing_air" text="请先连接挂车气路。"/>
+        <text name="rms_hitch_topLink" text="上拉杆"/>
+        <text name="rms_hitch_missing_topLink" text="请先装上上拉杆。"/>
+        <text name="rms_hitch_lower_first" text="请先将农具降到地面。"/>
+        <text name="rms_hitch_no_socket" text="这台机器上没有空闲的接口。"/>
         <text name="rms_hitchOnFoot_label" text="步行挂接"/>
         <text name="rms_hitchOnFoot_tooltip" text="决定三点悬挂农具和前装载机是否需要下车步行挂接和摘下。关闭后，可在驾驶室内挂接和摘下。"/>
         <text name="rms_manualCouplings_label" text="手动连接"/>

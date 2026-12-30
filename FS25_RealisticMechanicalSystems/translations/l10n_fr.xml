@@ -89,6 +89,10 @@
         <text name="rms_hitch_missing_pto" text="Branchez d'abord le cardan."/>
         <text name="rms_hitch_missing_hydraulic" text="Branchez d'abord l'hydraulique."/>
         <text name="rms_hitch_missing_air" text="Branchez d'abord l'air de la remorque."/>
+        <text name="rms_hitch_topLink" text="Troisième point"/>
+        <text name="rms_hitch_missing_topLink" text="Mettez d'abord le troisième point."/>
+        <text name="rms_hitch_lower_first" text="Posez d'abord l'outil au sol."/>
+        <text name="rms_hitch_no_socket" text="Plus de prise libre sur cette machine."/>
         <text name="rms_hitchOnFoot_label" text="Attelage à pied"/>
         <text name="rms_hitchOnFoot_tooltip" text="Détermine si les outils trois points et les chargeurs frontaux s'attellent et se détellent à pied. Coupé, ils s'attellent et se détellent depuis la cabine."/>
         <text name="rms_manualCouplings_label" text="Branchements à la main"/>

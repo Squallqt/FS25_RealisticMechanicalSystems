@@ -89,6 +89,10 @@
         <text name="rms_hitch_missing_pto" text="Connect the PTO shaft first."/>
         <text name="rms_hitch_missing_hydraulic" text="Connect the hydraulics first."/>
         <text name="rms_hitch_missing_air" text="Connect the air lines of the trailer first."/>
+        <text name="rms_hitch_topLink" text="Top link"/>
+        <text name="rms_hitch_missing_topLink" text="Fit the top link first."/>
+        <text name="rms_hitch_lower_first" text="Lower the implement to the ground first."/>
+        <text name="rms_hitch_no_socket" text="No free socket on this machine."/>
         <text name="rms_hitchOnFoot_label" text="Attaching on Foot"/>
         <text name="rms_hitchOnFoot_tooltip" text="Determines whether three-point implements and front loaders are attached and detached on foot. When off, they are attached and detached from the cab."/>
         <text name="rms_manualCouplings_label" text="Manual Connections"/>

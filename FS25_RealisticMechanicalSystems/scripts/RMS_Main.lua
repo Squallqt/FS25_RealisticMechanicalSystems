@@ -216,6 +216,7 @@ source(g_currentModDirectory .. "events/RMS_TripResetEvent.lua")
 source(g_currentModDirectory .. "events/RMS_FanReversalEvent.lua")
 source(g_currentModDirectory .. "events/RMS_DebugReadingEvent.lua")
 source(g_currentModDirectory .. "events/RMS_HitchEvent.lua")
+source(g_currentModDirectory .. "events/RMS_HitchHeightEvent.lua")
 
 
 

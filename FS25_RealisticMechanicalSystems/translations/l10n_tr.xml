@@ -89,6 +89,10 @@
         <text name="rms_hitch_missing_pto" text="Önce kardan milini bağlayın."/>
         <text name="rms_hitch_missing_hydraulic" text="Önce hidroliği bağlayın."/>
         <text name="rms_hitch_missing_air" text="Önce römorkun havasını bağlayın."/>
+        <text name="rms_hitch_topLink" text="Üst bağlantı kolu"/>
+        <text name="rms_hitch_missing_topLink" text="Önce üst bağlantı kolunu takın."/>
+        <text name="rms_hitch_lower_first" text="Önce ekipmanı yere indirin."/>
+        <text name="rms_hitch_no_socket" text="Bu makinede boş bağlantı yok."/>
         <text name="rms_hitchOnFoot_label" text="Yaya Olarak Bağlama"/>
         <text name="rms_hitchOnFoot_tooltip" text="Üç nokta ekipmanlarının ve ön yükleyicilerin yaya olarak bağlanıp ayrılacağını belirler. Kapalıyken kabinden bağlanır ve ayrılırlar."/>
         <text name="rms_manualCouplings_label" text="Elle Bağlantılar"/>

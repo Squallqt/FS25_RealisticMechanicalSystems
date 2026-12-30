@@ -89,6 +89,10 @@
         <text name="rms_hitch_missing_pto" text="Najpierw podłącz wał przegubowy."/>
         <text name="rms_hitch_missing_hydraulic" text="Najpierw podłącz hydraulikę."/>
         <text name="rms_hitch_missing_air" text="Najpierw podłącz powietrze przyczepy."/>
+        <text name="rms_hitch_topLink" text="Łącznik górny"/>
+        <text name="rms_hitch_missing_topLink" text="Najpierw załóż łącznik górny."/>
+        <text name="rms_hitch_lower_first" text="Najpierw opuść narzędzie na ziemię."/>
+        <text name="rms_hitch_no_socket" text="Brak wolnego gniazda w tej maszynie."/>
         <text name="rms_hitchOnFoot_label" text="Zaczepianie pieszo"/>
         <text name="rms_hitchOnFoot_tooltip" text="Określa, czy narzędzia trzypunktowe i ładowacze czołowe zaczepia się i odczepia pieszo. Po wyłączeniu zaczepia się je i odczepia z kabiny."/>
         <text name="rms_manualCouplings_label" text="Ręczne podłączanie"/>

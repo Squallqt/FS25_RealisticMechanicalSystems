@@ -89,6 +89,10 @@
         <text name="rms_hitch_missing_pto" text="Hãy nối trục các-đăng trước."/>
         <text name="rms_hitch_missing_hydraulic" text="Hãy nối thủy lực trước."/>
         <text name="rms_hitch_missing_air" text="Hãy nối khí nén của rơ-moóc trước."/>
+        <text name="rms_hitch_topLink" text="Thanh giằng trên"/>
+        <text name="rms_hitch_missing_topLink" text="Hãy lắp thanh giằng trên trước."/>
+        <text name="rms_hitch_lower_first" text="Hãy hạ nông cụ xuống đất trước."/>
+        <text name="rms_hitch_no_socket" text="Máy này không còn ổ cắm trống."/>
         <text name="rms_hitchOnFoot_label" text="Gắn nông cụ khi đi bộ"/>
         <text name="rms_hitchOnFoot_tooltip" text="Quyết định nông cụ ba điểm và gầu xúc trước có được gắn và tháo khi đi bộ hay không. Khi tắt, chúng được gắn và tháo từ cabin."/>
         <text name="rms_manualCouplings_label" text="Nối bằng tay"/>

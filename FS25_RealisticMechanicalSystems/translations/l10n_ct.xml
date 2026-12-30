@@ -89,6 +89,10 @@
         <text name="rms_hitch_missing_pto" text="請先連接傳動軸。"/>
         <text name="rms_hitch_missing_hydraulic" text="請先連接液壓。"/>
         <text name="rms_hitch_missing_air" text="請先連接拖車氣路。"/>
+        <text name="rms_hitch_topLink" text="上拉桿"/>
+        <text name="rms_hitch_missing_topLink" text="請先裝上上拉桿。"/>
+        <text name="rms_hitch_lower_first" text="請先將農具降到地面。"/>
+        <text name="rms_hitch_no_socket" text="這台機器上沒有空閒的接口。"/>
         <text name="rms_hitchOnFoot_label" text="步行掛接"/>
         <text name="rms_hitchOnFoot_tooltip" text="決定三點懸掛農具和前裝載機是否需要下車步行掛接和卸下。關閉後，可在駕駛室內掛接和卸下。"/>
         <text name="rms_manualCouplings_label" text="手動連接"/>

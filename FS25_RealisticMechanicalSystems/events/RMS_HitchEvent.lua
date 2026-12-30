@@ -15,11 +15,13 @@ end
 ---Create new instance of event
 -- @param table vehicle implement
 -- @param table plugged true for each plugged family, by family
+-- @param integer? gesture family a player moved by hand
 -- @return table self instance of event
-function RMS_HitchEvent.new(vehicle, plugged)
+function RMS_HitchEvent.new(vehicle, plugged, gesture)
     local self = RMS_HitchEvent.emptyNew()
     self.vehicle = vehicle
     self.plugged = plugged
+    self.gesture = gesture or 0
     return self
 end
 
@@ -44,6 +46,7 @@ function RMS_HitchEvent:writeStream(streamId, connection)
         streamWriteBool(streamId, self.isPlugged)
     else
         RMS_Hitch.writeState(streamId, self.plugged)
+        streamWriteUIntN(streamId, self.gesture, 3)
     end
 end
 
@@ -52,6 +55,7 @@ function RMS_HitchEvent:readStream(streamId, connection)
     self.vehicle = NetworkUtil.readNodeObject(streamId)
     if connection:getIsServer() then
         self.plugged = RMS_Hitch.readState(streamId)
+        self.gesture = streamReadUIntN(streamId, 3)
     else
         self.family = streamReadUIntN(streamId, 3)
         self.isPlugged = streamReadBool(streamId)
@@ -66,7 +70,7 @@ function RMS_HitchEvent:run(connection)
         return
     end
     if connection:getIsServer() then
-        RMS_Hitch.setState(vehicle, self.plugged)
+        RMS_Hitch.applyState(vehicle, self.plugged, self.gesture)
     else
         RMS_Hitch.requestPlugged(vehicle, self.family, self.isPlugged)
     end

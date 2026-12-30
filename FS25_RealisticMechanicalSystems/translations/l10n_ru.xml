@@ -89,6 +89,10 @@
         <text name="rms_hitch_missing_pto" text="Сначала подключите карданный вал."/>
         <text name="rms_hitch_missing_hydraulic" text="Сначала подключите гидравлику."/>
         <text name="rms_hitch_missing_air" text="Сначала подключите воздух прицепа."/>
+        <text name="rms_hitch_topLink" text="Центральная тяга"/>
+        <text name="rms_hitch_missing_topLink" text="Сначала установите центральную тягу."/>
+        <text name="rms_hitch_lower_first" text="Сначала опустите орудие на землю."/>
+        <text name="rms_hitch_no_socket" text="На этой машине нет свободного разъёма."/>
         <text name="rms_hitchOnFoot_label" text="Сцепка пешком"/>
         <text name="rms_hitchOnFoot_tooltip" text="Определяет, прицепляются и отцепляются ли трёхточечные орудия и фронтальные погрузчики пешком. Если выключено, они прицепляются и отцепляются из кабины."/>
         <text name="rms_manualCouplings_label" text="Ручное подключение"/>

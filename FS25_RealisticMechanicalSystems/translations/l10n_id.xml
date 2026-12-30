@@ -89,6 +89,10 @@
         <text name="rms_hitch_missing_pto" text="Sambungkan dulu poros PTO."/>
         <text name="rms_hitch_missing_hydraulic" text="Sambungkan dulu hidraulik."/>
         <text name="rms_hitch_missing_air" text="Sambungkan dulu udara trailer."/>
+        <text name="rms_hitch_topLink" text="Top link"/>
+        <text name="rms_hitch_missing_topLink" text="Pasang dulu top link."/>
+        <text name="rms_hitch_lower_first" text="Turunkan dulu implemen ke tanah."/>
+        <text name="rms_hitch_no_socket" text="Tidak ada soket kosong di mesin ini."/>
         <text name="rms_hitchOnFoot_label" text="Pemasangan sambil Berjalan Kaki"/>
         <text name="rms_hitchOnFoot_tooltip" text="Menentukan apakah implemen tiga titik dan front loader dipasang dan dilepas sambil berjalan kaki. Jika dimatikan, keduanya dipasang dan dilepas dari kabin."/>
         <text name="rms_manualCouplings_label" text="Sambungan Manual"/>

@@ -1803,8 +1803,7 @@ end
 
 ---
 function RMS_Breakdowns.setJointMoveDown(self, superFunc, jointDescIndex, moveDown, noEventSend)
-    -- what the game or the network sets by itself is obeyed
-    if not noEventSend and RMS_Hitch.getIsLoweringRefused(self, jointDescIndex) then
+    if RMS_Hitch.refuseJointMove(self, jointDescIndex, moveDown, noEventSend) then
         return false
     end
     local rootVehicle = self:getRootVehicle()

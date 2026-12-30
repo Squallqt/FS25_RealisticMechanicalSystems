@@ -89,6 +89,10 @@
         <text name="rms_hitch_missing_pto" text="Спочатку під'єднайте карданний вал."/>
         <text name="rms_hitch_missing_hydraulic" text="Спочатку під'єднайте гідравліку."/>
         <text name="rms_hitch_missing_air" text="Спочатку під'єднайте повітря причепа."/>
+        <text name="rms_hitch_topLink" text="Центральна тяга"/>
+        <text name="rms_hitch_missing_topLink" text="Спочатку встановіть центральну тягу."/>
+        <text name="rms_hitch_lower_first" text="Спочатку опустіть знаряддя на землю."/>
+        <text name="rms_hitch_no_socket" text="На цій машині немає вільного роз'єму."/>
         <text name="rms_hitchOnFoot_label" text="Зчіпка пішки"/>
         <text name="rms_hitchOnFoot_tooltip" text="Визначає, чи причіплюються та відчіплюються триточкові знаряддя й фронтальні навантажувачі пішки. Якщо вимкнено, вони причіплюються та відчіплюються з кабіни."/>
         <text name="rms_manualCouplings_label" text="Ручне під'єднання"/>

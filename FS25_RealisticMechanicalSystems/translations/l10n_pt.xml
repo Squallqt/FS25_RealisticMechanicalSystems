@@ -89,6 +89,10 @@
         <text name="rms_hitch_missing_pto" text="Ligue primeiro o cardã."/>
         <text name="rms_hitch_missing_hydraulic" text="Ligue primeiro a hidráulica."/>
         <text name="rms_hitch_missing_air" text="Ligue primeiro o ar do reboque."/>
+        <text name="rms_hitch_topLink" text="Terceiro ponto"/>
+        <text name="rms_hitch_missing_topLink" text="Coloque primeiro o terceiro ponto."/>
+        <text name="rms_hitch_lower_first" text="Baixe primeiro a alfaia até ao solo."/>
+        <text name="rms_hitch_no_socket" text="Não há tomada livre nesta máquina."/>
         <text name="rms_hitchOnFoot_label" text="Engate a pé"/>
         <text name="rms_hitchOnFoot_tooltip" text="Determina se as alfaias de três pontos e os carregadores frontais são engatados e desengatados a pé. Desligado, são engatados e desengatados a partir da cabina."/>
         <text name="rms_manualCouplings_label" text="Ligações à mão"/>

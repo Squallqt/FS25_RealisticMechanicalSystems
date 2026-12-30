@@ -89,6 +89,10 @@
         <text name="rms_hitch_missing_pto" text="Schließt zuerst die Gelenkwelle an."/>
         <text name="rms_hitch_missing_hydraulic" text="Schließt zuerst die Hydraulik an."/>
         <text name="rms_hitch_missing_air" text="Schließt zuerst die Druckluft des Anhängers an."/>
+        <text name="rms_hitch_topLink" text="Oberlenker"/>
+        <text name="rms_hitch_missing_topLink" text="Hängt zuerst den Oberlenker ein."/>
+        <text name="rms_hitch_lower_first" text="Senkt das Gerät zuerst auf den Boden ab."/>
+        <text name="rms_hitch_no_socket" text="Kein freier Anschluss an dieser Maschine."/>
         <text name="rms_hitchOnFoot_label" text="Ankuppeln zu Fuß"/>
         <text name="rms_hitchOnFoot_tooltip" text="Legt fest, ob Dreipunktgeräte und Frontlader zu Fuß an- und abgekuppelt werden. Ausgeschaltet werden sie aus der Kabine an- und abgekuppelt."/>
         <text name="rms_manualCouplings_label" text="Anschlüsse von Hand"/>

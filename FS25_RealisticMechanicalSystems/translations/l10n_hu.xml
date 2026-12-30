@@ -89,6 +89,10 @@
         <text name="rms_hitch_missing_pto" text="Előbb csatlakoztasd a kardántengelyt."/>
         <text name="rms_hitch_missing_hydraulic" text="Előbb csatlakoztasd a hidraulikát."/>
         <text name="rms_hitch_missing_air" text="Előbb csatlakoztasd a pótkocsi levegőjét."/>
+        <text name="rms_hitch_topLink" text="Felső függesztőkar"/>
+        <text name="rms_hitch_missing_topLink" text="Előbb tedd fel a felső függesztőkart."/>
+        <text name="rms_hitch_lower_first" text="Előbb engedd le a munkagépet a földre."/>
+        <text name="rms_hitch_no_socket" text="Ezen a gépen nincs szabad csatlakozó."/>
         <text name="rms_hitchOnFoot_label" text="Felkapcsolás gyalog"/>
         <text name="rms_hitchOnFoot_tooltip" text="Meghatározza, hogy a hárompontos munkagépeket és a homlokrakodókat gyalog kell-e fel- és lekapcsolni. Kikapcsolva a fülkéből kapcsolhatók fel és le."/>
         <text name="rms_manualCouplings_label" text="Kézi csatlakoztatás"/>

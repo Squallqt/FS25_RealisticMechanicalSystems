@@ -89,6 +89,10 @@
         <text name="rms_hitch_missing_pto" text="Tilslut først PTO-akslen."/>
         <text name="rms_hitch_missing_hydraulic" text="Tilslut først hydraulikken."/>
         <text name="rms_hitch_missing_air" text="Tilslut først anhængerens trykluft."/>
+        <text name="rms_hitch_topLink" text="Topstang"/>
+        <text name="rms_hitch_missing_topLink" text="Montér først topstangen."/>
+        <text name="rms_hitch_lower_first" text="Sænk først redskabet ned på jorden."/>
+        <text name="rms_hitch_no_socket" text="Ingen ledig tilslutning på denne maskine."/>
         <text name="rms_hitchOnFoot_label" text="Tilkobling til fods"/>
         <text name="rms_hitchOnFoot_tooltip" text="Afgør, om trepunktsredskaber og frontlæssere til- og frakobles til fods. Slået fra til- og frakobles de fra kabinen."/>
         <text name="rms_manualCouplings_label" text="Manuelle tilslutninger"/>

@@ -89,6 +89,10 @@
         <text name="rms_hitch_missing_pto" text="Conecta primero el cardán."/>
         <text name="rms_hitch_missing_hydraulic" text="Conecta primero la hidráulica."/>
         <text name="rms_hitch_missing_air" text="Conecta primero el aire del remolque."/>
+        <text name="rms_hitch_topLink" text="Tercer punto"/>
+        <text name="rms_hitch_missing_topLink" text="Coloca primero el tercer punto."/>
+        <text name="rms_hitch_lower_first" text="Baja primero el apero al suelo."/>
+        <text name="rms_hitch_no_socket" text="No queda ninguna toma libre en esta máquina."/>
         <text name="rms_hitchOnFoot_label" text="Enganche a pie"/>
         <text name="rms_hitchOnFoot_tooltip" text="Determina si los aperos de tres puntos y las palas cargadoras frontales se enganchan y se desenganchan a pie. Si se desactiva, se enganchan y se desenganchan desde la cabina."/>
         <text name="rms_manualCouplings_label" text="Conexiones a mano"/>

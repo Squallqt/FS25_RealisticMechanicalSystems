@@ -89,6 +89,10 @@
         <text name="rms_hitch_missing_pto" text="Kytke ensin nivelakseli."/>
         <text name="rms_hitch_missing_hydraulic" text="Kytke ensin hydrauliikka."/>
         <text name="rms_hitch_missing_air" text="Kytke ensin perävaunun paineilma."/>
+        <text name="rms_hitch_topLink" text="Työntövarsi"/>
+        <text name="rms_hitch_missing_topLink" text="Kiinnitä ensin työntövarsi."/>
+        <text name="rms_hitch_lower_first" text="Laske työkone ensin maahan."/>
+        <text name="rms_hitch_no_socket" text="Tässä koneessa ei ole vapaata liitäntää."/>
         <text name="rms_hitchOnFoot_label" text="Kytkentä jalan"/>
         <text name="rms_hitchOnFoot_tooltip" text="Määrittää, kytketäänkö ja irrotetaanko kolmipistetyökoneet ja etukuormaimet jalan. Pois päältä ne kytketään ja irrotetaan ohjaamosta."/>
         <text name="rms_manualCouplings_label" text="Liitännät käsin"/>

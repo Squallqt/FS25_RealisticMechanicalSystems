@@ -89,6 +89,10 @@
         <text name="rms_hitch_missing_pto" text="Nejprve připojte kloubový hřídel."/>
         <text name="rms_hitch_missing_hydraulic" text="Nejprve připojte hydrauliku."/>
         <text name="rms_hitch_missing_air" text="Nejprve připojte vzduch přívěsu."/>
+        <text name="rms_hitch_topLink" text="Třetí bod"/>
+        <text name="rms_hitch_missing_topLink" text="Nejprve nasaďte třetí bod."/>
+        <text name="rms_hitch_lower_first" text="Nejprve spusťte nářadí na zem."/>
+        <text name="rms_hitch_no_socket" text="Na tomto stroji není volná zásuvka."/>
         <text name="rms_hitchOnFoot_label" text="Připojování pěšky"/>
         <text name="rms_hitchOnFoot_tooltip" text="Určuje, zda se tříbodové nářadí a čelní nakladače připojují a odpojují pěšky. Při vypnutí se připojují a odpojují z kabiny."/>
         <text name="rms_manualCouplings_label" text="Ruční zapojování"/>

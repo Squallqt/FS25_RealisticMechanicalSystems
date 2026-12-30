@@ -34,7 +34,7 @@ local sight = {}
 ---Creates the overlays from the loaded atlas
 function RMS_HitchAim.createOverlays()
     overlays = {}
-    for _, name in ipairs({ "threePoint", "hook", "pto", "hydraulic", "electric", "air", "ring" }) do
+    for _, name in ipairs({ "threePoint", "hook", "pto", "hydraulic", "electric", "air", "topLink", "ring" }) do
         overlays[name] = g_overlayManager:createOverlay("rms_Hitch." .. name, 0, 0, 0, 0)
     end
     glyph = InputGlyphElement.new(g_inputDisplayManager, KEY_HEIGHT * g_pixelSizeScaledX, KEY_HEIGHT * g_pixelSizeScaledY)
@@ -117,7 +117,7 @@ local function addCouplings(found, vehicle)
     local attachable = vehicle.spec_attachable
     -- a wagon of a train or a weight the game attaches by itself is never detached by hand
     if attachable.attacherJoint.allowsDetaching ~= false and not attachable.isAdditionalAttachment then
-        table.insert(found, { vehicle = vehicle, node = joint.jointTransform, action = ACTION.DETACH, isDone = true,
+        table.insert(found, { vehicle = vehicle, node = joint.jointTransform, action = ACTION.DETACH, isDone = true, isHeld = true,
             picto = joint.jointType == AttacherJoints.JOINTTYPE_IMPLEMENT and "threePoint" or "hook", name = "rms_hitch_hitch" })
     end
     if not RMS_Hitch.getIsManual() then
@@ -128,7 +128,7 @@ local function addCouplings(found, vehicle)
         if needs[family] then
             table.insert(found, { vehicle = vehicle, action = ACTION.COUPLING, family = family, picto = name, name = "rms_hitch_" .. name,
                 node = RMS_Hitch.getCouplingNode(vehicle, attacherVehicle, implement, family) or joint.jointTransform,
-                isDone = RMS_Hitch.getIsPlugged(vehicle, family) })
+                isDone = RMS_Hitch.getIsConnected(vehicle, family), isHeld = RMS_Hitch.getIsHeld(vehicle, family) })
         end
     end
 end
@@ -294,7 +294,7 @@ local function getActionText(point)
     elseif point.action == ACTION.DETACH then
         return g_i18n:getText("action_detach")
     end
-    return g_i18n:getText(point.isDone and "rms_hitch_unplug" or "rms_hitch_plug")
+    return g_i18n:getText(point.isHeld and "rms_hitch_unplug" or "rms_hitch_plug")
 end
 
 ---Attaches the implement standing ready at an attacher joint, as the key of the game does from the seat
@@ -323,7 +323,7 @@ end
 -- @param table point point
 -- @return boolean isHidden true while it is
 local function getIsBlinkedOff(point)
-    if g_time >= blink.endTime or math.floor(g_time / BLINK_PERIOD) % 2 ~= 0 or not point.isDone then
+    if g_time >= blink.endTime or math.floor(g_time / BLINK_PERIOD) % 2 ~= 0 or not point.isHeld then
         return false
     end
     for _, coupling in ipairs(blink.couplings) do
@@ -384,7 +384,10 @@ local function onInput(inputComponent, _, inputValue)
     held.time = held.time + g_currentDt
     if held.time >= RMS_OnFootKeys.HOLD_TIME then
         held.time, held.isConsumed = 0, true
-        RMS_HitchEvent.send(point.vehicle, point.family, not point.isDone)
+        if not point.isHeld and RMS_Hitch.getIsShort(point.vehicle, point.family) then
+            g_currentMission:showBlinkingWarning(g_i18n:getText("rms_hitch_no_socket"), RMS_Hitch.WARNING_DURATION)
+        end
+        RMS_HitchEvent.send(point.vehicle, point.family, not point.isHeld)
     end
 end
 
@@ -540,7 +543,7 @@ function RMS_HitchAim.draw()
         if isLooked then
             if held.time > 0 then
                 RMS_ProgressRing.render(point.x, point.y, width * RING_SHARE, height * RING_SHARE, held.time / RMS_OnFootKeys.HOLD_TIME,
-                    point.isDone and todo or done, RMS_Utils.COLOR.RING_TRACK)
+                    point.isHeld and todo or done, RMS_Utils.COLOR.RING_TRACK)
             end
             drawLabel(point, bottom + height)
         end

@@ -89,6 +89,10 @@
         <text name="rms_hitch_missing_pto" text="Sluit eerst de aftakas aan."/>
         <text name="rms_hitch_missing_hydraulic" text="Sluit eerst de hydrauliek aan."/>
         <text name="rms_hitch_missing_air" text="Sluit eerst de lucht van de aanhanger aan."/>
+        <text name="rms_hitch_topLink" text="Topstang"/>
+        <text name="rms_hitch_missing_topLink" text="Bevestig eerst de topstang."/>
+        <text name="rms_hitch_lower_first" text="Laat het werktuig eerst op de grond zakken."/>
+        <text name="rms_hitch_no_socket" text="Geen vrije aansluiting op deze machine."/>
         <text name="rms_hitchOnFoot_label" text="Aankoppelen te voet"/>
         <text name="rms_hitchOnFoot_tooltip" text="Bepaalt of driepuntswerktuigen en voorladers te voet worden aan- en afgekoppeld. Uitgeschakeld worden ze vanuit de cabine aan- en afgekoppeld."/>
         <text name="rms_manualCouplings_label" text="Aansluitingen met de hand"/>

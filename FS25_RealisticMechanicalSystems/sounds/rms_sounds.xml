@@ -449,6 +449,29 @@
         <volume indoor="0.1" outdoor="1.0" />
         <lowpassGain indoor="0.50" outdoor="1.00" />
     </airHoseUnplug>
+    <!-- Hitch couplings -->
+    <hitchPtoOn file="sounds/hitchShaftOn.ogg" innerRadius="1.0" outerRadius="15.0" >
+        <volume indoor="0.1" outdoor="1.0" />
+        <lowpassGain indoor="0.50" outdoor="1.00" />
+    </hitchPtoOn>
+    <hitchPtoOff file="sounds/hitchShaftOff.ogg" innerRadius="1.0" outerRadius="15.0" >
+        <volume indoor="0.1" outdoor="1.0" />
+        <lowpassGain indoor="0.50" outdoor="1.00" />
+    </hitchPtoOff>
+    <hitchHydraulicOn template="hydraulicHosesAttach" />
+    <hitchHydraulicOff template="hydraulicHosesDetach" />
+    <hitchElectricOn template="generalConnection" />
+    <hitchElectricOff template="generalConnection" />
+    <hitchAirOn template="attachAirBrake" />
+    <hitchAirOff template="detachAirBrake" />
+    <hitchTopLinkOn file="sounds/hitchTopLinkOn.ogg" innerRadius="1.0" outerRadius="15.0" >
+        <volume indoor="0.1" outdoor="1.0" />
+        <lowpassGain indoor="0.50" outdoor="1.00" />
+    </hitchTopLinkOn>
+    <hitchTopLinkOff file="sounds/hitchTopLinkOff.ogg" innerRadius="1.0" outerRadius="15.0" >
+        <volume indoor="0.1" outdoor="1.0" />
+        <lowpassGain indoor="0.50" outdoor="1.00" />
+    </hitchTopLinkOff>
     <!-- Battery isolator -->
     <batteryIsolator file="sounds/batteryIsolator.ogg" linkNode="0>" innerRadius="1.0" outerRadius="30.0" volumeScale="2.57" >
         <volume indoor="0.1" outdoor="1.0" />

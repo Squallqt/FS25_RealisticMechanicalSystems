@@ -89,6 +89,10 @@
         <text name="rms_hitch_missing_pto" text="Anslut kraftöverföringsaxeln först."/>
         <text name="rms_hitch_missing_hydraulic" text="Anslut hydrauliken först."/>
         <text name="rms_hitch_missing_air" text="Anslut släpets tryckluft först."/>
+        <text name="rms_hitch_topLink" text="Toppstång"/>
+        <text name="rms_hitch_missing_topLink" text="Montera toppstången först."/>
+        <text name="rms_hitch_lower_first" text="Sänk ner redskapet till marken först."/>
+        <text name="rms_hitch_no_socket" text="Ingen ledig anslutning på den här maskinen."/>
         <text name="rms_hitchOnFoot_label" text="Tillkoppling till fots"/>
         <text name="rms_hitchOnFoot_tooltip" text="Avgör om trepunktsredskap och frontlastare kopplas till och från till fots. Avstängt kopplas de till och från från hytten."/>
         <text name="rms_manualCouplings_label" text="Manuella anslutningar"/>

@@ -89,6 +89,10 @@
         <text name="rms_hitch_missing_pto" text="Collega prima il cardano."/>
         <text name="rms_hitch_missing_hydraulic" text="Collega prima l'idraulica."/>
         <text name="rms_hitch_missing_air" text="Collega prima l'aria del rimorchio."/>
+        <text name="rms_hitch_topLink" text="Terzo punto"/>
+        <text name="rms_hitch_missing_topLink" text="Monta prima il terzo punto."/>
+        <text name="rms_hitch_lower_first" text="Abbassa prima l'attrezzo a terra."/>
+        <text name="rms_hitch_no_socket" text="Nessuna presa libera su questa macchina."/>
         <text name="rms_hitchOnFoot_label" text="Aggancio a piedi"/>
         <text name="rms_hitchOnFoot_tooltip" text="Stabilisce se gli attrezzi a tre punti e i caricatori frontali si agganciano e si sganciano a piedi. Se disattivato, si agganciano e si sganciano dalla cabina."/>
         <text name="rms_manualCouplings_label" text="Collegamenti a mano"/>

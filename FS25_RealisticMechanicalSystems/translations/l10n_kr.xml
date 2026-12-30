@@ -89,6 +89,10 @@
         <text name="rms_hitch_missing_pto" text="먼저 PTO 샤프트를 연결하세요."/>
         <text name="rms_hitch_missing_hydraulic" text="먼저 유압을 연결하세요."/>
         <text name="rms_hitch_missing_air" text="먼저 트레일러의 에어를 연결하세요."/>
+        <text name="rms_hitch_topLink" text="톱 링크"/>
+        <text name="rms_hitch_missing_topLink" text="먼저 톱 링크를 연결하세요."/>
+        <text name="rms_hitch_lower_first" text="먼저 작업기를 지면에 내리세요."/>
+        <text name="rms_hitch_no_socket" text="이 기계에 빈 연결구가 없습니다."/>
         <text name="rms_hitchOnFoot_label" text="도보 연결"/>
         <text name="rms_hitchOnFoot_tooltip" text="3점 링크 작업기와 프런트 로더를 도보로 연결하고 분리할지 정합니다. 끄면 운전실에서 연결하고 분리합니다."/>
         <text name="rms_manualCouplings_label" text="수동 연결"/>
