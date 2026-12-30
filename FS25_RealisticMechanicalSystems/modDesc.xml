@@ -8,47 +8,58 @@
         <fr>Systèmes Mécaniques Réalistes</fr>
     </title>
     <description>
-        <en><![CDATA[Realistic Mechanical Systems gives the machines you drive the mechanics of real ones. Instead of a single damage value, each one is made of its systems: engine, transmission, hydraulics, cooling system, fuel system, electrical system, chassis, and the PTO or the harvesting parts. Each system is made of the parts that fail in it, and each part wears from the way the machine is used. Implements keep the wear of the game, faster when their greasing is late: the Mechanical Dashboard shows it on a cutaway pin. Their tyres wear like those of the machines.
+        <en><![CDATA[Realistic Mechanical Systems gives your machines the mechanics of real ones.
+Instead of a single damage value, each system, from the engine to the chassis, is made of parts that wear from the way you use it.
+Look after your machines, spot the first signs of a fault and repair in time.
 
-Wear and Breakdowns
+Wear & Breakdowns
 
-Parts wear with the operating hours, and faster under what strains them on a real machine: an overloaded engine, an engine worked before it warms up, wheel slip, a late service, hard impacts or driving against the parking brake. A worn part ends up failing, and the fault grows step by step, through loss of power, smoke, noises or leaks, until the machine stops. An engine can lose its oil through its oil pan gasket or its rear crankshaft seal, and seizes within minutes once it runs out of oil pressure. The dashboard only lights the lamps the machine is fitted with, for what it measures or what its controllers detect.
+Parts wear with the operating hours, and faster when you overload the engine, work it cold or put off its maintenance.
+A fault grows step by step, with smoke, noises, leaks or a loss of power, until the machine stops.
 
-Tyres and Tracks
+Tyres & Tracks
 
-Every tyre and track wears on its own, on machines, trailers and implements, and faster on roads, when it slips or when it carries more than its size allows. Its lugs get shorter until the tread is smooth, and it loses grip in the field once three quarters of them are gone. Rubber also cracks with age. Each tyre has a pressure for roads and a lower one for the field, the road tyres of trucks and cars the one for roads alone, and loses a little air every month: too low on roads, it wears faster. Punctures are very rare: the tyre empties overnight or within minutes, and one driven flat is lost. On foot, the wheel you look at shows its brand, its size, its pressure, the lug left and the hours before its replacement. New or used tyres and new tracks are fitted axle by axle, and a set of wheels put back on a machine keeps its wear. How long they last follows the Machine Service Life setting.
+Each tyre and track wears from the way you drive: roads, wheel slip and overloading wear the lugs down to a smooth tread.
+Set the pressure for roads or for the field, and fit new or used tyres, axle by axle.
 
 Workshops
 
-The dealer, your personal workshop and the mobile workshop offer inspection, maintenance, repair, tyre replacement and repair, and engine remapping. By default, overhauls are done at the dealer or in your own workshop, and high-voltage work at the dealer only. Your own workshop also touches up the paint; a full repaint and the fluid top-up are left to the dealer. Price, duration and result depend on the work and the options chosen, and every quote lists the parts it replaces, in used, aftermarket or original quality. A new machine comes with a factory warranty of 24 months or 2,000 hours, which can be extended at purchase. The dealer and the mobile workshop repair a covered fault; a neglected service or misuse leaves the fault it caused uncovered.
+Have your machines inspected, maintained and repaired at the dealer, in your own workshop or at the mobile workshop, with used, aftermarket or original parts.
+Worn machines can be overhauled and repainted, engines remapped, and the new machines you buy come with a factory warranty.
 
 Care on the Farm
 
-The Pre-Use Check, on foot around the machine, shows its fluid levels, the clogging of its radiator and air filter, the state of its tyres and the grease points due, then tells whether it is fit for service. Trailers and implements have their own too: greasing, wear and tyres. Every machine and implement that needs greasing has its own points and intervals for the grease gun, and the air blower clears the radiator and the dust of the air filter. The tyre inflation kit sets the pressure of a tyre, and the plug kit closes a hole in its tread on the spot. The blower and the inflation kit take their air from a tractor or from the farm compressor, through a hose you connect yourself. Oils, coolants and AdBlue come in cans and drums, AdBlue also in a 1,000 l tank, and a wrong product contaminates its circuit. The diagnostic trolley charges batteries and, with its diagnostic tool option, reads and clears fault codes, shows live readings, tests components and regenerates the particulate filter. Jumper cables start a machine from another one, and the tow bar brings a broken-down tractor home. The hose of the drum pump, the jumper cables, the leads of the charger and the cable of the diagnostic tool are all visible: they hang and lie on the ground, and those of a battery go in under the machine, on the side its type has it.
+Walk around your machine for the Pre-Use Check, then top up its fluids, grease it and blow the dust out of its radiator and air filter.
+Read fault codes with the diagnostic tool, jump-start a machine with a flat battery and bring a broken-down tractor home with the tow bar.
 
 Machines of Their Era
 
-Each machine is equipped as its year allows: engine controllers and the lamps of their time, viscous then electronic fans, automatic four-wheel drive from 1993, an automatic parking brake on recent CVT and powershift machines, AdBlue with its lamp on the engines that use it and a power reduction when it runs very low on Stage IV and V engines, and a particulate filter on Stage V diesels. Diesels need longer preheating in the cold. Battery, alternator and starter are sized for each machine, in 12 or 24 volts, and the battery ages with the calendar. Electric machines have an electric motor, a traction battery and power electronics, whose power depends on their temperature.
+Each machine is equipped as its year allows, from the lamps of its dashboard to AdBlue and the particulate filter.
+Electric machines have their own electric motor, traction battery and power electronics.
 
 Attaching by Hand
 
-Three-point implements and front loaders are attached and detached on foot, at the hitch; trailers, headers and loader tools from the cab as before. Once attached, the PTO shaft, the hydraulic hoses, the electrical plug and the air lines the tractor has a socket for are left to connect. On foot, a pictogram of the real part marks each of them, orange while it is left to connect and green once done: hold the attach key on it to connect or disconnect it, the PTO shaft with the engine stopped. An implement does not start with its PTO shaft off; with its hydraulic hoses off you can neither fold it, tip it nor turn it over, nor lift or lower one that does so on its own cylinders, while the linkage of the tractor still lifts the others; with its plug off its lights stay off, and a trailer with its air lines off keeps its brakes applied. All of them are disconnected before detaching. Transfer pipes connect by themselves, and a hose the tractor has no socket for is not asked for: the implement works with it as in the game. Workers connect what is missing by themselves, contract implements stay as in the game, and two settings turn attaching on foot and manual connections off.
+Get out of the cab to attach your three-point implements and front loader, and to connect the PTO shaft, hydraulic hoses, electrical plug and air lines of your implements and trailers.
+A pictogram shows you what is left to connect, and two settings bring back the attaching of the game.
 
 Driving
 
-Two- or four-wheel drive, differential locks and the parking brake are yours to handle, and the drivetrain strains when both axles fight in a tight turn. Worn steering shows play, pulling and shimmy. The RMS dashboard shows coolant and power gauges, the lamps of the machine and a trip computer with fuel use, worked area and mass. Implements ask the effort of real ones, or the power set by the game, as you choose in the settings.
+Four-wheel drive, differential locks and the parking brake are yours to handle.
+The RMS dashboard shows temperature, power, lamps and a trip computer, and implements can demand the effort of real ones.
 
-Buying, Selling and Leasing
+Buying, Selling & Leasing
 
-Used machines are priced on their age and operating hours, and come with the wear left by their previous owner. A machine sells for what it is worth, less the repairs it needs and its worn tyres. A leased machine returns with its overdue service, repairs, worn tyres and washing billed.
+Used machines come with the wear left by their previous owner, and yours sell for less when they need repairs or tyres.
+Return a leased machine clean and in good condition, or pay for its overdue maintenance, repairs, worn tyres and washing.
 
-Workers, Multiplayer and Settings
+Workers, Multiplayer & Settings
 
-Hired workers, including AutoDrive and Courseplay drivers, slow down when the engine is overloaded and stop when a fault stops the machine. RMS runs in singleplayer, multiplayer and on dedicated servers, in 27 languages. Workshop jobs take game time and can be made instant in the settings, and a machine that is not in the workshop, or an implement, can be left out of RMS from the fleet page, on a server by an admin only.
+Hired workers slow down when the engine is overloaded and stop when a fault stops the machine.
+Play in singleplayer, multiplayer or on dedicated servers, in 27 languages, and make workshop jobs instant in the settings if you wish.
 
 Compatibility
 
-Attach Implements Manually, CVT Addon, Extended Leasing, AutoDrive, Courseplay, Manual Attach, Mobile Workshop, Realistic Harvesting, Red Tape, Use Up Your Tyres and Variable Tire Pressure.
+AutoDrive, Courseplay, CVT Addon, Extended Leasing, Mobile Workshop, Realistic Harvesting and Variable Tire Pressure.
 
 Maintenance Shop Category
 
@@ -70,47 +81,58 @@ Changelog Version 1.0.0.0-beta.7:
 
 Please download this mod only from the official Farming Simulator ModHub and keep the original link. Reuploading, redistribution, modification or copying of this mod or any of its files, in whole or in part, is not permitted without the author's written consent.]]></en>
 
-        <de><![CDATA[Realistic Mechanical Systems gibt den Maschinen, die ihr fahrt, die Mechanik echter Maschinen. Statt eines einzigen Schadenswerts besteht jede aus ihren Systemen: Motor, Getriebe, Hydraulik, Kühlsystem, Kraftstoffsystem, Elektrik, Fahrwerk sowie Zapfwelle oder Erntetechnik. Jedes System besteht aus den Teilen, die in ihm ausfallen, und jedes Teil verschleißt je nachdem, wie ihr die Maschine einsetzt. Anbaugeräte behalten den Verschleiß des Spiels, der bei überfälliger Schmierung schneller wird: Die Technikübersicht zeigt es an einem Bolzen im Schnitt. Ihre Reifen verschleißen wie die der Maschinen.
+        <de><![CDATA[Realistic Mechanical Systems gibt euren Maschinen die Mechanik echter Maschinen.
+Statt eines einzigen Schadenswerts besteht jedes System, vom Motor bis zum Fahrwerk, aus Teilen, die je nach eurer Nutzung verschleißen.
+Pflegt eure Maschinen, erkennt die ersten Anzeichen eines Defekts und repariert rechtzeitig.
 
-Verschleiß und Defekte
+Verschleiß & Defekte
 
-Teile verschleißen mit den Betriebsstunden, und schneller unter dem, was sie an einer echten Maschine belastet: ein überlasteter Motor, ein Motor, der vor dem Warmlaufen gefordert wird, Radschlupf, eine überfällige Wartung, harte Stöße oder Fahren gegen die angezogene Feststellbremse. Ein verschlissenes Teil fällt irgendwann aus, und der Defekt verschlimmert sich Schritt für Schritt, mit Leistungsverlust, Rauch, Geräuschen oder Undichtigkeiten, bis die Maschine stehen bleibt. Ein Motor kann sein Öl über die Ölwannendichtung oder den hinteren Kurbelwellendichtring verlieren und frisst sich binnen Minuten fest, sobald ihm der Öldruck fehlt. Das Armaturenbrett zeigt nur die Kontrollleuchten, die die Maschine besitzt, für das, was sie misst oder ihre Steuergeräte erkennen.
+Teile verschleißen mit den Betriebsstunden, und schneller, wenn ihr den Motor überlastet, ihn kalt fordert oder seine Wartung aufschiebt.
+Ein Defekt verschlimmert sich Schritt für Schritt, mit Rauch, Geräuschen, Undichtigkeiten oder Leistungsverlust, bis die Maschine stehen bleibt.
 
-Reifen und Raupen
+Reifen & Raupen
 
-Jeder Reifen und jede Raupe verschleißt für sich, an Maschinen, Anhängern und Geräten, und schneller auf der Straße, bei Schlupf oder unter mehr Last, als die Größe erlaubt. Die Stollen werden kürzer, bis das Profil glatt ist, und sobald drei Viertel davon fehlen, sinkt der Grip auf dem Feld. Gummi wird zudem mit dem Alter rissig. Jeder Reifen hat einen Druck für die Straße und einen niedrigeren für das Feld, Straßenreifen von Lkw und Pkw nur den für die Straße, und verliert jeden Monat etwas Luft: Mit zu wenig Druck verschleißt er auf der Straße schneller. Reifenpannen sind sehr selten: Der Reifen verliert seine Luft über Nacht oder in wenigen Minuten, und ein platt gefahrener Reifen ist verloren. Zu Fuß zeigt das Rad, das ihr anseht, Marke, Größe, Druck, verbleibende Stollenhöhe und die Stunden bis zum Wechsel. Neue oder gebrauchte Reifen und neue Raupen werden achsweise montiert, und ein wieder montierter Radsatz behält seinen Verschleiß. Wie lange sie halten, folgt der Einstellung „Lebensdauer einer Maschine“.
+Jeder Reifen und jede Raupe verschleißt je nach eurer Fahrweise: Straße, Schlupf und Überlastung nutzen die Stollen ab, bis das Profil glatt ist.
+Stellt den Druck für die Straße oder für das Feld ein und montiert neue oder gebrauchte Reifen, Achse für Achse.
 
 Werkstätten
 
-Der Händler, eure eigene Werkstatt und die mobile Werkstatt bieten Inspektion, Wartung, Reparatur, Reifenwechsel und -reparatur sowie Motoroptimierung an. Standardmäßig übernimmt eine Überholung der Händler oder eure eigene Werkstatt, Hochvoltarbeiten nur der Händler. Eure eigene Werkstatt bessert auch den Lack aus; die komplette Neulackierung und das Nachfüllen bleiben dem Händler vorbehalten. Preis, Dauer und Ergebnis hängen von der Arbeit und den gewählten Optionen ab, und jeder Kostenvoranschlag nennt die Teile, die er ersetzt, als Gebraucht-, Nachbau- oder Originalteil. Eine neue Maschine hat eine Herstellergarantie von 24 Monaten oder 2.000 Stunden, die sich beim Kauf verlängern lässt. Der Händler und die mobile Werkstatt reparieren einen gedeckten Defekt; eine vernachlässigte Wartung oder ein falscher Einsatz lässt den dadurch verursachten Defekt ohne Garantie.
+Lasst eure Maschinen beim Händler, in eurer eigenen Werkstatt oder in der mobilen Werkstatt prüfen, warten und reparieren, mit Gebraucht-, Nachbau- oder Originalteilen.
+Verschlissene Maschinen lassen sich überholen und neu lackieren, Motoren optimieren, und neu gekaufte Maschinen haben eine Werksgarantie.
 
 Pflege auf dem Hof
 
-Die Kontrolle vor dem Einsatz, zu Fuß rund um die Maschine, zeigt die Füllstände, die Verschmutzung von Kühler und Luftfilter, den Zustand der Reifen und die fälligen Schmierstellen und sagt dann, ob die Maschine einsatzbereit ist. Auch Anhänger und Geräte haben ihre eigene: Schmierung, Verschleiß und Reifen. Jede Maschine und jedes Gerät, das geschmiert werden muss, hat eigene Schmierstellen und Intervalle für die Fettpresse, und das Druckluftgebläse befreit den Kühler und den Luftfilter von Staub. Das Reifenfüllset stellt den Reifendruck ein, und das Reparaturset mit Stopfen schließt ein Loch in der Lauffläche an Ort und Stelle. Druckluftgebläse und Reifenfüllset bekommen ihre Luft von einem Traktor oder vom Hofkompressor, über einen Schlauch, den man selbst anschließt. Öle, Kühlmittel und AdBlue gibt es in Kanistern und Fässern, AdBlue auch im Tank mit 1.000 l, und ein falsches Produkt verunreinigt seinen Kreislauf. Der Diagnosewagen lädt Batterien und liest mit seinem optionalen Diagnosegerät Fehlercodes aus, löscht sie, zeigt Live-Messwerte, testet Bauteile und regeneriert den Partikelfilter. Starthilfekabel starten eine Maschine von einer anderen aus, und die Abschleppstange bringt einen liegengebliebenen Traktor nach Hause. Der Schlauch der Fasspumpe, die Starthilfekabel, die Kabel des Ladegeräts und das Kabel des Diagnosegeräts sind zu sehen: Sie hängen durch und liegen auf dem Boden, und die Kabel zur Batterie verschwinden unter der Maschine, auf der Seite, auf der ihr Typ sie hat.
+Geht für die Kontrolle vor dem Einsatz um eure Maschine, füllt dann ihre Flüssigkeiten auf, schmiert sie und blast den Staub aus Kühler und Luftfilter.
+Lest Fehlercodes mit dem Diagnosegerät aus, gebt einer Maschine mit leerer Batterie Starthilfe und holt einen liegengebliebenen Traktor mit der Abschleppstange nach Hause.
 
 Maschinen ihrer Zeit
 
-Jede Maschine ist so ausgestattet, wie es ihr Baujahr erlaubt: Steuergeräte und Kontrollleuchten ihrer Zeit, erst Visco-, dann elektronische Lüfter, automatischer Allradantrieb ab 1993, automatische Feststellbremse an neueren Maschinen mit stufenlosem Getriebe oder Lastschaltgetriebe, AdBlue mit Warnleuchte an den Motoren, die es benötigen, und Leistungsminderung bei fast leerem Tank an Stage-IV- und Stage-V-Motoren, und Partikelfilter an Stage-V-Dieseln. Dieselmotoren brauchen bei Kälte länger zum Vorglühen. Batterie, Lichtmaschine und Anlasser sind für jede Maschine ausgelegt, mit 12 oder 24 Volt, und die Batterie altert mit dem Kalender. Elektrische Maschinen haben einen Elektromotor, eine Traktionsbatterie und eine Leistungselektronik, deren Leistung von ihrer Temperatur abhängt.
+Jede Maschine ist so ausgestattet, wie es ihr Baujahr erlaubt, von den Kontrollleuchten im Armaturenbrett bis zu AdBlue und Partikelfilter.
+Elektrische Maschinen haben ihren eigenen Elektromotor, eine Traktionsbatterie und eine Leistungselektronik.
 
 Ankuppeln von Hand
 
-Dreipunktgeräte und Frontlader werden zu Fuß am Anbau an- und abgekuppelt, Anhänger, Schneidwerke und Laderwerkzeuge wie bisher aus der Kabine. Nach dem Ankuppeln bleiben die Gelenkwelle, die Hydraulikschläuche, der Stromstecker und die Druckluftleitungen anzuschließen, für die der Traktor einen Anschluss hat. Zu Fuß markiert ein Piktogramm des echten Teils jeden davon, orange, solange er offen ist, und grün, sobald er sitzt: Haltet die Ankuppeltaste darauf, um ihn anzuschließen oder zu trennen, die Gelenkwelle bei abgestelltem Motor. Mit getrennter Gelenkwelle läuft ein Gerät nicht an; mit getrennten Hydraulikschläuchen könnt ihr es weder klappen, kippen noch drehen, und ein Gerät, das sich mit eigenen Zylindern hebt, weder heben noch senken, die anderen hebt das Hubwerk des Traktors weiterhin; mit getrenntem Stecker bleiben seine Lichter aus, und ein Anhänger mit getrennter Druckluft bleibt gebremst. Vor dem Abkuppeln werden sie alle getrennt. Überladerohre schließen sich von selbst an, und ein Schlauch, für den der Traktor keinen Anschluss hat, wird nicht verlangt: Das Gerät arbeitet damit wie im Spiel. Helfer schließen Fehlendes selbst an, Auftragsgeräte bleiben wie im Spiel, und zwei Einstellungen schalten das Ankuppeln zu Fuß und die Anschlüsse von Hand ab.
+Steigt aus der Kabine, um eure Dreipunktgeräte und euren Frontlader anzukuppeln und um Gelenkwelle, Hydraulikschläuche, Stromstecker und Druckluft eurer Geräte und Anhänger anzuschließen.
+Ein Piktogramm zeigt euch, was noch anzuschließen ist, und zwei Einstellungen bringen das Ankuppeln des Spiels zurück.
 
 Fahren
 
-Zwei- oder Allradantrieb, Differenzialsperren und Feststellbremse liegen in eurer Hand, und der Antriebsstrang wird belastet, wenn beide Achsen in einer engen Kurve gegeneinander arbeiten. Eine verschlissene Lenkung zeigt Spiel, Ziehen und Flattern. Das RMS-Armaturenbrett zeigt Kühlmittel- und Leistungsanzeige, die Kontrollleuchten der Maschine und einen Bordcomputer mit Verbrauch, bearbeiteter Fläche und Masse. Geräte verlangen so viel Kraft wie echte oder die Leistung, die das Spiel vorsieht: Das wählt ihr in den Einstellungen.
+Allradantrieb, Differenzialsperren und Feststellbremse liegen in eurer Hand.
+Das RMS-Armaturenbrett zeigt Temperatur, Leistung, Kontrollleuchten und einen Bordcomputer, und Geräte können so viel Kraft verlangen wie echte.
 
-Kaufen, Verkaufen und Leasen
+Kaufen, Verkaufen & Leasen
 
-Gebrauchte Maschinen werden nach Alter und Betriebsstunden bewertet und kommen mit dem Verschleiß, den ihr Vorbesitzer hinterlassen hat. Eine Maschine wird zu ihrem Wert verkauft, abzüglich der Reparaturen, die sie braucht, und ihrer abgefahrenen Reifen. Eine geleaste Maschine geht mit überfälliger Wartung, Reparaturen, abgefahrenen Reifen und Wäsche in Rechnung zurück.
+Gebrauchte Maschinen kommen mit dem Verschleiß, den ihr Vorbesitzer hinterlassen hat, und eure eigenen bringen weniger ein, wenn sie Reparaturen oder Reifen brauchen.
+Gebt eine geleaste Maschine sauber und in gutem Zustand zurück, oder zahlt für überfällige Wartung, Reparaturen, abgefahrene Reifen und Wäsche.
 
-Helfer, Mehrspieler und Einstellungen
+Helfer, Mehrspieler & Einstellungen
 
-Helfer, auch die Fahrer von AutoDrive und Courseplay, werden langsamer, wenn der Motor überlastet ist, und halten an, wenn ein Defekt die Maschine stoppt. RMS läuft im Einzelspieler, im Mehrspieler und auf dedizierten Servern, in 27 Sprachen. Werkstattarbeiten brauchen Spielzeit und lassen sich in den Einstellungen sofort erledigen, und eine Maschine, die nicht in der Werkstatt ist, oder ein Gerät lässt sich auf der Fuhrparkseite von RMS ausnehmen, auf einem Server nur durch einen Admin.
+Helfer werden langsamer, wenn der Motor überlastet ist, und halten an, wenn ein Defekt die Maschine stoppt.
+Spielt im Einzelspieler, im Mehrspieler oder auf dedizierten Servern, in 27 Sprachen, und lasst Werkstattarbeiten auf Wunsch in den Einstellungen sofort erledigen.
 
 Kompatibilität
 
-Attach Implements Manually, CVT Addon, Extended Leasing, AutoDrive, Courseplay, Manual Attach, Mobile Workshop, Realistic Harvesting, Red Tape, Use Up Your Tyres und Variable Tire Pressure.
+AutoDrive, Courseplay, CVT Addon, Extended Leasing, Mobile Workshop, Realistic Harvesting und Variable Tire Pressure.
 
 Shopkategorie Wartung
 
@@ -132,47 +154,58 @@ Changelog Version 1.0.0.0-beta.7:
 
 Bitte lade diesen Mod ausschließlich aus dem offiziellen Farming Simulator ModHub herunter und behalte den originalen Link bei. Das erneute Hochladen, die Weitergabe, Veränderung oder das Kopieren dieses Mods oder seiner Dateien, ganz oder teilweise, ist ohne die schriftliche Zustimmung des Autors nicht gestattet.]]></de>
 
-        <fr><![CDATA[Realistic Mechanical Systems donne aux machines que vous conduisez la mécanique des vraies. Au lieu d'une valeur unique de dégâts, chacune est faite de ses systèmes : moteur, transmission, hydraulique, système de refroidissement, système de carburant, système électrique, châssis, et la prise de force ou les organes de récolte. Chaque système est fait des pièces qui y tombent en panne, et chaque pièce s'use selon la façon dont la machine est menée. Les outils gardent l'usure du jeu, plus rapide quand leur graissage est en retard : le Tableau de bord mécanique le montre sur un axe en coupe. Leurs pneus s'usent comme ceux des machines.
+        <fr><![CDATA[Realistic Mechanical Systems donne à vos machines la mécanique des vraies.
+Au lieu d'une valeur unique de dégâts, chaque système, du moteur au châssis, est fait de pièces qui s'usent selon votre façon de l'utiliser.
+Entretenez vos machines, repérez les premiers signes d'une panne et réparez à temps.
 
 Usure et pannes
 
-Les pièces s'usent avec les heures de travail, et plus vite sous ce qui les éprouve sur une vraie machine : un moteur surchargé, un moteur sollicité avant d'être chaud, le patinage, un entretien en retard, les chocs ou la conduite frein de parking serré. Une pièce usée finit par lâcher, et la panne s'aggrave par étapes, perte de puissance, fumée, bruits ou fuites, jusqu'à l'arrêt de la machine. Un moteur peut perdre son huile par son joint de carter ou son joint arrière de vilebrequin, et serre en quelques minutes une fois privé de pression d'huile. Le tableau de bord n'allume que les voyants dont la machine est équipée, pour ce qu'elle mesure ou ce que ses calculateurs détectent.
+Les pièces s'usent avec les heures de travail, et plus vite si vous surchargez le moteur, le faites forcer à froid ou repoussez son entretien.
+Une panne s'aggrave par étapes, avec de la fumée, des bruits, des fuites ou une perte de puissance, jusqu'à l'arrêt de la machine.
 
 Pneus et chenilles
 
-Chaque pneu et chaque chenille s'use séparément, sur les machines, les remorques et les outils, et plus vite sur la route, en patinant ou sous une charge que sa taille ne permet pas. Ses crampons raccourcissent jusqu'à ce qu'il soit lisse, et il perd de l'adhérence au champ dès qu'il en manque les trois quarts. La gomme se craquelle aussi avec l'âge. Chaque pneu a une pression pour la route et une plus basse pour le champ, un pneu routier de camion ou de voiture seulement celle de la route, et perd un peu d'air chaque mois : trop bas sur la route, il s'use plus vite. Les crevaisons sont très rares : le pneu se vide en une nuit ou en quelques minutes, et un pneu qui a roulé à plat est perdu. À pied, la roue que vous regardez indique sa marque, sa taille, sa pression, la hauteur de crampon restante et les heures avant son remplacement. Les pneus neufs ou d'occasion et les chenilles neuves se montent par essieu, et un jeu de roues remis sur une machine garde son usure. Leur durée suit le réglage « Longévité d'une machine ».
+Chaque pneu et chaque chenille s'use selon votre conduite : la route, le patinage et la surcharge usent les crampons jusqu'à la gomme lisse.
+Réglez la pression pour la route ou pour le champ, et montez des pneus neufs ou d'occasion, essieu par essieu.
 
 Ateliers
 
-Le concessionnaire, votre atelier personnel et l'atelier mobile proposent inspection, entretien, réparation, changement et réparation de pneus et reprogrammation moteur. Par défaut, la remise à neuf se fait chez le concessionnaire ou dans votre atelier, et les travaux haute tension chez le concessionnaire seulement. Votre atelier fait aussi les retouches de peinture ; la peinture complète et l'appoint des fluides reviennent au concessionnaire. Le prix, la durée et le résultat dépendent du travail et des options choisies, et chaque devis liste les pièces qu'il remplace, en qualité occasion, adaptable ou origine. Une machine neuve a une garantie constructeur de 24 mois ou 2 000 heures, prolongeable à l'achat. Le concessionnaire et l'atelier mobile réparent une panne couverte ; un entretien négligé ou une mauvaise utilisation laisse sans garantie la panne qu'il a causée.
+Faites inspecter, entretenir et réparer vos machines chez le concessionnaire, dans votre atelier ou à l'atelier mobile, avec des pièces d'occasion, adaptables ou d'origine.
+Une machine usée peut être remise à neuf et repeinte, un moteur reprogrammé, et les machines neuves que vous achetez ont une garantie usine.
 
 L'entretien à la ferme
 
-Le contrôle avant utilisation, à pied autour de la machine, montre les niveaux des fluides, l'encrassement du radiateur et du filtre à air, l'état des pneus et les points de graissage dus, puis dit si elle est bonne pour le service. Les remorques et les outils ont aussi le leur : graissage, usure et pneus. Chaque machine et chaque outil à graisser a ses propres points et intervalles pour le pistolet à graisse, et la soufflette dégage le radiateur et la poussière du filtre à air. Le kit de gonflage règle la pression d'un pneu, et le kit à mèches bouche sur place un trou de la bande de roulement. La soufflette et le kit de gonflage prennent leur air sur un tracteur ou sur le compresseur de la ferme, par un tuyau à brancher soi-même. Huiles, liquides de refroidissement et AdBlue se vendent en bidons et en fûts, l'AdBlue aussi en cuve de 1 000 l, et un mauvais produit contamine son circuit. Le chariot de diagnostic recharge les batteries et, avec son option valise de diagnostic, lit et efface les codes défaut, affiche les mesures en direct, teste les composants et régénère le filtre à particules. Les câbles de démarrage relancent une machine depuis une autre, et la barre de remorquage ramène un tracteur en panne. Le tuyau de la pompe à fût, les câbles de démarrage, ceux du chargeur et celui de la valise de diagnostic se voient : ils pendent et reposent au sol, et ceux d'une batterie entrent sous la machine, du côté où son type la porte.
+Faites le tour de votre machine pour le contrôle avant utilisation, puis complétez ses fluides, graissez-la et soufflez la poussière de son radiateur et de son filtre à air.
+Lisez les codes défaut avec la valise de diagnostic, relancez une machine à la batterie vide avec les câbles de démarrage et ramenez un tracteur en panne avec la barre de remorquage.
 
 Des machines de leur époque
 
-Chaque machine est équipée comme son année le permet : calculateurs et voyants de son temps, ventilateur visqueux puis électronique, quatre roues motrices automatiques à partir de 1993, frein de parking automatique sur les machines récentes à variation continue et powershift, AdBlue avec son voyant sur les moteurs qui en utilisent et perte de puissance quand il est presque épuisé sur les Stage IV et V, filtre à particules sur les diesels Stage V. Les diesels demandent un préchauffage plus long par temps froid. Batterie, alternateur et démarreur sont dimensionnés pour chaque machine, en 12 ou 24 volts, et la batterie vieillit avec le calendrier. Les machines électriques ont un moteur électrique, une batterie de traction et une électronique de puissance, dont la puissance dépend de leur température.
+Chaque machine est équipée comme son année le permet, des voyants du tableau de bord à l'AdBlue et au filtre à particules.
+Les machines électriques ont leur propre moteur électrique, leur batterie de traction et leur électronique de puissance.
 
 Attelage manuel
 
-Les outils trois points et les chargeurs frontaux s'attellent et se détellent à pied, à l'attelage ; les remorques, les coupes et les outils de chargeur toujours depuis la cabine. Une fois l'outil attelé, il reste à brancher le cardan, les flexibles hydrauliques, la prise électrique et l'air pour lesquels le tracteur a une prise. À pied, un pictogramme de la vraie pièce marque chacun d'eux, orange tant qu'il reste à faire et vert une fois fait : maintenez la touche d'attelage dessus pour le brancher ou le débrancher, le cardan moteur arrêté. Cardan débranché, un outil ne démarre pas ; flexibles hydrauliques débranchés, vous ne pouvez ni le déplier, ni le faire basculer, ni le retourner, ni lever ou baisser un outil qui le fait par ses propres vérins, et le relevage du tracteur lève toujours les autres ; prise débranchée, ses feux restent éteints, et une remorque à l'air débranché garde ses freins serrés. Tous se débranchent avant de dételer. Les tuyaux de transfert se branchent seuls, et un flexible pour lequel le tracteur n'a pas de prise n'est pas demandé : l'outil fonctionne avec lui comme dans le jeu. Les ouvriers branchent seuls ce qui manque, les outils de contrat restent comme dans le jeu, et deux paramètres coupent l'attelage à pied et les branchements à la main.
+Descendez de la cabine pour atteler vos outils trois points et votre chargeur frontal, et pour brancher le cardan, les flexibles hydrauliques, la prise électrique et l'air de vos outils et remorques.
+Un pictogramme vous montre ce qu'il reste à brancher, et deux réglages vous rendent l'attelage du jeu.
 
 Conduite
 
-Deux ou quatre roues motrices, blocages de différentiel et frein de parking sont entre vos mains, et la transmission force quand les deux ponts se contrarient dans un virage serré. Une direction usée prend du jeu, tire d'un côté et fait flotter les roues avant. Le tableau de bord RMS affiche les jauges de température et de puissance, les voyants de la machine et un ordinateur de bord avec consommation, surface travaillée et masse. Les outils demandent l'effort de vrais outils ou la puissance prévue par le jeu, au choix dans les paramètres.
+Quatre roues motrices, blocages de différentiel et frein de parking sont entre vos mains.
+Le tableau de bord RMS affiche la température, la puissance, les voyants et un ordinateur de bord, et les outils peuvent demander l'effort de vrais outils.
 
 Acheter, revendre et louer
 
-Les machines d'occasion sont estimées sur leur âge et leurs heures, et arrivent avec l'usure laissée par leur ancien propriétaire. Une machine se revend ce qu'elle vaut, moins les réparations qu'elle demande et ses pneus usés. Une machine louée revient avec son entretien en retard, ses réparations, ses pneus usés et son lavage facturés.
+Les machines d'occasion arrivent avec l'usure laissée par leur ancien propriétaire, et les vôtres se revendent moins cher si elles demandent des réparations ou des pneus.
+Rendez une machine louée propre et en bon état, ou payez son entretien en retard, ses réparations, ses pneus usés et son lavage.
 
 Ouvriers, multijoueur et réglages
 
-Les ouvriers, y compris les chauffeurs d'AutoDrive et de Courseplay, ralentissent quand le moteur est surchargé et s'arrêtent quand une panne arrête la machine. RMS fonctionne en solo, en multijoueur et sur serveur dédié, en 27 langues. Les travaux d'atelier prennent du temps de jeu et peuvent devenir instantanés dans les réglages, et une machine qui n'est pas à l'atelier, ou un outil, peut être retirée de RMS depuis la page de la flotte, sur un serveur par un administrateur seulement.
+Les ouvriers ralentissent quand le moteur est surchargé et s'arrêtent quand une panne arrête la machine.
+Jouez en solo, en multijoueur ou sur serveur dédié, en 27 langues, et rendez les travaux d'atelier instantanés dans les réglages si vous le souhaitez.
 
 Compatibilité
 
-Attach Implements Manually, CVT Addon, Extended Leasing, AutoDrive, Courseplay, Manual Attach, Mobile Workshop, Realistic Harvesting, Red Tape, Use Up Your Tyres et Variable Tire Pressure.
+AutoDrive, Courseplay, CVT Addon, Extended Leasing, Mobile Workshop, Realistic Harvesting et Variable Tire Pressure.
 
 Catégorie Entretien du magasin
 

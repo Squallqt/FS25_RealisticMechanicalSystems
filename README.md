@@ -400,16 +400,7 @@ An electric machine is tracked like any other, with the parts it really has: an 
 
 ## Compatibility with Other Mods
 
-- **CVT Addon**: the mod keeps the wear of its gearbox, which RMS shows as a CVT Addon breakdown. A repair or an overhaul of the transmission puts it back as new; the overhaul adds the price of that breakdown. A `Temporary` is not offered for it: the mod drives its own warnings and limp mode from that wear, which a quick fix leaves in place.
-- **Extended Leasing**: the wash is billed once, and the deposit refund shows in the return window.
-- **Attach Implements Manually** and **Manual Attach**: RMS leaves attaching and connecting to them: it shows no pictogram, asks for nothing and refuses nothing, and `Attaching on Foot` and `Manual Connections` are locked in the settings.
-- **AutoDrive** and **Courseplay**: their drivers slow down on an overload like the game's helpers, and a breakdown that stops the machine stops them too. A Courseplay driver pushing against an obstacle without moving stops like the game's helpers; AutoDrive keeps its own way out.
-- **Mobile Workshop**: its workshop screen works as the RMS mobile workshop, with the same limits.
-- **Realistic Harvesting** (`1.6.5.0` or higher): losses, throughput and stops follow the wear of the RMS harvesting parts, and the engine load is the figure it shows whenever it counts, on a self-propelled harvester as on a tractor pulling one; with its Engine Power Limit set to Arcade, RMS computes the load as without it; its speed limit stays its own.
-- **Red Tape**: machines lent by a scheme are handled like contract machines, without wear.
-- **Use Up Your Tyres**: RMS leaves the tyres and tracks to it: it neither wears, draws nor bills them, and `Tyre and Track Wear` is locked in the settings. The wear RMS had counted comes back once that mod is removed.
-- **Variable Tire Pressure**: it sets the pressure from the cab, and RMS does the rest. On the axles it sets, the wheel card, the wear and the grip follow the pressure of its screen, and a wheel stands and squashes as it would at that pressure on any other machine: its `Road Deformation`, `Field Deformation` and `Min. Tire Height` sliders change nothing there. Its keys need the engine running, which drives the compressor. The system makes up for the air its tyres lose each month. A tyre inflated, deflated or plugged by hand keeps its air until the next setting; one with a hole empties again after each, and a setting does not refill a tyre cut by a stone. The pre-use check says whether its pressure suits the load, in the field and on roads.
-- **Mods giving canola, maize or other crops straw to bale**: the straw chopper wears on that straw too, and once broken it leaves that straw in a swath.
+AutoDrive, Courseplay, CVT Addon, Extended Leasing, Mobile Workshop, Realistic Harvesting and Variable Tire Pressure.
 
 ## Installation
 
