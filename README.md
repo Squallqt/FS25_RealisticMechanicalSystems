@@ -10,6 +10,7 @@ In-depth vehicle wear, failure, diagnostics, maintenance, and repair system for 
 ![Multiplayer](https://img.shields.io/badge/multiplayer-supported-success.svg)
 ![Languages](https://img.shields.io/badge/languages-27-blue.svg)
 [![License](https://img.shields.io/badge/license-All_Rights_Reserved-red.svg)](LICENSE)
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-support_my_work-FF5E5B.svg?logo=kofi&logoColor=white)](https://ko-fi.com/squallqt)
 
 Every machine is built from up to 8 individual systems, each with its own condition, its own wear factors, and its own way of failing. Service on schedule, work the machine within its limits, and watch for the early symptoms: the cheapest repair is always the one you catch first.
 
@@ -963,6 +964,7 @@ These commands serve to test the mod. Unless noted, a command acts on the vehicl
 
 - [GitHub Issues](https://github.com/Squallqt/FS25_RealisticMechanicalSystems/issues)
 - [GitHub Discussions](https://github.com/Squallqt/FS25_RealisticMechanicalSystems/discussions)
+- [Ko-fi](https://ko-fi.com/squallqt): entirely optional. The mod stays free for everyone, and a donation gives no early access, priority or special request.
 
 ## License
 
