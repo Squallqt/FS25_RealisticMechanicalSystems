@@ -1069,7 +1069,7 @@ local function measureHarvestWork(vehicle, state, input, now)
     state.source, state.isWet = "rms", vehicle:getIsThreshingDuringRain()
 
     local api = RMS_Utils.getHarvestModApi()
-    if api ~= nil and api.isActivelyHarvesting(vehicle) and not RMS_Utils.getIsHarvestModArcade() then
+    if api ~= nil and api.isActivelyHarvesting(vehicle) and not RMS_Utils.getIsHarvestModArcade(api) then
         local power = api.getPowerBreakdown(vehicle)
         local processHp = power.pProcess + power.pChopper + power.pSoil
         local load = api.getEngineLoad(vehicle) / 100
@@ -1274,8 +1274,11 @@ local function getHarvestSpec(vehicle)
     return spec
 end
 
--- grain loss in percent, engine power in hp, power demand as a factor
+-- grain loss in percent, engine power in hp, power demand as a factor, wear from 0 to 1
 RealisticMechanicalSystems.HARVEST_WEAR_PROVIDER = {
+    getWearAmount = function(vehicle)
+        return getHarvestSpec(vehicle) ~= nil and RMS_Hud.getReportedDamage(vehicle) or nil
+    end,
     getWearLoss = function(vehicle)
         local spec = getHarvestSpec(vehicle)
         if spec == nil then

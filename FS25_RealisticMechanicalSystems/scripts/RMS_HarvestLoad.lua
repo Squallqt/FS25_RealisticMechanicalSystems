@@ -88,7 +88,7 @@ function RMS_HarvestLoad.getHarvestLoad(harvester)
         return nil
     end
     local api = RMS_Utils.getHarvestModApi()
-    if api ~= nil and api.isRHMActive(harvester) and not RMS_Utils.getIsHarvestModArcade() then
+    if api ~= nil and RMS_Utils.getIsHarvestModMachine(api, harvester) and not RMS_Utils.getIsHarvestModArcade(api) then
         return api.getEngineLoad(harvester) / 100, true
     end
     local spec = harvester.spec_RealisticMechanicalSystems

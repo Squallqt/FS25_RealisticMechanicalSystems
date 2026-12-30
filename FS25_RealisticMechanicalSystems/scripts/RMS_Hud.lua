@@ -2797,6 +2797,20 @@ function RMS_Hud:drawLoadMass(cardRightX)
     return self:drawTelemetryCard(cardRightX, card, weightIcon.CELL, weightIcon.INK, pieces)
 end
 
+---Returns the damage the last report of a machine shows
+-- @param table vehicle vehicle with a report log
+-- @return float? damage damage, 0 to 1, nil without a report
+function RMS_Hud.getReportedDamage(vehicle)
+    local condition, isComplete = vehicle:getReportedCondition()
+    local bar = RMS_Hud.CONDITION_BAR
+    if isComplete == nil then
+        return nil
+    elseif isComplete then
+        return 1 - math.max(condition, bar.FILL_MIN)
+    end
+    return 1 - bar.FILL_BY_TIER[RMS_Utils.getConditionTier(condition)]
+end
+
 ---Returns the damage the game's bar shows for the selected machine
 -- @param table vehicle vehicle controlled
 -- @return float? damage damage, 0 to 1, nil to leave the game's
@@ -2806,14 +2820,8 @@ function RMS_Hud.getSelectedDamage(vehicle)
             if child.getReportedCondition == nil then
                 return child:getDamageAmount()
             end
-            local condition, isComplete = child:getReportedCondition()
-            local bar = RMS_Hud.CONDITION_BAR
-            if isComplete == nil then
-                return 1
-            elseif isComplete then
-                return 1 - math.max(condition, bar.FILL_MIN)
-            end
-            return 1 - bar.FILL_BY_TIER[RMS_Utils.getConditionTier(condition)]
+            -- an empty bar without a report
+            return RMS_Hud.getReportedDamage(child) or 1
         end
     end
     return nil

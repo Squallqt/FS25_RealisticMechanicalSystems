@@ -3663,12 +3663,28 @@ end
 -- @return table? api interface, nil without the mod
 function RMS_Utils.getHarvestModApi()
     local modEnv = _G.FS25_RealisticHarvesting
-    return modEnv ~= nil and modEnv.RHM_Api or nil
+    if modEnv == nil then
+        return nil
+    end
+    return modEnv.RH_Api or modEnv.RHM_Api
+end
+
+---Tells whether the harvesting mod works a machine
+-- @param table api interface of the harvesting mod
+-- @param table vehicle vehicle
+-- @return boolean isWorked true when it does
+function RMS_Utils.getIsHarvestModMachine(api, vehicle)
+    return (api.isRHActive or api.isRHMActive)(vehicle)
 end
 
 ---Tells whether the harvesting mod runs its Arcade engine setting
+-- @param table api interface of the harvesting mod
 -- @return boolean isArcade true on Arcade
-function RMS_Utils.getIsHarvestModArcade()
+function RMS_Utils.getIsHarvestModArcade(api)
+    if api.getMotorDifficulty ~= nil then
+        return api.getMotorDifficulty() == 1 -- Arcade
+    end
+    -- releases without the getter
     local modEnv = _G.FS25_RealisticHarvesting
     return modEnv.g_realisticHarvestManager.settings.difficultyMotor == modEnv.RHMSettings.DIFFICULTY_ARCADE
 end
