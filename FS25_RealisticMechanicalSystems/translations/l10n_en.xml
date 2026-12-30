@@ -1070,18 +1070,17 @@
         <text name="rms_tyre_air_effect_ruined" text="The tyre was driven flat and must be replaced."/>
         <text name="rms_tyre_air_effect_plug" text="Temporary repair. Have the tyre repaired at the workshop."/>
         <text name="rms_inflator_name" text="Tyre inflation kit"/>
-        <text name="rms_inflator_function" text="With this kit, you can check and set the pressure of your tyres. It must be connected to a tractor or a compressor."/>
+        <text name="rms_inflator_function" text="With this kit, you can check and set the pressure of your tyres. To inflate, connect it to a tractor or a compressor."/>
         <text name="rms_inflator_inflate" text="Inflate"/>
         <text name="rms_inflator_deflate" text="Deflate"/>
         <text name="rms_inflator_inflating" text="Inflating..."/>
         <text name="rms_inflator_deflating" text="Deflating..."/>
-        <text name="rms_inflator_time_left" text="Time left: %s"/>
+        <text name="rms_inflator_close" text="Close the valve"/>
+        <text name="rms_inflator_read" text="Close the valve to read the pressure."/>
         <text name="rms_hose_plug" text="Connect the hose"/>
         <text name="rms_hose_unplug" text="Disconnect the hose"/>
         <text name="rms_hose_missing" text="First connect the hose to the red air coupling of a tractor or to a compressor."/>
         <text name="rms_hose_engine_off" text="The engine of the tractor is off. Start it to supply air."/>
-        <text name="rms_inflator_minutes" text="%d min %d s"/>
-        <text name="rms_inflator_seconds" text="%d s"/>
         <text name="rms_inflator_limit" text="This kit cannot go above %s bar. Have the pressure set at the workshop."/>
         <text name="rms_inflator_lost" text="This tyre must be replaced."/>
         <text name="rms_hose_reach" text="The air hose restricts you from going any further. Disconnecting in %.1f m!"/>

@@ -1070,18 +1070,17 @@
         <text name="rms_tyre_air_effect_ruined" text="轮胎曾没气行驶，必须更换。"/>
         <text name="rms_tyre_air_effect_plug" text="临时修理。请在维修车间修理轮胎。"/>
         <text name="rms_inflator_name" text="轮胎充气套件"/>
-        <text name="rms_inflator_function" text="使用此套件可以检查和调节轮胎气压。需要连接到拖拉机或空气压缩机。"/>
+        <text name="rms_inflator_function" text="使用此套件可以检查和调节轮胎气压。充气时，请连接到拖拉机或空气压缩机。"/>
         <text name="rms_inflator_inflate" text="充气"/>
         <text name="rms_inflator_deflate" text="放气"/>
         <text name="rms_inflator_inflating" text="正在充气..."/>
         <text name="rms_inflator_deflating" text="正在放气..."/>
-        <text name="rms_inflator_time_left" text="剩余时间：%s"/>
+        <text name="rms_inflator_close" text="关闭开关"/>
+        <text name="rms_inflator_read" text="请关闭开关以读取气压。"/>
         <text name="rms_hose_plug" text="连接软管"/>
         <text name="rms_hose_unplug" text="断开软管"/>
         <text name="rms_hose_missing" text="请先将软管连接到拖拉机的红色气路接头或空气压缩机。"/>
         <text name="rms_hose_engine_off" text="拖拉机发动机已关闭。请启动发动机以供气。"/>
-        <text name="rms_inflator_minutes" text="%d 分 %d 秒"/>
-        <text name="rms_inflator_seconds" text="%d 秒"/>
         <text name="rms_inflator_limit" text="此套件最高只能充到 %s bar。请到维修车间调节气压。"/>
         <text name="rms_inflator_lost" text="此轮胎必须更换。"/>
         <text name="rms_hose_reach" text="空气软管限制您继续前进。%.1f 米后断开！"/>

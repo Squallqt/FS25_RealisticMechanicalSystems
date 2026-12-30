@@ -204,3 +204,11 @@ function RMS_TyrePressure.getPurgeFlow(volume)
     local C = RMS_Config.TYRES.AIR.PURGE
     return C.flow * (volume / C.volume) ^ C.exponent
 end
+
+---Returns what the open valve of a tyre lets through, for each bar before it
+-- @param float volume air it holds (l)
+-- @return float flow free air (l/min) by absolute bar
+function RMS_TyrePressure.getValveFlow(volume)
+    local C = RMS_Config.TYRES.AIR
+    return RMS_TyrePressure.getPurgeFlow(volume) / (C.PURGE.pressure + C.ATMOSPHERE)
+end

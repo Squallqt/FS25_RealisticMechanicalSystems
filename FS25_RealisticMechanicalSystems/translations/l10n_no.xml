@@ -1070,18 +1070,17 @@
         <text name="rms_tyre_air_effect_ruined" text="Dekket er kjørt flatt og må byttes."/>
         <text name="rms_tyre_air_effect_plug" text="Midlertidig reparasjon. Få dekket reparert på verkstedet."/>
         <text name="rms_inflator_name" text="Dekkpumpesett"/>
-        <text name="rms_inflator_function" text="Med dette settet kan du kontrollere og stille inn trykket i dekkene dine. Det må kobles til en traktor eller en kompressor."/>
+        <text name="rms_inflator_function" text="Med dette settet kan du kontrollere og stille inn trykket i dekkene dine. For å pumpe opp må det kobles til en traktor eller en kompressor."/>
         <text name="rms_inflator_inflate" text="Pump opp"/>
         <text name="rms_inflator_deflate" text="Slipp ut luft"/>
         <text name="rms_inflator_inflating" text="Pumper opp..."/>
         <text name="rms_inflator_deflating" text="Slipper ut luft..."/>
-        <text name="rms_inflator_time_left" text="Gjenstående tid: %s"/>
+        <text name="rms_inflator_close" text="Steng ventilen"/>
+        <text name="rms_inflator_read" text="Steng ventilen for å lese av trykket."/>
         <text name="rms_hose_plug" text="Koble til slangen"/>
         <text name="rms_hose_unplug" text="Koble fra slangen"/>
         <text name="rms_hose_missing" text="Koble først slangen til den røde luftkoblingen på en traktor eller til en kompressor."/>
         <text name="rms_hose_engine_off" text="Motoren på traktoren er av. Start den for å få luft."/>
-        <text name="rms_inflator_minutes" text="%d min %d s"/>
-        <text name="rms_inflator_seconds" text="%d s"/>
         <text name="rms_inflator_limit" text="Dette settet kan ikke gå over %s bar. Få trykket stilt inn på verkstedet."/>
         <text name="rms_inflator_lost" text="Dette dekket må byttes."/>
         <text name="rms_hose_reach" text="Luftslangen hindrer deg i å gå lenger. Kobles fra om %.1f m!"/>

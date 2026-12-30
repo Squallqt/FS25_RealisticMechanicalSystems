@@ -1070,18 +1070,17 @@
         <text name="rms_tyre_air_effect_ruined" text="Il pneumatico è stato usato a terra e va sostituito."/>
         <text name="rms_tyre_air_effect_plug" text="Riparazione provvisoria. Far riparare il pneumatico in officina."/>
         <text name="rms_inflator_name" text="Kit di gonfiaggio"/>
-        <text name="rms_inflator_function" text="Con questo kit è possibile controllare e regolare la pressione dei pneumatici. Va collegato a un trattore o a un compressore."/>
+        <text name="rms_inflator_function" text="Con questo kit è possibile controllare e regolare la pressione dei pneumatici. Per gonfiare, va collegato a un trattore o a un compressore."/>
         <text name="rms_inflator_inflate" text="Gonfiare"/>
         <text name="rms_inflator_deflate" text="Sgonfiare"/>
         <text name="rms_inflator_inflating" text="Gonfiaggio in corso..."/>
         <text name="rms_inflator_deflating" text="Sgonfiaggio in corso..."/>
-        <text name="rms_inflator_time_left" text="Tempo rimanente: %s"/>
+        <text name="rms_inflator_close" text="Chiudere la valvola"/>
+        <text name="rms_inflator_read" text="Chiudere la valvola per leggere la pressione."/>
         <text name="rms_hose_plug" text="Collegare il tubo"/>
         <text name="rms_hose_unplug" text="Scollegare il tubo"/>
         <text name="rms_hose_missing" text="Collegare prima il tubo all'attacco rosso dell'aria di un trattore o a un compressore."/>
         <text name="rms_hose_engine_off" text="Il motore del trattore è spento. Avviarlo per fornire aria."/>
-        <text name="rms_inflator_minutes" text="%d min %d s"/>
-        <text name="rms_inflator_seconds" text="%d s"/>
         <text name="rms_inflator_limit" text="Questo kit non supera %s bar. Far regolare la pressione in officina."/>
         <text name="rms_inflator_lost" text="Questo pneumatico va sostituito."/>
         <text name="rms_hose_reach" text="Il tubo dell'aria ti impedisce di andare oltre. Disattivazione tra %.1f m!"/>

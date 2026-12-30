@@ -1070,18 +1070,17 @@
         <text name="rms_tyre_air_effect_ruined" text="Lastik havasız sürülmüş, değiştirilmelidir."/>
         <text name="rms_tyre_air_effect_plug" text="Geçici onarım. Lastiği atölyede onartın."/>
         <text name="rms_inflator_name" text="Lastik şişirme kiti"/>
-        <text name="rms_inflator_function" text="Bu kitle lastiklerinizin basıncını kontrol edip ayarlayabilirsiniz. Bir traktöre veya kompresöre bağlanmalıdır."/>
+        <text name="rms_inflator_function" text="Bu kitle lastiklerinizin basıncını kontrol edip ayarlayabilirsiniz. Şişirmek için bir traktöre veya kompresöre bağlayın."/>
         <text name="rms_inflator_inflate" text="Şişir"/>
         <text name="rms_inflator_deflate" text="İndir"/>
         <text name="rms_inflator_inflating" text="Şişiriliyor..."/>
         <text name="rms_inflator_deflating" text="İndiriliyor..."/>
-        <text name="rms_inflator_time_left" text="Kalan süre: %s"/>
+        <text name="rms_inflator_close" text="Vanayı kapat"/>
+        <text name="rms_inflator_read" text="Basıncı okumak için vanayı kapatın."/>
         <text name="rms_hose_plug" text="Hortumu bağla"/>
         <text name="rms_hose_unplug" text="Hortumu çıkar"/>
         <text name="rms_hose_missing" text="Önce hortumu bir traktörün kırmızı hava bağlantısına veya bir kompresöre bağlayın."/>
         <text name="rms_hose_engine_off" text="Traktörün motoru kapalı. Hava sağlamak için çalıştırın."/>
-        <text name="rms_inflator_minutes" text="%d dk %d sn"/>
-        <text name="rms_inflator_seconds" text="%d sn"/>
         <text name="rms_inflator_limit" text="Bu kit en fazla %s bar basar. Basıncı atölyede ayarlatın."/>
         <text name="rms_inflator_lost" text="Bu lastik değiştirilmelidir."/>
         <text name="rms_hose_reach" text="Hava hortumu daha ileri gitmenizi engelliyor. %.1f m sonra ayrılacak!"/>

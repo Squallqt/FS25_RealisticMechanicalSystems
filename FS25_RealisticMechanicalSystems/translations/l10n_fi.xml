@@ -1070,18 +1070,17 @@
         <text name="rms_tyre_air_effect_ruined" text="Renkaalla on ajettu tyhjänä ja se on vaihdettava."/>
         <text name="rms_tyre_air_effect_plug" text="Väliaikainen korjaus. Korjauta rengas korjaamolla."/>
         <text name="rms_inflator_name" text="Renkaantäyttösarja"/>
-        <text name="rms_inflator_function" text="Tällä sarjalla voit tarkistaa ja säätää renkaidesi paineen. Se on liitettävä traktoriin tai kompressoriin."/>
+        <text name="rms_inflator_function" text="Tällä sarjalla voit tarkistaa ja säätää renkaidesi paineen. Täyttöä varten se on liitettävä traktoriin tai kompressoriin."/>
         <text name="rms_inflator_inflate" text="Täytä"/>
         <text name="rms_inflator_deflate" text="Tyhjennä"/>
         <text name="rms_inflator_inflating" text="Täytetään..."/>
         <text name="rms_inflator_deflating" text="Tyhjennetään..."/>
-        <text name="rms_inflator_time_left" text="Aikaa jäljellä: %s"/>
+        <text name="rms_inflator_close" text="Sulje venttiili"/>
+        <text name="rms_inflator_read" text="Sulje venttiili, niin voit lukea paineen."/>
         <text name="rms_hose_plug" text="Liitä letku"/>
         <text name="rms_hose_unplug" text="Irrota letku"/>
         <text name="rms_hose_missing" text="Liitä letku ensin traktorin punaiseen ilmaliittimeen tai kompressoriin."/>
         <text name="rms_hose_engine_off" text="Traktorin moottori on sammutettu. Käynnistä se, jotta saat ilmaa."/>
-        <text name="rms_inflator_minutes" text="%d min %d s"/>
-        <text name="rms_inflator_seconds" text="%d s"/>
         <text name="rms_inflator_limit" text="Tämän sarjan enimmäispaine on %s bar. Säädätä paine korjaamolla."/>
         <text name="rms_inflator_lost" text="Tämä rengas on vaihdettava."/>
         <text name="rms_hose_reach" text="Ilmaletku estää sinua menemästä pidemmälle. Irtoaa %.1f m päästä!"/>

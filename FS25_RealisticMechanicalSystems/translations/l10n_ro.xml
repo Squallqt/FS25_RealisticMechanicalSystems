@@ -1070,18 +1070,17 @@
         <text name="rms_tyre_air_effect_ruined" text="Anvelopa a rulat fără aer și trebuie înlocuită."/>
         <text name="rms_tyre_air_effect_plug" text="Reparație provizorie. Reparați anvelopa la atelier."/>
         <text name="rms_inflator_name" text="Set de umflare"/>
-        <text name="rms_inflator_function" text="Cu acest set, puteți verifica și regla presiunea anvelopelor. Trebuie conectat la un tractor sau la un compresor."/>
+        <text name="rms_inflator_function" text="Cu acest set, puteți verifica și regla presiunea anvelopelor. Pentru umflare, conectați-l la un tractor sau la un compresor."/>
         <text name="rms_inflator_inflate" text="Umflare"/>
         <text name="rms_inflator_deflate" text="Dezumflare"/>
         <text name="rms_inflator_inflating" text="Umflare în curs..."/>
         <text name="rms_inflator_deflating" text="Dezumflare în curs..."/>
-        <text name="rms_inflator_time_left" text="Timp rămas: %s"/>
+        <text name="rms_inflator_close" text="Închidere robinet"/>
+        <text name="rms_inflator_read" text="Închideți robinetul pentru a citi presiunea."/>
         <text name="rms_hose_plug" text="Conectează furtunul"/>
         <text name="rms_hose_unplug" text="Deconectează furtunul"/>
         <text name="rms_hose_missing" text="Conectați mai întâi furtunul la cupla de aer roșie a unui tractor sau la un compresor."/>
         <text name="rms_hose_engine_off" text="Motorul tractorului este oprit. Porniți-l pentru a furniza aer."/>
-        <text name="rms_inflator_minutes" text="%d min %d s"/>
-        <text name="rms_inflator_seconds" text="%d s"/>
         <text name="rms_inflator_limit" text="Acest set nu poate depăși %s bar. Reglați presiunea la atelier."/>
         <text name="rms_inflator_lost" text="Această anvelopă trebuie înlocuită."/>
         <text name="rms_hose_reach" text="Furtunul de aer vă împiedică să mergeți mai departe. Deconectare în %.1f m!"/>

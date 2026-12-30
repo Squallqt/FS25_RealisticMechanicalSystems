@@ -1070,18 +1070,17 @@
         <text name="rms_tyre_air_effect_ruined" text="Däcket har körts platt och måste bytas."/>
         <text name="rms_tyre_air_effect_plug" text="Tillfällig reparation. Låt verkstaden reparera däcket."/>
         <text name="rms_inflator_name" text="Däckpumpsats"/>
-        <text name="rms_inflator_function" text="Med den här satsen kan du kontrollera och ställa in trycket i dina däck. Den måste anslutas till en traktor eller en kompressor."/>
+        <text name="rms_inflator_function" text="Med den här satsen kan du kontrollera och ställa in trycket i dina däck. För att pumpa ansluter du den till en traktor eller en kompressor."/>
         <text name="rms_inflator_inflate" text="Pumpa"/>
         <text name="rms_inflator_deflate" text="Släpp ut luft"/>
         <text name="rms_inflator_inflating" text="Pumpar..."/>
         <text name="rms_inflator_deflating" text="Släpper ut luft..."/>
-        <text name="rms_inflator_time_left" text="Återstående tid: %s"/>
+        <text name="rms_inflator_close" text="Stäng ventilen"/>
+        <text name="rms_inflator_read" text="Stäng ventilen för att läsa av trycket."/>
         <text name="rms_hose_plug" text="Anslut slangen"/>
         <text name="rms_hose_unplug" text="Koppla ur slangen"/>
         <text name="rms_hose_missing" text="Anslut först slangen till den röda luftkopplingen på en traktor eller till en kompressor."/>
         <text name="rms_hose_engine_off" text="Traktorns motor är avstängd. Starta den för att få luft."/>
-        <text name="rms_inflator_minutes" text="%d min %d s"/>
-        <text name="rms_inflator_seconds" text="%d s"/>
         <text name="rms_inflator_limit" text="Den här satsen kan inte gå över %s bar. Låt verkstaden ställa in trycket."/>
         <text name="rms_inflator_lost" text="Det här däcket måste bytas."/>
         <text name="rms_hose_reach" text="Luftslangen hindrar dig från att gå längre. Kopplas från om %.1f m!"/>

@@ -1070,18 +1070,17 @@
         <text name="rms_tyre_air_effect_ruined" text="Le pneu a roulé à plat et doit être remplacé."/>
         <text name="rms_tyre_air_effect_plug" text="Réparation provisoire. Faites réparer le pneu à l'atelier."/>
         <text name="rms_inflator_name" text="Kit de gonflage"/>
-        <text name="rms_inflator_function" text="Avec ce kit, vous pouvez contrôler et régler la pression de vos pneus. Il doit être raccordé à un tracteur ou à un compresseur."/>
+        <text name="rms_inflator_function" text="Avec ce kit, vous pouvez contrôler et régler la pression de vos pneus. Pour gonfler, raccordez-le à un tracteur ou à un compresseur."/>
         <text name="rms_inflator_inflate" text="Gonfler"/>
         <text name="rms_inflator_deflate" text="Dégonfler"/>
         <text name="rms_inflator_inflating" text="Gonflage en cours..."/>
         <text name="rms_inflator_deflating" text="Dégonflage en cours..."/>
-        <text name="rms_inflator_time_left" text="Temps restant : %s"/>
+        <text name="rms_inflator_close" text="Fermer la vanne"/>
+        <text name="rms_inflator_read" text="Fermez la vanne pour lire la pression."/>
         <text name="rms_hose_plug" text="Brancher le tuyau"/>
         <text name="rms_hose_unplug" text="Débrancher le tuyau"/>
         <text name="rms_hose_missing" text="Branchez d'abord le tuyau à la prise d'air rouge d'un tracteur ou à un compresseur."/>
         <text name="rms_hose_engine_off" text="Le moteur du tracteur est arrêté. Démarrez-le pour fournir de l'air."/>
-        <text name="rms_inflator_minutes" text="%d min %d s"/>
-        <text name="rms_inflator_seconds" text="%d s"/>
         <text name="rms_inflator_limit" text="Ce kit ne peut pas dépasser %s bar. Faites régler la pression à l'atelier."/>
         <text name="rms_inflator_lost" text="Ce pneu doit être remplacé."/>
         <text name="rms_hose_reach" text="Le tuyau d'air vous empêche d'aller plus loin. Désactivation dans %.1f m !"/>

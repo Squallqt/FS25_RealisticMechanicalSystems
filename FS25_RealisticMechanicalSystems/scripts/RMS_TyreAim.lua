@@ -197,7 +197,7 @@ end
 -- @return table? part tyre part of RMS_TyreWear
 -- @return table? tyre tyre of the part
 function RMS_TyreAim.getTyre()
-    if target == nil or target.vehicle.isDeleted or target.reading.air == nil then
+    if target == nil or target.isKept or target.vehicle.isDeleted or target.reading.air == nil then
         return nil
     end
     return target.vehicle, target.part, target.tyre
@@ -223,20 +223,26 @@ function RMS_TyreAim.update(player, dt, canLook)
     end
     timer = 0
     -- the card of a tyre a tool works on stays, wherever the player looks
-    local tool, vehicle, part, tyre = player:getHeldHandTool(), nil, nil, nil
+    local tool, vehicle, part, tyre, isKept = player:getHeldHandTool(), nil, nil, nil, false
     local isTyreTool = tool ~= nil and tool.writeRMSTyreWork ~= nil
     if isTyreTool then
-        vehicle, part, tyre = tool:getRMSTyreAtWork()
+        vehicle, part, tyre, isKept = tool:getRMSTyreAtWork()
     end
-    if vehicle == nil or vehicle.isDeleted then
-        vehicle, part, tyre = RMS_TyreAim.getLookedAt(player)
+    if vehicle == nil or vehicle.isDeleted or isKept then
+        local other, otherPart, otherTyre = RMS_TyreAim.getLookedAt(player)
+        if isKept and other ~= nil and otherTyre ~= tyre then
+            tool:leaveRMSTyre()
+        end
+        if other ~= nil or not isKept or vehicle.isDeleted then
+            vehicle, part, tyre, isKept = other, otherPart, otherTyre, false
+        end
     end
     if vehicle == nil then
         target = nil
         return
     end
     local node, points = getOutline(part, tyre)
-    target = { vehicle = vehicle, node = node, points = points, part = part, tyre = tyre,
+    target = { vehicle = vehicle, node = node, points = points, part = part, tyre = tyre, isKept = isKept,
         reading = RMS_TyreWorkshop.readPart(vehicle, part, tyre) }
     if isTyreTool and RMS_TyreAim.getTyre() ~= nil then
         tool:writeRMSTyreWork(target.reading)

@@ -1070,18 +1070,17 @@
         <text name="rms_tyre_air_effect_ruined" text="De band is plat gereden en moet worden vervangen."/>
         <text name="rms_tyre_air_effect_plug" text="Tijdelijke reparatie. Laat de band repareren in de werkplaats."/>
         <text name="rms_inflator_name" text="Bandenpompset"/>
-        <text name="rms_inflator_function" text="Met deze set kun je de druk van je banden controleren en instellen. De set moet op een tractor of een compressor worden aangesloten."/>
+        <text name="rms_inflator_function" text="Met deze set kun je de druk van je banden controleren en instellen. Sluit de set om op te pompen aan op een tractor of een compressor."/>
         <text name="rms_inflator_inflate" text="Oppompen"/>
         <text name="rms_inflator_deflate" text="Lucht aflaten"/>
         <text name="rms_inflator_inflating" text="Bezig met oppompen..."/>
         <text name="rms_inflator_deflating" text="Bezig met lucht aflaten..."/>
-        <text name="rms_inflator_time_left" text="Resterende tijd: %s"/>
+        <text name="rms_inflator_close" text="Kraan sluiten"/>
+        <text name="rms_inflator_read" text="Sluit de kraan om de druk af te lezen."/>
         <text name="rms_hose_plug" text="Slang aansluiten"/>
         <text name="rms_hose_unplug" text="Slang loskoppelen"/>
         <text name="rms_hose_missing" text="Sluit de slang eerst aan op de rode luchtkoppeling van een tractor of op een compressor."/>
         <text name="rms_hose_engine_off" text="De motor van de tractor staat uit. Start hem om lucht te leveren."/>
-        <text name="rms_inflator_minutes" text="%d min %d s"/>
-        <text name="rms_inflator_seconds" text="%d s"/>
         <text name="rms_inflator_limit" text="Deze set gaat niet hoger dan %s bar. Laat de druk in de werkplaats instellen."/>
         <text name="rms_inflator_lost" text="Deze band moet worden vervangen."/>
         <text name="rms_hose_reach" text="De luchtslang houdt je tegen. Loskoppeling over %.1f m!"/>

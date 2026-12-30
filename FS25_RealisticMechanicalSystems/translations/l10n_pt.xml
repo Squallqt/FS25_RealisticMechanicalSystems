@@ -1070,18 +1070,17 @@
         <text name="rms_tyre_air_effect_ruined" text="O pneu rodou vazio e tem de ser substituído."/>
         <text name="rms_tyre_air_effect_plug" text="Reparação provisória. Mande reparar o pneu na oficina."/>
         <text name="rms_inflator_name" text="Kit de enchimento"/>
-        <text name="rms_inflator_function" text="Com este kit, pode verificar e ajustar a pressão dos seus pneus. Tem de ser ligado a um trator ou a um compressor."/>
+        <text name="rms_inflator_function" text="Com este kit, pode verificar e ajustar a pressão dos seus pneus. Para encher, ligue-o a um trator ou a um compressor."/>
         <text name="rms_inflator_inflate" text="Encher"/>
         <text name="rms_inflator_deflate" text="Esvaziar"/>
         <text name="rms_inflator_inflating" text="A encher..."/>
         <text name="rms_inflator_deflating" text="A esvaziar..."/>
-        <text name="rms_inflator_time_left" text="Tempo restante: %s"/>
+        <text name="rms_inflator_close" text="Fechar a válvula"/>
+        <text name="rms_inflator_read" text="Feche a válvula para ler a pressão."/>
         <text name="rms_hose_plug" text="Ligar a mangueira"/>
         <text name="rms_hose_unplug" text="Desligar a mangueira"/>
         <text name="rms_hose_missing" text="Ligue primeiro a mangueira à tomada de ar vermelha de um trator ou a um compressor."/>
         <text name="rms_hose_engine_off" text="O motor do trator está desligado. Ligue-o para fornecer ar."/>
-        <text name="rms_inflator_minutes" text="%d min %d s"/>
-        <text name="rms_inflator_seconds" text="%d s"/>
         <text name="rms_inflator_limit" text="Este kit não ultrapassa %s bar. Mande ajustar a pressão na oficina."/>
         <text name="rms_inflator_lost" text="Este pneu tem de ser substituído."/>
         <text name="rms_hose_reach" text="A mangueira de ar impede-o de ir mais longe. Desativação em %.1f m!"/>

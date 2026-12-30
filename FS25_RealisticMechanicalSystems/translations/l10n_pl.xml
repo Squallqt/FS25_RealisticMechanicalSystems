@@ -1070,18 +1070,17 @@
         <text name="rms_tyre_air_effect_ruined" text="Opona jechała bez powietrza i trzeba ją wymienić."/>
         <text name="rms_tyre_air_effect_plug" text="Naprawa tymczasowa. Oddaj oponę do naprawy w warsztacie."/>
         <text name="rms_inflator_name" text="Zestaw do pompowania opon"/>
-        <text name="rms_inflator_function" text="Dzięki temu zestawowi sprawdzisz i ustawisz ciśnienie w oponach. Trzeba go podłączyć do ciągnika lub kompresora."/>
+        <text name="rms_inflator_function" text="Dzięki temu zestawowi sprawdzisz i ustawisz ciśnienie w oponach. Aby napompować, podłącz go do ciągnika lub kompresora."/>
         <text name="rms_inflator_inflate" text="Napompuj"/>
         <text name="rms_inflator_deflate" text="Spuść powietrze"/>
         <text name="rms_inflator_inflating" text="Pompowanie..."/>
         <text name="rms_inflator_deflating" text="Spuszczanie powietrza..."/>
-        <text name="rms_inflator_time_left" text="Pozostały czas: %s"/>
+        <text name="rms_inflator_close" text="Zamknij zawór"/>
+        <text name="rms_inflator_read" text="Zamknij zawór, aby odczytać ciśnienie."/>
         <text name="rms_hose_plug" text="Podłącz wąż"/>
         <text name="rms_hose_unplug" text="Odłącz wąż"/>
         <text name="rms_hose_missing" text="Najpierw podłącz wąż do czerwonego złącza powietrza w ciągniku lub do kompresora."/>
         <text name="rms_hose_engine_off" text="Silnik ciągnika jest wyłączony. Uruchom go, aby dostarczał powietrze."/>
-        <text name="rms_inflator_minutes" text="%d min %d s"/>
-        <text name="rms_inflator_seconds" text="%d s"/>
         <text name="rms_inflator_limit" text="Ten zestaw nie przekroczy %s bar. Zleć ustawienie ciśnienia w warsztacie."/>
         <text name="rms_inflator_lost" text="Tę oponę trzeba wymienić."/>
         <text name="rms_hose_reach" text="Wąż powietrza nie pozwala ci odejść dalej. Odłączenie za %.1f m!"/>

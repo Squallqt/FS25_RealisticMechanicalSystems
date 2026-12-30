@@ -7,23 +7,20 @@ local RMS_TyreInflatorEvent_mt = Class(RMS_TyreInflatorEvent, Event)
 InitEventClass(RMS_TyreInflatorEvent, "RMS_TyreInflatorEvent")
 
 local WORK_BITS, TYRE_BITS = 2, 3
-local GOAL_BITS, GOAL_UNITS = 7, 10 -- tenths of a bar
 
 ---Writes what an inflator does
 -- @param integer streamId stream id
 -- @param integer work RMS_TyreInflator.WORK
 -- @param table? source vehicle the hose hangs from
 -- @param integer? outlet index of its outlet
--- @param float? goal pressure the work stops at (bar)
 -- @param table? vehicle vehicle of the tyre at work
 -- @param string? partKey key of its tyre part in RMS_TyreWear
 -- @param integer? tyreIndex tyre of the part
 -- @param integer number number of the last work
-function RMS_TyreInflatorEvent.writeState(streamId, work, source, outlet, goal, vehicle, partKey, tyreIndex, number)
+function RMS_TyreInflatorEvent.writeState(streamId, work, source, outlet, vehicle, partKey, tyreIndex, number)
     streamWriteUIntN(streamId, work, WORK_BITS)
     RMS_AirLine.writeOutlet(streamId, source, outlet)
     if streamWriteBool(streamId, vehicle ~= nil) then
-        streamWriteUIntN(streamId, MathUtil.round(goal * GOAL_UNITS), GOAL_BITS)
         NetworkUtil.writeNodeObject(streamId, vehicle)
         streamWriteString(streamId, partKey)
         streamWriteUIntN(streamId, tyreIndex, TYRE_BITS)
@@ -38,9 +35,8 @@ end
 function RMS_TyreInflatorEvent.readState(streamId, inflator, apply)
     local work = streamReadUIntN(streamId, WORK_BITS)
     local sourceId, outlet = RMS_AirLine.readOutlet(streamId)
-    local goal, vehicleId, partKey, tyreIndex = nil, 0, nil, nil
+    local vehicleId, partKey, tyreIndex = 0, nil, nil
     if streamReadBool(streamId) then
-        goal = streamReadUIntN(streamId, GOAL_BITS) / GOAL_UNITS
         vehicleId, partKey, tyreIndex = NetworkUtil.readNodeObjectId(streamId), streamReadString(streamId), streamReadUIntN(streamId, TYRE_BITS)
     end
     local number = streamReadInt32(streamId)
@@ -49,7 +45,7 @@ function RMS_TyreInflatorEvent.readState(streamId, inflator, apply)
         if work ~= WORK.DONE and (vehicle == nil or work == WORK.INFLATE and source == nil) then
             work, vehicle = WORK.NONE, nil
         end
-        apply(work, source, source ~= nil and outlet or nil, goal, vehicle, partKey, tyreIndex, number)
+        apply(work, source, source ~= nil and outlet or nil, vehicle, partKey, tyreIndex, number)
     end)
 end
 
@@ -100,7 +96,7 @@ function RMS_TyreInflatorEvent:run(connection)
         local state = self.state
         if RMS_AirLine.getIsTaken(inflator, state[2], state[3]) then
             -- another hose was there first: this one comes off, for the player who sent it too
-            state[1], state[2], state[3], state[5], connection = RMS_TyreInflator.WORK.NONE, nil, nil, nil, nil
+            state[1], state[2], state[3], state[4], connection = RMS_TyreInflator.WORK.NONE, nil, nil, nil, nil
         end
         g_server:broadcastEvent(RMS_TyreInflatorEvent.new(inflator, table.unpack(state, 1, state.n)), nil, connection, inflator)
     end

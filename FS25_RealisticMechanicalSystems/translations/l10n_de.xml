@@ -1070,18 +1070,17 @@
         <text name="rms_tyre_air_effect_ruined" text="Der Reifen wurde platt gefahren und muss ersetzt werden."/>
         <text name="rms_tyre_air_effect_plug" text="Provisorische Reparatur. Reifen in der Werkstatt reparieren lassen."/>
         <text name="rms_inflator_name" text="Reifenfüllset"/>
-        <text name="rms_inflator_function" text="Mit diesem Set lässt sich der Reifendruck prüfen und einstellen. Es muss an einen Traktor oder einen Kompressor angeschlossen werden."/>
+        <text name="rms_inflator_function" text="Mit diesem Set lässt sich der Reifendruck prüfen und einstellen. Zum Aufpumpen muss es an einen Traktor oder einen Kompressor angeschlossen werden."/>
         <text name="rms_inflator_inflate" text="Aufpumpen"/>
         <text name="rms_inflator_deflate" text="Luft ablassen"/>
         <text name="rms_inflator_inflating" text="Wird aufgepumpt..."/>
         <text name="rms_inflator_deflating" text="Luft wird abgelassen..."/>
-        <text name="rms_inflator_time_left" text="Verbleibende Zeit: %s"/>
+        <text name="rms_inflator_close" text="Ventil schließen"/>
+        <text name="rms_inflator_read" text="Schließen Sie das Ventil, um den Druck abzulesen."/>
         <text name="rms_hose_plug" text="Schlauch anschließen"/>
         <text name="rms_hose_unplug" text="Schlauch abnehmen"/>
         <text name="rms_hose_missing" text="Zuerst den Schlauch an den roten Kupplungskopf eines Traktors oder an einen Kompressor anschließen."/>
         <text name="rms_hose_engine_off" text="Der Motor des Traktors ist aus. Für die Luftversorgung starten."/>
-        <text name="rms_inflator_minutes" text="%d Min. %d s"/>
-        <text name="rms_inflator_seconds" text="%d s"/>
         <text name="rms_inflator_limit" text="Dieses Set schafft höchstens %s bar. Den Druck in der Werkstatt einstellen lassen."/>
         <text name="rms_inflator_lost" text="Dieser Reifen muss ersetzt werden."/>
         <text name="rms_hose_reach" text="Der Luftschlauch reicht nicht weiter. Trennung in %.1f m!"/>

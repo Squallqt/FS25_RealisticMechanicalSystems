@@ -1070,18 +1070,17 @@
         <text name="rms_tyre_air_effect_ruined" text="空気が抜けたまま走ったため、交換が必要です。"/>
         <text name="rms_tyre_air_effect_plug" text="応急修理です。整備工場でタイヤを修理してください。"/>
         <text name="rms_inflator_name" text="タイヤ空気入れキット"/>
-        <text name="rms_inflator_function" text="このキットで、タイヤの空気圧を確認して調整できます。トラクターかコンプレッサーに接続する必要があります。"/>
+        <text name="rms_inflator_function" text="このキットで、タイヤの空気圧を確認して調整できます。空気を入れるには、トラクターかコンプレッサーに接続してください。"/>
         <text name="rms_inflator_inflate" text="空気を入れる"/>
         <text name="rms_inflator_deflate" text="空気を抜く"/>
         <text name="rms_inflator_inflating" text="空気を入れています..."/>
         <text name="rms_inflator_deflating" text="空気を抜いています..."/>
-        <text name="rms_inflator_time_left" text="残り時間：%s"/>
+        <text name="rms_inflator_close" text="バルブを閉じる"/>
+        <text name="rms_inflator_read" text="バルブを閉じて空気圧を確認してください。"/>
         <text name="rms_hose_plug" text="ホースを接続"/>
         <text name="rms_hose_unplug" text="ホースを外す"/>
         <text name="rms_hose_missing" text="まずホースをトラクターの赤いエアカプラーかコンプレッサーに接続してください。"/>
         <text name="rms_hose_engine_off" text="トラクターのエンジンが止まっています。エンジンをかけて空気を送ってください。"/>
-        <text name="rms_inflator_minutes" text="%d分%d秒"/>
-        <text name="rms_inflator_seconds" text="%d秒"/>
         <text name="rms_inflator_limit" text="このキットは%s barまでしか入れられません。整備工場で空気圧を調整してください。"/>
         <text name="rms_inflator_lost" text="このタイヤは交換が必要です。"/>
         <text name="rms_hose_reach" text="エアホースがこれ以上進むのを妨げています。あと%.1f mで外れます！"/>

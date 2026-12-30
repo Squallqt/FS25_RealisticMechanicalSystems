@@ -1070,18 +1070,17 @@
         <text name="rms_tyre_air_effect_ruined" text="바람이 빠진 채 주행하여 교체해야 합니다."/>
         <text name="rms_tyre_air_effect_plug" text="임시 수리입니다. 정비소에서 타이어를 수리하십시오."/>
         <text name="rms_inflator_name" text="타이어 공기 주입 키트"/>
-        <text name="rms_inflator_function" text="이 키트로 타이어 공기압을 확인하고 조절할 수 있습니다. 트랙터나 컴프레서에 연결해야 합니다."/>
+        <text name="rms_inflator_function" text="이 키트로 타이어 공기압을 확인하고 조절할 수 있습니다. 공기를 넣으려면 트랙터나 컴프레서에 연결하십시오."/>
         <text name="rms_inflator_inflate" text="공기 넣기"/>
         <text name="rms_inflator_deflate" text="공기 빼기"/>
         <text name="rms_inflator_inflating" text="공기를 넣는 중..."/>
         <text name="rms_inflator_deflating" text="공기를 빼는 중..."/>
-        <text name="rms_inflator_time_left" text="남은 시간: %s"/>
+        <text name="rms_inflator_close" text="밸브 닫기"/>
+        <text name="rms_inflator_read" text="공기압을 확인하려면 밸브를 닫으십시오."/>
         <text name="rms_hose_plug" text="호스 연결"/>
         <text name="rms_hose_unplug" text="호스 분리"/>
         <text name="rms_hose_missing" text="먼저 호스를 트랙터의 빨간색 에어 커플링이나 컴프레서에 연결하십시오."/>
         <text name="rms_hose_engine_off" text="트랙터 엔진이 꺼져 있습니다. 공기를 공급하려면 시동을 거십시오."/>
-        <text name="rms_inflator_minutes" text="%d분 %d초"/>
-        <text name="rms_inflator_seconds" text="%d초"/>
         <text name="rms_inflator_limit" text="이 키트는 %s bar를 넘을 수 없습니다. 정비소에서 공기압을 조절하십시오."/>
         <text name="rms_inflator_lost" text="이 타이어는 교체해야 합니다."/>
         <text name="rms_hose_reach" text="에어 호스 때문에 더 이상 갈 수 없습니다. %.1f m 후 분리됩니다!"/>

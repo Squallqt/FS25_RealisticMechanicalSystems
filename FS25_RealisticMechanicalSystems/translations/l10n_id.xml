@@ -1070,18 +1070,17 @@
         <text name="rms_tyre_air_effect_ruined" text="Ban pernah melaju kempis dan harus diganti."/>
         <text name="rms_tyre_air_effect_plug" text="Perbaikan sementara. Perbaiki ban di bengkel."/>
         <text name="rms_inflator_name" text="Set pompa ban"/>
-        <text name="rms_inflator_function" text="Dengan set ini, Anda dapat memeriksa dan menyetel tekanan ban. Set ini harus disambungkan ke traktor atau kompresor."/>
+        <text name="rms_inflator_function" text="Dengan set ini, Anda dapat memeriksa dan menyetel tekanan ban. Untuk memompa, sambungkan ke traktor atau kompresor."/>
         <text name="rms_inflator_inflate" text="Pompa"/>
         <text name="rms_inflator_deflate" text="Kempiskan"/>
         <text name="rms_inflator_inflating" text="Sedang memompa..."/>
         <text name="rms_inflator_deflating" text="Sedang mengempiskan..."/>
-        <text name="rms_inflator_time_left" text="Sisa waktu: %s"/>
+        <text name="rms_inflator_close" text="Tutup katup"/>
+        <text name="rms_inflator_read" text="Tutup katup untuk membaca tekanan."/>
         <text name="rms_hose_plug" text="Sambungkan selang"/>
         <text name="rms_hose_unplug" text="Lepas selang"/>
         <text name="rms_hose_missing" text="Sambungkan dulu selang ke konektor angin merah pada traktor atau ke kompresor."/>
         <text name="rms_hose_engine_off" text="Mesin traktor mati. Nyalakan untuk memasok angin."/>
-        <text name="rms_inflator_minutes" text="%d mnt %d dtk"/>
-        <text name="rms_inflator_seconds" text="%d dtk"/>
         <text name="rms_inflator_limit" text="Set ini tidak dapat melebihi %s bar. Setel tekanan di bengkel."/>
         <text name="rms_inflator_lost" text="Ban ini harus diganti."/>
         <text name="rms_hose_reach" text="Selang angin menahan Anda untuk pergi lebih jauh. Terlepas dalam %.1f m!"/>

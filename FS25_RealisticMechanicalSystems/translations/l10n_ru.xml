@@ -1070,18 +1070,17 @@
         <text name="rms_tyre_air_effect_ruined" text="Шина проехала без воздуха, её нужно заменить."/>
         <text name="rms_tyre_air_effect_plug" text="Временный ремонт. Почините шину в мастерской."/>
         <text name="rms_inflator_name" text="Набор для подкачки шин"/>
-        <text name="rms_inflator_function" text="С этим набором можно проверить и настроить давление в шинах. Его нужно подключить к трактору или компрессору."/>
+        <text name="rms_inflator_function" text="С этим набором можно проверить и настроить давление в шинах. Чтобы накачать шину, подключите его к трактору или компрессору."/>
         <text name="rms_inflator_inflate" text="Накачать"/>
         <text name="rms_inflator_deflate" text="Спустить"/>
         <text name="rms_inflator_inflating" text="Идёт накачка..."/>
         <text name="rms_inflator_deflating" text="Идёт спуск воздуха..."/>
-        <text name="rms_inflator_time_left" text="Осталось времени: %s"/>
+        <text name="rms_inflator_close" text="Закрыть кран"/>
+        <text name="rms_inflator_read" text="Закройте кран, чтобы узнать давление."/>
         <text name="rms_hose_plug" text="Подключить шланг"/>
         <text name="rms_hose_unplug" text="Отключить шланг"/>
         <text name="rms_hose_missing" text="Сначала подключите шланг к красному пневморазъёму трактора или к компрессору."/>
         <text name="rms_hose_engine_off" text="Двигатель трактора выключен. Запустите его, чтобы подать воздух."/>
-        <text name="rms_inflator_minutes" text="%d мин %d с"/>
-        <text name="rms_inflator_seconds" text="%d с"/>
         <text name="rms_inflator_limit" text="Этот набор не поднимает давление выше %s бар. Настройте давление в мастерской."/>
         <text name="rms_inflator_lost" text="Эту шину нужно заменить."/>
         <text name="rms_hose_reach" text="Воздушный шланг не даёт отойти дальше. Отключение через %.1f м!"/>

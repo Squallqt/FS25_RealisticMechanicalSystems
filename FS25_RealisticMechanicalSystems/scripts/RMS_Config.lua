@@ -960,10 +960,13 @@ RMS_Config = {
         AIR = {
             ATMOSPHERE = 1.013,
             VOLUME = { scale = 1625, radius = 2.01, width = 1.18 },
-            PURGE = { flow = 610, volume = 859, exponent = 0.307 },
+            PURGE = { flow = 610, volume = 859, exponent = 0.307, pressure = 1.1 },
             TRACTOR_FLOW = 240,
             COMPRESSOR_FLOW = 480,
             INFLATOR_LIMIT = 3.5,
+            LIMITER_START = 3,
+            GAUGE_OUTFLOW = 0.1,
+            CRITICAL_RATIO = 0.3,
             TANK = { volume = 200, low = 8, high = 10, flow = 310 },
             CHECK_MINUTES = 1
         },

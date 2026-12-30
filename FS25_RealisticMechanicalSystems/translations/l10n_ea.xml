@@ -1070,18 +1070,17 @@
         <text name="rms_tyre_air_effect_ruined" text="La llanta ha rodado sin aire y debe reemplazarse."/>
         <text name="rms_tyre_air_effect_plug" text="Reparación provisional. Haga reparar la llanta en el taller."/>
         <text name="rms_inflator_name" text="Kit de inflado"/>
-        <text name="rms_inflator_function" text="Con este kit, puede revisar y ajustar la presión de sus llantas. Debe conectarse a un tractor o a un compresor."/>
+        <text name="rms_inflator_function" text="Con este kit, puede revisar y ajustar la presión de sus llantas. Para inflar, conéctelo a un tractor o a un compresor."/>
         <text name="rms_inflator_inflate" text="Inflar"/>
         <text name="rms_inflator_deflate" text="Desinflar"/>
         <text name="rms_inflator_inflating" text="Inflado en curso..."/>
         <text name="rms_inflator_deflating" text="Desinflado en curso..."/>
-        <text name="rms_inflator_time_left" text="Tiempo restante: %s"/>
+        <text name="rms_inflator_close" text="Cerrar la válvula"/>
+        <text name="rms_inflator_read" text="Cierre la válvula para leer la presión."/>
         <text name="rms_hose_plug" text="Conectar la manguera"/>
         <text name="rms_hose_unplug" text="Desconectar la manguera"/>
         <text name="rms_hose_missing" text="Primero conecte la manguera al acople de aire rojo de un tractor o a un compresor."/>
         <text name="rms_hose_engine_off" text="El motor del tractor está apagado. Enciéndalo para suministrar aire."/>
-        <text name="rms_inflator_minutes" text="%d min %d s"/>
-        <text name="rms_inflator_seconds" text="%d s"/>
         <text name="rms_inflator_limit" text="Este kit no supera los %s bar. Ajuste la presión en el taller."/>
         <text name="rms_inflator_lost" text="Esta llanta debe reemplazarse."/>
         <text name="rms_hose_reach" text="La manguera de aire le impide ir más lejos. ¡Desactivación en %.1f m!"/>

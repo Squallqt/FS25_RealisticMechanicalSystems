@@ -1070,18 +1070,17 @@
         <text name="rms_tyre_air_effect_ruined" text="Pneumatika jela prázdná a musí se vyměnit."/>
         <text name="rms_tyre_air_effect_plug" text="Dočasná oprava. Nechte pneumatiku opravit v dílně."/>
         <text name="rms_inflator_name" text="Sada na huštění pneumatik"/>
-        <text name="rms_inflator_function" text="S touto sadou můžete zkontrolovat a nastavit tlak v pneumatikách. Musí být připojena k traktoru nebo ke kompresoru."/>
+        <text name="rms_inflator_function" text="S touto sadou můžete zkontrolovat a nastavit tlak v pneumatikách. Pro huštění ji připojte k traktoru nebo ke kompresoru."/>
         <text name="rms_inflator_inflate" text="Nahustit"/>
         <text name="rms_inflator_deflate" text="Upustit"/>
         <text name="rms_inflator_inflating" text="Probíhá huštění..."/>
         <text name="rms_inflator_deflating" text="Probíhá upouštění..."/>
-        <text name="rms_inflator_time_left" text="Zbývající čas: %s"/>
+        <text name="rms_inflator_close" text="Zavřít ventil"/>
+        <text name="rms_inflator_read" text="Pro odečtení tlaku zavřete ventil."/>
         <text name="rms_hose_plug" text="Připojit hadici"/>
         <text name="rms_hose_unplug" text="Odpojit hadici"/>
         <text name="rms_hose_missing" text="Nejprve připojte hadici k červené vzduchové spojce traktoru nebo ke kompresoru."/>
         <text name="rms_hose_engine_off" text="Motor traktoru je vypnutý. Nastartujte ho, aby dodával vzduch."/>
-        <text name="rms_inflator_minutes" text="%d min %d s"/>
-        <text name="rms_inflator_seconds" text="%d s"/>
         <text name="rms_inflator_limit" text="Tato sada nepřekročí %s bar. Nechte tlak nastavit v dílně."/>
         <text name="rms_inflator_lost" text="Tato pneumatika se musí vyměnit."/>
         <text name="rms_hose_reach" text="Vzduchová hadice vám nedovolí jít dál. Odpojení za %.1f m!"/>

@@ -1070,18 +1070,17 @@
         <text name="rms_tyre_air_effect_ruined" text="Lốp đã chạy khi xẹp và phải được thay."/>
         <text name="rms_tyre_air_effect_plug" text="Sửa tạm thời. Hãy sửa lốp tại xưởng."/>
         <text name="rms_inflator_name" text="Bộ bơm lốp"/>
-        <text name="rms_inflator_function" text="Với bộ này, bạn có thể kiểm tra và chỉnh áp suất lốp. Cần nối nó với máy kéo hoặc máy nén khí."/>
+        <text name="rms_inflator_function" text="Với bộ này, bạn có thể kiểm tra và chỉnh áp suất lốp. Để bơm, hãy nối nó với máy kéo hoặc máy nén khí."/>
         <text name="rms_inflator_inflate" text="Bơm lốp"/>
         <text name="rms_inflator_deflate" text="Xả bớt hơi"/>
         <text name="rms_inflator_inflating" text="Đang bơm..."/>
         <text name="rms_inflator_deflating" text="Đang xả..."/>
-        <text name="rms_inflator_time_left" text="Thời gian còn lại: %s"/>
+        <text name="rms_inflator_close" text="Đóng van"/>
+        <text name="rms_inflator_read" text="Hãy đóng van để đọc áp suất."/>
         <text name="rms_hose_plug" text="Nối ống"/>
         <text name="rms_hose_unplug" text="Tháo ống"/>
         <text name="rms_hose_missing" text="Trước tiên, hãy nối ống vào đầu nối khí màu đỏ của máy kéo hoặc vào máy nén khí."/>
         <text name="rms_hose_engine_off" text="Động cơ máy kéo đang tắt. Hãy nổ máy để cấp khí."/>
-        <text name="rms_inflator_minutes" text="%d phút %d giây"/>
-        <text name="rms_inflator_seconds" text="%d giây"/>
         <text name="rms_inflator_limit" text="Bộ này không thể vượt quá %s bar. Hãy chỉnh áp suất tại xưởng."/>
         <text name="rms_inflator_lost" text="Lốp này phải được thay."/>
         <text name="rms_hose_reach" text="Ống khí không cho bạn đi xa hơn. Ngắt kết nối sau %.1f m!"/>

@@ -1070,18 +1070,17 @@
         <text name="rms_tyre_air_effect_ruined" text="A gumi laposan futott, ki kell cserélni."/>
         <text name="rms_tyre_air_effect_plug" text="Ideiglenes javítás. Javíttassa meg a gumit a műhelyben."/>
         <text name="rms_inflator_name" text="Gumifújó készlet"/>
-        <text name="rms_inflator_function" text="Ezzel a készlettel ellenőrizheti és beállíthatja a gumik nyomását. Traktorhoz vagy kompresszorhoz kell csatlakoztatni."/>
+        <text name="rms_inflator_function" text="Ezzel a készlettel ellenőrizheti és beállíthatja a gumik nyomását. Felfújáshoz csatlakoztassa traktorhoz vagy kompresszorhoz."/>
         <text name="rms_inflator_inflate" text="Felfújás"/>
         <text name="rms_inflator_deflate" text="Leeresztés"/>
         <text name="rms_inflator_inflating" text="Felfújás folyamatban..."/>
         <text name="rms_inflator_deflating" text="Leeresztés folyamatban..."/>
-        <text name="rms_inflator_time_left" text="Hátralévő idő: %s"/>
+        <text name="rms_inflator_close" text="Szelep elzárása"/>
+        <text name="rms_inflator_read" text="A nyomás leolvasásához zárja el a szelepet."/>
         <text name="rms_hose_plug" text="Tömlő csatlakoztatása"/>
         <text name="rms_hose_unplug" text="Tömlő leválasztása"/>
         <text name="rms_hose_missing" text="Először csatlakoztassa a tömlőt egy traktor piros levegőcsatlakozójához vagy egy kompresszorhoz."/>
         <text name="rms_hose_engine_off" text="A traktor motorja áll. Indítsa be, hogy levegőt adjon."/>
-        <text name="rms_inflator_minutes" text="%d p %d mp"/>
-        <text name="rms_inflator_seconds" text="%d mp"/>
         <text name="rms_inflator_limit" text="Ez a készlet legfeljebb %s bar nyomást ad. Állíttassa be a nyomást a műhelyben."/>
         <text name="rms_inflator_lost" text="Ezt a gumit ki kell cserélni."/>
         <text name="rms_hose_reach" text="A levegőtömlő nem enged tovább menni. Lecsatlakozás %.1f m múlva!"/>
