@@ -866,7 +866,8 @@ RMS_Config = {
 
     HITCH = {
         ON_FOOT = true,
-        MANUAL_COUPLINGS = true
+        MANUAL_COUPLINGS = true,
+        HOSE_BY_HOSE = true
     },
 
     TYRES = {
@@ -1960,6 +1961,7 @@ RMS_Config.SHARED_SETTINGS = {
     { name = "tyreWearEnabled", group = "TYRES", field = "ENABLED" },
     { name = "hitchOnFoot", group = "HITCH", field = "ON_FOOT" },
     { name = "manualCouplings", group = "HITCH", field = "MANUAL_COUPLINGS" },
+    { name = "hoseByHose", group = "HITCH", field = "HOSE_BY_HOSE" },
     { name = "detailedLog", field = "DETAILED_LOG" }
 }
 

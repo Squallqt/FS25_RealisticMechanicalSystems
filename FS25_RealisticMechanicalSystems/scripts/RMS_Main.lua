@@ -188,6 +188,7 @@ source(g_currentModDirectory .. "scripts/RMS_Hud.lua")
 source(g_currentModDirectory .. "scripts/RMS_HeldKeys.lua")
 source(g_currentModDirectory .. "scripts/RMS_ToolCheckSound.lua")
 source(g_currentModDirectory .. "scripts/RMS_HitchAim.lua")
+source(g_currentModDirectory .. "scripts/RMS_HitchHand.lua")
 source(g_currentModDirectory .. "scripts/RMS_OnFootKeys.lua")
 source(g_currentModDirectory .. "events/RMS_WorkshopStatusEvent.lua")
 source(g_currentModDirectory .. "events/RMS_ServiceRequestEvent.lua")
@@ -216,6 +217,7 @@ source(g_currentModDirectory .. "events/RMS_TripResetEvent.lua")
 source(g_currentModDirectory .. "events/RMS_FanReversalEvent.lua")
 source(g_currentModDirectory .. "events/RMS_DebugReadingEvent.lua")
 source(g_currentModDirectory .. "events/RMS_HitchEvent.lua")
+source(g_currentModDirectory .. "events/RMS_HitchHoseEvent.lua")
 source(g_currentModDirectory .. "events/RMS_HitchHeightEvent.lua")
 
 
@@ -1226,6 +1228,7 @@ function RMS_Main:update(dt)
     end
 
     RMS_Hitch.update(dt)
+    RMS_HitchHand.update(dt)
     if not g_currentMission:getIsServer() then
         return
     end

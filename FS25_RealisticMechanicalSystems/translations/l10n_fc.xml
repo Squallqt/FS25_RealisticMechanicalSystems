@@ -98,6 +98,15 @@
         <text name="rms_manualCouplings_label" text="Branchements à la main"/>
         <text name="rms_manualCouplings_tooltip" text="Détermine si le cardan, l'hydraulique, la prise électrique et l'air se branchent à pied après l'attelage et se débranchent avant le dételage. Coupé, tout se branche seul."/>
         <text name="rms_hitch_locked" text="Un autre mod gère déjà l'attelage manuel. Retirez-le pour utiliser celui de RMS."/>
+        <text name="rms_hitch_take" text="Prendre"/>
+        <text name="rms_hitch_stow" text="Ranger"/>
+        <text name="rms_hitch_hose_taut" text="Le flexible est tendu. Rapprochez-vous de l'outil."/>
+        <text name="rms_hitch_air_yellow" text="Conduite jaune"/>
+        <text name="rms_hitch_air_red" text="Conduite rouge"/>
+        <text name="rms_hitch_yellow_first" text="Branchez d'abord la conduite jaune."/>
+        <text name="rms_hitch_red_first" text="Débranchez d'abord la conduite rouge."/>
+        <text name="rms_hoseByHose_label" text="Flexibles un par un"/>
+        <text name="rms_hoseByHose_tooltip" text="Détermine si chaque flexible hydraulique, chaque conduite d'air et chaque câble se prend et se branche seul, sur la prise choisie. Coupé, les flexibles d'une même famille se prennent et se branchent ensemble."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Fumée d'échappement"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Détermine si la fumée d'échappement suit l'état réel du moteur : noire quand il manque d'air, bleue quand il brûle de l'huile, blanche quand du carburant part imbrûlé, plus épaisse sous l'effort. Les machines anciennes fument bien plus que les modernes."/>
         <text name="rms_drivetrainEnabled_label" text="Gestion des 4RM et du blocage de différentiel"/>

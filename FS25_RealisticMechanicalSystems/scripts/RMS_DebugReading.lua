@@ -905,7 +905,8 @@ local function readTools(vehicle, tools)
         end
         readEffortSources(tool, items)
         for _, coupling in ipairs(RMS_Hitch.readCouplings(tool)) do
-            table.insert(items, item(coupling.name, coupling.isPlugged and "plugged" or "unplugged", not coupling.isPlugged))
+            local count = coupling.wanted ~= nil and string.format(" %d/%d", coupling.joined, coupling.wanted) or ""
+            table.insert(items, item(coupling.name, (coupling.isPlugged and "plugged" or "unplugged") .. count, not coupling.isPlugged))
         end
         table.insert(tools, {name = tool:getFullName(), items = items})
         readTools(tool, tools)

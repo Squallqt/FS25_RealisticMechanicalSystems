@@ -98,6 +98,15 @@
         <text name="rms_manualCouplings_label" text="Elle Bağlantılar"/>
         <text name="rms_manualCouplings_tooltip" text="Kardan milinin, hidroliğin, elektrik fişinin ve havanın bağlamadan sonra yaya olarak takılıp ayırmadan önce sökülüp sökülmeyeceğini belirler. Kapalıyken her şey kendiliğinden takılır."/>
         <text name="rms_hitch_locked" text="Elle bağlamayı zaten başka bir mod yönetiyor. RMS'ninkini kullanmak için onu kaldırın."/>
+        <text name="rms_hitch_take" text="Al"/>
+        <text name="rms_hitch_stow" text="Yerine koy"/>
+        <text name="rms_hitch_hose_taut" text="Hortum gergin. Ekipmana yaklaşın."/>
+        <text name="rms_hitch_air_yellow" text="Sarı hortum"/>
+        <text name="rms_hitch_air_red" text="Kırmızı hortum"/>
+        <text name="rms_hitch_yellow_first" text="Önce sarı hortumu bağlayın."/>
+        <text name="rms_hitch_red_first" text="Önce kırmızı hortumu ayırın."/>
+        <text name="rms_hoseByHose_label" text="Hortumlar Tek Tek"/>
+        <text name="rms_hoseByHose_tooltip" text="Her hidrolik hortumun, her hava hortumunun ve her kablonun ayrı ayrı alınıp seçilen bağlantıya takılıp takılmayacağını belirler. Kapalıyken aynı türden hortumlar birlikte alınıp takılır."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Egzoz Dumanı"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Egzoz dumanının motorun gerçek durumunu izleyip izlemeyeceğini belirler: hava eksikliğinde siyah, yağ yakarken mavi, yakıt yanmadan çıkarken beyaz, yük altında daha yoğun. Eski makineler modern olanlardan çok daha fazla duman çıkarır."/>
         <text name="rms_drivetrainEnabled_label" text="4WD ve Diferansiyel Kilidi Yönetimi"/>

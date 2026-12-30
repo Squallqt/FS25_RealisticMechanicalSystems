@@ -98,6 +98,15 @@
         <text name="rms_manualCouplings_label" text="수동 연결"/>
         <text name="rms_manualCouplings_tooltip" text="PTO 샤프트, 유압, 전기 플러그, 에어를 작업기 연결 후 도보로 연결하고 분리 전에 해제할지 정합니다. 끄면 모두 저절로 연결됩니다."/>
         <text name="rms_hitch_locked" text="수동 연결은 이미 다른 모드가 관리합니다. RMS의 연결을 사용하려면 해당 모드를 제거하세요."/>
+        <text name="rms_hitch_take" text="잡기"/>
+        <text name="rms_hitch_stow" text="보관"/>
+        <text name="rms_hitch_hose_taut" text="호스가 팽팽합니다. 작업기에 더 가까이 가세요."/>
+        <text name="rms_hitch_air_yellow" text="노란색 에어 호스"/>
+        <text name="rms_hitch_air_red" text="빨간색 에어 호스"/>
+        <text name="rms_hitch_yellow_first" text="먼저 노란색 에어 호스를 연결하세요."/>
+        <text name="rms_hitch_red_first" text="먼저 빨간색 에어 호스를 분리하세요."/>
+        <text name="rms_hoseByHose_label" text="호스 하나씩 연결"/>
+        <text name="rms_hoseByHose_tooltip" text="유압 호스, 에어 호스, 케이블을 하나씩 잡아 선택한 연결구에 연결할지 정합니다. 끄면 같은 종류의 호스를 한꺼번에 잡아 연결합니다."/>
         <text name="rms_exhaustSmokeEnabled_label" text="배기 연기"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="배기 연기가 실제 엔진 상태를 따를지 설정합니다. 공기가 부족하면 검은색, 오일이 타면 파란색, 연료가 타지 않고 나오면 흰색이며 부하가 걸리면 더 진해집니다. 오래된 기계는 최신 기계보다 훨씬 많은 연기를 냅니다."/>
         <text name="rms_drivetrainEnabled_label" text="4WD / 차동 잠금 관리"/>

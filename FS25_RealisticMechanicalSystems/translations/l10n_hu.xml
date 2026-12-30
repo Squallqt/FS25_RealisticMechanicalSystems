@@ -98,6 +98,15 @@
         <text name="rms_manualCouplings_label" text="Kézi csatlakoztatás"/>
         <text name="rms_manualCouplings_tooltip" text="Meghatározza, hogy a kardántengelyt, a hidraulikát, az elektromos csatlakozót és a levegőt felkapcsolás után gyalog kell-e csatlakoztatni, és lekapcsolás előtt leválasztani. Kikapcsolva minden magától csatlakozik."/>
         <text name="rms_hitch_locked" text="Egy másik mod már kezeli a kézi felkapcsolást. Távolítsd el, ha az RMS-ét szeretnéd használni."/>
+        <text name="rms_hitch_take" text="Felvétel"/>
+        <text name="rms_hitch_stow" text="Visszahelyezés"/>
+        <text name="rms_hitch_hose_taut" text="A tömlő megfeszült. Menj közelebb a munkagéphez."/>
+        <text name="rms_hitch_air_yellow" text="Sárga tömlő"/>
+        <text name="rms_hitch_air_red" text="Piros tömlő"/>
+        <text name="rms_hitch_yellow_first" text="Előbb csatlakoztasd a sárga tömlőt."/>
+        <text name="rms_hitch_red_first" text="Előbb válaszd le a piros tömlőt."/>
+        <text name="rms_hoseByHose_label" text="Tömlők egyenként"/>
+        <text name="rms_hoseByHose_tooltip" text="Meghatározza, hogy minden hidraulikatömlőt, levegőtömlőt és kábelt külön kell-e felvenni és a kiválasztott csatlakozóra csatlakoztatni. Kikapcsolva az azonos fajtájú tömlők együtt vehetők fel és csatlakoztathatók."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Kipufogófüst"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Meghatározza, hogy a kipufogófüst kövesse-e a motor valós állapotát: levegőhiánynál fekete, olajégetésnél kék, elégetlen üzemanyagnál fehér, terhelés alatt sűrűbb. A régi gépek sokkal jobban füstölnek a moderneknél."/>
         <text name="rms_drivetrainEnabled_label" text="Az összkerékhajtás és a differenciálzár kezelése"/>

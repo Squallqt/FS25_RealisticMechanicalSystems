@@ -98,6 +98,15 @@
         <text name="rms_manualCouplings_label" text="Sambungan Manual"/>
         <text name="rms_manualCouplings_tooltip" text="Menentukan apakah poros PTO, hidraulik, colokan listrik, dan udara disambungkan sambil berjalan kaki setelah pemasangan dan dilepaskan sebelum pelepasan. Jika dimatikan, semuanya tersambung sendiri."/>
         <text name="rms_hitch_locked" text="Mod lain sudah mengatur pemasangan manual. Hapus mod itu untuk memakai pemasangan dari RMS."/>
+        <text name="rms_hitch_take" text="Ambil"/>
+        <text name="rms_hitch_stow" text="Simpan"/>
+        <text name="rms_hitch_hose_taut" text="Selang menegang. Mendekatlah ke implemen."/>
+        <text name="rms_hitch_air_yellow" text="Selang kuning"/>
+        <text name="rms_hitch_air_red" text="Selang merah"/>
+        <text name="rms_hitch_yellow_first" text="Sambungkan dulu selang kuning."/>
+        <text name="rms_hitch_red_first" text="Lepaskan dulu selang merah."/>
+        <text name="rms_hoseByHose_label" text="Selang Satu per Satu"/>
+        <text name="rms_hoseByHose_tooltip" text="Menentukan apakah setiap selang hidraulik, selang udara, dan kabel diambil dan disambungkan satu per satu ke soket yang dipilih. Jika dimatikan, selang sejenis diambil dan disambungkan bersama."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Asap Knalpot"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Mengatur apakah asap knalpot mengikuti kondisi mesin sebenarnya: hitam saat kekurangan udara, biru saat membakar oli, putih saat bahan bakar keluar tanpa terbakar, lebih pekat saat terbebani. Mesin tua jauh lebih berasap daripada mesin modern."/>
         <text name="rms_drivetrainEnabled_label" text="Pengelolaan 4WD dan Kunci Diferensial"/>

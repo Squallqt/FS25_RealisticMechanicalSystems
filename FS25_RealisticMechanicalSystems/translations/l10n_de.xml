@@ -98,6 +98,15 @@
         <text name="rms_manualCouplings_label" text="Anschlüsse von Hand"/>
         <text name="rms_manualCouplings_tooltip" text="Legt fest, ob Gelenkwelle, Hydraulik, Stromstecker und Druckluft nach dem Ankuppeln zu Fuß angeschlossen und vor dem Abkuppeln getrennt werden. Ausgeschaltet wird alles von selbst angeschlossen."/>
         <text name="rms_hitch_locked" text="Ein anderer Mod regelt das manuelle Ankuppeln bereits. Entfernt ihn, um das von RMS zu nutzen."/>
+        <text name="rms_hitch_take" text="Nehmen"/>
+        <text name="rms_hitch_stow" text="Ablegen"/>
+        <text name="rms_hitch_hose_taut" text="Der Schlauch ist gespannt. Geht näher an das Gerät heran."/>
+        <text name="rms_hitch_air_yellow" text="Gelbe Leitung"/>
+        <text name="rms_hitch_air_red" text="Rote Leitung"/>
+        <text name="rms_hitch_yellow_first" text="Schließt zuerst die gelbe Leitung an."/>
+        <text name="rms_hitch_red_first" text="Trennt zuerst die rote Leitung."/>
+        <text name="rms_hoseByHose_label" text="Schläuche einzeln"/>
+        <text name="rms_hoseByHose_tooltip" text="Legt fest, ob jeder Hydraulikschlauch, jede Druckluftleitung und jedes Kabel einzeln genommen und am gewählten Anschluss angeschlossen wird. Ausgeschaltet werden die Schläuche einer Art zusammen genommen und angeschlossen."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Abgasrauch"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Legt fest, ob die Abgasfahne dem tatsächlichen Motorzustand folgt: schwarz bei Luftmangel, blau beim Verbrennen von Öl, weiß bei unverbrannt austretendem Kraftstoff, dichter unter Last. Alte Maschinen rauchen viel stärker als moderne."/>
         <text name="rms_drivetrainEnabled_label" text="Verwaltung von Allrad und Differentialsperre"/>

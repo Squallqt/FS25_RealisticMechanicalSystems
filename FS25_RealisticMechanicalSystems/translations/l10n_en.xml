@@ -98,6 +98,15 @@
         <text name="rms_manualCouplings_label" text="Manual Connections"/>
         <text name="rms_manualCouplings_tooltip" text="Determines whether the PTO shaft, the hydraulics, the electrical plug and the air lines are connected on foot after attaching and disconnected before detaching. When off, everything connects by itself."/>
         <text name="rms_hitch_locked" text="Another mod already handles manual attaching. Remove it to use the one of RMS."/>
+        <text name="rms_hitch_take" text="Take"/>
+        <text name="rms_hitch_stow" text="Stow"/>
+        <text name="rms_hitch_hose_taut" text="The hose is taut. Move closer to the implement."/>
+        <text name="rms_hitch_air_yellow" text="Yellow line"/>
+        <text name="rms_hitch_air_red" text="Red line"/>
+        <text name="rms_hitch_yellow_first" text="Connect the yellow line first."/>
+        <text name="rms_hitch_red_first" text="Disconnect the red line first."/>
+        <text name="rms_hoseByHose_label" text="Hoses One by One"/>
+        <text name="rms_hoseByHose_tooltip" text="Determines whether each hydraulic hose, each air line and each cable is taken and connected on its own, to the socket you choose. When off, the hoses of one kind are taken and connected together."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Exhaust Smoke"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Sets whether the exhaust smoke follows the real state of the engine: black when it lacks air, blue when it burns oil, white when fuel leaves unburnt, thicker under load. Older machines smoke far more than modern ones."/>
         <text name="rms_drivetrainEnabled_label" text="4WD and Differential Lock Management"/>

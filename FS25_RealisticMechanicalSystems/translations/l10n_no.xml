@@ -98,6 +98,15 @@
         <text name="rms_manualCouplings_label" text="Manuelle tilkoblinger"/>
         <text name="rms_manualCouplings_tooltip" text="Bestemmer om PTO-akselen, hydraulikken, strømkontakten og trykkluften kobles til til fots etter tilkobling og kobles fra før frakobling. Når den er av, kobles alt til av seg selv."/>
         <text name="rms_hitch_locked" text="En annen modd styrer allerede den manuelle tilkoblingen. Fjern den for å bruke den i RMS."/>
+        <text name="rms_hitch_take" text="Ta"/>
+        <text name="rms_hitch_stow" text="Legg på plass"/>
+        <text name="rms_hitch_hose_taut" text="Slangen er stram. Gå nærmere redskapet."/>
+        <text name="rms_hitch_air_yellow" text="Gul slange"/>
+        <text name="rms_hitch_air_red" text="Rød slange"/>
+        <text name="rms_hitch_yellow_first" text="Koble til den gule slangen først."/>
+        <text name="rms_hitch_red_first" text="Koble fra den røde slangen først."/>
+        <text name="rms_hoseByHose_label" text="Slanger én om gangen"/>
+        <text name="rms_hoseByHose_tooltip" text="Bestemmer om hver hydraulikkslange, hver trykkluftslange og hver kabel tas og kobles til for seg, på den valgte tilkoblingen. Når den er av, tas og kobles slanger av samme slag til samlet."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Eksosrøyk"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Angir hvorvidt eksosrøyken følger motorens faktiske tilstand: svart ved luftmangel, blå når den brenner olje, hvit når drivstoff slipper ut uforbrent, tettere under belastning. Gamle maskiner ryker langt mer enn moderne."/>
         <text name="rms_drivetrainEnabled_label" text="Styring av firehjulstrekk og differensialsperre"/>

@@ -98,6 +98,15 @@
         <text name="rms_manualCouplings_label" text="Ręczne podłączanie"/>
         <text name="rms_manualCouplings_tooltip" text="Określa, czy wał przegubowy, hydraulikę, wtyczkę elektryczną i powietrze podłącza się pieszo po zaczepieniu i odłącza przed odczepieniem. Po wyłączeniu wszystko podłącza się samo."/>
         <text name="rms_hitch_locked" text="Inny mod już obsługuje ręczne zaczepianie. Usuń go, aby używać tego z RMS."/>
+        <text name="rms_hitch_take" text="Weź"/>
+        <text name="rms_hitch_stow" text="Odłóż"/>
+        <text name="rms_hitch_hose_taut" text="Wąż jest napięty. Podejdź bliżej do narzędzia."/>
+        <text name="rms_hitch_air_yellow" text="Żółty przewód"/>
+        <text name="rms_hitch_air_red" text="Czerwony przewód"/>
+        <text name="rms_hitch_yellow_first" text="Najpierw podłącz żółty przewód."/>
+        <text name="rms_hitch_red_first" text="Najpierw odłącz czerwony przewód."/>
+        <text name="rms_hoseByHose_label" text="Przewody pojedynczo"/>
+        <text name="rms_hoseByHose_tooltip" text="Określa, czy każdy wąż hydrauliczny, każdy przewód powietrza i każdy kabel bierze się i podłącza osobno, do wybranego gniazda. Po wyłączeniu przewody jednego rodzaju bierze się i podłącza razem."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Dym z wydechu"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Określa, czy dym z wydechu odpowiada rzeczywistemu stanowi silnika: czarny przy braku powietrza, niebieski przy spalaniu oleju, biały przy wydostawaniu się niespalonego paliwa, gęstszy pod obciążeniem. Stare maszyny dymią znacznie bardziej niż nowoczesne."/>
         <text name="rms_drivetrainEnabled_label" text="Sterowanie 4WD i blokadą mechanizmu różnicowego"/>

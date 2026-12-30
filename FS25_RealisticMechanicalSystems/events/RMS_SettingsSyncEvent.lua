@@ -50,10 +50,12 @@ end
 ---Writes the received settings and refreshes what depends on them once one has changed
 -- @param table event settings event received
 local function applySettings(event)
-    local hasChanged = false
+    local hasChanged, hasHitchChanged = false, false
     for index, setting in ipairs(RMS_Config.SHARED_SETTINGS) do
         local values = RMS_Config.getSettingTable(setting)
-        hasChanged = hasChanged or values[setting.field] ~= event.values[index]
+        local isChanged = values[setting.field] ~= event.values[index]
+        hasChanged = hasChanged or isChanged
+        hasHitchChanged = hasHitchChanged or isChanged and setting.group == "HITCH"
         values[setting.field] = event.values[index]
     end
     if not hasChanged then
@@ -62,7 +64,9 @@ local function applySettings(event)
     RealisticMechanicalSystems.finishInstantServices()
     RMS_Drivetrain.refreshAllParkBrakePedals()
     RMS_TyreWear.refreshAll()
-    RMS_Hitch.refreshAll()
+    if hasHitchChanged then
+        RMS_Hitch.refreshAll()
+    end
     RMS_Main:forceWorkshopUpdate(true)
 end
 

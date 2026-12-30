@@ -98,6 +98,15 @@
         <text name="rms_manualCouplings_label" text="Conexiones a mano"/>
         <text name="rms_manualCouplings_tooltip" text="Determina si el cardán, la hidráulica, la toma eléctrica y el aire se conectan a pie después de enganchar y se desconectan antes de desenganchar. Si se desactiva, todo se conecta solo."/>
         <text name="rms_hitch_locked" text="Otro mod ya gestiona el enganche manual. Quítalo para usar el de RMS."/>
+        <text name="rms_hitch_take" text="Coger"/>
+        <text name="rms_hitch_stow" text="Guardar"/>
+        <text name="rms_hitch_hose_taut" text="La manguera está tensa. Acércate al apero."/>
+        <text name="rms_hitch_air_yellow" text="Línea amarilla"/>
+        <text name="rms_hitch_air_red" text="Línea roja"/>
+        <text name="rms_hitch_yellow_first" text="Conecta primero la línea amarilla."/>
+        <text name="rms_hitch_red_first" text="Desconecta primero la línea roja."/>
+        <text name="rms_hoseByHose_label" text="Mangueras una a una"/>
+        <text name="rms_hoseByHose_tooltip" text="Determina si cada manguera hidráulica, cada línea de aire y cada cable se coge y se conecta por separado, en la toma elegida. Si se desactiva, las mangueras de un mismo tipo se cogen y se conectan juntas."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Humo de escape"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Establece si el humo del escape sigue el estado real del motor: negro si falta aire, azul si quema aceite, blanco si sale combustible sin quemar, más denso bajo carga. Las máquinas antiguas echan mucho más humo que las modernas."/>
         <text name="rms_drivetrainEnabled_label" text="Gestión del 4x4 y del bloqueo de diferencial"/>

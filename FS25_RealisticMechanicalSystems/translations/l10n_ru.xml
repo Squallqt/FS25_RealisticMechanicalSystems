@@ -98,6 +98,15 @@
         <text name="rms_manualCouplings_label" text="Ручное подключение"/>
         <text name="rms_manualCouplings_tooltip" text="Определяет, подключаются ли карданный вал, гидравлика, электроразъём и воздух пешком после сцепки и отключаются ли перед отцепкой. Если выключено, всё подключается само."/>
         <text name="rms_hitch_locked" text="Другой мод уже отвечает за ручную сцепку. Удалите его, чтобы включить сцепку RMS."/>
+        <text name="rms_hitch_take" text="Взять"/>
+        <text name="rms_hitch_stow" text="Убрать"/>
+        <text name="rms_hitch_hose_taut" text="Шланг натянут. Подойдите ближе к орудию."/>
+        <text name="rms_hitch_air_yellow" text="Жёлтый шланг"/>
+        <text name="rms_hitch_air_red" text="Красный шланг"/>
+        <text name="rms_hitch_yellow_first" text="Сначала подключите жёлтый шланг."/>
+        <text name="rms_hitch_red_first" text="Сначала отключите красный шланг."/>
+        <text name="rms_hoseByHose_label" text="Шланги по одному"/>
+        <text name="rms_hoseByHose_tooltip" text="Определяет, берётся ли и подключается ли каждый гидравлический шланг, каждый воздушный шланг и каждый кабель отдельно, к выбранному разъёму. Если выключено, шланги одного вида берутся и подключаются вместе."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Выхлопной дым"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Определяет, соответствует ли выхлопной дым реальному состоянию двигателя: чёрный при нехватке воздуха, синий при сгорании масла, белый при выходе несгоревшего топлива, гуще под нагрузкой. Старая техника дымит гораздо сильнее современной."/>
         <text name="rms_drivetrainEnabled_label" text="Управление 4WD и блокировкой дифференциала"/>
