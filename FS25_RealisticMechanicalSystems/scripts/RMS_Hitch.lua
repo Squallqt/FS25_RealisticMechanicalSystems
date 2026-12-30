@@ -3,8 +3,8 @@
 ---Couplings of an attached implement made by hand: PTO shaft, top link, and each hose carried to its socket
 RMS_Hitch = {}
 
-RMS_Hitch.FAMILY = { PTO = 1, HYDRAULIC = 2, ELECTRIC = 3, AIR = 4, TOP_LINK = 5 }
-RMS_Hitch.FAMILY_NAMES = { "pto", "hydraulic", "electric", "air", "topLink" }
+RMS_Hitch.FAMILY = { PTO = 1, HYDRAULIC = 2, ELECTRIC = 3, AIR = 4, TOP_LINK = 5, TRANSFER = 6 }
+RMS_Hitch.FAMILY_NAMES = { "pto", "hydraulic", "electric", "air", "topLink", "transfer" }
 RMS_Hitch.OTHER_MODS = { "FS25_attachImplementsManually", "FS25_manualAttach" }
 RMS_Hitch.WARNING_DURATION = 2500 -- ms
 RMS_Hitch.HEIGHT = { NONE = 0, UP = 1, DOWN = 2 }
@@ -16,7 +16,7 @@ local FAMILY = RMS_Hitch.FAMILY
 local HEIGHT = RMS_Hitch.HEIGHT
 local ACTION = RMS_Hitch.ACTION
 local HOSES = RMS_Hitch.HOSES
-local HOSE_FAMILY_LIST = { FAMILY.HYDRAULIC, FAMILY.ELECTRIC, FAMILY.AIR }
+local HOSE_FAMILY_LIST = { FAMILY.HYDRAULIC, FAMILY.ELECTRIC, FAMILY.AIR, FAMILY.TRANSFER }
 local COUPLER_FAMILIES = { FAMILY.HYDRAULIC, FAMILY.ELECTRIC }
 local COUPLER_SUFFIX = "Coupler"
 local NUM_FAMILIES = #RMS_Hitch.FAMILY_NAMES
@@ -28,7 +28,8 @@ local HOSE_FAMILIES = {
     isobus = FAMILY.ELECTRIC,
     cable_bundle = FAMILY.ELECTRIC
 }
-local ELECTRIC_WORDS = { "electric", "isobus", "cable" }
+local ELECTRIC_WORDS = { "electric", "isobus", "cable", "camera" }
+local TRANSFER_REFUSAL = "rms_hitch_missing_transfer"
 local SAVE_KEY = "vehicles.vehicle(?).rmsHitch#unplugged"
 local HOSES_SAVE_KEY = "vehicles.vehicle(?).rmsHitch#hoses"
 local HEIGHT_SAVE_KEY = "vehicles.vehicle(?).rmsHitch#height"
@@ -52,6 +53,14 @@ local isHeard = false
 local isFollowing = false
 -- true while a loaded implement gets the height of its hitch back
 local isRestoring = false
+-- pipes laid along a machine between an implement ahead and one behind: true while shown, false for one the game could not draw
+local shownPipes = setmetatable({}, { __mode = "k" })
+-- vehicles whose hitch reads again, on the next frame, which tanks feed its implements
+local refed = {}
+-- machines each vehicle reaches along the transfer lines of its hitch, until a hose or a hitch changes
+local reaches = {}
+-- booms whose tanks the server opens once they work
+local owed = {}
 local modDirectory = g_currentModDirectory
 
 ---Tells whether another mod already has the implements attached by hand, RMS then leaving them to it
@@ -82,7 +91,12 @@ end
 -- @return integer? family family, nil for a hose the game plugs by itself
 local function getHoseFamily(hoseType)
     local name = string.lower(hoseType)
-    return HOSE_FAMILIES[name] or (string.startsWith(name, "airdouble") and FAMILY.AIR or nil)
+    if string.startsWith(name, "airdouble") then
+        return FAMILY.AIR
+    elseif string.startsWith(name, "tool_connector") then
+        return FAMILY.TRANSFER
+    end
+    return HOSE_FAMILIES[name]
 end
 
 ---Returns the family a coupling of its own belongs to: the current for one named after a cable, else the oil
@@ -192,6 +206,15 @@ local function getShaftOutputs(vehicle, inputJointDescIndex, attacherVehicle, jo
     return found
 end
 
+---Tells whether a socket of a machine takes a hose: any socket of its own, the end of a pipe only while the pipe is shown
+-- @param table attacherVehicle machine
+-- @param table target socket of that machine
+-- @return boolean isOffered true when it takes one
+local function getIsSocketOffered(attacherVehicle, target)
+    local pipe = attacherVehicle.spec_connectionHoses.targetNodeToToolConnection[target.index]
+    return pipe == nil or shownPipes[pipe] == true
+end
+
 ---Counts the sockets a machine has for a hose on an attacher joint, free or taken
 -- @param table attacherVehicle machine
 -- @param integer jointDescIndex attacher joint of that machine
@@ -201,7 +224,8 @@ local function countSockets(attacherVehicle, jointDescIndex, hose)
     local spec = attacherVehicle.spec_connectionHoses
     local count = 0
     for _, target in ipairs(spec ~= nil and spec.targetNodesByType[hose.type] or {}) do
-        if target.attacherJointIndices[jointDescIndex] ~= nil and target.specType == hose.specType then
+        if target.attacherJointIndices[jointDescIndex] ~= nil and target.specType == hose.specType
+            and getIsSocketOffered(attacherVehicle, target) then
             count = count + 1
         end
     end
@@ -215,6 +239,165 @@ end
 -- @return boolean isOffered true with a socket
 local function getIsHoseOffered(attacherVehicle, jointDescIndex, hose)
     return countSockets(attacherVehicle, jointDescIndex, hose) > 0
+end
+
+---Tells whether the hitch lays a hose of an implement itself
+-- @param table attacherVehicle machine
+-- @param integer jointDescIndex attacher joint of that machine
+-- @param table hose hose of the implement
+-- @return boolean isFollowed false for a hose without a family, and for a transfer hose the machine offers no socket to
+local function getIsHoseFollowed(attacherVehicle, jointDescIndex, hose)
+    local family = getHoseFamily(hose.type)
+    return family ~= nil and (family ~= FAMILY.TRANSFER or getIsHoseOffered(attacherVehicle, jointDescIndex, hose))
+end
+
+---Returns the implement that brings a hose to an end of a pipe of a machine
+-- @param table carrier machine
+-- @param table target end of the pipe
+-- @param table claimed free hoses other pipes of the machine count on already
+-- @return table? vehicle implement, nil without one
+-- @return table? hose its hose on that end, else its first one free
+local function getEndHose(carrier, target, claimed)
+    local found, free = nil, nil
+    for _, attached in ipairs(carrier:getAttachedImplements()) do
+        local vehicle = attached.object
+        local spec = vehicle ~= nil and vehicle.spec_connectionHoses or nil
+        -- an implement being detached stays in the list of the machine until its detach ends
+        if spec ~= nil and spec.connectionHosesActive and vehicle.spec_rmsHitch.leftMachine == nil
+            and target.attacherJointIndices[attached.jointDescIndex] ~= nil then
+            for _, hose in ipairs(vehicle:getConnectionHosesByInputAttacherJoint(attached.inputJointDescIndex)) do
+                if hose.type == target.type and hose.specType == target.specType then
+                    if hose.targetHose == target then
+                        return vehicle, hose
+                    elseif hose.targetHose == nil and free == nil and not claimed[hose] then
+                        found, free = vehicle, hose
+                    end
+                end
+            end
+        end
+    end
+    return found, free
+end
+
+---Returns the implements each pipe of a machine runs between
+-- @param table carrier machine
+-- @return table pairs implement, hose and socket of each end, by pipe that has an implement at each end
+local function getPipePairs(carrier)
+    local spec = carrier.spec_connectionHoses
+    local found, claimed = {}, {}
+    for _, pipe in ipairs(spec.toolConnectorHoses) do
+        local pair = {}
+        for index, target in ipairs({ spec.targetNodes[pipe.startTargetNodeIndex], spec.targetNodes[pipe.endTargetNodeIndex] }) do
+            local vehicle, hose = getEndHose(carrier, target, claimed)
+            pair[index] = vehicle ~= nil and { vehicle = vehicle, hose = hose, target = target } or nil
+        end
+        if pair[1] ~= nil and pair[2] ~= nil and pair[1].vehicle ~= pair[2].vehicle then
+            claimed[pair[1].hose], claimed[pair[2].hose] = true, true
+            found[pipe] = pair
+        end
+    end
+    return found
+end
+
+---Tells whether an implement has transfer hoses for sockets of the machine it is attached to
+-- @param table vehicle implement
+-- @param table attacherVehicle machine it is attached to
+-- @param table implement attached implement of the game
+-- @return boolean hasLine true with such a hose
+-- @return boolean isOff true with one left off
+local function getDirectLine(vehicle, attacherVehicle, implement)
+    local spec, offered = vehicle.spec_connectionHoses, attacherVehicle.spec_connectionHoses
+    if spec == nil or offered == nil or not spec.connectionHosesActive then
+        return false, false
+    end
+    local kinds = {}
+    for _, hose in ipairs(vehicle:getConnectionHosesByInputAttacherJoint(implement.inputJointDescIndex)) do
+        if getHoseFamily(hose.type) == FAMILY.TRANSFER then
+            local key = hose.type .. "/" .. tostring(hose.specType)
+            local kind = kinds[key]
+            if kind == nil then
+                kind = { hoses = 0, laid = 0, sockets = 0 }
+                for _, target in ipairs(offered.targetNodesByType[hose.type] or {}) do
+                    if target.attacherJointIndices[implement.jointDescIndex] ~= nil and target.specType == hose.specType
+                        and offered.targetNodeToToolConnection[target.index] == nil then
+                        kind.sockets = kind.sockets + 1
+                    end
+                end
+                kinds[key] = kind
+            end
+            kind.hoses = kind.hoses + 1
+            kind.laid = kind.laid + (hose.targetHose ~= nil and 1 or 0)
+        end
+    end
+    local hasLine, isOff = false, false
+    for _, kind in pairs(kinds) do
+        hasLine = hasLine or kind.sockets > 0
+        isOff = isOff or kind.laid < math.min(kind.hoses, kind.sockets)
+    end
+    return hasLine, isOff
+end
+
+---Returns the machines a vehicle reaches along the transfer lines of its hitch
+-- @param table lines transfer lines of the hitch
+-- @param table vehicle vehicle
+-- @param boolean isWhole true to follow only the lines with every hose on
+-- @return table reached true by machine reached
+local function getReached(lines, vehicle, isWhole)
+    local reached, queue = { [vehicle] = true }, { vehicle }
+    while #queue > 0 do
+        local current = table.remove(queue)
+        for _, line in ipairs(lines) do
+            local other = line.first == current and line.second or line.second == current and line.first or nil
+            if other ~= nil and not reached[other] and (line.isWhole or not isWhole) then
+                reached[other] = true
+                table.insert(queue, other)
+            end
+        end
+    end
+    return reached
+end
+
+---Tells whether a hose left off cuts the transfer lines between two machines of a hitch
+-- @param table tank machine
+-- @param table vehicle machine
+-- @return boolean isCut true while what one holds does not reach the other
+local function getIsTransferCut(tank, vehicle)
+    if RMS_Hitch.getIsHandledByOtherMod() then
+        return false
+    end
+    local reach = reaches[vehicle]
+    if reach == nil then
+        local lines = {}
+        -- two machines linked by several lines need all of them
+        local function add(first, second, isWhole)
+            for _, line in ipairs(lines) do
+                if line.first == first and line.second == second or line.first == second and line.second == first then
+                    line.isWhole = line.isWhole and isWhole
+                    return
+                end
+            end
+            table.insert(lines, { first = first, second = second, isWhole = isWhole })
+        end
+        for _, each in ipairs(vehicle.rootVehicle.childVehicles) do
+            local attacherVehicle, implement = RMS_Hitch.getHitch(each)
+            if implement ~= nil then
+                local hasLine, isOff = getDirectLine(each, attacherVehicle, implement)
+                if hasLine then
+                    add(each, attacherVehicle, not isOff)
+                end
+            end
+            if each.spec_connectionHoses ~= nil and each.getAttachedImplements ~= nil then
+                for pipe, pair in pairs(getPipePairs(each)) do
+                    if shownPipes[pipe] then
+                        add(pair[1].vehicle, pair[2].vehicle, pair[1].hose.targetHose == pair[1].target and pair[2].hose.targetHose == pair[2].target)
+                    end
+                end
+            end
+        end
+        reach = { linked = getReached(lines, vehicle, false), fed = getReached(lines, vehicle, true) }
+        reaches[vehicle] = reach
+    end
+    return reach.linked[tank] == true and reach.fed[tank] == nil
 end
 
 ---Tells whether a coupling of its own has its other half on the machine
@@ -284,13 +467,13 @@ end
 ---Returns the sockets of the machine a hose of an attached implement may be plugged into
 -- @param table vehicle implement
 -- @param table hose hose of the game
--- @return table sockets free sockets of its kind in the order the game takes them, without the nodes that hand a hose on
+-- @return table sockets free sockets of its kind in the order the game takes them, without the nodes that hand a hose on nor the ends of a hidden pipe
 function RMS_Hitch.getFreeSockets(vehicle, hose)
     local sockets = {}
     local attacherVehicle, implement = RMS_Hitch.getHitch(vehicle)
     if implement ~= nil and attacherVehicle.iterateConnectionTargets ~= nil then
         attacherVehicle:iterateConnectionTargets(function(target, isSkipNode)
-            if not isSkipNode then
+            if not isSkipNode and getIsSocketOffered(attacherVehicle, target) then
                 table.insert(sockets, target)
             end
             return true
@@ -679,6 +862,58 @@ local function rebrake(vehicle, attacherVehicle, isPlugged)
     end
 end
 
+---Tells whether a tank of the hitch holds a product a vehicle is cut from
+-- @param table vehicle vehicle the product is for
+-- @param table? fillTypes fill types looked for
+-- @param integer? fillType only fill type looked for
+-- @return boolean isHeldBack true with such a tank
+local function getIsHeldBack(vehicle, fillTypes, fillType)
+    for _, tank in ipairs(vehicle.rootVehicle.childVehicles) do
+        local isCut = nil
+        for _, fillUnit in ipairs(tank ~= vehicle and tank.spec_fillUnit ~= nil and tank:getFillUnits() or {}) do
+            if fillUnit.fillLevel > 0 and (fillUnit.fillType == fillType or fillTypes ~= nil and table.find(fillTypes, fillUnit.fillType) ~= nil) then
+                if isCut == nil then
+                    isCut = getIsTransferCut(tank, vehicle)
+                end
+                if isCut then
+                    return true
+                end
+            end
+        end
+    end
+    return false
+end
+
+---Tells whether a seeder is empty and cut from its seed
+-- @param table vehicle vehicle
+-- @return boolean isKept true while it is
+local function getIsSeedKept(vehicle)
+    local sowingMachine = vehicle.spec_sowingMachine
+    return sowingMachine ~= nil and sowingMachine.consumableName == nil and vehicle:getFillUnitFillLevel(sowingMachine.fillUnitIndex) <= 0
+        and getIsHeldBack(vehicle, nil, sowingMachine.seedFillType)
+end
+
+---Tells whether a sprayer is empty and cut from what it spreads
+-- @param table vehicle vehicle
+-- @return boolean isKept true while it is
+local function getIsSprayKept(vehicle)
+    local sprayer = vehicle.spec_sprayer
+    return sprayer ~= nil and sprayer.allowsSpraying and vehicle:getFillUnitFillLevel(vehicle:getSprayerFillUnitIndex()) <= 0
+        and getIsHeldBack(vehicle, sprayer.supportedSprayTypes, nil)
+end
+
+---Tells whether a seeder or a sprayer is empty and cut from its product
+-- @param table vehicle vehicle
+-- @param boolean? isAny true to count what a seeder spreads besides its seed
+-- @return boolean isKeptEmpty true while it is
+local function getIsKeptEmpty(vehicle, isAny)
+    local sowingMachine = vehicle.spec_sowingMachine
+    if sowingMachine ~= nil and sowingMachine.consumableName == nil and not isAny then
+        return getIsSeedKept(vehicle)
+    end
+    return getIsSeedKept(vehicle) or getIsSprayKept(vehicle)
+end
+
 ---Returns why a machine may not be turned on by its own hitch
 -- @param table vehicle vehicle
 -- @return string? reason l10n key, nil when its hitch allows it
@@ -702,7 +937,7 @@ function RMS_Hitch.getTurnOnRefusal(vehicle)
     if next(lacking) == nil then
         return nil
     end
-    local refusal = getOwnTurnOnRefusal(vehicle)
+    local refusal = getOwnTurnOnRefusal(vehicle) or getIsKeptEmpty(vehicle) and TRANSFER_REFUSAL or nil
     local combine = vehicle.spec_combine
     if refusal == nil and combine ~= nil then
         for cutter in pairs(combine.attachedCutters) do
@@ -717,7 +952,13 @@ end
 ---Turns off a machine and the implements it carries that their hitch refuses to run
 -- @param table vehicle vehicle
 local function settle(vehicle)
-    if vehicle.getIsTurnedOn ~= nil and vehicle:getIsTurnedOn() and RMS_Hitch.getTurnOnRefusal(vehicle) ~= nil then
+    local refusal = vehicle.getIsTurnedOn ~= nil and vehicle:getIsTurnedOn() and RMS_Hitch.getTurnOnRefusal(vehicle) or nil
+    if refusal == TRANSFER_REFUSAL then
+        -- tank levels reach the players late: the server alone judges
+        if vehicle.isServer then
+            vehicle:setIsTurnedOn(false)
+        end
+    elseif refusal ~= nil then
         vehicle:setIsTurnedOn(false, true)
     end
     for _, attached in ipairs(vehicle.getAttachedImplements ~= nil and vehicle:getAttachedImplements() or {}) do
@@ -740,7 +981,7 @@ local function applyFamily(vehicle, family, isPlugged)
         setTopLinkFitted(vehicle, attacherVehicle, implement, isPlugged)
     elseif family == FAMILY.PTO then
         setShaftMounted(vehicle, attacherVehicle, implement, isPlugged)
-    elseif vehicle.spec_connectionHoses ~= nil then
+    elseif vehicle.spec_connectionHoses ~= nil and family ~= FAMILY.TRANSFER then
         -- the hoses this implement hands on for the ones it carries follow its own
         local handedOn = vehicle.spec_connectionHoses.updateableHoses
         for index = #handedOn, 1, -1 do
@@ -794,7 +1035,7 @@ local function layHoses(vehicle)
     for _, hose in ipairs(vehicle:getConnectionHosesByInputAttacherJoint(implement.inputJointDescIndex)) do
         local current = hose.targetHose
         -- a hose handed on along the implement ahead stays with the game
-        if getHoseFamily(hose.type) ~= nil and not (current ~= nil and current.isSkipNode) then
+        if getIsHoseFollowed(attacherVehicle, implement.jointDescIndex, hose) and not (current ~= nil and current.isSkipNode) then
             local index = spec.sockets[hose.index]
             local target = index ~= nil and targets[index] or nil
             if current ~= target or index ~= nil and target == nil then
@@ -841,11 +1082,12 @@ end
 -- @param table vehicle implement
 local function followHoses(vehicle)
     local spec = vehicle.spec_rmsHitch
+    local attacherVehicle, implement = RMS_Hitch.getHitch(vehicle)
     spec.sockets = {}
-    for _, hose in ipairs(vehicle:getConnectionHosesByInputAttacherJoint(vehicle:getActiveInputAttacherJointDescIndex())) do
+    for _, hose in ipairs(vehicle:getConnectionHosesByInputAttacherJoint(implement.inputJointDescIndex)) do
         local target = hose.targetHose
         -- a hose handed on along the implement ahead stays with the game
-        if getHoseFamily(hose.type) ~= nil and not (target ~= nil and target.isSkipNode) then
+        if getIsHoseFollowed(attacherVehicle, implement.jointDescIndex, hose) and not (target ~= nil and target.isSkipNode) then
             spec.sockets[hose.index] = target ~= nil and target.index or nil
             -- the players lay it where the server has it, whatever their own game gave it
             if vehicle.isServer then
@@ -1157,6 +1399,118 @@ end
 -- @param table vehicle implement
 local function resetAll(vehicle)
     shareState(vehicle, getEvenState(true), nil, getEvenCouplers(true), HOSES.RESET)
+end
+
+---Shows a pipe of a machine as the game draws it, the hoses of its ends left for their own gestures
+-- @param table carrier machine
+-- @param table pipe pipe of the game laid along that machine
+-- @param table pair implement, hose and socket of each end
+-- @return boolean isShown false when the game could not draw it
+local function showPipe(carrier, pipe, pair)
+    shownPipes[pipe] = true
+    -- the game draws a pipe when the hose of one end meets the one that waits at the other
+    pipe.delayedMounting = { sourceObject = pair[1].vehicle, sourceHose = pair[1].hose, targetObject = carrier, targetHose = pair[1].target }
+    carrier:updateToolConnectionHose(pair[2].vehicle, pair[2].hose, carrier, pair[2].target, true)
+    if not pipe.connected then
+        shownPipes[pipe] = false
+        -- the hose the hitch held back goes the way of the game
+        pair[2].vehicle:connectHose(pair[2].hose, carrier, pair[2].target)
+        return false
+    end
+    -- left as drawn, the game would hide it as soon as one hose comes off
+    pipe.connected, pipe.delayedUnmounting = false, nil
+    return true
+end
+
+---Hides a pipe of a machine, its hoses taken off, on the server for every player
+-- @param table carrier machine
+-- @param table pipe pipe of the game laid along that machine
+local function hidePipe(carrier, pipe)
+    local targets = carrier.spec_connectionHoses.targetNodes
+    local ends = { targets[pipe.startTargetNodeIndex], targets[pipe.endTargetNodeIndex] }
+    for _, target in ipairs(ends) do
+        local holder = target.connectedObject
+        for _, hose in ipairs(holder ~= nil and holder.spec_connectionHoses.updateableHoses or {}) do
+            if hose.targetHose == target then
+                if carrier.isServer then
+                    shareHose(holder, hose)
+                else
+                    holder:disconnectHose(hose)
+                end
+                break
+            end
+        end
+    end
+    shownPipes[pipe] = nil
+    pipe.connected = true
+    carrier:updateToolConnectionHose(carrier, nil, carrier, ends[1], false)
+    -- as in the game, the hose of the implement left alone waits for another one at the other end
+    for _, target in ipairs(ends) do
+        local vehicle, hose = getEndHose(carrier, target, {})
+        if vehicle ~= nil then
+            pipe.delayedMounting = { sourceObject = vehicle, sourceHose = hose, targetObject = carrier, targetHose = target }
+            break
+        end
+    end
+end
+
+---Shows the pipes of a machine with an implement at each end and hides the others
+-- @param table carrier machine
+local function refreshPipes(carrier)
+    local spec = carrier.spec_connectionHoses
+    if spec == nil or carrier.getAttachedImplements == nil or RMS_Hitch.getIsHandledByOtherMod() then
+        return
+    end
+    local found = getPipePairs(carrier)
+    local isChanged = false
+    for _, pipe in ipairs(spec.toolConnectorHoses) do
+        local pair = found[pipe]
+        if shownPipes[pipe] and pair == nil then
+            hidePipe(carrier, pipe)
+            isChanged = true
+        elseif pair == nil then
+            shownPipes[pipe] = nil
+        -- a pipe the game drew for a hose handed on along an implement stays with the game
+        elseif shownPipes[pipe] == nil and not pipe.connected and showPipe(carrier, pipe, pair) then
+            isChanged = true
+            for _, each in ipairs(pair) do
+                layHoses(each.vehicle)
+            end
+        end
+    end
+    if not isChanged then
+        return
+    end
+    refed[carrier], reaches = true, {}
+    -- implements a savegame attached settle their families once all of them are there
+    if not carrier.isServer or #loaded > 0 then
+        return
+    end
+    local first = nil
+    for _, attached in ipairs(carrier:getAttachedImplements()) do
+        local vehicle = attached.object
+        local hitch = vehicle ~= nil and vehicle.spec_rmsHitch or nil
+        if hitch ~= nil and hitch.sockets ~= nil then
+            first = first or vehicle
+            -- a transfer hose in a hand whose socket is gone goes back on its implement
+            local dropped = {}
+            for index in pairs(hitch.holders) do
+                local hose = vehicle.spec_connectionHoses.hoseNodes[index]
+                if not getIsHoseFollowed(carrier, attached.jointDescIndex, hose) then
+                    table.insert(dropped, hose)
+                end
+            end
+            for _, hose in ipairs(dropped) do
+                shareHose(vehicle, hose)
+            end
+            if getIsAuto(vehicle) then
+                plugFamily(vehicle, FAMILY.TRANSFER)
+            end
+        end
+    end
+    if first ~= nil then
+        shareFamilies(first)
+    end
 end
 
 ---Plugs or unplugs a shaft, a top link or the coupler of its own of a family a player asks for, on the server
@@ -1532,6 +1886,26 @@ end
 function RMS_Hitch.connectHose(vehicle, superFunc, sourceHose, targetObject, targetHose, updateToolConnections)
     local spec = vehicle.spec_rmsHitch
     local family = targetObject ~= vehicle and getHoseFamily(sourceHose.type) or nil
+    local isTransfer = family == FAMILY.TRANSFER
+    local pipe = isTransfer and targetObject.spec_connectionHoses.targetNodeToToolConnection[targetHose.index] or nil
+    if pipe ~= nil and shownPipes[pipe] then
+        -- each end of a shown pipe takes the hose a player plugged there, whatever the other end has
+        if spec == nil or spec.sockets == nil or sourceHose.index == nil or spec.sockets[sourceHose.index] ~= targetHose.index then
+            return false
+        end
+        updateToolConnections = false
+    elseif pipe ~= nil then
+        -- the hitch shows the pipe once both implements are attached, then lays their hoses
+        if shownPipes[pipe] == nil and not pipe.connected and not RMS_Hitch.getIsHandledByOtherMod()
+            and getPipePairs(targetObject)[pipe] ~= nil then
+            return false
+        end
+        -- an implement alone at its end stays with the game
+        family = nil
+    elseif isTransfer and sourceHose.index == nil then
+        -- a transfer hose handed on along an implement stays with the game
+        family = nil
+    end
     local relayIndex = nil
     if family ~= nil and spec ~= nil then
         if sourceHose.index == nil then
@@ -1562,6 +1936,9 @@ function RMS_Hitch.connectHose(vehicle, superFunc, sourceHose, targetObject, tar
     end
     local sample = isConnected and vehicle.isClient and vehicle.spec_connectionHoses.samples.connect[sourceHose.type] or nil
     isHeard = isHeard or sample ~= nil and g_soundManager:getIsSamplePlaying(sample)
+    if isConnected and isTransfer and not RMS_Hitch.getIsHandledByOtherMod() then
+        refed[vehicle], reaches = true, {}
+    end
     return isConnected
 end
 
@@ -1569,7 +1946,11 @@ end
 function RMS_Hitch.disconnectHose(vehicle, superFunc, hose)
     local spec = vehicle.spec_rmsHitch
     local isRelay = vehicle.isServer and spec ~= nil and hose.isClonedSkipNodeHose and hose.targetHose ~= nil
+    local isTransferOff = hose.targetHose ~= nil and getHoseFamily(hose.type) == FAMILY.TRANSFER and not RMS_Hitch.getIsHandledByOtherMod()
     superFunc(vehicle, hose)
+    if isTransferOff then
+        refed[vehicle], reaches = true, {}
+    end
     local relayIndex = isRelay and getRelayIndex(vehicle, hose) or nil
     -- the players take a hose handed on off its socket once the server has
     if relayIndex ~= nil and spec.relays[relayIndex] ~= nil then
@@ -1581,8 +1962,14 @@ end
 ---
 function RMS_Hitch.setConnectionHosesActive(vehicle, superFunc, isActive)
     superFunc(vehicle, isActive)
+    reaches = {}
     local spec = vehicle.spec_rmsHitch
-    if spec == nil or spec.sockets == nil or RMS_Hitch.getHitch(vehicle) == nil then
+    local attacherVehicle = RMS_Hitch.getHitch(vehicle)
+    if spec == nil or attacherVehicle == nil then
+        return
+    end
+    refreshPipes(attacherVehicle)
+    if spec.sockets == nil then
         return
     end
     if isActive then
@@ -1606,7 +1993,8 @@ end
 function RMS_Hitch.connectHoseToSkipNode(vehicle, superFunc, sourceHose, targetObject, skipNode, childHose, childVehicle)
     local family = getHoseFamily(sourceHose.type)
     -- the game lays the hose on along the machines ahead, all of them plugged or none
-    if family ~= nil and not (RMS_Hitch.getIsPlugged(vehicle, family) and RMS_Hitch.getIsLive(targetObject, family)) then
+    if family ~= nil and family ~= FAMILY.TRANSFER
+        and not (RMS_Hitch.getIsPlugged(vehicle, family) and RMS_Hitch.getIsLive(targetObject, family)) then
         return false
     end
     return superFunc(vehicle, sourceHose, targetObject, skipNode, childHose, childVehicle)
@@ -1636,6 +2024,79 @@ function RMS_Hitch.getTurnedOnNotAllowedWarning(vehicle, superFunc)
         return g_i18n:getText(refusal)
     end
     return superFunc(vehicle)
+end
+
+---
+function RMS_Hitch.actionEventTurnOn(vehicle, superFunc, ...)
+    superFunc(vehicle, ...)
+    -- a machine holds the key of an implement it carries
+    for _, each in ipairs(vehicle.rootVehicle.childVehicles) do
+        if each ~= vehicle and each.getAttacherVehicle ~= nil and getIsKeptEmpty(each, true) then
+            local carrier = each:getAttacherVehicle()
+            while carrier ~= nil and carrier ~= vehicle do
+                carrier = carrier.getAttacherVehicle ~= nil and carrier:getAttacherVehicle() or nil
+            end
+            if carrier == vehicle then
+                warn(g_i18n:getText(TRANSFER_REFUSAL))
+                return
+            end
+        end
+    end
+end
+
+---
+function RMS_Hitch.getAreFilledActionsAllowed(vehicle, nativeFunc, superFunc)
+    if not getIsKeptEmpty(vehicle) then
+        return nativeFunc(vehicle, superFunc)
+    elseif vehicle.rootVehicle:getActionControllerDirection() == 1 then
+        return false, g_i18n:getText(TRANSFER_REFUSAL)
+    end
+    -- the game asks for a filled tank to stop and lift too
+    return superFunc(vehicle)
+end
+
+---
+function RMS_Hitch.getDrawSeedFillText(vehicle, nativeFunc, superFunc)
+    if getIsSeedKept(vehicle) then
+        return superFunc(vehicle)
+    end
+    return nativeFunc(vehicle, superFunc)
+end
+
+---
+function RMS_Hitch.getDrawSprayFillText(vehicle, nativeFunc, superFunc)
+    if getIsSprayKept(vehicle) then
+        return superFunc(vehicle)
+    end
+    return nativeFunc(vehicle, superFunc)
+end
+
+---
+function RMS_Hitch.getCanToggleSprayer(vehicle, nativeFunc, superFunc)
+    -- the game hides the key of an empty boom
+    if getIsKeptEmpty(vehicle) then
+        return superFunc(vehicle)
+    end
+    return nativeFunc(vehicle, superFunc)
+end
+
+---
+function RMS_Hitch.addFillTypeSources(sources, superFunc, currentVehicle, excludeVehicle, fillTypes)
+    -- the game reads the tanks again each time a hitch changes
+    if currentVehicle == excludeVehicle.rootVehicle then
+        reaches = {}
+    end
+    superFunc(sources, currentVehicle, excludeVehicle, fillTypes)
+    -- a tank transfer lines link to the implement feeds it once every hose on the way is on
+    if currentVehicle ~= excludeVehicle and getIsTransferCut(currentVehicle, excludeVehicle) then
+        for _, tanks in pairs(sources) do
+            for index = #tanks, 1, -1 do
+                if tanks[index].vehicle == currentVehicle then
+                    table.remove(tanks, index)
+                end
+            end
+        end
+    end
 end
 
 ---Tells whether the hydraulics of a vehicle are unplugged
@@ -1751,7 +2212,12 @@ end
 
 ---
 function RMS_Hitch.getAreControlledActionsAllowed(vehicle, nativeFunc, superFunc)
-    local refusal = RMS_Hitch.getTurnOnRefusal(vehicle) or RMS_Hitch.getIsDry(vehicle) and "rms_hitch_missing_hydraulic"
+    local refusal = RMS_Hitch.getTurnOnRefusal(vehicle)
+    -- the sequence that stops and lifts needs no product
+    if refusal == TRANSFER_REFUSAL and vehicle.rootVehicle:getActionControllerDirection() ~= 1 then
+        refusal = nil
+    end
+    refusal = refusal or RMS_Hitch.getIsDry(vehicle) and "rms_hitch_missing_hydraulic"
         or getHasTopLinkOff(vehicle) and "rms_hitch_missing_topLink" or nil
     if refusal ~= nil then
         return false, g_i18n:getText(refusal)
@@ -1816,6 +2282,9 @@ function RMS_Hitch.setLowered(vehicle, superFunc, lowered)
     isFollowing = true
     superFunc(vehicle, lowered)
     isFollowing = wasFollowing
+    if lowered and getIsKeptEmpty(vehicle, true) then
+        warnAtWheel(vehicle, TRANSFER_REFUSAL)
+    end
 end
 
 ---
@@ -2002,11 +2471,20 @@ local function getIsDriverless(rootVehicle)
         and rootVehicle:getLastSpeed() > DRIVERLESS_SPEED and rootVehicle:getMotor().lastAcceleratorPedal ~= 0
 end
 
----Warns the local driver who pulls away with the air of a trailer unplugged
+---Warns the local driver who pulls away with the air of a trailer unplugged, or works a seeder or a sprayer a transfer hose left off keeps empty
 local function warnDriver()
     local driven = g_localPlayer ~= nil and g_localPlayer:getCurrentVehicle() or nil
     if driven == nil or driven.spec_drivable == nil or driven.spec_motorized == nil then
         return
+    end
+    if driven:getLastSpeed() > DRIVERLESS_SPEED then
+        for _, vehicle in ipairs(driven.childVehicles) do
+            if (vehicle.spec_sowingMachine ~= nil or vehicle.spec_sprayer ~= nil) and (vehicle:getIsTurnedOn() or vehicle:getIsLowered())
+                and getIsKeptEmpty(vehicle, true) then
+                g_currentMission:showBlinkingWarning(g_i18n:getText(TRANSFER_REFUSAL), CHECK_INTERVAL * 2)
+                return
+            end
+        end
     end
     -- one pedal brakes and reverses unless the driver changes direction by hand
     local axis = driven.spec_drivable.axisForward
@@ -2019,6 +2497,29 @@ local function warnDriver()
         if vehicle.rootVehicle == driven and not RMS_Hitch.getIsLive(vehicle, FAMILY.AIR) then
             g_currentMission:showBlinkingWarning(g_i18n:getText("rms_hitch_missing_air"), CHECK_INTERVAL * 2)
             return
+        end
+    end
+end
+
+---Puts back the hoses of an implement a savegame attached, on the server
+-- @param table vehicle implement
+local function restoreHoses(vehicle)
+    local spec = vehicle.spec_rmsHitch
+    local attacherVehicle, implement = RMS_Hitch.getHitch(vehicle)
+    if implement == nil then
+        return
+    end
+    -- a transfer hose saved on the end of a pipe the machine no longer shows goes back on the implement
+    for _, hose in ipairs(spec.sockets ~= nil and vehicle:getConnectionHosesByInputAttacherJoint(implement.inputJointDescIndex) or {}) do
+        if spec.sockets[hose.index] ~= nil and getHoseFamily(hose.type) ~= nil
+            and not getIsHoseFollowed(attacherVehicle, implement.jointDescIndex, hose) then
+            shareHose(vehicle, hose)
+        end
+    end
+    -- a family saved plugged without the socket of each hose has all of them on, and so have the transfer hoses the game laid itself
+    for _, family in ipairs(HOSE_FAMILY_LIST) do
+        if spec.plugged[family] and (spec.plugsFamilies or family == FAMILY.TRANSFER) then
+            plugFamily(vehicle, family)
         end
     end
 end
@@ -2038,12 +2539,6 @@ local function finishLoading(vehicle)
         for _, family in ipairs(COUPLER_FAMILIES) do
             coupled[family] = coupled[family] or not (RMS_Hitch.getHasCoupler(vehicle, family))
         end
-        -- a family saved plugged without the socket of each hose has all of them on
-        for _, family in ipairs(HOSE_FAMILY_LIST) do
-            if spec.plugsFamilies and plugged[family] then
-                plugFamily(vehicle, family)
-            end
-        end
         shareState(vehicle, plugged, nil, coupled)
         if getIsAuto(vehicle) then
             plugAll(vehicle)
@@ -2054,19 +2549,103 @@ local function finishLoading(vehicle)
     spec.plugsFamilies = nil
 end
 
----Plugs on the server what may not stay unplugged and warns the local driver, on an interval
+---Returns the tanks that feed a boom
+-- @param table vehicle boom
+-- @return table tanks fill unit index by tank
+local function getBoomTanks(vehicle)
+    local sprayer, tanks = vehicle.spec_sprayer, {}
+    for _, fillType in ipairs(sprayer.supportedSprayTypes) do
+        for _, source in ipairs(sprayer.fillTypeSources[fillType]) do
+            tanks[source.vehicle] = source.fillUnitIndex
+        end
+    end
+    return tanks
+end
+
+---Opens the tanks of a boom at work, on the server
+-- @param table vehicle boom
+-- @return boolean isServed false while the boom, lowered, waits to start or a tank to open
+local function openBoomTanks(vehicle)
+    if not vehicle:getIsLowered() then
+        return true
+    elseif not vehicle:getIsTurnedOn() then
+        return false
+    end
+    local isServed = true
+    for tank, fillUnitIndex in pairs(getBoomTanks(vehicle)) do
+        if tank.getIsTurnedOn ~= nil and not tank:getIsTurnedOn() and tank:getFillUnitFillLevel(fillUnitIndex) > 0 then
+            if tank:getCanBeTurnedOn() then
+                tank:setIsTurnedOn(true)
+            else
+                isServed = false
+            end
+        end
+    end
+    return isServed
+end
+
+---Has the implements of a hitch read their tanks again
+-- @param table rootVehicle machine at the head of the hitch
+local function feedAgain(rootVehicle)
+    local booms = {}
+    for _, vehicle in ipairs(rootVehicle.isServer and rootVehicle.childVehicles or {}) do
+        local sprayer = vehicle.spec_sprayer
+        if sprayer ~= nil and (sprayer.activateTankOnLowering or sprayer.activateOnLowering) then
+            booms[vehicle] = getBoomTanks(vehicle)
+        end
+    end
+    rootVehicle:raiseStateChange(VehicleStateChange.FILLTYPE_CHANGE)
+    for vehicle, before in pairs(booms) do
+        local sprayer, after = vehicle.spec_sprayer, getBoomTanks(vehicle)
+        if sprayer.activateTankOnLowering then
+            for tank in pairs(before) do
+                if after[tank] == nil and tank.getIsTurnedOn ~= nil and tank:getIsTurnedOn() then
+                    tank:setIsTurnedOn(false)
+                end
+            end
+            -- the game opens them as the boom comes down only
+            for tank in pairs(after) do
+                owed[vehicle] = owed[vehicle] or before[tank] == nil or nil
+            end
+        end
+        -- the game starts a boom again by itself only when it waits
+        if sprayer.activateOnLowering and vehicle:getIsLowered() and not vehicle:getCanBeTurnedOn() then
+            sprayer.pendingActivationAfterLowering = true
+        end
+    end
+end
+
+---Called on every frame
 -- @param float dt time since the last frame (ms)
 function RMS_Hitch.update(dt)
+    if next(refed) ~= nil then
+        local roots = {}
+        for vehicle in pairs(refed) do
+            if not vehicle.isDeleted then
+                roots[vehicle.rootVehicle] = true
+            end
+        end
+        refed = {}
+        for rootVehicle in pairs(roots) do
+            feedAgain(rootVehicle)
+        end
+    end
     if #loaded > 0 then
         local implements = loaded
         loaded = {}
+        -- every implement has its hoses back before the families of any are worked out: they share the sockets of a machine
+        for _, vehicle in ipairs(implements) do
+            if not vehicle.isDeleted then
+                restoreHoses(vehicle)
+            end
+        end
         for _, vehicle in ipairs(implements) do
             if not vehicle.isDeleted then
                 finishLoading(vehicle)
             end
         end
     end
-    if next(lacking) == nil then
+    if next(lacking) == nil and next(owed) == nil then
         return
     end
     checkTimer = checkTimer + dt
@@ -2075,6 +2654,11 @@ function RMS_Hitch.update(dt)
     end
     checkTimer = 0
     if g_currentMission:getIsServer() then
+        for vehicle in pairs(owed) do
+            if vehicle.isDeleted or openBoomTanks(vehicle) then
+                owed[vehicle] = nil
+            end
+        end
         local isManual = RMS_Hitch.getIsManual()
         for vehicle, time in pairs(lacking) do
             local rootVehicle = vehicle.rootVehicle
@@ -2179,6 +2763,7 @@ end
 function RMS_Hitch:onPostAttach(attacherVehicle, inputJointDescIndex, jointDescIndex, loadFromSavegame)
     local spec = self.spec_rmsHitch
     local hoses = self.spec_connectionHoses
+    refreshPipes(attacherVehicle)
     -- with another mod attaching by hand, the hoses are its own and none is followed
     if spec.sockets == nil and hoses ~= nil and not RMS_Hitch.getIsHandledByOtherMod() then
         followHoses(self)
@@ -2227,6 +2812,7 @@ function RMS_Hitch:onPostDetach()
     spec.relays, spec.laysOnSwitch = {}, nil
     lacking[self] = nil
     freeTopArm(self)
+    refreshPipes(spec.leftMachine)
     -- the sockets it leaves change what the implements still on the machine carry
     for _, attached in ipairs(self.isServer and spec.leftMachine:getAttachedImplements() or {}) do
         if attached.object ~= nil and attached.object ~= self and attached.object.spec_rmsHitch ~= nil then
@@ -2348,6 +2934,14 @@ function RMS_Hitch:onReadStream(streamId, connection)
     end
 end
 
+FillUnit.addFillTypeSources = Utils.overwrittenFunction(FillUnit.addFillTypeSources, RMS_Hitch.addFillTypeSources)
+Sprayer.getCanToggleTurnedOn = Utils.overwrittenFunction(Sprayer.getCanToggleTurnedOn, RMS_Hitch.getCanToggleSprayer)
+Sprayer.getDrawFirstFillText = Utils.overwrittenFunction(Sprayer.getDrawFirstFillText, RMS_Hitch.getDrawSprayFillText)
+SowingMachine.getDrawFirstFillText = Utils.overwrittenFunction(SowingMachine.getDrawFirstFillText, RMS_Hitch.getDrawSeedFillText)
+Sprayer.getAreControlledActionsAllowed = Utils.overwrittenFunction(Sprayer.getAreControlledActionsAllowed, RMS_Hitch.getAreFilledActionsAllowed)
+SowingMachine.getAreControlledActionsAllowed = Utils.overwrittenFunction(SowingMachine.getAreControlledActionsAllowed,
+    RMS_Hitch.getAreFilledActionsAllowed)
+TurnOnVehicle.actionEventTurnOn = Utils.overwrittenFunction(TurnOnVehicle.actionEventTurnOn, RMS_Hitch.actionEventTurnOn)
 ConnectionHoses.connectHose = Utils.overwrittenFunction(ConnectionHoses.connectHose, RMS_Hitch.connectHose)
 ConnectionHoses.disconnectHose = Utils.overwrittenFunction(ConnectionHoses.disconnectHose, RMS_Hitch.disconnectHose)
 ConnectionHoses.connectHoseToSkipNode = Utils.overwrittenFunction(ConnectionHoses.connectHoseToSkipNode, RMS_Hitch.connectHoseToSkipNode)

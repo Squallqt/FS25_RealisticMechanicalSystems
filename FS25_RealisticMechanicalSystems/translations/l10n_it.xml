@@ -90,13 +90,15 @@
         <text name="rms_hitch_missing_hydraulic" text="Collega prima l'idraulica."/>
         <text name="rms_hitch_missing_air" text="Collega prima l'aria del rimorchio."/>
         <text name="rms_hitch_topLink" text="Terzo punto"/>
+        <text name="rms_hitch_transfer" text="Tubo di trasferimento"/>
         <text name="rms_hitch_missing_topLink" text="Monta prima il terzo punto."/>
+        <text name="rms_hitch_missing_transfer" text="Collega prima il tubo di trasferimento."/>
         <text name="rms_hitch_lower_first" text="Abbassa prima l'attrezzo a terra."/>
         <text name="rms_hitch_no_socket" text="Nessuna presa libera su questa macchina."/>
         <text name="rms_hitchOnFoot_label" text="Aggancio a piedi"/>
         <text name="rms_hitchOnFoot_tooltip" text="Stabilisce se gli attrezzi a tre punti e i caricatori frontali si agganciano e si sganciano a piedi. Se disattivato, si agganciano e si sganciano dalla cabina."/>
         <text name="rms_manualCouplings_label" text="Collegamenti a mano"/>
-        <text name="rms_manualCouplings_tooltip" text="Stabilisce se il cardano, l'idraulica, la presa elettrica e l'aria si collegano a piedi dopo l'aggancio e si scollegano prima dello sgancio. Se disattivato, tutto si collega da solo."/>
+        <text name="rms_manualCouplings_tooltip" text="Stabilisce se il cardano, l'idraulica, la presa elettrica, l'aria e i tubi di trasferimento si collegano a piedi dopo l'aggancio e si scollegano prima dello sgancio. Se disattivato, tutto si collega da solo."/>
         <text name="rms_hitch_locked" text="Un'altra mod gestisce già l'aggancio manuale. Rimuovila per usare quello di RMS."/>
         <text name="rms_hitch_take" text="Prendere"/>
         <text name="rms_hitch_stow" text="Riporre"/>
@@ -106,7 +108,7 @@
         <text name="rms_hitch_yellow_first" text="Collega prima la linea gialla."/>
         <text name="rms_hitch_red_first" text="Scollega prima la linea rossa."/>
         <text name="rms_hoseByHose_label" text="Tubi uno a uno"/>
-        <text name="rms_hoseByHose_tooltip" text="Stabilisce se ogni tubo idraulico, ogni linea dell'aria e ogni cavo si prende e si collega da solo, alla presa scelta. Se disattivato, i tubi di uno stesso tipo si prendono e si collegano insieme."/>
+        <text name="rms_hoseByHose_tooltip" text="Stabilisce se ogni tubo idraulico, ogni tubo di trasferimento, ogni linea dell'aria e ogni cavo si prende e si collega da solo, alla presa scelta. Se disattivato, i tubi di uno stesso tipo si prendono e si collegano insieme."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Fumo di scarico"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Stabilisce se il fumo di scarico segue lo stato reale del motore: nero quando manca aria, blu quando brucia olio, bianco quando esce carburante incombusto, più denso sotto sforzo. Le macchine vecchie fumano molto più di quelle moderne."/>
         <text name="rms_drivetrainEnabled_label" text="Gestione della trazione integrale e del blocco del differenziale"/>

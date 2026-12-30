@@ -472,6 +472,8 @@
         <volume indoor="0.1" outdoor="1.0" />
         <lowpassGain indoor="0.50" outdoor="1.00" />
     </hitchTopLinkOff>
+    <hitchTransferOn template="latchSmall" />
+    <hitchTransferOff template="latchSmall" />
     <!-- Battery isolator -->
     <batteryIsolator file="sounds/batteryIsolator.ogg" linkNode="0>" innerRadius="1.0" outerRadius="30.0" volumeScale="2.57" >
         <volume indoor="0.1" outdoor="1.0" />

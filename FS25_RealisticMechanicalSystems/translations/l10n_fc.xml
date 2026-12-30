@@ -90,13 +90,15 @@
         <text name="rms_hitch_missing_hydraulic" text="Branchez d'abord l'hydraulique."/>
         <text name="rms_hitch_missing_air" text="Branchez d'abord l'air de la remorque."/>
         <text name="rms_hitch_topLink" text="Troisième point"/>
+        <text name="rms_hitch_transfer" text="Tuyau de transfert"/>
         <text name="rms_hitch_missing_topLink" text="Mettez d'abord le troisième point."/>
+        <text name="rms_hitch_missing_transfer" text="Branchez d'abord le tuyau de transfert."/>
         <text name="rms_hitch_lower_first" text="Posez d'abord l'outil au sol."/>
         <text name="rms_hitch_no_socket" text="Plus de prise libre sur cette machine."/>
         <text name="rms_hitchOnFoot_label" text="Attelage à pied"/>
         <text name="rms_hitchOnFoot_tooltip" text="Détermine si les outils trois points et les chargeurs frontaux s'attellent et se détellent à pied. Coupé, ils s'attellent et se détellent depuis la cabine."/>
         <text name="rms_manualCouplings_label" text="Branchements à la main"/>
-        <text name="rms_manualCouplings_tooltip" text="Détermine si le cardan, l'hydraulique, la prise électrique et l'air se branchent à pied après l'attelage et se débranchent avant le dételage. Coupé, tout se branche seul."/>
+        <text name="rms_manualCouplings_tooltip" text="Détermine si le cardan, l'hydraulique, la prise électrique, l'air et les tuyaux de transfert se branchent à pied après l'attelage et se débranchent avant le dételage. Coupé, tout se branche seul."/>
         <text name="rms_hitch_locked" text="Un autre mod gère déjà l'attelage manuel. Retirez-le pour utiliser celui de RMS."/>
         <text name="rms_hitch_take" text="Prendre"/>
         <text name="rms_hitch_stow" text="Ranger"/>
@@ -106,7 +108,7 @@
         <text name="rms_hitch_yellow_first" text="Branchez d'abord la conduite jaune."/>
         <text name="rms_hitch_red_first" text="Débranchez d'abord la conduite rouge."/>
         <text name="rms_hoseByHose_label" text="Flexibles un par un"/>
-        <text name="rms_hoseByHose_tooltip" text="Détermine si chaque flexible hydraulique, chaque conduite d'air et chaque câble se prend et se branche seul, sur la prise choisie. Coupé, les flexibles d'une même famille se prennent et se branchent ensemble."/>
+        <text name="rms_hoseByHose_tooltip" text="Détermine si chaque flexible hydraulique, chaque tuyau de transfert, chaque conduite d'air et chaque câble se prend et se branche seul, sur la prise choisie. Coupé, les flexibles d'une même famille se prennent et se branchent ensemble."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Fumée d'échappement"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Détermine si la fumée d'échappement suit l'état réel du moteur : noire quand il manque d'air, bleue quand il brûle de l'huile, blanche quand du carburant part imbrûlé, plus épaisse sous l'effort. Les machines anciennes fument bien plus que les modernes."/>
         <text name="rms_drivetrainEnabled_label" text="Gestion des 4RM et du blocage de différentiel"/>

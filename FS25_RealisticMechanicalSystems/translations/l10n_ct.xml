@@ -90,13 +90,15 @@
         <text name="rms_hitch_missing_hydraulic" text="請先連接液壓。"/>
         <text name="rms_hitch_missing_air" text="請先連接拖車氣路。"/>
         <text name="rms_hitch_topLink" text="上拉桿"/>
+        <text name="rms_hitch_transfer" text="輸送軟管"/>
         <text name="rms_hitch_missing_topLink" text="請先裝上上拉桿。"/>
+        <text name="rms_hitch_missing_transfer" text="請先連接輸送軟管。"/>
         <text name="rms_hitch_lower_first" text="請先將農具降到地面。"/>
         <text name="rms_hitch_no_socket" text="這台機器上沒有空閒的接口。"/>
         <text name="rms_hitchOnFoot_label" text="步行掛接"/>
         <text name="rms_hitchOnFoot_tooltip" text="決定三點懸掛農具和前裝載機是否需要下車步行掛接和卸下。關閉後，可在駕駛室內掛接和卸下。"/>
         <text name="rms_manualCouplings_label" text="手動連接"/>
-        <text name="rms_manualCouplings_tooltip" text="決定傳動軸、液壓、電源插頭和氣路是否需要在掛接後步行連接，並在卸下前斷開。關閉後，一切自動連接。"/>
+        <text name="rms_manualCouplings_tooltip" text="決定傳動軸、液壓、電源插頭、氣路和輸送軟管是否需要在掛接後步行連接，並在卸下前斷開。關閉後，一切自動連接。"/>
         <text name="rms_hitch_locked" text="手動掛接已由另一個模組負責。移除該模組後即可使用 RMS 的掛接。"/>
         <text name="rms_hitch_take" text="拿起"/>
         <text name="rms_hitch_stow" text="放回"/>
@@ -106,7 +108,7 @@
         <text name="rms_hitch_yellow_first" text="請先連接黃色氣管。"/>
         <text name="rms_hitch_red_first" text="請先斷開紅色氣管。"/>
         <text name="rms_hoseByHose_label" text="逐條連接軟管"/>
-        <text name="rms_hoseByHose_tooltip" text="決定每條液壓軟管、每條氣管和每條電線是否單獨拿起並連接到所選接口。關閉後，同一類軟管一起拿起並連接。"/>
+        <text name="rms_hoseByHose_tooltip" text="決定每條液壓軟管、每條輸送軟管、每條氣管和每條電線是否單獨拿起並連接到所選接口。關閉後，同一類軟管一起拿起並連接。"/>
         <text name="rms_exhaustSmokeEnabled_label" text="排氣煙霧"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="設定排氣煙霧是否隨發動機實際狀態變化：缺氣時為黑色，燒機油時為藍色，燃油未燃燒就排出時為白色，負荷增大時更濃。舊機器的煙霧遠多於現代機器。"/>
         <text name="rms_drivetrainEnabled_label" text="四輪驅動與差速鎖管理"/>

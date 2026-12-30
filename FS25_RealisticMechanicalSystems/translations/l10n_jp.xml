@@ -90,13 +90,15 @@
         <text name="rms_hitch_missing_hydraulic" text="先に油圧を接続してください。"/>
         <text name="rms_hitch_missing_air" text="先にトレーラーのエアを接続してください。"/>
         <text name="rms_hitch_topLink" text="トップリンク"/>
+        <text name="rms_hitch_transfer" text="搬送ホース"/>
         <text name="rms_hitch_missing_topLink" text="先にトップリンクを取り付けてください。"/>
+        <text name="rms_hitch_missing_transfer" text="先に搬送ホースを接続してください。"/>
         <text name="rms_hitch_lower_first" text="先に作業機を地面に下ろしてください。"/>
         <text name="rms_hitch_no_socket" text="この機械に空いている接続口がありません。"/>
         <text name="rms_hitchOnFoot_label" text="徒歩での連結"/>
         <text name="rms_hitchOnFoot_tooltip" text="3点リンク作業機とフロントローダーを徒歩で連結・切り離しするかどうかを決めます。オフの場合、キャビンから連結・切り離しします。"/>
         <text name="rms_manualCouplings_label" text="手作業での接続"/>
-        <text name="rms_manualCouplings_tooltip" text="PTOシャフト、油圧、電源プラグ、エアを、連結後に徒歩で接続し、切り離し前に取り外すかどうかを決めます。オフの場合、すべて自動で接続されます。"/>
+        <text name="rms_manualCouplings_tooltip" text="PTOシャフト、油圧、電源プラグ、エア、搬送ホースを、連結後に徒歩で接続し、切り離し前に取り外すかどうかを決めます。オフの場合、すべて自動で接続されます。"/>
         <text name="rms_hitch_locked" text="手動連結は別のMODが管理しています。RMS の連結を使うには、このMODを外してください。"/>
         <text name="rms_hitch_take" text="持つ"/>
         <text name="rms_hitch_stow" text="戻す"/>
@@ -106,7 +108,7 @@
         <text name="rms_hitch_yellow_first" text="先に黄色のエアホースを接続してください。"/>
         <text name="rms_hitch_red_first" text="先に赤色のエアホースを取り外してください。"/>
         <text name="rms_hoseByHose_label" text="ホースを1本ずつ"/>
-        <text name="rms_hoseByHose_tooltip" text="油圧ホース、エアホース、ケーブルを1本ずつ持ち、選んだ接続口に接続するかどうかを決めます。オフの場合、同じ種類のホースをまとめて持ち、接続します。"/>
+        <text name="rms_hoseByHose_tooltip" text="油圧ホース、搬送ホース、エアホース、ケーブルを1本ずつ持ち、選んだ接続口に接続するかどうかを決めます。オフの場合、同じ種類のホースをまとめて持ち、接続します。"/>
         <text name="rms_exhaustSmokeEnabled_label" text="排気煙"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="排気煙をエンジンの実際の状態に合わせるか設定します。空気不足では黒、オイルが燃えると青、未燃焼の燃料が出ると白になり、負荷がかかると濃くなります。古い機械は新しい機械よりはるかに多く煙を出します。"/>
         <text name="rms_drivetrainEnabled_label" text="4駆・デフロック管理"/>

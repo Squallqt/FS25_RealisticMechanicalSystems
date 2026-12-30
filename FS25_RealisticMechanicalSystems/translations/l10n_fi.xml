@@ -90,13 +90,15 @@
         <text name="rms_hitch_missing_hydraulic" text="Kytke ensin hydrauliikka."/>
         <text name="rms_hitch_missing_air" text="Kytke ensin perävaunun paineilma."/>
         <text name="rms_hitch_topLink" text="Työntövarsi"/>
+        <text name="rms_hitch_transfer" text="Siirtoletku"/>
         <text name="rms_hitch_missing_topLink" text="Kiinnitä ensin työntövarsi."/>
+        <text name="rms_hitch_missing_transfer" text="Kytke ensin siirtoletku."/>
         <text name="rms_hitch_lower_first" text="Laske työkone ensin maahan."/>
         <text name="rms_hitch_no_socket" text="Tässä koneessa ei ole vapaata liitäntää."/>
         <text name="rms_hitchOnFoot_label" text="Kytkentä jalan"/>
         <text name="rms_hitchOnFoot_tooltip" text="Määrittää, kytketäänkö ja irrotetaanko kolmipistetyökoneet ja etukuormaimet jalan. Pois päältä ne kytketään ja irrotetaan ohjaamosta."/>
         <text name="rms_manualCouplings_label" text="Liitännät käsin"/>
-        <text name="rms_manualCouplings_tooltip" text="Määrittää, kytketäänkö nivelakseli, hydrauliikka, sähköpistoke ja paineilma jalan kytkennän jälkeen ja irrotetaanko ne ennen irrotusta. Pois päältä kaikki kytkeytyy itsestään."/>
+        <text name="rms_manualCouplings_tooltip" text="Määrittää, kytketäänkö nivelakseli, hydrauliikka, sähköpistoke, paineilma ja siirtoletkut jalan kytkennän jälkeen ja irrotetaanko ne ennen irrotusta. Pois päältä kaikki kytkeytyy itsestään."/>
         <text name="rms_hitch_locked" text="Toinen modi hoitaa jo käsin kytkemisen. Poista se, jos haluat käyttää RMS:n kytkentää."/>
         <text name="rms_hitch_take" text="Ota"/>
         <text name="rms_hitch_stow" text="Laita paikalleen"/>
@@ -106,7 +108,7 @@
         <text name="rms_hitch_yellow_first" text="Kytke ensin keltainen letku."/>
         <text name="rms_hitch_red_first" text="Irrota ensin punainen letku."/>
         <text name="rms_hoseByHose_label" text="Letkut yksitellen"/>
-        <text name="rms_hoseByHose_tooltip" text="Määrittää, otetaanko ja kytketäänkö jokainen hydrauliletku, paineilmaletku ja kaapeli erikseen valittuun liitäntään. Pois päältä saman lajin letkut otetaan ja kytketään yhdessä."/>
+        <text name="rms_hoseByHose_tooltip" text="Määrittää, otetaanko ja kytketäänkö jokainen hydrauliletku, siirtoletku, paineilmaletku ja kaapeli erikseen valittuun liitäntään. Pois päältä saman lajin letkut otetaan ja kytketään yhdessä."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Pakokaasusavu"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Määrittää, seuraako pakokaasusavu moottorin todellista kuntoa: mustaa ilman puuttuessa, sinistä öljyn palaessa, valkoista polttoaineen poistuessa palamatta, paksumpaa kuormitettuna. Vanhat koneet savuttavat paljon enemmän kuin nykyaikaiset."/>
         <text name="rms_drivetrainEnabled_label" text="Nelivedon ja tasauspyörästön lukon hallinta"/>

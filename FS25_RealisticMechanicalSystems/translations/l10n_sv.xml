@@ -90,13 +90,15 @@
         <text name="rms_hitch_missing_hydraulic" text="Anslut hydrauliken först."/>
         <text name="rms_hitch_missing_air" text="Anslut släpets tryckluft först."/>
         <text name="rms_hitch_topLink" text="Toppstång"/>
+        <text name="rms_hitch_transfer" text="Transportslang"/>
         <text name="rms_hitch_missing_topLink" text="Montera toppstången först."/>
+        <text name="rms_hitch_missing_transfer" text="Anslut transportslangen först."/>
         <text name="rms_hitch_lower_first" text="Sänk ner redskapet till marken först."/>
         <text name="rms_hitch_no_socket" text="Ingen ledig anslutning på den här maskinen."/>
         <text name="rms_hitchOnFoot_label" text="Tillkoppling till fots"/>
         <text name="rms_hitchOnFoot_tooltip" text="Avgör om trepunktsredskap och frontlastare kopplas till och från till fots. Avstängt kopplas de till och från från hytten."/>
         <text name="rms_manualCouplings_label" text="Manuella anslutningar"/>
-        <text name="rms_manualCouplings_tooltip" text="Avgör om kraftöverföringsaxeln, hydrauliken, elkontakten och tryckluften ansluts till fots efter tillkoppling och kopplas från före frånkoppling. Avstängt ansluts allt av sig självt."/>
+        <text name="rms_manualCouplings_tooltip" text="Avgör om kraftöverföringsaxeln, hydrauliken, elkontakten, tryckluften och transportslangarna ansluts till fots efter tillkoppling och kopplas från före frånkoppling. Avstängt ansluts allt av sig självt."/>
         <text name="rms_hitch_locked" text="En annan modd sköter redan den manuella tillkopplingen. Ta bort den för att använda den i RMS."/>
         <text name="rms_hitch_take" text="Ta"/>
         <text name="rms_hitch_stow" text="Lägg tillbaka"/>
@@ -106,7 +108,7 @@
         <text name="rms_hitch_yellow_first" text="Anslut den gula slangen först."/>
         <text name="rms_hitch_red_first" text="Koppla från den röda slangen först."/>
         <text name="rms_hoseByHose_label" text="Slangar en i taget"/>
-        <text name="rms_hoseByHose_tooltip" text="Avgör om varje hydraulslang, varje tryckluftsslang och varje kabel tas och ansluts för sig, till den valda anslutningen. Avstängt tas och ansluts slangar av samma slag tillsammans."/>
+        <text name="rms_hoseByHose_tooltip" text="Avgör om varje hydraulslang, varje transportslang, varje tryckluftsslang och varje kabel tas och ansluts för sig, till den valda anslutningen. Avstängt tas och ansluts slangar av samma slag tillsammans."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Avgasrök"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Avgör huruvida avgasröken följer motorns verkliga skick: svart vid luftbrist, blå när olja bränns, vit när bränsle kommer ut oförbränt, tätare under belastning. Gamla maskiner ryker mycket mer än moderna."/>
         <text name="rms_drivetrainEnabled_label" text="Hantering av fyrhjulsdrift och differentialspärr"/>

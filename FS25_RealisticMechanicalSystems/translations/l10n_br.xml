@@ -90,13 +90,15 @@
         <text name="rms_hitch_missing_hydraulic" text="Conecte primeiro a hidráulica."/>
         <text name="rms_hitch_missing_air" text="Conecte primeiro o ar do reboque."/>
         <text name="rms_hitch_topLink" text="Terceiro ponto"/>
+        <text name="rms_hitch_transfer" text="Mangueira de transferência"/>
         <text name="rms_hitch_missing_topLink" text="Coloque primeiro o terceiro ponto."/>
+        <text name="rms_hitch_missing_transfer" text="Conecte primeiro a mangueira de transferência."/>
         <text name="rms_hitch_lower_first" text="Abaixe primeiro o implemento até o solo."/>
         <text name="rms_hitch_no_socket" text="Não há tomada livre nesta máquina."/>
         <text name="rms_hitchOnFoot_label" text="Engate a pé"/>
         <text name="rms_hitchOnFoot_tooltip" text="Determina se os implementos de três pontos e os carregadores frontais são engatados e desengatados a pé. Desligado, são engatados e desengatados da cabine."/>
         <text name="rms_manualCouplings_label" text="Conexões manuais"/>
-        <text name="rms_manualCouplings_tooltip" text="Determina se o cardan, a hidráulica, a tomada elétrica e o ar são conectados a pé depois do engate e desconectados antes do desengate. Desligado, tudo se conecta sozinho."/>
+        <text name="rms_manualCouplings_tooltip" text="Determina se o cardan, a hidráulica, a tomada elétrica, o ar e as mangueiras de transferência são conectados a pé depois do engate e desconectados antes do desengate. Desligado, tudo se conecta sozinho."/>
         <text name="rms_hitch_locked" text="Outro mod já cuida do engate manual. Remova-o para usar o do RMS."/>
         <text name="rms_hitch_take" text="Pegar"/>
         <text name="rms_hitch_stow" text="Guardar"/>
@@ -106,7 +108,7 @@
         <text name="rms_hitch_yellow_first" text="Conecte primeiro a linha amarela."/>
         <text name="rms_hitch_red_first" text="Desconecte primeiro a linha vermelha."/>
         <text name="rms_hoseByHose_label" text="Mangueiras uma a uma"/>
-        <text name="rms_hoseByHose_tooltip" text="Determina se cada mangueira hidráulica, cada linha de ar e cada cabo é pego e conectado sozinho, na tomada escolhida. Desligado, as mangueiras de um mesmo tipo são pegas e conectadas juntas."/>
+        <text name="rms_hoseByHose_tooltip" text="Determina se cada mangueira hidráulica, cada mangueira de transferência, cada linha de ar e cada cabo é pego e conectado sozinho, na tomada escolhida. Desligado, as mangueiras de um mesmo tipo são pegas e conectadas juntas."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Fumaça do escapamento"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Define se a fumaça do escapamento segue o estado real do motor: preta quando falta ar, azul quando queima óleo, branca quando o combustível sai sem queimar, mais densa sob carga. Máquinas antigas fumaçam muito mais que as modernas."/>
         <text name="rms_drivetrainEnabled_label" text="Gestão do 4x4 e do bloqueio do diferencial"/>

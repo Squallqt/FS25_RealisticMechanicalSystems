@@ -42,7 +42,7 @@ local sight = {}
 ---Creates the overlays from the loaded atlas
 function RMS_HitchAim.createOverlays()
     overlays = {}
-    for _, name in ipairs({ "threePoint", "hook", "pto", "hydraulic", "electric", "air", "topLink", "ring" }) do
+    for _, name in ipairs({ "threePoint", "hook", "pto", "hydraulic", "electric", "air", "topLink", "transfer", "ring" }) do
         overlays[name] = g_overlayManager:createOverlay("rms_Hitch." .. name, 0, 0, 0, 0)
     end
     glyph = InputGlyphElement.new(g_inputDisplayManager, KEY_HEIGHT * g_pixelSizeScaledX, KEY_HEIGHT * g_pixelSizeScaledY)

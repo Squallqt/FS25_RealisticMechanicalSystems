@@ -13,5 +13,6 @@
         <slice id="ring" uvs="344px 176px 160px 160px"/>
         <slice id="threePoint" uvs="8px 344px 160px 160px"/>
         <slice id="topLink" uvs="176px 344px 160px 160px"/>
+        <slice id="transfer" uvs="344px 344px 160px 160px"/>
     </slices>
 </texture>

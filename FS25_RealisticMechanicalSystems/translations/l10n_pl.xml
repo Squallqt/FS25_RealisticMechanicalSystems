@@ -90,13 +90,15 @@
         <text name="rms_hitch_missing_hydraulic" text="Najpierw podłącz hydraulikę."/>
         <text name="rms_hitch_missing_air" text="Najpierw podłącz powietrze przyczepy."/>
         <text name="rms_hitch_topLink" text="Łącznik górny"/>
+        <text name="rms_hitch_transfer" text="Wąż transportowy"/>
         <text name="rms_hitch_missing_topLink" text="Najpierw załóż łącznik górny."/>
+        <text name="rms_hitch_missing_transfer" text="Najpierw podłącz wąż transportowy."/>
         <text name="rms_hitch_lower_first" text="Najpierw opuść narzędzie na ziemię."/>
         <text name="rms_hitch_no_socket" text="Brak wolnego gniazda w tej maszynie."/>
         <text name="rms_hitchOnFoot_label" text="Zaczepianie pieszo"/>
         <text name="rms_hitchOnFoot_tooltip" text="Określa, czy narzędzia trzypunktowe i ładowacze czołowe zaczepia się i odczepia pieszo. Po wyłączeniu zaczepia się je i odczepia z kabiny."/>
         <text name="rms_manualCouplings_label" text="Ręczne podłączanie"/>
-        <text name="rms_manualCouplings_tooltip" text="Określa, czy wał przegubowy, hydraulikę, wtyczkę elektryczną i powietrze podłącza się pieszo po zaczepieniu i odłącza przed odczepieniem. Po wyłączeniu wszystko podłącza się samo."/>
+        <text name="rms_manualCouplings_tooltip" text="Określa, czy wał przegubowy, hydraulikę, wtyczkę elektryczną, powietrze i węże transportowe podłącza się pieszo po zaczepieniu i odłącza przed odczepieniem. Po wyłączeniu wszystko podłącza się samo."/>
         <text name="rms_hitch_locked" text="Inny mod już obsługuje ręczne zaczepianie. Usuń go, aby używać tego z RMS."/>
         <text name="rms_hitch_take" text="Weź"/>
         <text name="rms_hitch_stow" text="Odłóż"/>
@@ -106,7 +108,7 @@
         <text name="rms_hitch_yellow_first" text="Najpierw podłącz żółty przewód."/>
         <text name="rms_hitch_red_first" text="Najpierw odłącz czerwony przewód."/>
         <text name="rms_hoseByHose_label" text="Przewody pojedynczo"/>
-        <text name="rms_hoseByHose_tooltip" text="Określa, czy każdy wąż hydrauliczny, każdy przewód powietrza i każdy kabel bierze się i podłącza osobno, do wybranego gniazda. Po wyłączeniu przewody jednego rodzaju bierze się i podłącza razem."/>
+        <text name="rms_hoseByHose_tooltip" text="Określa, czy każdy wąż hydrauliczny, każdy wąż transportowy, każdy przewód powietrza i każdy kabel bierze się i podłącza osobno, do wybranego gniazda. Po wyłączeniu przewody jednego rodzaju bierze się i podłącza razem."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Dym z wydechu"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Określa, czy dym z wydechu odpowiada rzeczywistemu stanowi silnika: czarny przy braku powietrza, niebieski przy spalaniu oleju, biały przy wydostawaniu się niespalonego paliwa, gęstszy pod obciążeniem. Stare maszyny dymią znacznie bardziej niż nowoczesne."/>
         <text name="rms_drivetrainEnabled_label" text="Sterowanie 4WD i blokadą mechanizmu różnicowego"/>

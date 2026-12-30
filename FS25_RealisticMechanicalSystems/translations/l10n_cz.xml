@@ -90,13 +90,15 @@
         <text name="rms_hitch_missing_hydraulic" text="Nejprve připojte hydrauliku."/>
         <text name="rms_hitch_missing_air" text="Nejprve připojte vzduch přívěsu."/>
         <text name="rms_hitch_topLink" text="Třetí bod"/>
+        <text name="rms_hitch_transfer" text="Dopravní hadice"/>
         <text name="rms_hitch_missing_topLink" text="Nejprve nasaďte třetí bod."/>
+        <text name="rms_hitch_missing_transfer" text="Nejprve připojte dopravní hadici."/>
         <text name="rms_hitch_lower_first" text="Nejprve spusťte nářadí na zem."/>
         <text name="rms_hitch_no_socket" text="Na tomto stroji není volná zásuvka."/>
         <text name="rms_hitchOnFoot_label" text="Připojování pěšky"/>
         <text name="rms_hitchOnFoot_tooltip" text="Určuje, zda se tříbodové nářadí a čelní nakladače připojují a odpojují pěšky. Při vypnutí se připojují a odpojují z kabiny."/>
         <text name="rms_manualCouplings_label" text="Ruční zapojování"/>
-        <text name="rms_manualCouplings_tooltip" text="Určuje, zda se kloubový hřídel, hydraulika, elektrická zástrčka a vzduch zapojují pěšky po připojení a odpojují před odpojením nářadí. Při vypnutí se vše zapojí samo."/>
+        <text name="rms_manualCouplings_tooltip" text="Určuje, zda se kloubový hřídel, hydraulika, elektrická zástrčka, vzduch a dopravní hadice zapojují pěšky po připojení a odpojují před odpojením nářadí. Při vypnutí se vše zapojí samo."/>
         <text name="rms_hitch_locked" text="Ruční připojování už řeší jiný mod. Odeberte ho, chcete-li používat připojování z RMS."/>
         <text name="rms_hitch_take" text="Vzít"/>
         <text name="rms_hitch_stow" text="Uložit"/>
@@ -106,7 +108,7 @@
         <text name="rms_hitch_yellow_first" text="Nejprve připojte žlutou hadici."/>
         <text name="rms_hitch_red_first" text="Nejprve odpojte červenou hadici."/>
         <text name="rms_hoseByHose_label" text="Hadice po jedné"/>
-        <text name="rms_hoseByHose_tooltip" text="Určuje, zda se každá hydraulická hadice, každá vzduchová hadice a každý kabel bere a zapojuje zvlášť, do zvolené zásuvky. Při vypnutí se hadice jednoho druhu berou a zapojují společně."/>
+        <text name="rms_hoseByHose_tooltip" text="Určuje, zda se každá hydraulická hadice, každá dopravní hadice, každá vzduchová hadice a každý kabel bere a zapojuje zvlášť, do zvolené zásuvky. Při vypnutí se hadice jednoho druhu berou a zapojují společně."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Kouř z výfuku"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Určuje, zda kouř z výfuku odpovídá skutečnému stavu motoru: černý při nedostatku vzduchu, modrý při spalování oleje, bílý při úniku nespáleného paliva, hustší při zatížení. Staré stroje kouří mnohem více než moderní."/>
         <text name="rms_drivetrainEnabled_label" text="Správa 4x4 a uzávěrky diferenciálu"/>

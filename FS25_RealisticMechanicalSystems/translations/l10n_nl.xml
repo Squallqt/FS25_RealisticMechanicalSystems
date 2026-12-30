@@ -90,13 +90,15 @@
         <text name="rms_hitch_missing_hydraulic" text="Sluit eerst de hydrauliek aan."/>
         <text name="rms_hitch_missing_air" text="Sluit eerst de lucht van de aanhanger aan."/>
         <text name="rms_hitch_topLink" text="Topstang"/>
+        <text name="rms_hitch_transfer" text="Transportslang"/>
         <text name="rms_hitch_missing_topLink" text="Bevestig eerst de topstang."/>
+        <text name="rms_hitch_missing_transfer" text="Sluit eerst de transportslang aan."/>
         <text name="rms_hitch_lower_first" text="Laat het werktuig eerst op de grond zakken."/>
         <text name="rms_hitch_no_socket" text="Geen vrije aansluiting op deze machine."/>
         <text name="rms_hitchOnFoot_label" text="Aankoppelen te voet"/>
         <text name="rms_hitchOnFoot_tooltip" text="Bepaalt of driepuntswerktuigen en voorladers te voet worden aan- en afgekoppeld. Uitgeschakeld worden ze vanuit de cabine aan- en afgekoppeld."/>
         <text name="rms_manualCouplings_label" text="Aansluitingen met de hand"/>
-        <text name="rms_manualCouplings_tooltip" text="Bepaalt of de aftakas, de hydrauliek, de stekker en de lucht na het aankoppelen te voet worden aangesloten en voor het afkoppelen worden losgekoppeld. Uitgeschakeld wordt alles vanzelf aangesloten."/>
+        <text name="rms_manualCouplings_tooltip" text="Bepaalt of de aftakas, de hydrauliek, de stekker, de lucht en de transportslangen na het aankoppelen te voet worden aangesloten en voor het afkoppelen worden losgekoppeld. Uitgeschakeld wordt alles vanzelf aangesloten."/>
         <text name="rms_hitch_locked" text="Een andere mod regelt het handmatig aankoppelen al. Verwijder die mod om dat van RMS te gebruiken."/>
         <text name="rms_hitch_take" text="Pakken"/>
         <text name="rms_hitch_stow" text="Opbergen"/>
@@ -106,7 +108,7 @@
         <text name="rms_hitch_yellow_first" text="Sluit eerst de gele slang aan."/>
         <text name="rms_hitch_red_first" text="Koppel eerst de rode slang los."/>
         <text name="rms_hoseByHose_label" text="Slangen één voor één"/>
-        <text name="rms_hoseByHose_tooltip" text="Bepaalt of elke hydraulische slang, elke luchtslang en elke kabel afzonderlijk wordt gepakt en op de gekozen aansluiting wordt aangesloten. Uitgeschakeld worden de slangen van één soort samen gepakt en aangesloten."/>
+        <text name="rms_hoseByHose_tooltip" text="Bepaalt of elke hydraulische slang, elke transportslang, elke luchtslang en elke kabel afzonderlijk wordt gepakt en op de gekozen aansluiting wordt aangesloten. Uitgeschakeld worden de slangen van één soort samen gepakt en aangesloten."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Uitlaatrook"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Bepaalt of de uitlaatrook de werkelijke motorconditie volgt: zwart bij luchtgebrek, blauw bij olieverbranding, wit bij onverbrande brandstof, dikker onder belasting. Oude machines roken veel meer dan moderne."/>
         <text name="rms_drivetrainEnabled_label" text="Beheer van vierwielaandrijving en differentieelslot"/>

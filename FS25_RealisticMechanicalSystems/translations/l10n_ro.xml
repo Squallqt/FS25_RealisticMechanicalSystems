@@ -90,13 +90,15 @@
         <text name="rms_hitch_missing_hydraulic" text="Conectați mai întâi hidraulica."/>
         <text name="rms_hitch_missing_air" text="Conectați mai întâi aerul remorcii."/>
         <text name="rms_hitch_topLink" text="Tirant central"/>
+        <text name="rms_hitch_transfer" text="Furtun de transfer"/>
         <text name="rms_hitch_missing_topLink" text="Montați mai întâi tirantul central."/>
+        <text name="rms_hitch_missing_transfer" text="Conectați mai întâi furtunul de transfer."/>
         <text name="rms_hitch_lower_first" text="Coborâți mai întâi utilajul pe sol."/>
         <text name="rms_hitch_no_socket" text="Nicio priză liberă pe această mașină."/>
         <text name="rms_hitchOnFoot_label" text="Cuplare pe jos"/>
         <text name="rms_hitchOnFoot_tooltip" text="Stabilește dacă utilajele în trei puncte și încărcătoarele frontale se cuplează și se decuplează pe jos. Dezactivat, se cuplează și se decuplează din cabină."/>
         <text name="rms_manualCouplings_label" text="Conexiuni manuale"/>
-        <text name="rms_manualCouplings_tooltip" text="Stabilește dacă cardanul, hidraulica, priza electrică și aerul se conectează pe jos după cuplare și se deconectează înainte de decuplare. Dezactivat, totul se conectează singur."/>
+        <text name="rms_manualCouplings_tooltip" text="Stabilește dacă cardanul, hidraulica, priza electrică, aerul și furtunurile de transfer se conectează pe jos după cuplare și se deconectează înainte de decuplare. Dezactivat, totul se conectează singur."/>
         <text name="rms_hitch_locked" text="Un alt mod gestionează deja cuplarea manuală. Eliminați-l pentru a o folosi pe cea din RMS."/>
         <text name="rms_hitch_take" text="Luare"/>
         <text name="rms_hitch_stow" text="Așezare"/>
@@ -106,7 +108,7 @@
         <text name="rms_hitch_yellow_first" text="Conectați mai întâi conducta galbenă."/>
         <text name="rms_hitch_red_first" text="Deconectați mai întâi conducta roșie."/>
         <text name="rms_hoseByHose_label" text="Furtunuri unul câte unul"/>
-        <text name="rms_hoseByHose_tooltip" text="Stabilește dacă fiecare furtun hidraulic, fiecare conductă de aer și fiecare cablu se ia și se conectează separat, la priza aleasă. Dezactivat, furtunurile de același fel se iau și se conectează împreună."/>
+        <text name="rms_hoseByHose_tooltip" text="Stabilește dacă fiecare furtun hidraulic, fiecare furtun de transfer, fiecare conductă de aer și fiecare cablu se ia și se conectează separat, la priza aleasă. Dezactivat, furtunurile de același fel se iau și se conectează împreună."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Fum de eșapament"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Stabilește dacă fumul de evacuare urmează starea reală a motorului: negru când lipsește aerul, albastru când arde ulei, alb când iese combustibil nears, mai dens sub sarcină. Utilajele vechi scot mult mai mult fum decât cele moderne."/>
         <text name="rms_drivetrainEnabled_label" text="Gestionarea 4x4 și a blocării diferențialului"/>

@@ -90,13 +90,15 @@
         <text name="rms_hitch_missing_hydraulic" text="Hãy nối thủy lực trước."/>
         <text name="rms_hitch_missing_air" text="Hãy nối khí nén của rơ-moóc trước."/>
         <text name="rms_hitch_topLink" text="Thanh giằng trên"/>
+        <text name="rms_hitch_transfer" text="Ống chuyển liệu"/>
         <text name="rms_hitch_missing_topLink" text="Hãy lắp thanh giằng trên trước."/>
+        <text name="rms_hitch_missing_transfer" text="Hãy nối ống chuyển liệu trước."/>
         <text name="rms_hitch_lower_first" text="Hãy hạ nông cụ xuống đất trước."/>
         <text name="rms_hitch_no_socket" text="Máy này không còn ổ cắm trống."/>
         <text name="rms_hitchOnFoot_label" text="Gắn nông cụ khi đi bộ"/>
         <text name="rms_hitchOnFoot_tooltip" text="Quyết định nông cụ ba điểm và gầu xúc trước có được gắn và tháo khi đi bộ hay không. Khi tắt, chúng được gắn và tháo từ cabin."/>
         <text name="rms_manualCouplings_label" text="Nối bằng tay"/>
-        <text name="rms_manualCouplings_tooltip" text="Quyết định trục các-đăng, thủy lực, phích điện và khí nén có được nối khi đi bộ sau khi gắn và tháo ra trước khi tháo nông cụ hay không. Khi tắt, mọi thứ tự nối."/>
+        <text name="rms_manualCouplings_tooltip" text="Quyết định trục các-đăng, thủy lực, phích điện, khí nén và ống chuyển liệu có được nối khi đi bộ sau khi gắn và tháo ra trước khi tháo nông cụ hay không. Khi tắt, mọi thứ tự nối."/>
         <text name="rms_hitch_locked" text="Một bản mod khác đã quản lý việc gắn bằng tay. Hãy gỡ mod đó để dùng việc gắn của RMS."/>
         <text name="rms_hitch_take" text="Cầm"/>
         <text name="rms_hitch_stow" text="Cất"/>
@@ -106,7 +108,7 @@
         <text name="rms_hitch_yellow_first" text="Hãy nối ống màu vàng trước."/>
         <text name="rms_hitch_red_first" text="Hãy tháo ống màu đỏ trước."/>
         <text name="rms_hoseByHose_label" text="Nối từng ống"/>
-        <text name="rms_hoseByHose_tooltip" text="Quyết định mỗi ống thủy lực, mỗi ống khí nén và mỗi dây cáp có được cầm và nối riêng vào ổ cắm đã chọn hay không. Khi tắt, các ống cùng loại được cầm và nối cùng lúc."/>
+        <text name="rms_hoseByHose_tooltip" text="Quyết định mỗi ống thủy lực, mỗi ống chuyển liệu, mỗi ống khí nén và mỗi dây cáp có được cầm và nối riêng vào ổ cắm đã chọn hay không. Khi tắt, các ống cùng loại được cầm và nối cùng lúc."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Khói xả"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Xác định xem khói xả có theo tình trạng thực của động cơ hay không: đen khi thiếu không khí, xanh khi đốt dầu, trắng khi nhiên liệu thoát ra chưa cháy, đặc hơn khi chịu tải. Máy cũ thải nhiều khói hơn hẳn máy hiện đại."/>
         <text name="rms_drivetrainEnabled_label" text="Quản lý 4WD và khóa vi sai"/>

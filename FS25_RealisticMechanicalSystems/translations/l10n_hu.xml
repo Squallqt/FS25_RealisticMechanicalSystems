@@ -90,13 +90,15 @@
         <text name="rms_hitch_missing_hydraulic" text="Előbb csatlakoztasd a hidraulikát."/>
         <text name="rms_hitch_missing_air" text="Előbb csatlakoztasd a pótkocsi levegőjét."/>
         <text name="rms_hitch_topLink" text="Felső függesztőkar"/>
+        <text name="rms_hitch_transfer" text="Szállítótömlő"/>
         <text name="rms_hitch_missing_topLink" text="Előbb tedd fel a felső függesztőkart."/>
+        <text name="rms_hitch_missing_transfer" text="Előbb csatlakoztasd a szállítótömlőt."/>
         <text name="rms_hitch_lower_first" text="Előbb engedd le a munkagépet a földre."/>
         <text name="rms_hitch_no_socket" text="Ezen a gépen nincs szabad csatlakozó."/>
         <text name="rms_hitchOnFoot_label" text="Felkapcsolás gyalog"/>
         <text name="rms_hitchOnFoot_tooltip" text="Meghatározza, hogy a hárompontos munkagépeket és a homlokrakodókat gyalog kell-e fel- és lekapcsolni. Kikapcsolva a fülkéből kapcsolhatók fel és le."/>
         <text name="rms_manualCouplings_label" text="Kézi csatlakoztatás"/>
-        <text name="rms_manualCouplings_tooltip" text="Meghatározza, hogy a kardántengelyt, a hidraulikát, az elektromos csatlakozót és a levegőt felkapcsolás után gyalog kell-e csatlakoztatni, és lekapcsolás előtt leválasztani. Kikapcsolva minden magától csatlakozik."/>
+        <text name="rms_manualCouplings_tooltip" text="Meghatározza, hogy a kardántengelyt, a hidraulikát, az elektromos csatlakozót, a levegőt és a szállítótömlőket felkapcsolás után gyalog kell-e csatlakoztatni, és lekapcsolás előtt leválasztani. Kikapcsolva minden magától csatlakozik."/>
         <text name="rms_hitch_locked" text="Egy másik mod már kezeli a kézi felkapcsolást. Távolítsd el, ha az RMS-ét szeretnéd használni."/>
         <text name="rms_hitch_take" text="Felvétel"/>
         <text name="rms_hitch_stow" text="Visszahelyezés"/>
@@ -106,7 +108,7 @@
         <text name="rms_hitch_yellow_first" text="Előbb csatlakoztasd a sárga tömlőt."/>
         <text name="rms_hitch_red_first" text="Előbb válaszd le a piros tömlőt."/>
         <text name="rms_hoseByHose_label" text="Tömlők egyenként"/>
-        <text name="rms_hoseByHose_tooltip" text="Meghatározza, hogy minden hidraulikatömlőt, levegőtömlőt és kábelt külön kell-e felvenni és a kiválasztott csatlakozóra csatlakoztatni. Kikapcsolva az azonos fajtájú tömlők együtt vehetők fel és csatlakoztathatók."/>
+        <text name="rms_hoseByHose_tooltip" text="Meghatározza, hogy minden hidraulikatömlőt, szállítótömlőt, levegőtömlőt és kábelt külön kell-e felvenni és a kiválasztott csatlakozóra csatlakoztatni. Kikapcsolva az azonos fajtájú tömlők együtt vehetők fel és csatlakoztathatók."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Kipufogófüst"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Meghatározza, hogy a kipufogófüst kövesse-e a motor valós állapotát: levegőhiánynál fekete, olajégetésnél kék, elégetlen üzemanyagnál fehér, terhelés alatt sűrűbb. A régi gépek sokkal jobban füstölnek a moderneknél."/>
         <text name="rms_drivetrainEnabled_label" text="Az összkerékhajtás és a differenciálzár kezelése"/>

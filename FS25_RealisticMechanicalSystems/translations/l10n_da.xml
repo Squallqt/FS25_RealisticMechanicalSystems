@@ -90,13 +90,15 @@
         <text name="rms_hitch_missing_hydraulic" text="Tilslut først hydraulikken."/>
         <text name="rms_hitch_missing_air" text="Tilslut først anhængerens trykluft."/>
         <text name="rms_hitch_topLink" text="Topstang"/>
+        <text name="rms_hitch_transfer" text="Transportslange"/>
         <text name="rms_hitch_missing_topLink" text="Montér først topstangen."/>
+        <text name="rms_hitch_missing_transfer" text="Tilslut først transportslangen."/>
         <text name="rms_hitch_lower_first" text="Sænk først redskabet ned på jorden."/>
         <text name="rms_hitch_no_socket" text="Ingen ledig tilslutning på denne maskine."/>
         <text name="rms_hitchOnFoot_label" text="Tilkobling til fods"/>
         <text name="rms_hitchOnFoot_tooltip" text="Afgør, om trepunktsredskaber og frontlæssere til- og frakobles til fods. Slået fra til- og frakobles de fra kabinen."/>
         <text name="rms_manualCouplings_label" text="Manuelle tilslutninger"/>
-        <text name="rms_manualCouplings_tooltip" text="Afgør, om PTO-akslen, hydraulikken, elstikket og trykluften tilsluttes til fods efter tilkobling og frakobles før frakobling. Slået fra tilsluttes alt af sig selv."/>
+        <text name="rms_manualCouplings_tooltip" text="Afgør, om PTO-akslen, hydraulikken, elstikket, trykluften og transportslangerne tilsluttes til fods efter tilkobling og frakobles før frakobling. Slået fra tilsluttes alt af sig selv."/>
         <text name="rms_hitch_locked" text="En anden mod styrer allerede den manuelle tilkobling. Fjern den for at bruge den i RMS."/>
         <text name="rms_hitch_take" text="Tag"/>
         <text name="rms_hitch_stow" text="Læg på plads"/>
@@ -106,7 +108,7 @@
         <text name="rms_hitch_yellow_first" text="Tilslut først den gule slange."/>
         <text name="rms_hitch_red_first" text="Frakobl først den røde slange."/>
         <text name="rms_hoseByHose_label" text="Slanger én ad gangen"/>
-        <text name="rms_hoseByHose_tooltip" text="Afgør, om hver hydraulikslange, hver trykluftslange og hvert kabel tages og tilsluttes for sig, til den valgte tilslutning. Slået fra tages og tilsluttes slanger af samme slags samlet."/>
+        <text name="rms_hoseByHose_tooltip" text="Afgør, om hver hydraulikslange, hver transportslange, hver trykluftslange og hvert kabel tages og tilsluttes for sig, til den valgte tilslutning. Slået fra tages og tilsluttes slanger af samme slags samlet."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Udstødningsrøg"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Afgør, om udstødningsrøgen følger motorens faktiske tilstand: sort ved luftmangel, blå når den brænder olie, hvid når brændstof slipper ud uforbrændt, tættere under belastning. Ældre maskiner ryger langt mere end moderne."/>
         <text name="rms_drivetrainEnabled_label" text="Styring af firehjulstræk og differentialespærre"/>

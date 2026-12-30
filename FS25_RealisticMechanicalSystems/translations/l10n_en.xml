@@ -90,13 +90,15 @@
         <text name="rms_hitch_missing_hydraulic" text="Connect the hydraulics first."/>
         <text name="rms_hitch_missing_air" text="Connect the air lines of the trailer first."/>
         <text name="rms_hitch_topLink" text="Top link"/>
+        <text name="rms_hitch_transfer" text="Transfer hose"/>
         <text name="rms_hitch_missing_topLink" text="Fit the top link first."/>
+        <text name="rms_hitch_missing_transfer" text="Connect the transfer hose first."/>
         <text name="rms_hitch_lower_first" text="Lower the implement to the ground first."/>
         <text name="rms_hitch_no_socket" text="No free socket on this machine."/>
         <text name="rms_hitchOnFoot_label" text="Attaching on Foot"/>
         <text name="rms_hitchOnFoot_tooltip" text="Determines whether three-point implements and front loaders are attached and detached on foot. When off, they are attached and detached from the cab."/>
         <text name="rms_manualCouplings_label" text="Manual Connections"/>
-        <text name="rms_manualCouplings_tooltip" text="Determines whether the PTO shaft, the hydraulics, the electrical plug and the air lines are connected on foot after attaching and disconnected before detaching. When off, everything connects by itself."/>
+        <text name="rms_manualCouplings_tooltip" text="Determines whether the PTO shaft, the hydraulics, the electrical plug, the air lines and the transfer hoses are connected on foot after attaching and disconnected before detaching. When off, everything connects by itself."/>
         <text name="rms_hitch_locked" text="Another mod already handles manual attaching. Remove it to use the one of RMS."/>
         <text name="rms_hitch_take" text="Take"/>
         <text name="rms_hitch_stow" text="Stow"/>
@@ -106,7 +108,7 @@
         <text name="rms_hitch_yellow_first" text="Connect the yellow line first."/>
         <text name="rms_hitch_red_first" text="Disconnect the red line first."/>
         <text name="rms_hoseByHose_label" text="Hoses One by One"/>
-        <text name="rms_hoseByHose_tooltip" text="Determines whether each hydraulic hose, each air line and each cable is taken and connected on its own, to the socket you choose. When off, the hoses of one kind are taken and connected together."/>
+        <text name="rms_hoseByHose_tooltip" text="Determines whether each hydraulic hose, each transfer hose, each air line and each cable is taken and connected on its own, to the socket you choose. When off, the hoses of one kind are taken and connected together."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Exhaust Smoke"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Sets whether the exhaust smoke follows the real state of the engine: black when it lacks air, blue when it burns oil, white when fuel leaves unburnt, thicker under load. Older machines smoke far more than modern ones."/>
         <text name="rms_drivetrainEnabled_label" text="4WD and Differential Lock Management"/>

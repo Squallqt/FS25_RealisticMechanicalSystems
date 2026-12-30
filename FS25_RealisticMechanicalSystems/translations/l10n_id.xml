@@ -90,13 +90,15 @@
         <text name="rms_hitch_missing_hydraulic" text="Sambungkan dulu hidraulik."/>
         <text name="rms_hitch_missing_air" text="Sambungkan dulu udara trailer."/>
         <text name="rms_hitch_topLink" text="Top link"/>
+        <text name="rms_hitch_transfer" text="Selang transfer"/>
         <text name="rms_hitch_missing_topLink" text="Pasang dulu top link."/>
+        <text name="rms_hitch_missing_transfer" text="Sambungkan dulu selang transfer."/>
         <text name="rms_hitch_lower_first" text="Turunkan dulu implemen ke tanah."/>
         <text name="rms_hitch_no_socket" text="Tidak ada soket kosong di mesin ini."/>
         <text name="rms_hitchOnFoot_label" text="Pemasangan sambil Berjalan Kaki"/>
         <text name="rms_hitchOnFoot_tooltip" text="Menentukan apakah implemen tiga titik dan front loader dipasang dan dilepas sambil berjalan kaki. Jika dimatikan, keduanya dipasang dan dilepas dari kabin."/>
         <text name="rms_manualCouplings_label" text="Sambungan Manual"/>
-        <text name="rms_manualCouplings_tooltip" text="Menentukan apakah poros PTO, hidraulik, colokan listrik, dan udara disambungkan sambil berjalan kaki setelah pemasangan dan dilepaskan sebelum pelepasan. Jika dimatikan, semuanya tersambung sendiri."/>
+        <text name="rms_manualCouplings_tooltip" text="Menentukan apakah poros PTO, hidraulik, colokan listrik, udara, dan selang transfer disambungkan sambil berjalan kaki setelah pemasangan dan dilepaskan sebelum pelepasan. Jika dimatikan, semuanya tersambung sendiri."/>
         <text name="rms_hitch_locked" text="Mod lain sudah mengatur pemasangan manual. Hapus mod itu untuk memakai pemasangan dari RMS."/>
         <text name="rms_hitch_take" text="Ambil"/>
         <text name="rms_hitch_stow" text="Simpan"/>
@@ -106,7 +108,7 @@
         <text name="rms_hitch_yellow_first" text="Sambungkan dulu selang kuning."/>
         <text name="rms_hitch_red_first" text="Lepaskan dulu selang merah."/>
         <text name="rms_hoseByHose_label" text="Selang Satu per Satu"/>
-        <text name="rms_hoseByHose_tooltip" text="Menentukan apakah setiap selang hidraulik, selang udara, dan kabel diambil dan disambungkan satu per satu ke soket yang dipilih. Jika dimatikan, selang sejenis diambil dan disambungkan bersama."/>
+        <text name="rms_hoseByHose_tooltip" text="Menentukan apakah setiap selang hidraulik, selang transfer, selang udara, dan kabel diambil dan disambungkan satu per satu ke soket yang dipilih. Jika dimatikan, selang sejenis diambil dan disambungkan bersama."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Asap Knalpot"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Mengatur apakah asap knalpot mengikuti kondisi mesin sebenarnya: hitam saat kekurangan udara, biru saat membakar oli, putih saat bahan bakar keluar tanpa terbakar, lebih pekat saat terbebani. Mesin tua jauh lebih berasap daripada mesin modern."/>
         <text name="rms_drivetrainEnabled_label" text="Pengelolaan 4WD dan Kunci Diferensial"/>

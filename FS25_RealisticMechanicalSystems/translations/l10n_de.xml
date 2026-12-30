@@ -90,13 +90,15 @@
         <text name="rms_hitch_missing_hydraulic" text="Schließt zuerst die Hydraulik an."/>
         <text name="rms_hitch_missing_air" text="Schließt zuerst die Druckluft des Anhängers an."/>
         <text name="rms_hitch_topLink" text="Oberlenker"/>
+        <text name="rms_hitch_transfer" text="Förderschlauch"/>
         <text name="rms_hitch_missing_topLink" text="Hängt zuerst den Oberlenker ein."/>
+        <text name="rms_hitch_missing_transfer" text="Schließt zuerst den Förderschlauch an."/>
         <text name="rms_hitch_lower_first" text="Senkt das Gerät zuerst auf den Boden ab."/>
         <text name="rms_hitch_no_socket" text="Kein freier Anschluss an dieser Maschine."/>
         <text name="rms_hitchOnFoot_label" text="Ankuppeln zu Fuß"/>
         <text name="rms_hitchOnFoot_tooltip" text="Legt fest, ob Dreipunktgeräte und Frontlader zu Fuß an- und abgekuppelt werden. Ausgeschaltet werden sie aus der Kabine an- und abgekuppelt."/>
         <text name="rms_manualCouplings_label" text="Anschlüsse von Hand"/>
-        <text name="rms_manualCouplings_tooltip" text="Legt fest, ob Gelenkwelle, Hydraulik, Stromstecker und Druckluft nach dem Ankuppeln zu Fuß angeschlossen und vor dem Abkuppeln getrennt werden. Ausgeschaltet wird alles von selbst angeschlossen."/>
+        <text name="rms_manualCouplings_tooltip" text="Legt fest, ob Gelenkwelle, Hydraulik, Stromstecker, Druckluft und Förderschläuche nach dem Ankuppeln zu Fuß angeschlossen und vor dem Abkuppeln getrennt werden. Ausgeschaltet wird alles von selbst angeschlossen."/>
         <text name="rms_hitch_locked" text="Ein anderer Mod regelt das manuelle Ankuppeln bereits. Entfernt ihn, um das von RMS zu nutzen."/>
         <text name="rms_hitch_take" text="Nehmen"/>
         <text name="rms_hitch_stow" text="Ablegen"/>
@@ -106,7 +108,7 @@
         <text name="rms_hitch_yellow_first" text="Schließt zuerst die gelbe Leitung an."/>
         <text name="rms_hitch_red_first" text="Trennt zuerst die rote Leitung."/>
         <text name="rms_hoseByHose_label" text="Schläuche einzeln"/>
-        <text name="rms_hoseByHose_tooltip" text="Legt fest, ob jeder Hydraulikschlauch, jede Druckluftleitung und jedes Kabel einzeln genommen und am gewählten Anschluss angeschlossen wird. Ausgeschaltet werden die Schläuche einer Art zusammen genommen und angeschlossen."/>
+        <text name="rms_hoseByHose_tooltip" text="Legt fest, ob jeder Hydraulikschlauch, jeder Förderschlauch, jede Druckluftleitung und jedes Kabel einzeln genommen und am gewählten Anschluss angeschlossen wird. Ausgeschaltet werden die Schläuche einer Art zusammen genommen und angeschlossen."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Abgasrauch"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Legt fest, ob die Abgasfahne dem tatsächlichen Motorzustand folgt: schwarz bei Luftmangel, blau beim Verbrennen von Öl, weiß bei unverbrannt austretendem Kraftstoff, dichter unter Last. Alte Maschinen rauchen viel stärker als moderne."/>
         <text name="rms_drivetrainEnabled_label" text="Verwaltung von Allrad und Differentialsperre"/>
