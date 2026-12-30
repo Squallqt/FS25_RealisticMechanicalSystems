@@ -1033,7 +1033,6 @@
         <text name="rms_tyre_job_repair_first" text="Reparer dekket først"/>
         <text name="rms_tyre_job_pressure_right" text="Trykket er allerede riktig"/>
         <text name="rms_tyre_job_lost" text="Dekket må byttes"/>
-        <text name="rms_tyre_job_pressure_cab" text="Stilles inn fra hytta"/>
         <text name="rms_tyre_order_result" text="I grønt: tilstanden etter arbeidet."/>
         <text name="rms_tyre_order_lost" text="Et dekk som er skåret opp eller kjørt flatt, må byttes."/>
         <text name="rms_tyre_quote_used" text="Brukt: slitasje %d %%, %s"/>

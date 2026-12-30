@@ -1033,7 +1033,6 @@
         <text name="rms_tyre_job_repair_first" text="Önce lastiği onarın"/>
         <text name="rms_tyre_job_pressure_right" text="Basınç zaten doğru"/>
         <text name="rms_tyre_job_lost" text="Lastik değiştirilmeli"/>
-        <text name="rms_tyre_job_pressure_cab" text="Kabinden ayarlanır"/>
         <text name="rms_tyre_order_result" text="Yeşil: işlemden sonraki durum."/>
         <text name="rms_tyre_order_lost" text="Kesilen veya havasız sürülen bir lastik değiştirilmelidir."/>
         <text name="rms_tyre_quote_used" text="Kullanılmış: aşınma %%%d, %s"/>

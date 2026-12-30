@@ -20,6 +20,10 @@ local MIN_WHEELBASE = 1 -- m
 local WHOLE_SHARE = 0.5 -- load a wheel lacks over the one its tyres carry, from which it shows the whole of its squash
 local LIFT_GAP = 0.05 -- share of its travel under which the game takes a lift as arrived
 local CAB_STEP, DRAWN_STEP = 0.0001, 0.005 -- bar, less is no move of Variable Tire Pressure, less does not show
+local CAB_AXLES = { "front", "rear" }
+local CAB_LOWEST, CAB_HIGHEST = 0.6, 2.4 -- bar, as far as Variable Tire Pressure goes, by tenths
+local HALF_TENTH = 0.05 -- bar
+local CAB_SAFE_SPEED = 30 -- km/h, from which Variable Tire Pressure goes back to the pressures of roads
 local AXLE_SWING = 2 -- times the lean its tyres give a vehicle, how far its front axle may swing
 local WARNING_DURATION = 2000 -- ms
 local TOOL_CARRIERS = { TRACTOR = true, TELEHANDLER = true, WHEEL_LOADER = true, LOADER_COMPACT = true }
@@ -27,6 +31,13 @@ local LOAD_BITS, LOAD_UNITS = 16, 1000 -- kg
 local PRESSURE_BITS, PRESSURE_UNITS = 11, 100 -- hundredths of a bar
 local SHOWN_BITS, SHOWN_UNITS = 7, 10 -- tenths of a bar
 local DAY_TIME_BITS = 27 -- ms
+
+---Returns a pressure to the tenth, the same for the server and every player
+-- @param float pressure pressure (bar)
+-- @return float pressure pressure (bar)
+local function toTenth(pressure)
+    return MathUtil.round(pressure * SHOWN_UNITS) / SHOWN_UNITS
+end
 
 ---Tells whether a tyre loses its air through a hole
 -- @param table tyre tyre
@@ -58,7 +69,7 @@ local function getCabAxle(vehicle, part)
     end
     if part.cabGroups ~= groups then
         part.cabGroups, part.cabAxle = groups, nil
-        for _, axle in ipairs({ "front", "rear" }) do
+        for _, axle in ipairs(CAB_AXLES) do
             for _, item in ipairs(groups[axle].wheelPhys) do
                 if item.physics == part.wheels[1].wheel.physics and (spec.vtpAxleScope or "all") ~= (axle == "front" and "rear" or "front") then
                     part.cabAxle = axle
@@ -94,28 +105,32 @@ local function getCabGoal(vehicle, axle)
     return isRoad and high or low, isRoad
 end
 
----Returns the pressure the screen of Variable Tire Pressure shows for an axle
+---Returns the pressure a factor of Variable Tire Pressure stands for on an axle
 -- @param table vehicle vehicle
 -- @param string axle front or rear
+-- @param float factor factor from its one of fields to its one of roads
 -- @return float pressure pressure (bar)
-local function getAxlePressure(vehicle, axle)
+local function getFactorPressure(vehicle, axle, factor)
     local spec = vehicle.spec_variableTirePressure
-    local states, factor = spec._vtpAxleState, spec.currentFactor
-    if states ~= nil and spec._vtpUseUnifiedAxleBars and vehicle.isServer then
-        local front, rear = states.front, states.rear
-        -- once both axles are alike, it shows the setting of the whole vehicle
-        if math.abs(front.currentBar - rear.currentBar) > CAB_STEP or math.abs(front.targetBar - rear.targetBar) > CAB_STEP then
-            return states[axle].currentBar
-        end
-    elseif states ~= nil then
-        factor = states[axle].currentFactor or factor
-    end
     local field, road = spec.fieldDeformationFactor, spec.roadDeformationFactor
     local low, high = getCabRange(vehicle, axle)
     return low + (high - low) * (field ~= road and math.clamp((factor - field) / (road - field), 0, 1) or 1)
 end
 
----Returns the pressure the screen of Variable Tire Pressure shows for the tyres of a wheel
+---Returns the pressure Variable Tire Pressure gives an axle
+-- @param table vehicle vehicle
+-- @param string axle front or rear
+-- @return float pressure pressure (bar)
+local function getAxlePressure(vehicle, axle)
+    local spec = vehicle.spec_variableTirePressure
+    local state = spec._vtpAxleState ~= nil and spec._vtpAxleState[axle] or spec
+    if state ~= spec and spec._vtpUseUnifiedAxleBars and vehicle.isServer then
+        return state.currentBar
+    end
+    return getFactorPressure(vehicle, axle, state.currentFactor or spec.currentFactor)
+end
+
+---Returns the pressure Variable Tire Pressure gives the tyres of a wheel
 -- @param table vehicle vehicle
 -- @param table part tyre part of RMS_TyreWear
 -- @return float? pressure pressure (bar), nil for a wheel it does not set
@@ -124,12 +139,81 @@ local function getCabPressure(vehicle, part)
     return axle ~= nil and getAxlePressure(vehicle, axle) or nil
 end
 
+---Tells whether an axle has the pressure of its setting
+-- @param table vehicle vehicle
+-- @param string axle front or rear
+-- @return boolean isThere false on its way, and for a pressure held between both settings
+local function getIsAxleThere(vehicle, axle)
+    return math.abs(getAxlePressure(vehicle, axle) - getCabGoal(vehicle, axle)) < CAB_STEP
+end
+
 ---Tells whether the pressure of a tyre is set from the cab
 -- @param table vehicle vehicle
 -- @param table part tyre part of RMS_TyreWear
 -- @return boolean isSet true with Variable Tire Pressure on its wheel
 function RMS_TyreAir.getIsSetFromCab(vehicle, part)
     return getCabAxle(vehicle, part) ~= nil
+end
+
+---Tells whether a tyre calls for more air than Variable Tire Pressure gives
+-- @param table tyre tyre
+-- @return boolean isBeyond false until its wheel is weighed
+function RMS_TyreAir.getIsBeyondCab(tyre)
+    return tyre.roadPressure ~= nil and tyre.roadPressure > CAB_HIGHEST
+end
+
+---Returns the pressures Variable Tire Pressure is to have for an axle, those of its tyre that calls for the most
+-- @param table vehicle vehicle
+-- @param string axle front or rear
+-- @return float low pressure of fields (bar)
+-- @return float high pressure of roads (bar), both as it has them for an axle without a weighed tyre
+local function getRightCabRange(vehicle, axle)
+    local low, high = getCabRange(vehicle, axle)
+    local hardest = nil
+    for _, part in ipairs(vehicle.spec_rmsTyreWear.parts) do
+        for _, tyre in ipairs(part.hasAir and getCabAxle(vehicle, part) == axle and part.tyres or {}) do
+            if tyre.roadPressure ~= nil and (hardest == nil or tyre.roadPressure > hardest.roadPressure) then
+                hardest = tyre
+            end
+        end
+    end
+    if hardest == nil then
+        return low, high
+    end
+    high = math.clamp(hardest.roadPressure, CAB_LOWEST, CAB_HIGHEST)
+    low = math.max(math.min(toTenth(low), hardest.fieldPressures[2]), hardest.fieldPressures[1], CAB_LOWEST)
+    return math.min(low, high), high
+end
+
+---Returns what a workshop does to the pressure of a tyre
+-- @param table vehicle vehicle
+-- @param table part tyre part of RMS_TyreWear
+-- @param table tyre tyre of the part, weighed
+-- @return float pressure pressure it has then (bar), the one of fields for an axle the cab has in that position
+-- @return float road pressure of roads it has then (bar)
+-- @return boolean isCabWrong true when Variable Tire Pressure has other pressures for its axle
+function RMS_TyreAir.getWorkshopPressures(vehicle, part, tyre)
+    local axle = getCabAxle(vehicle, part)
+    if axle == nil then
+        return tyre.roadPressure, tyre.roadPressure, false
+    end
+    local low, high = getCabRange(vehicle, axle)
+    local rightLow, rightHigh = getRightCabRange(vehicle, axle)
+    local isCabWrong = math.abs(toTenth(low) - rightLow) >= HALF_TENTH or math.abs(toTenth(high) - rightHigh) >= HALF_TENTH
+    if RMS_TyreAir.getIsBeyondCab(tyre) then
+        return tyre.roadPressure, tyre.roadPressure, isCabWrong
+    end
+    local _, isRoad = getCabGoal(vehicle, axle)
+    return isRoad and rightHigh or rightLow, rightHigh, isCabWrong
+end
+
+---Returns the pressure a tyre comes back to once repaired: the one of the cab as it is, as long as it gives enough, else its one of roads
+-- @param table vehicle vehicle
+-- @param table part tyre part of RMS_TyreWear
+-- @param table tyre tyre of the part, weighed
+-- @return float pressure pressure (bar)
+function RMS_TyreAir.getRepairedPressure(vehicle, part, tyre)
+    return not RMS_TyreAir.getIsBeyondCab(tyre) and getCabPressure(vehicle, part) or tyre.roadPressure
 end
 
 ---Tells whether a tyre has its own air, whatever the cab sets
@@ -246,11 +330,11 @@ local function updateRightPressures(vehicle, part)
     local C = RMS_Config.TYRES.PRESSURE
     for _, tyre in ipairs(part.tyres) do
         local load = getRatedLoad(part, tyre)
-        tyre.roadPressure = getRoadPressure(vehicle, tyre, load)
+        tyre.roadPressure = toTenth(getRoadPressure(vehicle, tyre, load))
         tyre.fieldPressures = {}
         for index, fieldSpeed in ipairs(C.FIELD_SPEEDS) do
             tyre.fieldPressures[index] = part.isRoadOnly and tyre.roadPressure
-                or math.min(math.max(RMS_TyrePressure.getPressure(tyre.loadTable, load, fieldSpeed), C.FIELD_MIN), tyre.roadPressure)
+                or math.min(math.max(toTenth(RMS_TyrePressure.getPressure(tyre.loadTable, load, fieldSpeed)), C.FIELD_MIN), tyre.roadPressure)
         end
         -- some tables start higher at the lowest speed, that never needs more air
         tyre.fieldPressures[1] = math.min(tyre.fieldPressures[1], tyre.fieldPressures[2])
@@ -597,7 +681,7 @@ local function getWheelsLeft(vehicle, wheels, visualParts)
     return left
 end
 
----Gives the screens of Variable Tire Pressure the pressure of an axle where it leaves theirs as it was: a client, or both axles alike again
+---Gives the screens of Variable Tire Pressure the pressure of an axle, that they do not follow by themselves
 -- @param table vehicle vehicle
 -- @param string axle front or rear
 -- @param float pressure pressure of the axle (bar)
@@ -747,11 +831,173 @@ local function getWorkshopPressure(part, tyre)
     return part.fullSource > SOURCE.GUESS and tyre.roadPressure or nil
 end
 
----Gives a tyre the pressure of roads, or back the one of the cab, on the server
+---Gives a tyre the pressure of roads, or back the one of the cab as long as it gives enough, on the server
+-- @param table vehicle vehicle
 -- @param table part tyre part of RMS_TyreWear
 -- @param table tyre tyre of the part
-function RMS_TyreAir.setRoadPressure(part, tyre)
-    tyre.pressure, tyre.lostPressure, tyre.isApart = getWorkshopPressure(part, tyre), nil, false
+function RMS_TyreAir.setRoadPressure(vehicle, part, tyre)
+    tyre.pressure, tyre.lostPressure = getWorkshopPressure(part, tyre), nil
+    tyre.isApart = getCabAxle(vehicle, part) ~= nil and RMS_TyreAir.getIsBeyondCab(tyre)
+end
+
+---Has Variable Tire Pressure move both axles by a single factor, each between its own pressures, on the server
+-- @param table vehicle vehicle
+-- @param boolean isRoad true with both at their pressure of roads, false at the one of fields
+local function joinAxles(vehicle, isRoad)
+    local spec = vehicle.spec_variableTirePressure
+    vehicle:vtpResetTractorAxleSplit(false)
+    spec._vtpUseUnifiedAxleBars, spec.isRoadMode = false, isRoad
+    local factor = vehicle:vtpComputeTargetFactor()
+    spec.currentFactor, spec.targetFactor, spec.transitionStartFactor = factor, factor, factor
+    spec._vtpActiveTransitionTimeMs, spec.transitionTimer = spec.inflateTimeMs, spec.inflateTimeMs
+    vehicle:raiseDirtyFlags(spec.dirtyFlag)
+end
+
+---Tells whether an axle has its pressure of roads or goes to it, whatever setting it is told to be in
+-- @param table vehicle vehicle
+-- @param string axle front or rear
+-- @return boolean isRising false in fields, on its way there and for a pressure held short of it
+local function getIsRising(vehicle, axle)
+    local spec, _, high = vehicle.spec_variableTirePressure, getCabRange(vehicle, axle)
+    local state = spec._vtpAxleState ~= nil and spec._vtpAxleState[axle] or spec
+    local goal = state.targetBar
+    if state == spec or not spec._vtpUseUnifiedAxleBars then
+        goal = getFactorPressure(vehicle, axle, state.targetFactor or spec.targetFactor)
+    end
+    return goal == nil or math.abs(goal - high) < CAB_STEP
+end
+
+---Has Variable Tire Pressure take both axles to their pressure of roads at the speed of its safety, that misses those it does not read as in fields
+-- @param table vehicle vehicle
+local function raiseAxles(vehicle)
+    local spec = vehicle.spec_variableTirePressure
+    if vehicle:getRootVehicle():getLastSpeed() < (spec.autoInflateSpeedKmh or CAB_SAFE_SPEED)
+        or getIsRising(vehicle, "front") and getIsRising(vehicle, "rear") then
+        return
+    end
+    spec._vtpManualHold = false
+    if spec._vtpAxleState == nil or spec._vtpUseUnifiedAxleBars then
+        -- it leaves a vehicle told to be on roads as it is
+        spec.isRoadMode = false
+        vehicle:vtpSetRoadMode(true, false)
+        return
+    end
+    for _, axle in ipairs(CAB_AXLES) do
+        spec._vtpAxleState[axle].manualHold = false
+    end
+    vehicle:vtpSetTractorBothAxlesToMode(true)
+    spec.isRoadMode = true
+end
+
+---Keeps the axles of Variable Tire Pressure right: both at their pressure of roads at speed, and joined once they have the one of the same setting
+-- @param table vehicle vehicle
+local function followAxles(vehicle)
+    local spec = vehicle.spec_variableTirePressure
+    if spec == nil or not spec.isConfigEnabled or spec._vtpTractorGroups == nil then
+        return
+    end
+    raiseAxles(vehicle)
+    if spec._vtpAxleState == nil then
+        return
+    end
+    local _, isFrontRoad = getCabGoal(vehicle, "front")
+    local _, isRearRoad = getCabGoal(vehicle, "rear")
+    if isFrontRoad == isRearRoad and getIsAxleThere(vehicle, "front") and getIsAxleThere(vehicle, "rear") then
+        joinAxles(vehicle, isFrontRoad)
+    end
+end
+
+---Returns the factor of Variable Tire Pressure that stands for a pressure on an axle
+-- @param table vehicle vehicle
+-- @param string axle front or rear
+-- @param float pressure pressure (bar)
+-- @return float factor factor
+local function getPressureFactor(vehicle, axle, pressure)
+    local spec = vehicle.spec_variableTirePressure
+    local low, high = getCabRange(vehicle, axle)
+    local share = high > low and math.clamp((pressure - low) / (high - low), 0, 1) or 1
+    return spec.fieldDeformationFactor + (spec.roadDeformationFactor - spec.fieldDeformationFactor) * share
+end
+
+---Returns the state of an axle of Variable Tire Pressure as it is, there or on its way, by its factor
+-- @param table vehicle vehicle
+-- @param string axle front or rear
+-- @return table state state
+local function readCabState(vehicle, axle)
+    local spec = vehicle.spec_variableTirePressure
+    local state, _, isRoad = spec._vtpAxleState ~= nil and spec._vtpAxleState[axle] or nil, getCabGoal(vehicle, axle)
+    if state == nil then
+        return { isRoadMode = isRoad, timer = spec.transitionTimer, timeMs = spec._vtpActiveTransitionTimeMs or 0,
+            currentFactor = spec.currentFactor, startFactor = spec.transitionStartFactor, targetFactor = spec.targetFactor }
+    end
+    local copy = { isRoadMode = isRoad, timer = state.timer, timeMs = state.timeMs, currentFactor = state.currentFactor,
+        startFactor = state.startFactor, targetFactor = state.targetFactor }
+    if spec._vtpUseUnifiedAxleBars then
+        copy.currentFactor = getPressureFactor(vehicle, axle, state.currentBar)
+        copy.startFactor, copy.targetFactor = getPressureFactor(vehicle, axle, state.startBar), getPressureFactor(vehicle, axle, state.targetBar)
+    end
+    return copy
+end
+
+---Gives Variable Tire Pressure the right pressures for the axles of tyres a workshop set, the other axle left as it is, on the server
+-- @param table vehicle vehicle
+-- @param table items part and tyre of each
+function RMS_TyreAir.setCab(vehicle, items)
+    local spec, ranges, isRoad, isSet = vehicle.spec_variableTirePressure, {}, {}, {}
+    for _, item in ipairs(items) do
+        local axle = item.part.hasAir and getCabAxle(vehicle, item.part) or nil
+        if axle ~= nil and ranges[axle] == nil then
+            ranges[axle], isSet[axle] = { getRightCabRange(vehicle, axle) }, true
+            isRoad[axle] = select(2, getCabGoal(vehicle, axle))
+        end
+    end
+    if next(ranges) == nil then
+        return
+    end
+    local left, leftState, isLeftThere = nil, nil, true
+    for index, axle in ipairs(CAB_AXLES) do
+        local other, scope = CAB_AXLES[3 - index], spec.vtpAxleScope or "all"
+        local hasWheels = #spec._vtpTractorGroups[axle].wheelPhys > 0
+        if not isSet[axle] and hasWheels and (scope == "all" or scope == axle) then
+            left, leftState, isLeftThere = axle, readCabState(vehicle, axle), getIsAxleThere(vehicle, axle)
+            isRoad[axle] = leftState.isRoadMode
+        elseif not isSet[axle] then
+            isRoad[axle] = isRoad[other]
+        end
+        -- an axle without wheels goes with the other one, that it would tell apart
+        ranges[axle] = ranges[axle] or not hasWheels and ranges[other] or { getCabRange(vehicle, axle) }
+    end
+
+    vehicle:vtpResetTractorAxleSplit(false)
+    spec._vtpManualHold = left ~= nil and spec._vtpManualHold
+    for _, specialization in ipairs(vehicle.specializations) do
+        if specialization.VTPConfigEvent ~= nil then
+            specialization.VTPConfigEvent.sendEvent(vehicle, "setPressureAxle", ranges.front[2], ranges.front[1], ranges.rear[2], ranges.rear[1])
+        end
+    end
+    local isVehicleRoad = isRoad.front
+    if isRoad.front ~= isRoad.rear then
+        -- the only setting its savegame keeps
+        isVehicleRoad = spec.isRoadMode == true
+    end
+    joinAxles(vehicle, isVehicleRoad)
+    if isRoad.front ~= isRoad.rear or not isLeftThere then
+        local states = {}
+        for _, axle in ipairs(CAB_AXLES) do
+            local factor = vehicle:vtpComputeTargetFactorForMode(isRoad[axle], axle)
+            states[axle] = axle == left and leftState or { isRoadMode = isRoad[axle], timer = spec.inflateTimeMs, timeMs = spec.inflateTimeMs,
+                currentFactor = factor, startFactor = factor, targetFactor = factor }
+        end
+        spec._vtpAxleState, spec.tractorAxleSplitActive = states, true
+    end
+
+    -- a tyre with a hole on such an axle stays as it is too
+    for _, part in ipairs(vehicle.spec_rmsTyreWear.parts) do
+        local axle = part.hasAir and getCabAxle(vehicle, part) or nil
+        if axle ~= nil and isSet[axle] then
+            part.cabPressure, part.isCabRoad, part.cabGoal = getAxlePressure(vehicle, axle), isRoad[axle], nil
+        end
+    end
 end
 
 ---Has the load of roads of a wheel weighed again
@@ -760,12 +1006,13 @@ local function reweigh(part)
     part.fullSource, part.roadLoad = math.min(part.fullSource, SOURCE.OTHER_TOOLS), nil
 end
 
----Fits whole tyres on a wheel, at the pressure of roads, on the server
+---Fits whole tyres on a wheel, at the pressure a workshop gives them, on the server
+-- @param table vehicle vehicle
 -- @param table part tyre part of RMS_TyreWear
-function RMS_TyreAir.renew(part)
+function RMS_TyreAir.renew(vehicle, part)
     for _, tyre in ipairs(part.tyres) do
         tyre.leak, tyre.leakRate, tyre.leakStart, tyre.isRuined, tyre.isPlugged = nil, nil, nil, false, false
-        RMS_TyreAir.setRoadPressure(part, tyre)
+        RMS_TyreAir.setRoadPressure(vehicle, part, tyre)
     end
 end
 
@@ -1442,6 +1689,7 @@ function RMS_TyreAir.advance(vehicle, elapsed)
             RMS_TyreWear.share(vehicle)
         end
     end
+    followAxles(vehicle)
     for _, part in ipairs(spec.parts) do
         if part.hasAir and getCabAxle(vehicle, part) ~= nil then
             followCab(vehicle, part)

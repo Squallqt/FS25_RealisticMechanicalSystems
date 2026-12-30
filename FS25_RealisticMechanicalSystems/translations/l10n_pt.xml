@@ -1033,7 +1033,6 @@
         <text name="rms_tyre_job_repair_first" text="Repare primeiro o pneu"/>
         <text name="rms_tyre_job_pressure_right" text="Pressão já correta"/>
         <text name="rms_tyre_job_lost" text="Pneu a substituir"/>
-        <text name="rms_tyre_job_pressure_cab" text="Ajuste na cabina"/>
         <text name="rms_tyre_order_result" text="A verde: o estado após a intervenção."/>
         <text name="rms_tyre_order_lost" text="Um pneu cortado ou que rodou vazio tem de ser substituído."/>
         <text name="rms_tyre_quote_used" text="Usado: desgaste %d %%, %s"/>

@@ -1033,7 +1033,6 @@
         <text name="rms_tyre_job_repair_first" text="Zuerst den Reifen reparieren"/>
         <text name="rms_tyre_job_pressure_right" text="Druck bereits korrekt"/>
         <text name="rms_tyre_job_lost" text="Reifen muss ersetzt werden"/>
-        <text name="rms_tyre_job_pressure_cab" text="Einstellung in der Kabine"/>
         <text name="rms_tyre_order_result" text="Grün: der Zustand nach der Arbeit."/>
         <text name="rms_tyre_order_lost" text="Ein aufgeschnittener oder platt gefahrener Reifen muss ersetzt werden."/>
         <text name="rms_tyre_quote_used" text="Gebraucht: %d %% Verschleiß, %s"/>

@@ -1033,7 +1033,6 @@
         <text name="rms_tyre_job_repair_first" text="Riparare prima il pneumatico"/>
         <text name="rms_tyre_job_pressure_right" text="Pressione già corretta"/>
         <text name="rms_tyre_job_lost" text="Pneumatico da sostituire"/>
-        <text name="rms_tyre_job_pressure_cab" text="Regolazione dalla cabina"/>
         <text name="rms_tyre_order_result" text="In verde: lo stato dopo l'intervento."/>
         <text name="rms_tyre_order_lost" text="Un pneumatico tagliato o usato a terra va sostituito."/>
         <text name="rms_tyre_quote_used" text="Usato: usura %d %%, %s"/>

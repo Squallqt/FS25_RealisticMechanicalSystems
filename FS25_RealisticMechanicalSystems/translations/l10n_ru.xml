@@ -1033,7 +1033,6 @@
         <text name="rms_tyre_job_repair_first" text="Сначала почините шину"/>
         <text name="rms_tyre_job_pressure_right" text="Давление уже в норме"/>
         <text name="rms_tyre_job_lost" text="Шину нужно заменить"/>
-        <text name="rms_tyre_job_pressure_cab" text="Настройка из кабины"/>
         <text name="rms_tyre_order_result" text="Зелёным: состояние после работы."/>
         <text name="rms_tyre_order_lost" text="Разрезанную или проехавшую без воздуха шину нужно заменить."/>
         <text name="rms_tyre_quote_used" text="Подержанные: износ %d %%, %s"/>

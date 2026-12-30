@@ -1033,7 +1033,6 @@
         <text name="rms_tyre_job_repair_first" text="Repareer eerst de band"/>
         <text name="rms_tyre_job_pressure_right" text="Druk is al juist"/>
         <text name="rms_tyre_job_lost" text="Band te vervangen"/>
-        <text name="rms_tyre_job_pressure_cab" text="Instelling in de cabine"/>
         <text name="rms_tyre_order_result" text="In het groen: de toestand na de beurt."/>
         <text name="rms_tyre_order_lost" text="Een band die is ingesneden of plat is gereden, moet worden vervangen."/>
         <text name="rms_tyre_quote_used" text="Gebruikt: slijtage %d%%, %s"/>

@@ -465,7 +465,7 @@ local function setPuncture(vehicle, word, place)
         for _, tyre in ipairs(part.hasAir and part.tyres or {}) do
             if leak == nil then
                 RMS_TyreAir.closeHole(child, part, tyre, false)
-                RMS_TyreAir.setRoadPressure(part, tyre)
+                RMS_TyreAir.setRoadPressure(child, part, tyre)
                 tyre.isRuined = false
             elseif tyre.roadPressure ~= nil then
                 RMS_TyreAir.puncture(child, part, tyre, leak)

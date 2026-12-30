@@ -1033,7 +1033,6 @@
         <text name="rms_tyre_job_repair_first" text="先にタイヤを修理してください"/>
         <text name="rms_tyre_job_pressure_right" text="空気圧は適正です"/>
         <text name="rms_tyre_job_lost" text="交換が必要なタイヤ"/>
-        <text name="rms_tyre_job_pressure_cab" text="キャブで調整"/>
         <text name="rms_tyre_order_result" text="緑：作業後の状態。"/>
         <text name="rms_tyre_order_lost" text="切れたタイヤや空気が抜けたまま走ったタイヤは交換が必要です。"/>
         <text name="rms_tyre_quote_used" text="中古：摩耗%d%%、%s"/>

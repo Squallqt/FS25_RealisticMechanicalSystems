@@ -1033,7 +1033,6 @@
         <text name="rms_tyre_job_repair_first" text="먼저 타이어를 수리하십시오"/>
         <text name="rms_tyre_job_pressure_right" text="공기압이 이미 적정함"/>
         <text name="rms_tyre_job_lost" text="교체할 타이어"/>
-        <text name="rms_tyre_job_pressure_cab" text="운전실에서 조절"/>
         <text name="rms_tyre_order_result" text="초록색: 작업 후 상태."/>
         <text name="rms_tyre_order_lost" text="잘렸거나 바람이 빠진 채 주행한 타이어는 교체해야 합니다."/>
         <text name="rms_tyre_quote_used" text="중고: 마모 %d%%, %s"/>

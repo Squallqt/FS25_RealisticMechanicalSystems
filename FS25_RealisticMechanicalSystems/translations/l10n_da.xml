@@ -1033,7 +1033,6 @@
         <text name="rms_tyre_job_repair_first" text="Reparer først dækket"/>
         <text name="rms_tyre_job_pressure_right" text="Trykket er allerede korrekt"/>
         <text name="rms_tyre_job_lost" text="Dækket skal udskiftes"/>
-        <text name="rms_tyre_job_pressure_cab" text="Indstilles fra kabinen"/>
         <text name="rms_tyre_order_result" text="Med grønt: tilstanden efter arbejdet."/>
         <text name="rms_tyre_order_lost" text="Et dæk, der er skåret op eller kørt fladt, skal udskiftes."/>
         <text name="rms_tyre_quote_used" text="Brugt: slid %d %%, %s"/>

@@ -1033,7 +1033,6 @@
         <text name="rms_tyre_job_repair_first" text="Nejprve opravte pneumatiku"/>
         <text name="rms_tyre_job_pressure_right" text="Tlak je již správný"/>
         <text name="rms_tyre_job_lost" text="Pneumatika k výměně"/>
-        <text name="rms_tyre_job_pressure_cab" text="Nastavení z kabiny"/>
         <text name="rms_tyre_order_result" text="Zeleně: stav po zásahu."/>
         <text name="rms_tyre_order_lost" text="Pneumatika proříznutá nebo ježděná prázdná se musí vyměnit."/>
         <text name="rms_tyre_quote_used" text="Použité: opotřebení %d %%, %s"/>

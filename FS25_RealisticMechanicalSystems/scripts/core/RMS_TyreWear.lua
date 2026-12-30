@@ -1176,7 +1176,7 @@ function RMS_TyreWear.renew(vehicle, part, offer)
         part.wear, part.roadShare, part.fittedAge = offer.wear, getUsualRoadShare(vehicle, part), vehicle.age - offer.age
     end
     if part.hasAir then
-        RMS_TyreAir.renew(part)
+        RMS_TyreAir.renew(vehicle, part)
     end
 end
 

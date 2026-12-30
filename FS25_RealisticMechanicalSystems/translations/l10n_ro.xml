@@ -1033,7 +1033,6 @@
         <text name="rms_tyre_job_repair_first" text="Reparați întâi anvelopa"/>
         <text name="rms_tyre_job_pressure_right" text="Presiune deja corectă"/>
         <text name="rms_tyre_job_lost" text="Anvelopă de înlocuit"/>
-        <text name="rms_tyre_job_pressure_cab" text="Reglaj din cabină"/>
         <text name="rms_tyre_order_result" text="Cu verde: starea după intervenție."/>
         <text name="rms_tyre_order_lost" text="O anvelopă tăiată sau rulată fără aer trebuie înlocuită."/>
         <text name="rms_tyre_quote_used" text="Folosită: uzură %d %%, %s"/>

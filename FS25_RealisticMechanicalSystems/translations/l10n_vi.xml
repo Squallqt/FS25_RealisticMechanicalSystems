@@ -1033,7 +1033,6 @@
         <text name="rms_tyre_job_repair_first" text="Hãy sửa lốp trước"/>
         <text name="rms_tyre_job_pressure_right" text="Áp suất đã đúng"/>
         <text name="rms_tyre_job_lost" text="Lốp cần thay"/>
-        <text name="rms_tyre_job_pressure_cab" text="Chỉnh từ cabin"/>
         <text name="rms_tyre_order_result" text="Màu xanh: tình trạng sau khi làm."/>
         <text name="rms_tyre_order_lost" text="Lốp bị rách hoặc đã chạy khi xẹp phải được thay."/>
         <text name="rms_tyre_quote_used" text="Đã qua sử dụng: mòn %d%%, %s"/>

@@ -1033,7 +1033,6 @@
         <text name="rms_tyre_job_repair_first" text="Korjaa ensin rengas"/>
         <text name="rms_tyre_job_pressure_right" text="Paine on jo oikea"/>
         <text name="rms_tyre_job_lost" text="Rengas on vaihdettava"/>
-        <text name="rms_tyre_job_pressure_cab" text="Säätö ohjaamosta"/>
         <text name="rms_tyre_order_result" text="Vihreällä: kunto työn jälkeen."/>
         <text name="rms_tyre_order_lost" text="Viilletty tai tyhjänä ajettu rengas on vaihdettava."/>
         <text name="rms_tyre_quote_used" text="Käytetty: kuluma %d %%, %s"/>

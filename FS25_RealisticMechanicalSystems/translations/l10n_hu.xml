@@ -1033,7 +1033,6 @@
         <text name="rms_tyre_job_repair_first" text="Előbb javítsa meg a gumit"/>
         <text name="rms_tyre_job_pressure_right" text="A nyomás már megfelelő"/>
         <text name="rms_tyre_job_lost" text="Cserélendő gumi"/>
-        <text name="rms_tyre_job_pressure_cab" text="Állítás a fülkéből"/>
         <text name="rms_tyre_order_result" text="Zölddel: a munka utáni állapot."/>
         <text name="rms_tyre_order_lost" text="A felhasadt vagy laposan járatott gumit ki kell cserélni."/>
         <text name="rms_tyre_quote_used" text="Használt: kopás %d%%, %s"/>

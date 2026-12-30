@@ -1033,7 +1033,6 @@
         <text name="rms_tyre_job_repair_first" text="Repair the tyre first"/>
         <text name="rms_tyre_job_pressure_right" text="Pressure already correct"/>
         <text name="rms_tyre_job_lost" text="Tyre to be replaced"/>
-        <text name="rms_tyre_job_pressure_cab" text="Set from the cab"/>
         <text name="rms_tyre_order_result" text="In green: the condition after the job."/>
         <text name="rms_tyre_order_lost" text="A tyre that is cut or was driven flat must be replaced."/>
         <text name="rms_tyre_quote_used" text="Used: %d%% wear, %s"/>

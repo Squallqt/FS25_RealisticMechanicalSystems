@@ -1033,7 +1033,6 @@
         <text name="rms_tyre_job_repair_first" text="Perbaiki ban lebih dulu"/>
         <text name="rms_tyre_job_pressure_right" text="Tekanan sudah benar"/>
         <text name="rms_tyre_job_lost" text="Ban harus diganti"/>
-        <text name="rms_tyre_job_pressure_cab" text="Diatur dari kabin"/>
         <text name="rms_tyre_order_result" text="Hijau: kondisi setelah pengerjaan."/>
         <text name="rms_tyre_order_lost" text="Ban yang robek atau pernah melaju kempis harus diganti."/>
         <text name="rms_tyre_quote_used" text="Bekas: keausan %d%%, %s"/>
