@@ -563,7 +563,8 @@ local function drawCorners(left, right, bottom, top)
     end
 end
 
----Returns the sentences of the card of a wheel looked at, two of them on a line that holds both, the one that sends to a workshop never hidden
+---Returns the sentences of the card of a wheel looked at, two of them on a line that holds both, never hiding the one that sends to a workshop
+-- nor what wore a tyre to keep
 -- @param table reading reading of RMS_TyreWorkshop.readPart
 -- @param float room width of a line (screen)
 -- @return table lines text and rgba color of each, and the text at its right end, nil without any
@@ -589,15 +590,18 @@ local function getSentences(reading, room)
     setTextBold(false)
     -- a tool at work speaks first, then the tread once it calls for more than the air does
     local isAirFirst = air ~= nil and getLevel(reading, true) >= getLevel(reading, false)
-    local effect, detail = isAirFirst and air.effect or reading.effect, isAirFirst and air.detail or reading.detail
+    local effect, detail = isAirFirst and air.effect or reading.effect, reading.workDetail or isAirFirst and air.detail or reading.detail
     if reading.workState ~= nil then
         add(reading.workState, RMS_Utils.COLOR.HIGHLIGHT, reading.workDetail)
         add(effect, RMS_Utils.COLOR.TEXT)
     else
-        add(effect, RMS_Utils.COLOR.TEXT, reading.workDetail or detail)
+        add(effect, RMS_Utils.COLOR.TEXT, detail)
         if air ~= nil and air.advice ~= nil and air.advice ~= effect then
             add(air.advice, RMS_Utils.COLOR.TEXT)
         end
+    end
+    if detail ~= reading.detail and not reading.isDue and not (air ~= nil and air.isLost) then
+        add(reading.detail, LABEL)
     end
     return lines
 end

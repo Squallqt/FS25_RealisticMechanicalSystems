@@ -1002,8 +1002,6 @@
         <text name="rms_tyre_axle_middle" text="Axle %d"/>
         <text name="rms_tyre_unit" text="mm"/>
         <text name="rms_tyre_status_good" text="Good condition"/>
-        <text name="rms_tyre_hours_left" text="About %d h left"/>
-        <text name="rms_tyre_hours_last" text="Less than an hour left"/>
         <text name="rms_tyre_cause_road" text="Worn by road driving"/>
         <text name="rms_tyre_cause_slip" text="Worn by wheel slip"/>
         <text name="rms_tyre_cause_load" text="Worn by overload"/>

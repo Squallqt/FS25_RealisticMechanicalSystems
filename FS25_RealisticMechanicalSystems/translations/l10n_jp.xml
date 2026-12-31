@@ -1002,8 +1002,6 @@
         <text name="rms_tyre_axle_middle" text="第%d軸"/>
         <text name="rms_tyre_unit" text="mm"/>
         <text name="rms_tyre_status_good" text="良好"/>
-        <text name="rms_tyre_hours_left" text="残り約%d時間"/>
-        <text name="rms_tyre_hours_last" text="残り1時間未満"/>
         <text name="rms_tyre_cause_road" text="道路走行による摩耗"/>
         <text name="rms_tyre_cause_slip" text="スリップによる摩耗"/>
         <text name="rms_tyre_cause_load" text="過荷重による摩耗"/>

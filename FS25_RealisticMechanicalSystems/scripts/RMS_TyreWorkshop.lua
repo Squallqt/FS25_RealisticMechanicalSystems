@@ -150,18 +150,6 @@ local function getCause(vehicle, reading)
     return cause
 end
 
----Returns the hours left to a tyre or track, why it is worn once due
--- @param table vehicle vehicle
--- @param table reading reading of readPart
--- @return string text detail
-local function getDetailText(vehicle, reading)
-    if not reading.isDue then
-        local hours = reading.hoursLeft
-        return hours >= 1 and string.format(g_i18n:getText("rms_tyre_hours_left"), MathUtil.round(hours)) or g_i18n:getText("rms_tyre_hours_last")
-    end
-    return g_i18n:getText("rms_tyre_cause_" .. getCause(vehicle, reading))
-end
-
 ---Returns what a tyre or track does to the driving
 -- @param table vehicle vehicle
 -- @param table reading reading of readPart
@@ -222,7 +210,7 @@ end
 -- @param table air reading of readAir
 -- @param table tyre tyre of RMS_TyreWear
 -- @return string? effect effect, nil when its air is right
--- @return string? detail what to do, nil when the hours left tell enough
+-- @return string? detail what to do, nil when what wore it tells enough
 -- @return string? advice sentence for the air it lacks that only a workshop gives, nil on a tyre to repair or fill first
 local function getAirTexts(air, tyre)
     local texts = g_i18n
@@ -317,7 +305,7 @@ end
 -- @param table vehicle vehicle
 -- @param table part tyre or track of RMS_TyreWear
 -- @param table? tyre tyre of the part looked at, the one due first when nil
--- @return table reading axle, side, wear, status, shares of the tread left and at the replacement, hours left, its air, and its texts: label, name,
+-- @return table reading axle, side, wear, status, shares of the tread left and at the replacement, its air, and its texts: label, name,
 -- heights, unit, state, detail and effect
 function RMS_TyreWorkshop.readPart(vehicle, part, tyre)
     local shownTyre = tyre or part.firstDueTyre
@@ -327,7 +315,7 @@ function RMS_TyreWorkshop.readPart(vehicle, part, tyre)
         side = math.abs(part.side) < CENTRE_WIDTH and "middle" or part.side > 0 and "left" or "right", left = left, wornShare = wornShare,
         wear = RMS_TyreWear.getWear(part, tyre), status = getStatus(vehicle, part, tyre),
         replacementShare = RMS_TyreWear.getReplacementShare(vehicle, part, tyre),
-        hoursLeft = RMS_TyreWear.getHoursLeft(vehicle, part, tyre), gripShare = RMS_TyreWear.getGripShare(part),
+        gripShare = RMS_TyreWear.getGripShare(part),
         label = part.isTrack and "" or RMS_TyreLabel.getText(shownTyre) }
     reading.isDue = reading.replacementShare >= 1
     local air, isFlat = readWorstAir(vehicle, part)
@@ -335,7 +323,7 @@ function RMS_TyreWorkshop.readPart(vehicle, part, tyre)
     reading.height, reading.wornHeight = formatHeight(height, height), formatHeight(wornShare * height, height)
     reading.leftHeight, reading.unit = formatHeight(left * height, height), g_i18n:getText("rms_tyre_unit")
     reading.name, reading.statusText = getPartName(reading), getStatusText(reading)
-    reading.detail, reading.effect = getDetailText(vehicle, reading), getEffectText(vehicle, reading)
+    reading.detail, reading.effect = g_i18n:getText("rms_tyre_cause_" .. getCause(vehicle, reading)), getEffectText(vehicle, reading)
     return reading
 end
 

@@ -1002,8 +1002,6 @@
         <text name="rms_tyre_axle_middle" text="Náprava %d"/>
         <text name="rms_tyre_unit" text="mm"/>
         <text name="rms_tyre_status_good" text="Dobrý stav"/>
-        <text name="rms_tyre_hours_left" text="Zbývá asi %d h"/>
-        <text name="rms_tyre_hours_last" text="Zbývá méně než hodina"/>
         <text name="rms_tyre_cause_road" text="Opotřebení jízdou po silnici"/>
         <text name="rms_tyre_cause_slip" text="Opotřebení prokluzem"/>
         <text name="rms_tyre_cause_load" text="Opotřebení přetížením"/>

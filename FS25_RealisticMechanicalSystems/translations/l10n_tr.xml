@@ -1002,8 +1002,6 @@
         <text name="rms_tyre_axle_middle" text="%d. aks"/>
         <text name="rms_tyre_unit" text="mm"/>
         <text name="rms_tyre_status_good" text="İyi durumda"/>
-        <text name="rms_tyre_hours_left" text="Yaklaşık %d sa kaldı"/>
-        <text name="rms_tyre_hours_last" text="Bir saatten az kaldı"/>
         <text name="rms_tyre_cause_road" text="Yol nedeniyle aşınma"/>
         <text name="rms_tyre_cause_slip" text="Patinaj nedeniyle aşınma"/>
         <text name="rms_tyre_cause_load" text="Aşırı yük nedeniyle aşınma"/>

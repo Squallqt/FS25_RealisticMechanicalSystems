@@ -1002,8 +1002,6 @@
         <text name="rms_tyre_axle_middle" text="Aksel %d"/>
         <text name="rms_tyre_unit" text="mm"/>
         <text name="rms_tyre_status_good" text="God stand"/>
-        <text name="rms_tyre_hours_left" text="Ca. %d t igjen"/>
-        <text name="rms_tyre_hours_last" text="Under en time igjen"/>
         <text name="rms_tyre_cause_road" text="Slitasje av veikjøring"/>
         <text name="rms_tyre_cause_slip" text="Slitasje av hjulspinn"/>
         <text name="rms_tyre_cause_load" text="Slitasje av overlast"/>

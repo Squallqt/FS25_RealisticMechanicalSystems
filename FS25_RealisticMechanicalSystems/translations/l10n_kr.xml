@@ -1002,8 +1002,6 @@
         <text name="rms_tyre_axle_middle" text="%d번 차축"/>
         <text name="rms_tyre_unit" text="mm"/>
         <text name="rms_tyre_status_good" text="상태 양호"/>
-        <text name="rms_tyre_hours_left" text="약 %d시간 남음"/>
-        <text name="rms_tyre_hours_last" text="한 시간 미만 남음"/>
         <text name="rms_tyre_cause_road" text="도로 주행으로 인한 마모"/>
         <text name="rms_tyre_cause_slip" text="미끄러짐으로 인한 마모"/>
         <text name="rms_tyre_cause_load" text="과적으로 인한 마모"/>

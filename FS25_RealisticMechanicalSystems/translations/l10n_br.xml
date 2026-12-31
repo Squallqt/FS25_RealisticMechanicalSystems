@@ -1002,8 +1002,6 @@
         <text name="rms_tyre_axle_middle" text="Eixo %d"/>
         <text name="rms_tyre_unit" text="mm"/>
         <text name="rms_tyre_status_good" text="Bom estado"/>
-        <text name="rms_tyre_hours_left" text="Restam cerca de %d h"/>
-        <text name="rms_tyre_hours_last" text="Resta menos de uma hora"/>
         <text name="rms_tyre_cause_road" text="Desgaste pela estrada"/>
         <text name="rms_tyre_cause_slip" text="Desgaste pela patinagem"/>
         <text name="rms_tyre_cause_load" text="Desgaste pela sobrecarga"/>

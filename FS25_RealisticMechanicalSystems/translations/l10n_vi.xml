@@ -1002,8 +1002,6 @@
         <text name="rms_tyre_axle_middle" text="Trục %d"/>
         <text name="rms_tyre_unit" text="mm"/>
         <text name="rms_tyre_status_good" text="Tình trạng tốt"/>
-        <text name="rms_tyre_hours_left" text="Còn khoảng %d giờ"/>
-        <text name="rms_tyre_hours_last" text="Còn chưa đến một giờ"/>
         <text name="rms_tyre_cause_road" text="Mòn do đường"/>
         <text name="rms_tyre_cause_slip" text="Mòn do trượt bánh"/>
         <text name="rms_tyre_cause_load" text="Mòn do quá tải"/>

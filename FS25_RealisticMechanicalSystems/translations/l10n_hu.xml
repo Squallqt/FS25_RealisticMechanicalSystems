@@ -1002,8 +1002,6 @@
         <text name="rms_tyre_axle_middle" text="%d. tengely"/>
         <text name="rms_tyre_unit" text="mm"/>
         <text name="rms_tyre_status_good" text="Jó állapot"/>
-        <text name="rms_tyre_hours_left" text="Még kb. %d óra"/>
-        <text name="rms_tyre_hours_last" text="Még egy óránál kevesebb"/>
         <text name="rms_tyre_cause_road" text="Kopás az úti használattól"/>
         <text name="rms_tyre_cause_slip" text="Kopás a csúszástól"/>
         <text name="rms_tyre_cause_load" text="Kopás a túlterheléstől"/>

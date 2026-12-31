@@ -1002,8 +1002,6 @@
         <text name="rms_tyre_axle_middle" text="Akseli %d"/>
         <text name="rms_tyre_unit" text="mm"/>
         <text name="rms_tyre_status_good" text="Hyvä kunto"/>
-        <text name="rms_tyre_hours_left" text="Jäljellä noin %d h"/>
-        <text name="rms_tyre_hours_last" text="Jäljellä alle tunti"/>
         <text name="rms_tyre_cause_road" text="Kulunut tieajossa"/>
         <text name="rms_tyre_cause_slip" text="Kulunut luistosta"/>
         <text name="rms_tyre_cause_load" text="Kulunut ylikuormasta"/>

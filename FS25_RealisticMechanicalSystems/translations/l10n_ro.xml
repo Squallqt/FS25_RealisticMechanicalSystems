@@ -1002,8 +1002,6 @@
         <text name="rms_tyre_axle_middle" text="Axa %d"/>
         <text name="rms_tyre_unit" text="mm"/>
         <text name="rms_tyre_status_good" text="Stare bună"/>
-        <text name="rms_tyre_hours_left" text="Rămân aproximativ %d h"/>
-        <text name="rms_tyre_hours_last" text="Rămâne mai puțin de o oră"/>
         <text name="rms_tyre_cause_road" text="Uzură din cauza drumului"/>
         <text name="rms_tyre_cause_slip" text="Uzură din cauza patinării"/>
         <text name="rms_tyre_cause_load" text="Uzură din cauza suprasarcinii"/>

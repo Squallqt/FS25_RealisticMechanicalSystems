@@ -1002,8 +1002,6 @@
         <text name="rms_tyre_axle_middle" text="Ось %d"/>
         <text name="rms_tyre_unit" text="мм"/>
         <text name="rms_tyre_status_good" text="В норме"/>
-        <text name="rms_tyre_hours_left" text="Осталось около %d ч"/>
-        <text name="rms_tyre_hours_last" text="Осталось меньше часа"/>
         <text name="rms_tyre_cause_road" text="Износ от езды по дорогам"/>
         <text name="rms_tyre_cause_slip" text="Износ от буксования"/>
         <text name="rms_tyre_cause_load" text="Износ от перегрузки"/>

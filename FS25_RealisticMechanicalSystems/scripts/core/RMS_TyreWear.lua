@@ -829,19 +829,6 @@ function RMS_TyreWear.getGripShare(part)
     return 1 - loss * (1 - C.share)
 end
 
----Returns the hours of the hour meter a tyre or track has left in a normal use
--- @param table vehicle vehicle
--- @param table part tyre or track
--- @param table? tyre tyre of the part, the one due first when nil
--- @return float hours hours, 0 once its replacement is due
-function RMS_TyreWear.getHoursLeft(vehicle, part, tyre)
-    local lifeHours = getLifeHours(vehicle, part)
-    if tyre ~= nil then
-        lifeHours = lifeHours * (1 - tyre.wornShare) / (1 - part.wornShare)
-    end
-    return math.max(1 - RMS_TyreWear.getReplacementShare(vehicle, part, tyre), 0) * lifeHours
-end
-
 ---Returns the share of the wear of a tyre or track the roads make in a normal use
 -- @param table vehicle vehicle
 -- @param table part tyre or track

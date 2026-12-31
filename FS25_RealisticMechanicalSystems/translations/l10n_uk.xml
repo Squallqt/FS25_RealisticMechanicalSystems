@@ -1002,8 +1002,6 @@
         <text name="rms_tyre_axle_middle" text="Вісь %d"/>
         <text name="rms_tyre_unit" text="мм"/>
         <text name="rms_tyre_status_good" text="Добрий стан"/>
-        <text name="rms_tyre_hours_left" text="Залишилося близько %d год"/>
-        <text name="rms_tyre_hours_last" text="Залишилося менше години"/>
         <text name="rms_tyre_cause_road" text="Знос від їзди дорогами"/>
         <text name="rms_tyre_cause_slip" text="Знос від буксування"/>
         <text name="rms_tyre_cause_load" text="Знос від перевантаження"/>

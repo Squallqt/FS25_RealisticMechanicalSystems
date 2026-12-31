@@ -1002,8 +1002,6 @@
         <text name="rms_tyre_axle_middle" text="Asse %d"/>
         <text name="rms_tyre_unit" text="mm"/>
         <text name="rms_tyre_status_good" text="Buono stato"/>
-        <text name="rms_tyre_hours_left" text="Restano circa %d h"/>
-        <text name="rms_tyre_hours_last" text="Resta meno di un'ora"/>
         <text name="rms_tyre_cause_road" text="Usura da strada"/>
         <text name="rms_tyre_cause_slip" text="Usura da slittamento"/>
         <text name="rms_tyre_cause_load" text="Usura da sovraccarico"/>

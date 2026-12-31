@@ -1002,8 +1002,6 @@
         <text name="rms_tyre_axle_middle" text="Axel %d"/>
         <text name="rms_tyre_unit" text="mm"/>
         <text name="rms_tyre_status_good" text="Gott skick"/>
-        <text name="rms_tyre_hours_left" text="Cirka %d h kvar"/>
-        <text name="rms_tyre_hours_last" text="Under en timme kvar"/>
         <text name="rms_tyre_cause_road" text="Slitage av väg"/>
         <text name="rms_tyre_cause_slip" text="Slitage av hjulspinn"/>
         <text name="rms_tyre_cause_load" text="Slitage av överlast"/>

@@ -1002,8 +1002,6 @@
         <text name="rms_tyre_axle_middle" text="Poros %d"/>
         <text name="rms_tyre_unit" text="mm"/>
         <text name="rms_tyre_status_good" text="Kondisi baik"/>
-        <text name="rms_tyre_hours_left" text="Sisa sekitar %d jam"/>
-        <text name="rms_tyre_hours_last" text="Sisa kurang dari satu jam"/>
         <text name="rms_tyre_cause_road" text="Aus karena jalan"/>
         <text name="rms_tyre_cause_slip" text="Aus karena selip"/>
         <text name="rms_tyre_cause_load" text="Aus karena kelebihan beban"/>
