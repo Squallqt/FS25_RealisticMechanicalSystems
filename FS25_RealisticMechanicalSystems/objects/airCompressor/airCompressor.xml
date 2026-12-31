@@ -167,6 +167,7 @@
         </handToolHolder>
     </handToolHolders>
     <rmsAirCompressor outlet="airOutlet" needle="tankNeedle">
+        <dummy holderType="TYREINFLATOR" handToolFilename="objects/inflatorGun/inflatorGun.xml" filename="objects/airCompressor/dummyInflatorGun.i3d"/>
         <animationNodes>
             <animationNode node="flywheel" rotAxis="1" rotSpeed="7458" turnOnFadeTime="0.45" turnOffFadeTime="1.2"/>
             <animationNode node="motorPulley" rotAxis="1" rotSpeed="19477" turnOnFadeTime="0.45" turnOffFadeTime="1.2"/>

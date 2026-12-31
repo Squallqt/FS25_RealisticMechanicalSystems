@@ -952,7 +952,7 @@
         <text name="rms_footcheck_hint_tyre_load" text="%s: slides hurtigt, lasten er højere, end størrelsen tillader."/>
         <text name="rms_footcheck_hint_tyre_field" text="%s: marktryk. Pump dem til %s bar, før du kører ud på vejen."/>
         <text name="rms_footcheck_hint_tyre_inflate" text="%s: %s bar i stedet for %s bar. Pump dækket."/>
-        <text name="rms_footcheck_hint_tyre_inflate_workshop" text="%s: %s bar i stedet for %s bar. Få trykket indstillet på værkstedet."/>
+        <text name="rms_footcheck_hint_tyre_inflate_workshop" text="%s: %s bar i stedet for %s bar. Brug dækpumpepistolen eller værkstedet."/>
         <text name="rms_footcheck_hint_tyre_inflate_high" text="%s: %s bar i stedet for %s bar. Luk lidt luft ud."/>
         <text name="rms_footcheck_hint_tyre_inflate_cab" text="%s: %s bar i stedet for %s bar. Indstil trykket fra kabinen."/>
         <text name="rms_footcheck_hint_tyre_leak" text="%s: slidbanen har et hul, og dækket taber luft. Reparer det."/>
@@ -1060,7 +1060,7 @@
         <text name="rms_tyre_air_effect_low" text="Et dæk med for lavt tryk slides hurtigere."/>
         <text name="rms_tyre_air_effect_high" text="Et dæk med for højt tryk griber dårligere i marken."/>
         <text name="rms_tyre_air_effect_overloaded" text="Lasten er for høj til at køre hurtigt."/>
-        <text name="rms_tyre_air_effect_workshop" text="Dette tryk kan kun indstilles på værkstedet."/>
+        <text name="rms_tyre_air_effect_workshop" text="Dette tryk kræver dækpumpepistolen eller værkstedet."/>
         <text name="rms_tyre_air_effect_leak" text="Dækket har et hul og taber luft."/>
         <text name="rms_tyre_air_effect_old_leak" text="Dækket har et hul og er for gammelt til at blive repareret."/>
         <text name="rms_tyre_air_effect_cut" text="Dækket er skåret op og skal udskiftes."/>
@@ -1070,17 +1070,21 @@
         <text name="rms_tyre_air_effect_plug" text="Midlertidig reparation. Få dækket repareret på værkstedet."/>
         <text name="rms_inflator_name" text="Dækpumpesæt"/>
         <text name="rms_inflator_function" text="Med dette sæt kan du kontrollere og indstille trykket i dine dæk. For at pumpe op skal det tilsluttes en traktor eller en kompressor."/>
+        <text name="rms_gun_name" text="Dækpumpepistol"/>
+        <text name="rms_gun_function" text="Med denne pistol kan du kontrollere og indstille trykket i dine dæk, også på lastbiler. For at pumpe op skal den tilsluttes en traktor, en lastbil eller en kompressor."/>
         <text name="rms_inflator_inflate" text="Pump op"/>
         <text name="rms_inflator_deflate" text="Luk luft ud"/>
         <text name="rms_inflator_inflating" text="Pumper op..."/>
         <text name="rms_inflator_deflating" text="Lukker luft ud..."/>
         <text name="rms_inflator_close" text="Luk ventilen"/>
         <text name="rms_inflator_read" text="Luk ventilen for at aflæse trykket."/>
+        <text name="rms_inflator_release" text="Slip aftrækkeren for at aflæse trykket."/>
         <text name="rms_hose_plug" text="Tilslut slangen"/>
         <text name="rms_hose_unplug" text="Frakobl slangen"/>
-        <text name="rms_hose_missing" text="Tilslut først slangen til den røde luftkobling på en traktor eller til en kompressor."/>
-        <text name="rms_hose_engine_off" text="Traktorens motor er slukket. Start den for at få luft."/>
-        <text name="rms_inflator_limit" text="Dette sæt kan ikke komme over %s bar. Få trykket indstillet på værkstedet."/>
+        <text name="rms_hose_missing" text="Tilslut først slangen til den røde luftkobling på en traktor eller en lastbil eller til en kompressor."/>
+        <text name="rms_hose_engine_off" text="Køretøjets motor er slukket. Start den for at få luft."/>
+        <text name="rms_inflator_limit" text="Dette sæt kan ikke komme over %s bar. Brug dækpumpepistolen eller værkstedet."/>
+        <text name="rms_inflator_source_reached" text="Dækket har nået trykket i den tilgængelige luft."/>
         <text name="rms_inflator_lost" text="Dette dæk skal udskiftes."/>
         <text name="rms_hose_reach" text="Luftslangen forhindrer dig i at gå længere. Frakobles om %.1f m!"/>
         <text name="rms_plugkit_name" text="Reparationssæt med propper"/>
@@ -1092,7 +1096,7 @@
         <text name="rms_plugkit_lost" text="Dette dæk kan ikke repareres. Det skal udskiftes."/>
         <text name="rms_plugkit_empty" text="Dette sæt har ikke flere propper."/>
         <text name="rms_compressor_name" text="Kompressor 200 l"/>
-        <text name="rms_compressor_function" text="Denne kompressor forsyner dækpumpesættet og trykluftblæseren med luft, så du kan pumpe dækkene og rense kølerne på dine køretøjer og redskaber."/>
+        <text name="rms_compressor_function" text="Denne kompressor forsyner dækpumpesættet, dækpumpepistolen og trykluftblæseren med luft, så du kan pumpe dækkene og rense kølerne på dine køretøjer og redskaber."/>
         <text name="rms_compressor_pressure" text="Beholdertryk"/>
         <text name="rms_tyre_cause_pressure" text="Slid pga. for lavt tryk"/>
         <text name="rms_tyre_legend_air" text="Grøn zone: tryk til mark og vej"/>

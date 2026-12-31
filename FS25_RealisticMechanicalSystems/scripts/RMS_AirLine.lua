@@ -234,6 +234,13 @@ function RMS_AirLine:getFlow(pressure)
     return engine.getIsMotorStarted ~= nil and engine:getIsMotorStarted() and RMS_Config.TYRES.AIR.TRACTOR_FLOW or 0
 end
 
+---Returns the pressure of the air its source gives
+-- @return float pressure pressure (bar)
+function RMS_AirLine:getPressure()
+    local source = self.source
+    return source.getRMSAirPressure ~= nil and source:getRMSAirPressure() or RMS_Config.TYRES.AIR.TRACTOR_PRESSURE
+end
+
 ---Returns why it gives no air
 -- @return string? refusal l10n key of the reason, nil when it does
 function RMS_AirLine:getRefusal()

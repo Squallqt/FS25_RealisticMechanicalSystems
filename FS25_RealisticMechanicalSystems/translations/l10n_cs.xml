@@ -952,7 +952,7 @@
         <text name="rms_footcheck_hint_tyre_load" text="%s：磨损很快，载荷超过其尺寸允许的范围。"/>
         <text name="rms_footcheck_hint_tyre_field" text="%s：田间气压。上公路前请充气至 %s bar。"/>
         <text name="rms_footcheck_hint_tyre_inflate" text="%s：%s bar，应为 %s bar。请充气。"/>
-        <text name="rms_footcheck_hint_tyre_inflate_workshop" text="%s：%s bar，应为 %s bar。请在维修车间调节气压。"/>
+        <text name="rms_footcheck_hint_tyre_inflate_workshop" text="%s：%s bar，应为 %s bar。请使用轮胎充气枪或前往维修车间。"/>
         <text name="rms_footcheck_hint_tyre_inflate_high" text="%s：%s bar，应为 %s bar。请放掉一些气。"/>
         <text name="rms_footcheck_hint_tyre_inflate_cab" text="%s：%s bar，应为 %s bar。请在驾驶室调节气压。"/>
         <text name="rms_footcheck_hint_tyre_leak" text="%s：胎面被扎破，正在漏气。请修理。"/>
@@ -1060,7 +1060,7 @@
         <text name="rms_tyre_air_effect_low" text="气压不足的轮胎磨损更快。"/>
         <text name="rms_tyre_air_effect_high" text="气压过高的轮胎在田间抓地力更差。"/>
         <text name="rms_tyre_air_effect_overloaded" text="载荷过大，不能高速行驶。"/>
-        <text name="rms_tyre_air_effect_workshop" text="此气压只能在维修车间调节。"/>
+        <text name="rms_tyre_air_effect_workshop" text="此气压需要使用轮胎充气枪或前往维修车间。"/>
         <text name="rms_tyre_air_effect_leak" text="轮胎被扎破，正在漏气。"/>
         <text name="rms_tyre_air_effect_old_leak" text="轮胎被扎破，且过旧无法修理。"/>
         <text name="rms_tyre_air_effect_cut" text="轮胎被割破，必须更换。"/>
@@ -1070,17 +1070,21 @@
         <text name="rms_tyre_air_effect_plug" text="临时修理。请在维修车间修理轮胎。"/>
         <text name="rms_inflator_name" text="轮胎充气套件"/>
         <text name="rms_inflator_function" text="使用此套件可以检查和调节轮胎气压。充气时，请连接到拖拉机或空气压缩机。"/>
+        <text name="rms_gun_name" text="轮胎充气枪"/>
+        <text name="rms_gun_function" text="使用此充气枪可以检查和调节轮胎气压，包括卡车轮胎。充气时，请连接到拖拉机、卡车或空气压缩机。"/>
         <text name="rms_inflator_inflate" text="充气"/>
         <text name="rms_inflator_deflate" text="放气"/>
         <text name="rms_inflator_inflating" text="正在充气..."/>
         <text name="rms_inflator_deflating" text="正在放气..."/>
         <text name="rms_inflator_close" text="关闭开关"/>
         <text name="rms_inflator_read" text="请关闭开关以读取气压。"/>
+        <text name="rms_inflator_release" text="请松开扳机以读取气压。"/>
         <text name="rms_hose_plug" text="连接软管"/>
         <text name="rms_hose_unplug" text="断开软管"/>
-        <text name="rms_hose_missing" text="请先将软管连接到拖拉机的红色气路接头或空气压缩机。"/>
-        <text name="rms_hose_engine_off" text="拖拉机发动机已关闭。请启动发动机以供气。"/>
-        <text name="rms_inflator_limit" text="此套件最高只能充到 %s bar。请到维修车间调节气压。"/>
+        <text name="rms_hose_missing" text="请先将软管连接到拖拉机或卡车的红色气路接头，或连接到空气压缩机。"/>
+        <text name="rms_hose_engine_off" text="车辆发动机已关闭。请启动发动机以供气。"/>
+        <text name="rms_inflator_limit" text="此套件最高只能充到 %s bar。请使用轮胎充气枪或前往维修车间。"/>
+        <text name="rms_inflator_source_reached" text="轮胎气压已达到可用气源的压力。"/>
         <text name="rms_inflator_lost" text="此轮胎必须更换。"/>
         <text name="rms_hose_reach" text="空气软管限制您继续前进。%.1f 米后断开！"/>
         <text name="rms_plugkit_name" text="轮胎胶条修补套件"/>
@@ -1092,7 +1096,7 @@
         <text name="rms_plugkit_lost" text="此轮胎无法修补，必须更换。"/>
         <text name="rms_plugkit_empty" text="此套件已没有胶条。"/>
         <text name="rms_compressor_name" text="200 升空气压缩机"/>
-        <text name="rms_compressor_function" text="此空气压缩机为充气套件和压缩空气吹尘器供气，用于给您的车辆和农具的轮胎充气并清洁散热器。"/>
+        <text name="rms_compressor_function" text="此空气压缩机为充气套件、充气枪和压缩空气吹尘器供气，用于给您的车辆和农具的轮胎充气并清洁散热器。"/>
         <text name="rms_compressor_pressure" text="储气罐压力"/>
         <text name="rms_tyre_cause_pressure" text="气压过低导致磨损"/>
         <text name="rms_tyre_legend_air" text="绿色区域：田间与公路气压"/>

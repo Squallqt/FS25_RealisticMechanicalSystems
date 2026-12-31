@@ -952,7 +952,7 @@
         <text name="rms_footcheck_hint_tyre_load" text="%s: gasta rápido, a carga passa do que a medida permite."/>
         <text name="rms_footcheck_hint_tyre_field" text="%s: pressão de campo. Encha-os a %s bar antes de pegar a estrada."/>
         <text name="rms_footcheck_hint_tyre_inflate" text="%s: %s bar em vez de %s bar. Encha-o."/>
-        <text name="rms_footcheck_hint_tyre_inflate_workshop" text="%s: %s bar em vez de %s bar. Mande ajustar a pressão na oficina."/>
+        <text name="rms_footcheck_hint_tyre_inflate_workshop" text="%s: %s bar em vez de %s bar. Use a pistola de calibragem ou a oficina."/>
         <text name="rms_footcheck_hint_tyre_inflate_high" text="%s: %s bar em vez de %s bar. Retire um pouco de ar."/>
         <text name="rms_footcheck_hint_tyre_inflate_cab" text="%s: %s bar em vez de %s bar. Ajuste a pressão na cabine."/>
         <text name="rms_footcheck_hint_tyre_leak" text="%s: a banda de rodagem está furada e o pneu perde ar. Repare-o."/>
@@ -1060,7 +1060,7 @@
         <text name="rms_tyre_air_effect_low" text="Um pneu pouco cheio se desgasta mais rápido."/>
         <text name="rms_tyre_air_effect_high" text="Um pneu muito cheio adere menos no campo."/>
         <text name="rms_tyre_air_effect_overloaded" text="A carga é alta demais para rodar rápido."/>
-        <text name="rms_tyre_air_effect_workshop" text="Esta pressão só pode ser ajustada na oficina."/>
+        <text name="rms_tyre_air_effect_workshop" text="Esta pressão exige a pistola de calibragem ou a oficina."/>
         <text name="rms_tyre_air_effect_leak" text="O pneu está furado e perde ar."/>
         <text name="rms_tyre_air_effect_old_leak" text="O pneu está furado e é velho demais para ser reparado."/>
         <text name="rms_tyre_air_effect_cut" text="O pneu está cortado e precisa ser substituído."/>
@@ -1070,17 +1070,21 @@
         <text name="rms_tyre_air_effect_plug" text="Reparo provisório. Mande reparar o pneu na oficina."/>
         <text name="rms_inflator_name" text="Kit de calibragem"/>
         <text name="rms_inflator_function" text="Com este kit, você pode verificar e ajustar a pressão dos seus pneus. Para encher, ligue-o a um trator ou a um compressor."/>
+        <text name="rms_gun_name" text="Pistola de calibragem"/>
+        <text name="rms_gun_function" text="Com esta pistola, você pode verificar e ajustar a pressão dos seus pneus, inclusive os de caminhão. Para encher, ligue-a a um trator, a um caminhão ou a um compressor."/>
         <text name="rms_inflator_inflate" text="Encher"/>
         <text name="rms_inflator_deflate" text="Esvaziar"/>
         <text name="rms_inflator_inflating" text="Enchendo..."/>
         <text name="rms_inflator_deflating" text="Esvaziando..."/>
         <text name="rms_inflator_close" text="Fechar a válvula"/>
         <text name="rms_inflator_read" text="Feche a válvula para ler a pressão."/>
+        <text name="rms_inflator_release" text="Solte o gatilho para ler a pressão."/>
         <text name="rms_hose_plug" text="Conectar a mangueira"/>
         <text name="rms_hose_unplug" text="Desconectar a mangueira"/>
-        <text name="rms_hose_missing" text="Primeiro, conecte a mangueira ao engate de ar vermelho de um trator ou a um compressor."/>
-        <text name="rms_hose_engine_off" text="O motor do trator está desligado. Ligue-o para fornecer ar."/>
-        <text name="rms_inflator_limit" text="Este kit não passa de %s bar. Ajuste a pressão na oficina."/>
+        <text name="rms_hose_missing" text="Primeiro, conecte a mangueira ao engate de ar vermelho de um trator ou de um caminhão, ou a um compressor."/>
+        <text name="rms_hose_engine_off" text="O motor do veículo está desligado. Ligue-o para fornecer ar."/>
+        <text name="rms_inflator_limit" text="Este kit não passa de %s bar. Use a pistola de calibragem ou a oficina."/>
+        <text name="rms_inflator_source_reached" text="O pneu atingiu a pressão do ar disponível."/>
         <text name="rms_inflator_lost" text="Este pneu precisa ser substituído."/>
         <text name="rms_hose_reach" text="A mangueira de ar impede você de ir mais longe. Desconexão em %.1f m!"/>
         <text name="rms_plugkit_name" text="Kit macarrão para pneus"/>
@@ -1092,7 +1096,7 @@
         <text name="rms_plugkit_lost" text="Este pneu não pode ser reparado. Ele precisa ser substituído."/>
         <text name="rms_plugkit_empty" text="Este kit não tem mais macarrões."/>
         <text name="rms_compressor_name" text="Compressor 200 l"/>
-        <text name="rms_compressor_function" text="Este compressor fornece ar ao kit de calibragem e ao soprador para encher os pneus e limpar os radiadores dos seus veículos e equipamentos."/>
+        <text name="rms_compressor_function" text="Este compressor fornece ar ao kit de calibragem, à pistola de calibragem e ao soprador para encher os pneus e limpar os radiadores dos seus veículos e equipamentos."/>
         <text name="rms_compressor_pressure" text="Pressão do reservatório"/>
         <text name="rms_tyre_cause_pressure" text="Desgaste por pressão baixa demais"/>
         <text name="rms_tyre_legend_air" text="Zona verde: pressões de campo e de estrada"/>

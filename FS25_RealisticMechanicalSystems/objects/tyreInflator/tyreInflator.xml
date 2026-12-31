@@ -31,6 +31,8 @@
         <holderType type="TYREINFLATOR" node="0>"/>
     </storable>
 
+    <rmsTyreInflator gaugeTop="4" hasLimiter="true" inflateRotation="0 90 0" deflateRotation="0 90 0"/>
+
     <i3dMappings>
         <i3dMapping id="graphics" node="0>0"/>
         <i3dMapping id="needle" node="0>0|1|0"/>

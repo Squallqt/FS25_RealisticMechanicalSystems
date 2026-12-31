@@ -952,7 +952,7 @@
         <text name="rms_footcheck_hint_tyre_load" text="%s: rychle se opotřebovává, zatížení překračuje to, co dovoluje její rozměr."/>
         <text name="rms_footcheck_hint_tyre_field" text="%s: tlak pro pole. Před jízdou po silnici je dohustěte na %s bar."/>
         <text name="rms_footcheck_hint_tyre_inflate" text="%s: %s bar místo %s bar. Dohustěte ji."/>
-        <text name="rms_footcheck_hint_tyre_inflate_workshop" text="%s: %s bar místo %s bar. Nechte tlak nastavit v dílně."/>
+        <text name="rms_footcheck_hint_tyre_inflate_workshop" text="%s: %s bar místo %s bar. Použijte pistoli na huštění nebo dílnu."/>
         <text name="rms_footcheck_hint_tyre_inflate_high" text="%s: %s bar místo %s bar. Upusťte trochu vzduchu."/>
         <text name="rms_footcheck_hint_tyre_inflate_cab" text="%s: %s bar místo %s bar. Nastavte tlak z kabiny."/>
         <text name="rms_footcheck_hint_tyre_leak" text="%s: běhoun je proražený a z pneumatiky uniká vzduch. Opravte ji."/>
@@ -1060,7 +1060,7 @@
         <text name="rms_tyre_air_effect_low" text="Podhuštěná pneumatika se opotřebovává rychleji."/>
         <text name="rms_tyre_air_effect_high" text="Přehuštěná pneumatika má na poli horší přilnavost."/>
         <text name="rms_tyre_air_effect_overloaded" text="Zatížení je příliš vysoké pro rychlou jízdu."/>
-        <text name="rms_tyre_air_effect_workshop" text="Tento tlak lze nastavit pouze v dílně."/>
+        <text name="rms_tyre_air_effect_workshop" text="Tento tlak vyžaduje pistoli na huštění nebo dílnu."/>
         <text name="rms_tyre_air_effect_leak" text="Pneumatika je proražená a uniká z ní vzduch."/>
         <text name="rms_tyre_air_effect_old_leak" text="Pneumatika je proražená a na opravu příliš stará."/>
         <text name="rms_tyre_air_effect_cut" text="Pneumatika je proříznutá a musí se vyměnit."/>
@@ -1070,17 +1070,21 @@
         <text name="rms_tyre_air_effect_plug" text="Dočasná oprava. Nechte pneumatiku opravit v dílně."/>
         <text name="rms_inflator_name" text="Sada na huštění pneumatik"/>
         <text name="rms_inflator_function" text="S touto sadou můžete zkontrolovat a nastavit tlak v pneumatikách. Pro huštění ji připojte k traktoru nebo ke kompresoru."/>
+        <text name="rms_gun_name" text="Pistole na huštění"/>
+        <text name="rms_gun_function" text="S touto pistolí můžete zkontrolovat a nastavit tlak v pneumatikách, i u nákladních aut. Pro huštění ji připojte k traktoru, k nákladnímu autu nebo ke kompresoru."/>
         <text name="rms_inflator_inflate" text="Nahustit"/>
         <text name="rms_inflator_deflate" text="Upustit"/>
         <text name="rms_inflator_inflating" text="Probíhá huštění..."/>
         <text name="rms_inflator_deflating" text="Probíhá upouštění..."/>
         <text name="rms_inflator_close" text="Zavřít ventil"/>
         <text name="rms_inflator_read" text="Pro odečtení tlaku zavřete ventil."/>
+        <text name="rms_inflator_release" text="Pro odečtení tlaku uvolněte spoušť."/>
         <text name="rms_hose_plug" text="Připojit hadici"/>
         <text name="rms_hose_unplug" text="Odpojit hadici"/>
-        <text name="rms_hose_missing" text="Nejprve připojte hadici k červené vzduchové spojce traktoru nebo ke kompresoru."/>
-        <text name="rms_hose_engine_off" text="Motor traktoru je vypnutý. Nastartujte ho, aby dodával vzduch."/>
-        <text name="rms_inflator_limit" text="Tato sada nepřekročí %s bar. Nechte tlak nastavit v dílně."/>
+        <text name="rms_hose_missing" text="Nejprve připojte hadici k červené vzduchové spojce traktoru nebo nákladního auta, nebo ke kompresoru."/>
+        <text name="rms_hose_engine_off" text="Motor vozidla je vypnutý. Nastartujte ho, aby dodával vzduch."/>
+        <text name="rms_inflator_limit" text="Tato sada nepřekročí %s bar. Použijte pistoli na huštění nebo dílnu."/>
+        <text name="rms_inflator_source_reached" text="Pneumatika dosáhla tlaku dostupného vzduchu."/>
         <text name="rms_inflator_lost" text="Tato pneumatika se musí vyměnit."/>
         <text name="rms_hose_reach" text="Vzduchová hadice vám nedovolí jít dál. Odpojení za %.1f m!"/>
         <text name="rms_plugkit_name" text="Opravná sada s knoty"/>
@@ -1092,7 +1096,7 @@
         <text name="rms_plugkit_lost" text="Tuto pneumatiku nelze opravit. Musí se vyměnit."/>
         <text name="rms_plugkit_empty" text="V této sadě už nejsou žádné knoty."/>
         <text name="rms_compressor_name" text="Kompresor 200 l"/>
-        <text name="rms_compressor_function" text="Tento kompresor dodává vzduch sadě na huštění a ofukovací pistoli, abyste mohli nahustit pneumatiky a vyčistit chladiče svých vozidel a strojů."/>
+        <text name="rms_compressor_function" text="Tento kompresor dodává vzduch sadě na huštění, pistoli na huštění a ofukovací pistoli, abyste mohli nahustit pneumatiky a vyčistit chladiče svých vozidel a strojů."/>
         <text name="rms_compressor_pressure" text="Tlak v nádrži"/>
         <text name="rms_tyre_cause_pressure" text="Opotřebení příliš nízkým tlakem"/>
         <text name="rms_tyre_legend_air" text="Zelené pole: tlaky pro pole a silnici"/>

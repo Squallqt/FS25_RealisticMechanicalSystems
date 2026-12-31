@@ -952,7 +952,7 @@
         <text name="rms_footcheck_hint_tyre_load" text="%s: wears fast, its load is more than its size allows."/>
         <text name="rms_footcheck_hint_tyre_field" text="%s: field pressure. Inflate them to %s bar before going on the road."/>
         <text name="rms_footcheck_hint_tyre_inflate" text="%s: %s bar instead of %s bar. Inflate it."/>
-        <text name="rms_footcheck_hint_tyre_inflate_workshop" text="%s: %s bar instead of %s bar. Have the pressure set at the workshop."/>
+        <text name="rms_footcheck_hint_tyre_inflate_workshop" text="%s: %s bar instead of %s bar. Use the inflation gun or the workshop."/>
         <text name="rms_footcheck_hint_tyre_inflate_high" text="%s: %s bar instead of %s bar. Let some air out."/>
         <text name="rms_footcheck_hint_tyre_inflate_cab" text="%s: %s bar instead of %s bar. Set the pressure from the cab."/>
         <text name="rms_footcheck_hint_tyre_leak" text="%s: the tread is punctured and the tyre is losing air. Repair it."/>
@@ -1060,7 +1060,7 @@
         <text name="rms_tyre_air_effect_low" text="An under-inflated tyre wears faster."/>
         <text name="rms_tyre_air_effect_high" text="An over-inflated tyre grips less in the field."/>
         <text name="rms_tyre_air_effect_overloaded" text="The load is too high to drive fast."/>
-        <text name="rms_tyre_air_effect_workshop" text="This pressure can only be set at the workshop."/>
+        <text name="rms_tyre_air_effect_workshop" text="This pressure needs the inflation gun or the workshop."/>
         <text name="rms_tyre_air_effect_leak" text="The tyre is punctured and losing air."/>
         <text name="rms_tyre_air_effect_old_leak" text="The tyre is punctured and too old to be repaired."/>
         <text name="rms_tyre_air_effect_cut" text="The tyre is cut and must be replaced."/>
@@ -1070,17 +1070,21 @@
         <text name="rms_tyre_air_effect_plug" text="Temporary repair. Have the tyre repaired at the workshop."/>
         <text name="rms_inflator_name" text="Tyre inflation kit"/>
         <text name="rms_inflator_function" text="With this kit, you can check and set the pressure of your tyres. To inflate, connect it to a tractor or a compressor."/>
+        <text name="rms_gun_name" text="Tyre inflation gun"/>
+        <text name="rms_gun_function" text="With this gun, you can check and set the pressure of your tyres, those of trucks included. To inflate, connect it to a tractor, a truck or a compressor."/>
         <text name="rms_inflator_inflate" text="Inflate"/>
         <text name="rms_inflator_deflate" text="Deflate"/>
         <text name="rms_inflator_inflating" text="Inflating..."/>
         <text name="rms_inflator_deflating" text="Deflating..."/>
         <text name="rms_inflator_close" text="Close the valve"/>
         <text name="rms_inflator_read" text="Close the valve to read the pressure."/>
+        <text name="rms_inflator_release" text="Release the trigger to read the pressure."/>
         <text name="rms_hose_plug" text="Connect the hose"/>
         <text name="rms_hose_unplug" text="Disconnect the hose"/>
-        <text name="rms_hose_missing" text="First connect the hose to the red air coupling of a tractor or to a compressor."/>
-        <text name="rms_hose_engine_off" text="The engine of the tractor is off. Start it to supply air."/>
-        <text name="rms_inflator_limit" text="This kit cannot go above %s bar. Have the pressure set at the workshop."/>
+        <text name="rms_hose_missing" text="First connect the hose to the red air coupling of a tractor or a truck, or to a compressor."/>
+        <text name="rms_hose_engine_off" text="The engine of the vehicle is off. Start it to supply air."/>
+        <text name="rms_inflator_limit" text="This kit cannot go above %s bar. Use the inflation gun or the workshop."/>
+        <text name="rms_inflator_source_reached" text="The tyre has reached the pressure of the available air."/>
         <text name="rms_inflator_lost" text="This tyre must be replaced."/>
         <text name="rms_hose_reach" text="The air hose restricts you from going any further. Disconnecting in %.1f m!"/>
         <text name="rms_plugkit_name" text="Tyre plug kit"/>
@@ -1092,7 +1096,7 @@
         <text name="rms_plugkit_lost" text="This tyre cannot be repaired. It must be replaced."/>
         <text name="rms_plugkit_empty" text="This kit has no plugs left."/>
         <text name="rms_compressor_name" text="Compressor 200 l"/>
-        <text name="rms_compressor_function" text="This compressor supplies the inflation kit and the air blower with air to inflate the tyres and clean the radiators of your vehicles and equipment."/>
+        <text name="rms_compressor_function" text="This compressor supplies the inflation kit, the inflation gun and the air blower with air to inflate the tyres and clean the radiators of your vehicles and equipment."/>
         <text name="rms_compressor_pressure" text="Tank pressure"/>
         <text name="rms_tyre_cause_pressure" text="Worn by too low a pressure"/>
         <text name="rms_tyre_legend_air" text="Green zone: field and road pressures"/>

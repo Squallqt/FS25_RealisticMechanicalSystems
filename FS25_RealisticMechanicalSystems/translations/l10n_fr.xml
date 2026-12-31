@@ -952,7 +952,7 @@
         <text name="rms_footcheck_hint_tyre_load" text="%s : usure rapide, la charge dépasse ce que sa taille permet."/>
         <text name="rms_footcheck_hint_tyre_field" text="%s : pression de champ. Regonflez-les à %s bar avant de prendre la route."/>
         <text name="rms_footcheck_hint_tyre_inflate" text="%s : %s bar au lieu de %s bar. Regonflez-le."/>
-        <text name="rms_footcheck_hint_tyre_inflate_workshop" text="%s : %s bar au lieu de %s bar. Faites régler la pression à l'atelier."/>
+        <text name="rms_footcheck_hint_tyre_inflate_workshop" text="%s : %s bar au lieu de %s bar. Utilisez le pistolet de gonflage ou l'atelier."/>
         <text name="rms_footcheck_hint_tyre_inflate_high" text="%s : %s bar au lieu de %s bar. Dégonflez-le."/>
         <text name="rms_footcheck_hint_tyre_inflate_cab" text="%s : %s bar au lieu de %s bar. Réglez la pression depuis la cabine."/>
         <text name="rms_footcheck_hint_tyre_leak" text="%s : la bande de roulement est percée et le pneu perd de l'air. Réparez-le."/>
@@ -1060,7 +1060,7 @@
         <text name="rms_tyre_air_effect_low" text="Un pneu sous-gonflé s'use plus vite."/>
         <text name="rms_tyre_air_effect_high" text="Un pneu surgonflé adhère moins dans les champs."/>
         <text name="rms_tyre_air_effect_overloaded" text="La charge est trop élevée pour rouler vite."/>
-        <text name="rms_tyre_air_effect_workshop" text="Cette pression se règle uniquement à l'atelier."/>
+        <text name="rms_tyre_air_effect_workshop" text="Cette pression demande le pistolet de gonflage ou l'atelier."/>
         <text name="rms_tyre_air_effect_leak" text="Le pneu est percé et perd de l'air."/>
         <text name="rms_tyre_air_effect_old_leak" text="Le pneu est percé et trop ancien pour être réparé."/>
         <text name="rms_tyre_air_effect_cut" text="Le pneu est coupé et doit être remplacé."/>
@@ -1070,17 +1070,21 @@
         <text name="rms_tyre_air_effect_plug" text="Réparation provisoire. Faites réparer le pneu à l'atelier."/>
         <text name="rms_inflator_name" text="Kit de gonflage"/>
         <text name="rms_inflator_function" text="Avec ce kit, vous pouvez contrôler et régler la pression de vos pneus. Pour gonfler, raccordez-le à un tracteur ou à un compresseur."/>
+        <text name="rms_gun_name" text="Pistolet de gonflage"/>
+        <text name="rms_gun_function" text="Avec ce pistolet, vous pouvez contrôler et régler la pression de vos pneus, même ceux d'un camion. Pour gonfler, raccordez-le à un tracteur, à un camion ou à un compresseur."/>
         <text name="rms_inflator_inflate" text="Gonfler"/>
         <text name="rms_inflator_deflate" text="Dégonfler"/>
         <text name="rms_inflator_inflating" text="Gonflage en cours..."/>
         <text name="rms_inflator_deflating" text="Dégonflage en cours..."/>
         <text name="rms_inflator_close" text="Fermer la vanne"/>
         <text name="rms_inflator_read" text="Fermez la vanne pour lire la pression."/>
+        <text name="rms_inflator_release" text="Relâchez la gâchette pour lire la pression."/>
         <text name="rms_hose_plug" text="Brancher le tuyau"/>
         <text name="rms_hose_unplug" text="Débrancher le tuyau"/>
-        <text name="rms_hose_missing" text="Branchez d'abord le tuyau à la prise d'air rouge d'un tracteur ou à un compresseur."/>
-        <text name="rms_hose_engine_off" text="Le moteur du tracteur est arrêté. Démarrez-le pour fournir de l'air."/>
-        <text name="rms_inflator_limit" text="Ce kit ne peut pas dépasser %s bar. Faites régler la pression à l'atelier."/>
+        <text name="rms_hose_missing" text="Branchez d'abord le tuyau à la prise d'air rouge d'un tracteur ou d'un camion, ou à un compresseur."/>
+        <text name="rms_hose_engine_off" text="Le moteur du véhicule est arrêté. Démarrez-le pour fournir de l'air."/>
+        <text name="rms_inflator_limit" text="Ce kit ne peut pas dépasser %s bar. Utilisez le pistolet de gonflage ou l'atelier."/>
+        <text name="rms_inflator_source_reached" text="La pression du pneu a atteint celle de l'air disponible."/>
         <text name="rms_inflator_lost" text="Ce pneu doit être remplacé."/>
         <text name="rms_hose_reach" text="Le tuyau d'air vous empêche d'aller plus loin. Désactivation dans %.1f m !"/>
         <text name="rms_plugkit_name" text="Kit de réparation à mèches"/>
@@ -1092,7 +1096,7 @@
         <text name="rms_plugkit_lost" text="Ce pneu ne peut pas être réparé. Il doit être remplacé."/>
         <text name="rms_plugkit_empty" text="Ce kit ne contient plus de mèches."/>
         <text name="rms_compressor_name" text="Compresseur 200 l"/>
-        <text name="rms_compressor_function" text="Ce compresseur fournit de l'air au kit de gonflage et à la soufflette pour gonfler les pneus et nettoyer les radiateurs de vos véhicules et équipements."/>
+        <text name="rms_compressor_function" text="Ce compresseur fournit de l'air au kit de gonflage, au pistolet de gonflage et à la soufflette pour gonfler les pneus et nettoyer les radiateurs de vos véhicules et équipements."/>
         <text name="rms_compressor_pressure" text="Pression de la cuve"/>
         <text name="rms_tyre_cause_pressure" text="Usure due à une pression trop basse"/>
         <text name="rms_tyre_legend_air" text="Zone verte : pressions de champ et de route"/>

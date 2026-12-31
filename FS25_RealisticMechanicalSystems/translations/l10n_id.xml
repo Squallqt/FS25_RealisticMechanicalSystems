@@ -952,7 +952,7 @@
         <text name="rms_footcheck_hint_tyre_load" text="%s: cepat aus, bebannya melebihi yang diizinkan ukurannya."/>
         <text name="rms_footcheck_hint_tyre_field" text="%s: tekanan ladang. Pompa sampai %s bar sebelum turun ke jalan."/>
         <text name="rms_footcheck_hint_tyre_inflate" text="%s: %s bar, seharusnya %s bar. Pompa ban."/>
-        <text name="rms_footcheck_hint_tyre_inflate_workshop" text="%s: %s bar, seharusnya %s bar. Setel tekanan di bengkel."/>
+        <text name="rms_footcheck_hint_tyre_inflate_workshop" text="%s: %s bar, seharusnya %s bar. Gunakan pistol pompa ban atau bengkel."/>
         <text name="rms_footcheck_hint_tyre_inflate_high" text="%s: %s bar, seharusnya %s bar. Buang sedikit angin."/>
         <text name="rms_footcheck_hint_tyre_inflate_cab" text="%s: %s bar, seharusnya %s bar. Setel tekanan dari kabin."/>
         <text name="rms_footcheck_hint_tyre_leak" text="%s: telapak ban berlubang dan ban kehilangan angin. Perbaiki ban."/>
@@ -1060,7 +1060,7 @@
         <text name="rms_tyre_air_effect_low" text="Ban yang kurang angin lebih cepat aus."/>
         <text name="rms_tyre_air_effect_high" text="Ban yang terlalu keras kurang mencengkeram di ladang."/>
         <text name="rms_tyre_air_effect_overloaded" text="Beban terlalu berat untuk melaju kencang."/>
-        <text name="rms_tyre_air_effect_workshop" text="Tekanan ini hanya bisa disetel di bengkel."/>
+        <text name="rms_tyre_air_effect_workshop" text="Tekanan ini memerlukan pistol pompa ban atau bengkel."/>
         <text name="rms_tyre_air_effect_leak" text="Ban bocor dan kehilangan angin."/>
         <text name="rms_tyre_air_effect_old_leak" text="Ban bocor dan terlalu tua untuk diperbaiki."/>
         <text name="rms_tyre_air_effect_cut" text="Ban robek dan harus diganti."/>
@@ -1070,17 +1070,21 @@
         <text name="rms_tyre_air_effect_plug" text="Perbaikan sementara. Perbaiki ban di bengkel."/>
         <text name="rms_inflator_name" text="Set pompa ban"/>
         <text name="rms_inflator_function" text="Dengan set ini, Anda dapat memeriksa dan menyetel tekanan ban. Untuk memompa, sambungkan ke traktor atau kompresor."/>
+        <text name="rms_gun_name" text="Pistol pompa ban"/>
+        <text name="rms_gun_function" text="Dengan pistol ini, Anda dapat memeriksa dan menyetel tekanan ban, termasuk ban truk. Untuk memompa, sambungkan ke traktor, truk, atau kompresor."/>
         <text name="rms_inflator_inflate" text="Pompa"/>
         <text name="rms_inflator_deflate" text="Kempiskan"/>
         <text name="rms_inflator_inflating" text="Sedang memompa..."/>
         <text name="rms_inflator_deflating" text="Sedang mengempiskan..."/>
         <text name="rms_inflator_close" text="Tutup katup"/>
         <text name="rms_inflator_read" text="Tutup katup untuk membaca tekanan."/>
+        <text name="rms_inflator_release" text="Lepaskan pelatuk untuk membaca tekanan."/>
         <text name="rms_hose_plug" text="Sambungkan selang"/>
         <text name="rms_hose_unplug" text="Lepas selang"/>
-        <text name="rms_hose_missing" text="Sambungkan dulu selang ke konektor angin merah pada traktor atau ke kompresor."/>
-        <text name="rms_hose_engine_off" text="Mesin traktor mati. Nyalakan untuk memasok angin."/>
-        <text name="rms_inflator_limit" text="Set ini tidak dapat melebihi %s bar. Setel tekanan di bengkel."/>
+        <text name="rms_hose_missing" text="Sambungkan dulu selang ke konektor angin merah pada traktor atau truk, atau ke kompresor."/>
+        <text name="rms_hose_engine_off" text="Mesin kendaraan mati. Nyalakan untuk memasok angin."/>
+        <text name="rms_inflator_limit" text="Set ini tidak dapat melebihi %s bar. Gunakan pistol pompa ban atau bengkel."/>
+        <text name="rms_inflator_source_reached" text="Tekanan ban sudah sama dengan tekanan angin yang tersedia."/>
         <text name="rms_inflator_lost" text="Ban ini harus diganti."/>
         <text name="rms_hose_reach" text="Selang angin menahan Anda untuk pergi lebih jauh. Terlepas dalam %.1f m!"/>
         <text name="rms_plugkit_name" text="Set tambal ban sumbat"/>
@@ -1092,7 +1096,7 @@
         <text name="rms_plugkit_lost" text="Ban ini tidak dapat diperbaiki. Ban harus diganti."/>
         <text name="rms_plugkit_empty" text="Set ini tidak punya sumbat lagi."/>
         <text name="rms_compressor_name" text="Kompresor 200 l"/>
-        <text name="rms_compressor_function" text="Kompresor ini memasok angin ke set pompa ban dan peniup udara untuk memompa ban dan membersihkan radiator kendaraan dan peralatan Anda."/>
+        <text name="rms_compressor_function" text="Kompresor ini memasok angin ke set pompa ban, pistol pompa ban, dan peniup udara untuk memompa ban dan membersihkan radiator kendaraan dan peralatan Anda."/>
         <text name="rms_compressor_pressure" text="Tekanan tangki"/>
         <text name="rms_tyre_cause_pressure" text="Aus karena tekanan terlalu rendah"/>
         <text name="rms_tyre_legend_air" text="Zona hijau: tekanan ladang dan jalan"/>

@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+
+<i3D name="inflatorGun" version="1.6" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://i3d.giants.ch/schema/i3d-1.6.xsd">
+  <Asset>
+    <Export program="i3dConverter" version="1.0"/>
+  </Asset>
+
+  <Files>
+    <File fileId="15" filename="inflatorGunDial_diffuse.png"/>
+    <File fileId="1" filename="inflatorGun_diffuse.png"/>
+    <File fileId="2" filename="inflatorGun_normal.png"/>
+    <File fileId="3" filename="inflatorGun_vmask.png"/>
+    <File fileId="4" filename="$data/shaders/vehicleShader.xml"/>
+    <File fileId="22" filename="$data/shared/clearGlass_diffuse.png"/>
+    <File fileId="16" filename="$data/shared/default_normal.png"/>
+    <File fileId="17" filename="$data/shared/default_vmask.png"/>
+    <File fileId="6" filename="$data/shared/detailLibrary/flat_normal.png"/>
+    <File fileId="14" filename="$data/shared/detailLibrary/metallic/clear_diffuse.png"/>
+    <File fileId="13" filename="$data/shared/detailLibrary/metallic/clear_specular.png"/>
+    <File fileId="23" filename="$data/shared/detailLibrary/metallic/glass/glassClear01_specular.png"/>
+    <File fileId="18" filename="$data/shared/detailLibrary/metallic/rough_specular.png"/>
+    <File fileId="7" filename="$data/shared/detailLibrary/nonMetallic/plastic/plasticPainted_diffuse.png"/>
+    <File fileId="5" filename="$data/shared/detailLibrary/nonMetallic/plastic/plasticPainted_specular.png"/>
+    <File fileId="21" filename="$data/shared/detailLibrary/nonMetallic/rubber/rubberBlack_diffuse.png"/>
+    <File fileId="20" filename="$data/shared/detailLibrary/nonMetallic/rubber/rubber_normal.png"/>
+    <File fileId="19" filename="$data/shared/detailLibrary/nonMetallic/rubber/rubber_specular.png"/>
+    <File fileId="12" filename="$data/shared/white_diffuse.png"/>
+  </Files>
+
+
+  <Materials>
+    <Material name="gunBlack" materialId="5" customShaderId="4">
+      <Texture fileId="12"/>
+      <Normalmap fileId="2"/>
+      <Glossmap fileId="3"/>
+      <Custommap name="detailSpecular" fileId="5"/>
+      <Custommap name="detailNormal" fileId="6"/>
+      <Custommap name="detailDiffuse" fileId="7"/>
+      <CustomParameter name="colorScale" value="0.012 0.012 0.013"/>
+    </Material>
+    <Material name="gunBlue" materialId="1" customShaderId="4">
+      <Texture fileId="1"/>
+      <Normalmap fileId="2"/>
+      <Glossmap fileId="3"/>
+      <Custommap name="detailSpecular" fileId="5"/>
+      <Custommap name="detailNormal" fileId="6"/>
+      <Custommap name="detailDiffuse" fileId="7"/>
+      <CustomParameter name="smoothnessScale" value="0.95"/>
+    </Material>
+    <Material name="gunBrass" materialId="3" customShaderId="4">
+      <Texture fileId="12"/>
+      <Normalmap fileId="2"/>
+      <Glossmap fileId="3"/>
+      <Custommap name="detailSpecular" fileId="13"/>
+      <Custommap name="detailNormal" fileId="6"/>
+      <Custommap name="detailDiffuse" fileId="14"/>
+      <CustomParameter name="colorScale" value="1.02 0.76 0.3"/>
+      <CustomParameter name="smoothnessScale" value="0.5"/>
+      <CustomParameter name="metalnessScale" value="0.9"/>
+      <CustomParameter name="clearCoatIntensity" value="0.3"/>
+      <CustomParameter name="clearCoatSmoothness" value="0.7"/>
+    </Material>
+    <Material name="gunDial" materialId="7" customShaderId="4">
+      <Texture fileId="15"/>
+      <Normalmap fileId="16"/>
+      <Glossmap fileId="17"/>
+      <Custommap name="detailSpecular" fileId="5"/>
+      <Custommap name="detailNormal" fileId="6"/>
+      <Custommap name="detailDiffuse" fileId="7"/>
+      <CustomParameter name="colorScale" value="0.76 0.79 0.85"/>
+      <CustomParameter name="smoothnessScale" value="0.5"/>
+    </Material>
+    <Material name="gunGlass" materialId="11" alphaBlending="true" customShaderId="4">
+      <Texture fileId="22"/>
+      <Normalmap fileId="16"/>
+      <Glossmap fileId="17"/>
+      <Custommap name="detailSpecular" fileId="23"/>
+      <Custommap name="detailNormal" fileId="6"/>
+      <Custommap name="detailDiffuse" fileId="14"/>
+      <CustomParameter name="colorScale" value="0.012 0.012 0.012"/>
+      <CustomParameter name="alphaBlendingClipThreshold" value="0"/>
+    </Material>
+    <Material name="gunHose" materialId="12" customShaderId="4">
+      <Texture fileId="12"/>
+      <Normalmap fileId="16"/>
+      <Glossmap fileId="17"/>
+      <Custommap name="detailSpecular" fileId="19"/>
+      <Custommap name="detailNormal" fileId="20"/>
+      <Custommap name="detailDiffuse" fileId="21"/>
+      <CustomParameter name="colorScale" value="0.95 0.95 0.94"/>
+      <CustomParameter name="smoothnessScale" value="1.25"/>
+      <CustomParameter name="porosity" value="0.5"/>
+    </Material>
+    <Material name="gunHoseBend" materialId="13" customShaderId="4" customShaderVariation="localCatmullRom_uvTransform">
+      <Texture fileId="12"/>
+      <Normalmap fileId="16"/>
+      <Glossmap fileId="17"/>
+      <Custommap name="detailSpecular" fileId="19"/>
+      <Custommap name="detailNormal" fileId="20"/>
+      <Custommap name="detailDiffuse" fileId="21"/>
+      <CustomParameter name="colorScale" value="0.95 0.95 0.94"/>
+      <CustomParameter name="smoothnessScale" value="1.25"/>
+      <CustomParameter name="porosity" value="0.5"/>
+      <CustomParameter name="cv0" value="-0.093 -0.22 -0.558 1"/>
+      <CustomParameter name="cv3" value="-0.093 -0.22 0.142 0"/>
+      <CustomParameter name="cv4" value="0 -0.6 0 1"/>
+      <CustomParameter name="lengthAndDiameter" value="0.2 1"/>
+    </Material>
+    <Material name="gunLead" materialId="9" customShaderId="4">
+      <Texture fileId="12"/>
+      <Normalmap fileId="2"/>
+      <Glossmap fileId="3"/>
+      <Custommap name="detailSpecular" fileId="18"/>
+      <Custommap name="detailNormal" fileId="6"/>
+      <Custommap name="detailDiffuse" fileId="14"/>
+      <CustomParameter name="colorScale" value="0.17 0.17 0.17"/>
+      <CustomParameter name="metalnessScale" value="0.5"/>
+    </Material>
+    <Material name="gunLens" materialId="6" customShaderId="4">
+      <Texture fileId="12"/>
+      <Normalmap fileId="2"/>
+      <Glossmap fileId="3"/>
+      <Custommap name="detailSpecular" fileId="5"/>
+      <Custommap name="detailNormal" fileId="6"/>
+      <Custommap name="detailDiffuse" fileId="7"/>
+      <CustomParameter name="colorScale" value="0.4 0.41 0.5"/>
+      <CustomParameter name="smoothnessScale" value="1.52"/>
+      <CustomParameter name="clearCoatIntensity" value="1"/>
+      <CustomParameter name="clearCoatSmoothness" value="0.95"/>
+    </Material>
+    <Material name="gunRubber" materialId="10" customShaderId="4">
+      <Texture fileId="12"/>
+      <Normalmap fileId="2"/>
+      <Glossmap fileId="3"/>
+      <Custommap name="detailSpecular" fileId="19"/>
+      <Custommap name="detailNormal" fileId="20"/>
+      <Custommap name="detailDiffuse" fileId="21"/>
+      <CustomParameter name="colorScale" value="0.8 0.8 0.79"/>
+      <CustomParameter name="smoothnessScale" value="1.15"/>
+      <CustomParameter name="porosity" value="0.5"/>
+    </Material>
+    <Material name="gunSteel" materialId="2" customShaderId="4">
+      <Texture fileId="12"/>
+      <Normalmap fileId="2"/>
+      <Glossmap fileId="3"/>
+      <Custommap name="detailSpecular" fileId="13"/>
+      <Custommap name="detailNormal" fileId="6"/>
+      <Custommap name="detailDiffuse" fileId="14"/>
+      <CustomParameter name="colorScale" value="0.92 0.91 0.88"/>
+      <CustomParameter name="smoothnessScale" value="0.5"/>
+      <CustomParameter name="clearCoatIntensity" value="0.2"/>
+      <CustomParameter name="clearCoatSmoothness" value="0.6"/>
+    </Material>
+    <Material name="gunWire" materialId="8" customShaderId="4">
+      <Texture fileId="12"/>
+      <Normalmap fileId="16"/>
+      <Glossmap fileId="17"/>
+      <Custommap name="detailSpecular" fileId="18"/>
+      <Custommap name="detailNormal" fileId="6"/>
+      <Custommap name="detailDiffuse" fileId="14"/>
+      <CustomParameter name="colorScale" value="0.7 0.73 0.77"/>
+      <CustomParameter name="metalnessScale" value="0.35"/>
+    </Material>
+    <Material name="gunZinc" materialId="4" customShaderId="4">
+      <Texture fileId="12"/>
+      <Normalmap fileId="2"/>
+      <Glossmap fileId="3"/>
+      <Custommap name="detailSpecular" fileId="13"/>
+      <Custommap name="detailNormal" fileId="6"/>
+      <Custommap name="detailDiffuse" fileId="14"/>
+      <CustomParameter name="colorScale" value="0.82 0.87 0.97"/>
+      <CustomParameter name="smoothnessScale" value="0.5"/>
+      <CustomParameter name="clearCoatIntensity" value="0.2"/>
+      <CustomParameter name="clearCoatSmoothness" value="0.6"/>
+    </Material>
+  </Materials>
+
+
+  <Shapes externalShapesFile="inflatorGun.i3d.shapes">
+  </Shapes>
+
+  <Scene>
+    <TransformGroup name="inflatorGun" nodeId="25">
+      <TransformGroup name="graphics" nodeId="26">
+        <TransformGroup name="handle" lodDistance="0 3 10" nodeId="27">
+          <Shape name="handle_LOD0" shapeId="1" clipDistance="60" nodeId="28" castsShadows="true" receiveShadows="true" materialIds="1,2,3,4,5,6,7,4,8,9,10"/>
+          <Shape name="handle_LOD1" shapeId="2" clipDistance="60" nodeId="29" castsShadows="true" receiveShadows="true" materialIds="1,2,3,4,5,6,7,4,10"/>
+          <Shape name="handle_LOD2" shapeId="3" clipDistance="60" nodeId="30" castsShadows="true" receiveShadows="true" materialIds="1,2,5,4,6,7,4,10"/>
+        </TransformGroup>
+        <TransformGroup name="gauge" translation="0 0.146932 0" rotation="-0 -180 -0" nodeId="31">
+          <Shape name="needle" shapeId="4" clipDistance="15" nodeId="32" castsShadows="true" receiveShadows="true" materialIds="5,2,3"/>
+          <Shape name="glass" shapeId="5" clipDistance="15" nodeId="33" castsShadows="false" receiveShadows="true" materialIds="11"/>
+        </TransformGroup>
+        <Shape name="trigger" translation="0 0.130698 0.0302085" shapeId="6" clipDistance="30" nodeId="34" castsShadows="true" receiveShadows="true" materialIds="2"/>
+        <Shape name="hoseStored" visibility="false" shapeId="7" clipDistance="40" nodeId="35" castsShadows="true" receiveShadows="true" materialIds="12,4,3,2"/>
+        <Shape name="hoseHeld" shapeId="8" clipDistance="40" nodeId="36" castsShadows="true" receiveShadows="true" materialIds="12">
+          <Shape name="hoseTube" translation="0.0275038 0.229 0.0460557" rotation="0 33.3722 0" shapeId="9" clipDistance="40" nodeId="37" castsShadows="true" receiveShadows="true" materialIds="13"/>
+          <Shape name="hoseChuck" translation="0.0279489 0.00900002 0.215799" rotation="90 -0 0" shapeId="10" clipDistance="40" nodeId="38" castsShadows="true" receiveShadows="true" materialIds="4,3,2"/>
+        </Shape>
+      </TransformGroup>
+      <TransformGroup name="handNode" translation="-0.0733 0.03232 -0.07957" rotation="-26.7734 64.9212 -169.829" nodeId="39"/>
+      <TransformGroup name="firstPersonNode" translation="0.133618 0.120447 -0.498633" rotation="-12.0642 5.86843 -1.25185" nodeId="40"/>
+      <TransformGroup name="hoseCoupler" translation="0 0.071 0" rotation="-90 -0 0" nodeId="41"/>
+      <TransformGroup name="holderNode" translation="0.00353773 0.209698 0.00685257" rotation="90 90 0" nodeId="42"/>
+    </TransformGroup>
+  </Scene>
+
+</i3D>

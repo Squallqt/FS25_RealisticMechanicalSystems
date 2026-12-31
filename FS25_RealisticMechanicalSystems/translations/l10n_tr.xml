@@ -952,7 +952,7 @@
         <text name="rms_footcheck_hint_tyre_load" text="%s: hızlı aşınıyor, yük ebadının izin verdiğinden fazla."/>
         <text name="rms_footcheck_hint_tyre_field" text="%s: tarla basıncı. Yola çıkmadan önce %s bara şişirin."/>
         <text name="rms_footcheck_hint_tyre_inflate" text="%s: %s bar, olması gereken %s bar. Şişirin."/>
-        <text name="rms_footcheck_hint_tyre_inflate_workshop" text="%s: %s bar, olması gereken %s bar. Basıncı atölyede ayarlatın."/>
+        <text name="rms_footcheck_hint_tyre_inflate_workshop" text="%s: %s bar, olması gereken %s bar. Şişirme tabancasını veya atölyeyi kullanın."/>
         <text name="rms_footcheck_hint_tyre_inflate_high" text="%s: %s bar, olması gereken %s bar. Biraz hava boşaltın."/>
         <text name="rms_footcheck_hint_tyre_inflate_cab" text="%s: %s bar, olması gereken %s bar. Basıncı kabinden ayarlayın."/>
         <text name="rms_footcheck_hint_tyre_leak" text="%s: lastik sırtı delik ve hava kaçırıyor. Onarın."/>
@@ -1060,7 +1060,7 @@
         <text name="rms_tyre_air_effect_low" text="Basıncı düşük bir lastik daha hızlı aşınır."/>
         <text name="rms_tyre_air_effect_high" text="Basıncı yüksek bir lastik tarlada daha az tutunur."/>
         <text name="rms_tyre_air_effect_overloaded" text="Yük, hızlı gitmek için çok fazla."/>
-        <text name="rms_tyre_air_effect_workshop" text="Bu basınç yalnızca atölyede ayarlanır."/>
+        <text name="rms_tyre_air_effect_workshop" text="Bu basınç için şişirme tabancası veya atölye gerekir."/>
         <text name="rms_tyre_air_effect_leak" text="Lastik delik ve hava kaçırıyor."/>
         <text name="rms_tyre_air_effect_old_leak" text="Lastik delik ve onarılamayacak kadar eski."/>
         <text name="rms_tyre_air_effect_cut" text="Lastik kesilmiş, değiştirilmelidir."/>
@@ -1070,17 +1070,21 @@
         <text name="rms_tyre_air_effect_plug" text="Geçici onarım. Lastiği atölyede onartın."/>
         <text name="rms_inflator_name" text="Lastik şişirme kiti"/>
         <text name="rms_inflator_function" text="Bu kitle lastiklerinizin basıncını kontrol edip ayarlayabilirsiniz. Şişirmek için bir traktöre veya kompresöre bağlayın."/>
+        <text name="rms_gun_name" text="Lastik şişirme tabancası"/>
+        <text name="rms_gun_function" text="Bu tabancayla, kamyonlarınki dahil lastiklerinizin basıncını kontrol edip ayarlayabilirsiniz. Şişirmek için bir traktöre, kamyona veya kompresöre bağlayın."/>
         <text name="rms_inflator_inflate" text="Şişir"/>
         <text name="rms_inflator_deflate" text="İndir"/>
         <text name="rms_inflator_inflating" text="Şişiriliyor..."/>
         <text name="rms_inflator_deflating" text="İndiriliyor..."/>
         <text name="rms_inflator_close" text="Vanayı kapat"/>
         <text name="rms_inflator_read" text="Basıncı okumak için vanayı kapatın."/>
+        <text name="rms_inflator_release" text="Basıncı okumak için tetiği bırakın."/>
         <text name="rms_hose_plug" text="Hortumu bağla"/>
         <text name="rms_hose_unplug" text="Hortumu çıkar"/>
-        <text name="rms_hose_missing" text="Önce hortumu bir traktörün kırmızı hava bağlantısına veya bir kompresöre bağlayın."/>
-        <text name="rms_hose_engine_off" text="Traktörün motoru kapalı. Hava sağlamak için çalıştırın."/>
-        <text name="rms_inflator_limit" text="Bu kit en fazla %s bar basar. Basıncı atölyede ayarlatın."/>
+        <text name="rms_hose_missing" text="Önce hortumu bir traktörün veya kamyonun kırmızı hava bağlantısına ya da bir kompresöre bağlayın."/>
+        <text name="rms_hose_engine_off" text="Aracın motoru kapalı. Hava sağlamak için çalıştırın."/>
+        <text name="rms_inflator_limit" text="Bu kit en fazla %s bar basar. Şişirme tabancasını veya atölyeyi kullanın."/>
+        <text name="rms_inflator_source_reached" text="Lastik, mevcut havanın basıncına ulaştı."/>
         <text name="rms_inflator_lost" text="Bu lastik değiştirilmelidir."/>
         <text name="rms_hose_reach" text="Hava hortumu daha ileri gitmenizi engelliyor. %.1f m sonra ayrılacak!"/>
         <text name="rms_plugkit_name" text="Fitilli lastik tamir kiti"/>
@@ -1092,7 +1096,7 @@
         <text name="rms_plugkit_lost" text="Bu lastik onarılamaz. Değiştirilmelidir."/>
         <text name="rms_plugkit_empty" text="Bu kitte fitil kalmadı."/>
         <text name="rms_compressor_name" text="Kompresör 200 l"/>
-        <text name="rms_compressor_function" text="Bu kompresör, araçlarınızın ve ekipmanlarınızın lastiklerini şişirmek ve radyatörlerini temizlemek için şişirme kitine ve hava üfleyiciye hava sağlar."/>
+        <text name="rms_compressor_function" text="Bu kompresör, araçlarınızın ve ekipmanlarınızın lastiklerini şişirmek ve radyatörlerini temizlemek için şişirme kitine, şişirme tabancasına ve hava üfleyiciye hava sağlar."/>
         <text name="rms_compressor_pressure" text="Tank basıncı"/>
         <text name="rms_tyre_cause_pressure" text="Çok düşük basınç nedeniyle aşınma"/>
         <text name="rms_tyre_legend_air" text="Yeşil bölge: tarla ve yol basınçları"/>

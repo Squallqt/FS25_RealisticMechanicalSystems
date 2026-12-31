@@ -952,7 +952,7 @@
         <text name="rms_footcheck_hint_tyre_load" text="%s: szybko się zużywa, obciążenie przekracza to, na co pozwala rozmiar."/>
         <text name="rms_footcheck_hint_tyre_field" text="%s: ciśnienie na pole. Dopompuj je do %s bar przed wyjazdem na drogę."/>
         <text name="rms_footcheck_hint_tyre_inflate" text="%s: %s bar zamiast %s bar. Dopompuj ją."/>
-        <text name="rms_footcheck_hint_tyre_inflate_workshop" text="%s: %s bar zamiast %s bar. Zleć regulację ciśnienia w warsztacie."/>
+        <text name="rms_footcheck_hint_tyre_inflate_workshop" text="%s: %s bar zamiast %s bar. Użyj pistoletu do pompowania lub warsztatu."/>
         <text name="rms_footcheck_hint_tyre_inflate_high" text="%s: %s bar zamiast %s bar. Spuść trochę powietrza."/>
         <text name="rms_footcheck_hint_tyre_inflate_cab" text="%s: %s bar zamiast %s bar. Ustaw ciśnienie z kabiny."/>
         <text name="rms_footcheck_hint_tyre_leak" text="%s: bieżnik jest przebity i opona traci powietrze. Napraw ją."/>
@@ -1060,7 +1060,7 @@
         <text name="rms_tyre_air_effect_low" text="Opona ze zbyt niskim ciśnieniem zużywa się szybciej."/>
         <text name="rms_tyre_air_effect_high" text="Opona ze zbyt wysokim ciśnieniem gorzej trzyma na polu."/>
         <text name="rms_tyre_air_effect_overloaded" text="Obciążenie jest za duże na szybką jazdę."/>
-        <text name="rms_tyre_air_effect_workshop" text="To ciśnienie można ustawić tylko w warsztacie."/>
+        <text name="rms_tyre_air_effect_workshop" text="To ciśnienie wymaga pistoletu do pompowania lub warsztatu."/>
         <text name="rms_tyre_air_effect_leak" text="Opona jest przebita i traci powietrze."/>
         <text name="rms_tyre_air_effect_old_leak" text="Opona jest przebita i za stara na naprawę."/>
         <text name="rms_tyre_air_effect_cut" text="Opona jest przecięta i trzeba ją wymienić."/>
@@ -1070,17 +1070,21 @@
         <text name="rms_tyre_air_effect_plug" text="Naprawa tymczasowa. Oddaj oponę do naprawy w warsztacie."/>
         <text name="rms_inflator_name" text="Zestaw do pompowania opon"/>
         <text name="rms_inflator_function" text="Dzięki temu zestawowi sprawdzisz i ustawisz ciśnienie w oponach. Aby napompować, podłącz go do ciągnika lub kompresora."/>
+        <text name="rms_gun_name" text="Pistolet do pompowania"/>
+        <text name="rms_gun_function" text="Dzięki temu pistoletowi sprawdzisz i ustawisz ciśnienie w oponach, także w ciężarówkach. Aby napompować, podłącz go do ciągnika, ciężarówki lub kompresora."/>
         <text name="rms_inflator_inflate" text="Napompuj"/>
         <text name="rms_inflator_deflate" text="Spuść powietrze"/>
         <text name="rms_inflator_inflating" text="Pompowanie..."/>
         <text name="rms_inflator_deflating" text="Spuszczanie powietrza..."/>
         <text name="rms_inflator_close" text="Zamknij zawór"/>
         <text name="rms_inflator_read" text="Zamknij zawór, aby odczytać ciśnienie."/>
+        <text name="rms_inflator_release" text="Puść spust, aby odczytać ciśnienie."/>
         <text name="rms_hose_plug" text="Podłącz wąż"/>
         <text name="rms_hose_unplug" text="Odłącz wąż"/>
-        <text name="rms_hose_missing" text="Najpierw podłącz wąż do czerwonego złącza powietrza w ciągniku lub do kompresora."/>
-        <text name="rms_hose_engine_off" text="Silnik ciągnika jest wyłączony. Uruchom go, aby dostarczał powietrze."/>
-        <text name="rms_inflator_limit" text="Ten zestaw nie przekroczy %s bar. Zleć ustawienie ciśnienia w warsztacie."/>
+        <text name="rms_hose_missing" text="Najpierw podłącz wąż do czerwonego złącza powietrza w ciągniku lub ciężarówce albo do kompresora."/>
+        <text name="rms_hose_engine_off" text="Silnik pojazdu jest wyłączony. Uruchom go, aby dostarczał powietrze."/>
+        <text name="rms_inflator_limit" text="Ten zestaw nie przekroczy %s bar. Użyj pistoletu do pompowania lub warsztatu."/>
+        <text name="rms_inflator_source_reached" text="Opona osiągnęła ciśnienie dostępnego powietrza."/>
         <text name="rms_inflator_lost" text="Tę oponę trzeba wymienić."/>
         <text name="rms_hose_reach" text="Wąż powietrza nie pozwala ci odejść dalej. Odłączenie za %.1f m!"/>
         <text name="rms_plugkit_name" text="Zestaw naprawczy z kołkami"/>
@@ -1092,7 +1096,7 @@
         <text name="rms_plugkit_lost" text="Tej opony nie da się naprawić. Trzeba ją wymienić."/>
         <text name="rms_plugkit_empty" text="W tym zestawie nie ma już kołków."/>
         <text name="rms_compressor_name" text="Kompresor 200 l"/>
-        <text name="rms_compressor_function" text="Ten kompresor dostarcza powietrze do zestawu do pompowania i dmuchawy, aby napompować opony i oczyścić chłodnice pojazdów i maszyn."/>
+        <text name="rms_compressor_function" text="Ten kompresor dostarcza powietrze do zestawu do pompowania, pistoletu do pompowania i dmuchawy, aby napompować opony i oczyścić chłodnice pojazdów i maszyn."/>
         <text name="rms_compressor_pressure" text="Ciśnienie w zbiorniku"/>
         <text name="rms_tyre_cause_pressure" text="Zużycie przez zbyt niskie ciśnienie"/>
         <text name="rms_tyre_legend_air" text="Zielone pole: ciśnienia na pole i na drogę"/>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<handTool type="tyreInflator" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://validation.gdn.giants-software.com/xml/fs25/handTool.xsd">
+    <annotation>Copyright © 2026 Squallqt. All rights reserved.</annotation>
+    <storeData>
+        <name>$l10n_rms_gun_name</name>
+        <functions>
+            <function>$l10n_rms_gun_function</function>
+        </functions>
+        <image>objects/inflatorGun/store_inflatorGun.png</image>
+        <price>53</price>
+        <lifetime>1000</lifetime>
+        <dailyUpkeep>0</dailyUpkeep>
+        <rotation>0</rotation>
+        <brand>LACME</brand>
+        <species>HANDTOOL</species>
+        <category>rmsMaintenance</category>
+        <storeIconRendering>
+            <settings cameraXRot="-10" cameraYRot="222" zoomFactor="0.85"/>
+        </storeIconRendering>
+    </storeData>
+
+    <base>
+        <filename>objects/inflatorGun/inflatorGun.i3d</filename>
+        <typeDesc>$l10n_rms_gun_name</typeDesc>
+        <graphics node="graphics" lockFirstPerson="true"/>
+        <handNode node="handNode"/>
+        <firstPersonNode node="firstPersonNode"/>
+    </base>
+
+    <storable>
+        <holderType type="TYREINFLATOR" node="holderNode"/>
+    </storable>
+
+    <rmsTyreInflator gaugeTop="12" hasTrigger="true" inflateRotation="8 0 0" deflateRotation="4 0 0" whipLength="1.39"/>
+
+    <i3dMappings>
+        <i3dMapping id="graphics" node="0>0"/>
+        <i3dMapping id="needle" node="0>0|1|0"/>
+        <i3dMapping id="valveHandle" node="0>0|2"/>
+        <i3dMapping id="hoseStored" node="0>0|3"/>
+        <i3dMapping id="hoseHeld" node="0>0|4"/>
+        <i3dMapping id="hoseTube" node="0>0|4|0"/>
+        <i3dMapping id="hoseChuck" node="0>0|4|1"/>
+        <i3dMapping id="handNode" node="0>1"/>
+        <i3dMapping id="firstPersonNode" node="0>2"/>
+        <i3dMapping id="hoseCoupler" node="0>3"/>
+        <i3dMapping id="holderNode" node="0>4"/>
+    </i3dMappings>
+</handTool>

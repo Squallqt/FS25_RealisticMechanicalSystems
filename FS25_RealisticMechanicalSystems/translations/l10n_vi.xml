@@ -952,7 +952,7 @@
         <text name="rms_footcheck_hint_tyre_load" text="%s: mòn nhanh, tải vượt quá mức kích cỡ cho phép."/>
         <text name="rms_footcheck_hint_tyre_field" text="%s: áp suất đồng ruộng. Hãy bơm lên %s bar trước khi ra đường."/>
         <text name="rms_footcheck_hint_tyre_inflate" text="%s: %s bar thay vì %s bar. Hãy bơm lốp."/>
-        <text name="rms_footcheck_hint_tyre_inflate_workshop" text="%s: %s bar thay vì %s bar. Hãy chỉnh áp suất tại xưởng."/>
+        <text name="rms_footcheck_hint_tyre_inflate_workshop" text="%s: %s bar thay vì %s bar. Hãy dùng súng bơm lốp hoặc đến xưởng."/>
         <text name="rms_footcheck_hint_tyre_inflate_high" text="%s: %s bar thay vì %s bar. Hãy xả bớt hơi."/>
         <text name="rms_footcheck_hint_tyre_inflate_cab" text="%s: %s bar thay vì %s bar. Hãy chỉnh áp suất từ cabin."/>
         <text name="rms_footcheck_hint_tyre_leak" text="%s: mặt lốp bị thủng và lốp đang mất hơi. Hãy sửa lốp."/>
@@ -1060,7 +1060,7 @@
         <text name="rms_tyre_air_effect_low" text="Lốp non hơi mòn nhanh hơn."/>
         <text name="rms_tyre_air_effect_high" text="Lốp quá căng bám kém hơn trên ruộng."/>
         <text name="rms_tyre_air_effect_overloaded" text="Tải quá nặng để chạy nhanh."/>
-        <text name="rms_tyre_air_effect_workshop" text="Áp suất này chỉ chỉnh được tại xưởng."/>
+        <text name="rms_tyre_air_effect_workshop" text="Áp suất này cần súng bơm lốp hoặc xưởng."/>
         <text name="rms_tyre_air_effect_leak" text="Lốp bị thủng và đang mất hơi."/>
         <text name="rms_tyre_air_effect_old_leak" text="Lốp bị thủng và quá cũ để sửa."/>
         <text name="rms_tyre_air_effect_cut" text="Lốp bị rách và phải được thay."/>
@@ -1070,17 +1070,21 @@
         <text name="rms_tyre_air_effect_plug" text="Sửa tạm thời. Hãy sửa lốp tại xưởng."/>
         <text name="rms_inflator_name" text="Bộ bơm lốp"/>
         <text name="rms_inflator_function" text="Với bộ này, bạn có thể kiểm tra và chỉnh áp suất lốp. Để bơm, hãy nối nó với máy kéo hoặc máy nén khí."/>
+        <text name="rms_gun_name" text="Súng bơm lốp"/>
+        <text name="rms_gun_function" text="Với súng này, bạn có thể kiểm tra và chỉnh áp suất lốp, kể cả lốp xe tải. Để bơm, hãy nối nó với máy kéo, xe tải hoặc máy nén khí."/>
         <text name="rms_inflator_inflate" text="Bơm lốp"/>
         <text name="rms_inflator_deflate" text="Xả bớt hơi"/>
         <text name="rms_inflator_inflating" text="Đang bơm..."/>
         <text name="rms_inflator_deflating" text="Đang xả..."/>
         <text name="rms_inflator_close" text="Đóng van"/>
         <text name="rms_inflator_read" text="Hãy đóng van để đọc áp suất."/>
+        <text name="rms_inflator_release" text="Hãy nhả cò để đọc áp suất."/>
         <text name="rms_hose_plug" text="Nối ống"/>
         <text name="rms_hose_unplug" text="Tháo ống"/>
-        <text name="rms_hose_missing" text="Trước tiên, hãy nối ống vào đầu nối khí màu đỏ của máy kéo hoặc vào máy nén khí."/>
-        <text name="rms_hose_engine_off" text="Động cơ máy kéo đang tắt. Hãy nổ máy để cấp khí."/>
-        <text name="rms_inflator_limit" text="Bộ này không thể vượt quá %s bar. Hãy chỉnh áp suất tại xưởng."/>
+        <text name="rms_hose_missing" text="Trước tiên, hãy nối ống vào đầu nối khí màu đỏ của máy kéo hoặc xe tải, hoặc vào máy nén khí."/>
+        <text name="rms_hose_engine_off" text="Động cơ xe đang tắt. Hãy nổ máy để cấp khí."/>
+        <text name="rms_inflator_limit" text="Bộ này không thể vượt quá %s bar. Hãy dùng súng bơm lốp hoặc đến xưởng."/>
+        <text name="rms_inflator_source_reached" text="Áp suất lốp đã bằng áp suất khí hiện có."/>
         <text name="rms_inflator_lost" text="Lốp này phải được thay."/>
         <text name="rms_hose_reach" text="Ống khí không cho bạn đi xa hơn. Ngắt kết nối sau %.1f m!"/>
         <text name="rms_plugkit_name" text="Bộ vá lốp bằng dây vá"/>
@@ -1092,7 +1096,7 @@
         <text name="rms_plugkit_lost" text="Lốp này không thể sửa được. Phải thay lốp."/>
         <text name="rms_plugkit_empty" text="Bộ này đã hết dây vá."/>
         <text name="rms_compressor_name" text="Máy nén khí 200 l"/>
-        <text name="rms_compressor_function" text="Máy nén khí này cấp khí cho bộ bơm lốp và máy thổi khí nén để bơm lốp và làm sạch két nước của xe và thiết bị của bạn."/>
+        <text name="rms_compressor_function" text="Máy nén khí này cấp khí cho bộ bơm lốp, súng bơm lốp và máy thổi khí nén để bơm lốp và làm sạch két nước của xe và thiết bị của bạn."/>
         <text name="rms_compressor_pressure" text="Áp suất bình"/>
         <text name="rms_tyre_cause_pressure" text="Mòn do áp suất quá thấp"/>
         <text name="rms_tyre_legend_air" text="Vùng xanh: áp suất cho ruộng và đường"/>

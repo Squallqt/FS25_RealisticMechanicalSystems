@@ -211,10 +211,10 @@ end
 -- @param table tyre tyre of RMS_TyreWear
 -- @return string? effect effect, nil when its air is right
 -- @return string? detail what to do, nil when what wore it tells enough
--- @return string? advice sentence for the air it lacks that only a workshop gives, nil on a tyre to repair or fill first
+-- @return string? advice sentence for the air it lacks that the inflation kit does not give, nil on a tyre to repair or fill first
 local function getAirTexts(air, tyre)
     local texts = g_i18n
-    local advice = air.isWorkshopOnly and air.pressure < air.road - PRESSURE_STEP and texts:getText("rms_tyre_air_effect_workshop") or nil
+    local advice = air.isBeyondKit and air.pressure < air.road - PRESSURE_STEP and texts:getText("rms_tyre_air_effect_workshop") or nil
     if air.isLost then
         return texts:getText("rms_tyre_air_effect_" .. getLossReason(tyre)), texts:getText("rms_tyre_air_replace")
     elseif tyre.leak ~= nil then
@@ -252,7 +252,7 @@ local function readAir(vehicle, part, tyre)
     local air = { tyre = tyre, pressure = pressure, state = getAirState(tyre, MathUtil.round(pressure, 1)), road = tyre.roadPressure,
         low = tyre.fieldPressures[1], isLost = RMS_TyreAir.getIsLost(vehicle, part, tyre), isSetFromCab = isSetFromCab,
         isPulling = part.isPulling, isRoadOnly = part.isRoadOnly,
-        isWorkshopOnly = not isSetFromCab and tyre.roadPressure > RMS_Config.TYRES.AIR.INFLATOR_LIMIT }
+        isBeyondKit = not isSetFromCab and tyre.roadPressure > RMS_Config.TYRES.AIR.INFLATOR_LIMIT }
     air.level = air.isLost and SETTLE or math.max(AIR_STATES[air.state].level, tyre.isPlugged and WATCH or FINE)
     return air
 end
@@ -402,7 +402,7 @@ local function noteAir(reading, note)
             note(WATCH, "rms_footcheck_hint_tyre_unload", name)
         end
     elseif (air.state == "low" or air.state == "high") and not air.isSetFromCab then
-        local suffix = air.isWorkshopOnly and "_workshop" or air.state == "high" and "_high" or ""
+        local suffix = air.isBeyondKit and "_workshop" or air.state == "high" and "_high" or ""
         note(WATCH, "rms_footcheck_hint_tyre_inflate" .. suffix, name, air.text, RMS_TyreWorkshop.formatPressure(air.road))
     end
     if tyre.isPlugged and not air.isLost then
@@ -425,7 +425,7 @@ function RMS_TyreWorkshop.noteRemarks(vehicle, axles, note)
                 noteAir(reading, note)
                 -- a line for the axle where both its tyres are set at once, or call for the same later
                 if air.isSetFromCab and (air.state == "low" or air.state == "high")
-                    or air.state == "field" and not air.isSetFromCab and not air.isWorkshopOnly then
+                    or air.state == "field" and not air.isSetFromCab and not air.isBeyondKit then
                     axleReading = reading
                 end
             end

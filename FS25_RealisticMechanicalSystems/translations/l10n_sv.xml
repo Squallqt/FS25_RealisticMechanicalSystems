@@ -952,7 +952,7 @@
         <text name="rms_footcheck_hint_tyre_load" text="%s: slits fort, lasten är högre än storleken tillåter."/>
         <text name="rms_footcheck_hint_tyre_field" text="%s: fälttryck. Pumpa dem till %s bar innan du kör ut på vägen."/>
         <text name="rms_footcheck_hint_tyre_inflate" text="%s: %s bar i stället för %s bar. Pumpa däcket."/>
-        <text name="rms_footcheck_hint_tyre_inflate_workshop" text="%s: %s bar i stället för %s bar. Låt verkstaden ställa in trycket."/>
+        <text name="rms_footcheck_hint_tyre_inflate_workshop" text="%s: %s bar i stället för %s bar. Använd däckpumpspistolen eller verkstaden."/>
         <text name="rms_footcheck_hint_tyre_inflate_high" text="%s: %s bar i stället för %s bar. Släpp ut lite luft."/>
         <text name="rms_footcheck_hint_tyre_inflate_cab" text="%s: %s bar i stället för %s bar. Ställ in trycket från hytten."/>
         <text name="rms_footcheck_hint_tyre_leak" text="%s: slitbanan har ett hål och däcket läcker luft. Reparera det."/>
@@ -1060,7 +1060,7 @@
         <text name="rms_tyre_air_effect_low" text="Ett däck med för lågt tryck slits fortare."/>
         <text name="rms_tyre_air_effect_high" text="Ett däck med för högt tryck greppar sämre på fältet."/>
         <text name="rms_tyre_air_effect_overloaded" text="Lasten är för hög för att köra fort."/>
-        <text name="rms_tyre_air_effect_workshop" text="Det här trycket kan bara ställas in på verkstaden."/>
+        <text name="rms_tyre_air_effect_workshop" text="Det här trycket kräver däckpumpspistolen eller verkstaden."/>
         <text name="rms_tyre_air_effect_leak" text="Däcket har ett hål och läcker luft."/>
         <text name="rms_tyre_air_effect_old_leak" text="Däcket har ett hål och är för gammalt för att repareras."/>
         <text name="rms_tyre_air_effect_cut" text="Däcket är uppskuret och måste bytas."/>
@@ -1070,17 +1070,21 @@
         <text name="rms_tyre_air_effect_plug" text="Tillfällig reparation. Låt verkstaden reparera däcket."/>
         <text name="rms_inflator_name" text="Däckpumpsats"/>
         <text name="rms_inflator_function" text="Med den här satsen kan du kontrollera och ställa in trycket i dina däck. För att pumpa ansluter du den till en traktor eller en kompressor."/>
+        <text name="rms_gun_name" text="Däckpumpspistol"/>
+        <text name="rms_gun_function" text="Med den här pistolen kan du kontrollera och ställa in trycket i dina däck, även på lastbilar. För att pumpa ansluter du den till en traktor, en lastbil eller en kompressor."/>
         <text name="rms_inflator_inflate" text="Pumpa"/>
         <text name="rms_inflator_deflate" text="Släpp ut luft"/>
         <text name="rms_inflator_inflating" text="Pumpar..."/>
         <text name="rms_inflator_deflating" text="Släpper ut luft..."/>
         <text name="rms_inflator_close" text="Stäng ventilen"/>
         <text name="rms_inflator_read" text="Stäng ventilen för att läsa av trycket."/>
+        <text name="rms_inflator_release" text="Släpp avtryckaren för att läsa av trycket."/>
         <text name="rms_hose_plug" text="Anslut slangen"/>
         <text name="rms_hose_unplug" text="Koppla ur slangen"/>
-        <text name="rms_hose_missing" text="Anslut först slangen till den röda luftkopplingen på en traktor eller till en kompressor."/>
-        <text name="rms_hose_engine_off" text="Traktorns motor är avstängd. Starta den för att få luft."/>
-        <text name="rms_inflator_limit" text="Den här satsen kan inte gå över %s bar. Låt verkstaden ställa in trycket."/>
+        <text name="rms_hose_missing" text="Anslut först slangen till den röda luftkopplingen på en traktor eller en lastbil, eller till en kompressor."/>
+        <text name="rms_hose_engine_off" text="Fordonets motor är avstängd. Starta den för att få luft."/>
+        <text name="rms_inflator_limit" text="Den här satsen kan inte gå över %s bar. Använd däckpumpspistolen eller verkstaden."/>
+        <text name="rms_inflator_source_reached" text="Däcket har nått trycket i den tillgängliga luften."/>
         <text name="rms_inflator_lost" text="Det här däcket måste bytas."/>
         <text name="rms_hose_reach" text="Luftslangen hindrar dig från att gå längre. Kopplas från om %.1f m!"/>
         <text name="rms_plugkit_name" text="Däcklagningssats med pluggar"/>
@@ -1092,7 +1096,7 @@
         <text name="rms_plugkit_lost" text="Det här däcket kan inte lagas. Det måste bytas."/>
         <text name="rms_plugkit_empty" text="Den här satsen har inga pluggar kvar."/>
         <text name="rms_compressor_name" text="Kompressor 200 l"/>
-        <text name="rms_compressor_function" text="Den här kompressorn ger luft till däckpumpsatsen och tryckluftsblåsaren så att du kan pumpa däcken och rengöra kylarna på dina fordon och redskap."/>
+        <text name="rms_compressor_function" text="Den här kompressorn ger luft till däckpumpsatsen, däckpumpspistolen och tryckluftsblåsaren så att du kan pumpa däcken och rengöra kylarna på dina fordon och redskap."/>
         <text name="rms_compressor_pressure" text="Tanktryck"/>
         <text name="rms_tyre_cause_pressure" text="Slitage av för lågt tryck"/>
         <text name="rms_tyre_legend_air" text="Grön zon: tryck för fält och väg"/>

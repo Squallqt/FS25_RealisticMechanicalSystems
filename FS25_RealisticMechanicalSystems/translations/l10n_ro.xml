@@ -952,7 +952,7 @@
         <text name="rms_footcheck_hint_tyre_load" text="%s: se uzează repede, sarcina depășește ce permite dimensiunea."/>
         <text name="rms_footcheck_hint_tyre_field" text="%s: presiune de câmp. Umflați-le la %s bar înainte de a ieși pe drum."/>
         <text name="rms_footcheck_hint_tyre_inflate" text="%s: %s bar în loc de %s bar. Umflați anvelopa."/>
-        <text name="rms_footcheck_hint_tyre_inflate_workshop" text="%s: %s bar în loc de %s bar. Reglați presiunea la atelier."/>
+        <text name="rms_footcheck_hint_tyre_inflate_workshop" text="%s: %s bar în loc de %s bar. Folosiți pistolul de umflare sau atelierul."/>
         <text name="rms_footcheck_hint_tyre_inflate_high" text="%s: %s bar în loc de %s bar. Scoateți puțin aer."/>
         <text name="rms_footcheck_hint_tyre_inflate_cab" text="%s: %s bar în loc de %s bar. Reglați presiunea din cabină."/>
         <text name="rms_footcheck_hint_tyre_leak" text="%s: banda de rulare este perforată și anvelopa pierde aer. Reparați-o."/>
@@ -1060,7 +1060,7 @@
         <text name="rms_tyre_air_effect_low" text="O anvelopă prea puțin umflată se uzează mai repede."/>
         <text name="rms_tyre_air_effect_high" text="O anvelopă prea umflată are mai puțină aderență pe câmp."/>
         <text name="rms_tyre_air_effect_overloaded" text="Sarcina este prea mare pentru viteză mare."/>
-        <text name="rms_tyre_air_effect_workshop" text="Această presiune se reglează doar la atelier."/>
+        <text name="rms_tyre_air_effect_workshop" text="Această presiune cere pistolul de umflare sau atelierul."/>
         <text name="rms_tyre_air_effect_leak" text="Anvelopa este spartă și pierde aer."/>
         <text name="rms_tyre_air_effect_old_leak" text="Anvelopa este spartă și prea veche pentru a fi reparată."/>
         <text name="rms_tyre_air_effect_cut" text="Anvelopa este tăiată și trebuie înlocuită."/>
@@ -1070,17 +1070,21 @@
         <text name="rms_tyre_air_effect_plug" text="Reparație provizorie. Reparați anvelopa la atelier."/>
         <text name="rms_inflator_name" text="Set de umflare"/>
         <text name="rms_inflator_function" text="Cu acest set, puteți verifica și regla presiunea anvelopelor. Pentru umflare, conectați-l la un tractor sau la un compresor."/>
+        <text name="rms_gun_name" text="Pistol de umflare"/>
+        <text name="rms_gun_function" text="Cu acest pistol, puteți verifica și regla presiunea anvelopelor, inclusiv la camioane. Pentru umflare, conectați-l la un tractor, la un camion sau la un compresor."/>
         <text name="rms_inflator_inflate" text="Umflare"/>
         <text name="rms_inflator_deflate" text="Dezumflare"/>
         <text name="rms_inflator_inflating" text="Umflare în curs..."/>
         <text name="rms_inflator_deflating" text="Dezumflare în curs..."/>
         <text name="rms_inflator_close" text="Închidere robinet"/>
         <text name="rms_inflator_read" text="Închideți robinetul pentru a citi presiunea."/>
+        <text name="rms_inflator_release" text="Eliberați trăgaciul pentru a citi presiunea."/>
         <text name="rms_hose_plug" text="Conectează furtunul"/>
         <text name="rms_hose_unplug" text="Deconectează furtunul"/>
-        <text name="rms_hose_missing" text="Conectați mai întâi furtunul la cupla de aer roșie a unui tractor sau la un compresor."/>
-        <text name="rms_hose_engine_off" text="Motorul tractorului este oprit. Porniți-l pentru a furniza aer."/>
-        <text name="rms_inflator_limit" text="Acest set nu poate depăși %s bar. Reglați presiunea la atelier."/>
+        <text name="rms_hose_missing" text="Conectați mai întâi furtunul la cupla de aer roșie a unui tractor sau a unui camion, ori la un compresor."/>
+        <text name="rms_hose_engine_off" text="Motorul vehiculului este oprit. Porniți-l pentru a furniza aer."/>
+        <text name="rms_inflator_limit" text="Acest set nu poate depăși %s bar. Folosiți pistolul de umflare sau atelierul."/>
+        <text name="rms_inflator_source_reached" text="Anvelopa a atins presiunea aerului disponibil."/>
         <text name="rms_inflator_lost" text="Această anvelopă trebuie înlocuită."/>
         <text name="rms_hose_reach" text="Furtunul de aer vă împiedică să mergeți mai departe. Deconectare în %.1f m!"/>
         <text name="rms_plugkit_name" text="Set de reparație cu dopuri"/>
@@ -1092,7 +1096,7 @@
         <text name="rms_plugkit_lost" text="Această anvelopă nu poate fi reparată. Trebuie înlocuită."/>
         <text name="rms_plugkit_empty" text="Acest set nu mai conține dopuri."/>
         <text name="rms_compressor_name" text="Compresor 200 l"/>
-        <text name="rms_compressor_function" text="Acest compresor furnizează aer setului de umflare și suflantei pentru a umfla anvelopele și a curăța radiatoarele vehiculelor și utilajelor."/>
+        <text name="rms_compressor_function" text="Acest compresor furnizează aer setului de umflare, pistolului de umflare și suflantei pentru a umfla anvelopele și a curăța radiatoarele vehiculelor și utilajelor."/>
         <text name="rms_compressor_pressure" text="Presiunea din rezervor"/>
         <text name="rms_tyre_cause_pressure" text="Uzură din cauza presiunii prea mici"/>
         <text name="rms_tyre_legend_air" text="Zona verde: presiuni de câmp și de drum"/>

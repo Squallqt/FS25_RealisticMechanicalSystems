@@ -68,6 +68,7 @@ Jumper Cables: $60
 Tow bar: $138
 Compressor 200 l: $995
 Tyre inflation kit: $194
+Lacmé tyre inflation gun: $53
 Tyre plug kit: $14
 Air Blower: $50
 Grease Gun: $32
@@ -141,6 +142,7 @@ Starthilfekabel: 60 €
 Abschleppstange: 138 €
 Kompressor 200 l: 995 €
 Reifenfüllset: 194 €
+Reifenfüllpistole Lacmé: 53 €
 Reifenreparaturset mit Stopfen: 14 €
 Druckluftgebläse: 50 €
 Fettpresse: 32 €
@@ -214,6 +216,7 @@ Câbles de démarrage : 60 €
 Barre de remorquage : 138 €
 Compresseur 200 l : 995 €
 Kit de gonflage : 194 €
+Pistolet de gonflage Lacmé : 53 €
 Kit de réparation à mèches : 14 €
 Soufflette : 50 €
 Pistolet à graisse : 32 €
@@ -283,6 +286,7 @@ Merci de télécharger ce mod uniquement depuis le ModHub officiel de Farming Si
         <storeItem xmlFilename="objects/airCompressor/airCompressor.xml"/>
         <storeItem xmlFilename="objects/airCompressor/airCompressor_placeable.xml"/>
         <storeItem xmlFilename="objects/tyreInflator/tyreInflator.xml"/>
+        <storeItem xmlFilename="objects/inflatorGun/inflatorGun.xml"/>
         <storeItem xmlFilename="objects/plugKit/plugKit.xml"/>
         <storeItem xmlFilename="objects/airBlower/airBlower.xml"/>
         <storeItem xmlFilename="objects/greaseGun/greaseGun.xml"/>
@@ -313,6 +317,7 @@ Merci de télécharger ce mod uniquement depuis le ModHub officiel de Farming Si
         <brand name="MOTUL" title="Motul" image="brands/brand_motul.png"/>
         <brand name="TELWIN" title="Telwin" image="brands/brand_telwin.png"/>
         <brand name="MACNAUGHT" title="Macnaught" image="brands/brand_macnaught.png"/>
+        <brand name="LACME" title="Lacmé" image="brands/brand_lacme.png"/>
         <brand name="SKF" title="SKF" image="brands/brand_skf.png"/>
         <brand name="TOTALENERGIES" title="TotalEnergies" image="brands/brand_totalenergies.png"/>
     </brands>

@@ -952,7 +952,7 @@
         <text name="rms_footcheck_hint_tyre_load" text="%s: kuluu nopeasti, kuorma ylittää renkaan koon salliman."/>
         <text name="rms_footcheck_hint_tyre_field" text="%s: peltopaine. Täytä ne %s bariin ennen tielle lähtöä."/>
         <text name="rms_footcheck_hint_tyre_inflate" text="%s: %s bar, pitäisi olla %s bar. Täytä rengas."/>
-        <text name="rms_footcheck_hint_tyre_inflate_workshop" text="%s: %s bar, pitäisi olla %s bar. Säädätä paine korjaamolla."/>
+        <text name="rms_footcheck_hint_tyre_inflate_workshop" text="%s: %s bar, pitäisi olla %s bar. Käytä renkaantäyttöpistoolia tai korjaamoa."/>
         <text name="rms_footcheck_hint_tyre_inflate_high" text="%s: %s bar, pitäisi olla %s bar. Päästä ilmaa pois."/>
         <text name="rms_footcheck_hint_tyre_inflate_cab" text="%s: %s bar, pitäisi olla %s bar. Säädä paine ohjaamosta."/>
         <text name="rms_footcheck_hint_tyre_leak" text="%s: kulutuspinnassa on reikä ja rengas vuotaa ilmaa. Korjaa se."/>
@@ -1060,7 +1060,7 @@
         <text name="rms_tyre_air_effect_low" text="Vajaapaineinen rengas kuluu nopeammin."/>
         <text name="rms_tyre_air_effect_high" text="Ylipaineinen rengas pitää pellolla huonommin."/>
         <text name="rms_tyre_air_effect_overloaded" text="Kuorma on liian suuri kovaan vauhtiin."/>
-        <text name="rms_tyre_air_effect_workshop" text="Tämän paineen voi säätää vain korjaamolla."/>
+        <text name="rms_tyre_air_effect_workshop" text="Tämä paine vaatii renkaantäyttöpistoolin tai korjaamon."/>
         <text name="rms_tyre_air_effect_leak" text="Renkaassa on reikä ja se vuotaa ilmaa."/>
         <text name="rms_tyre_air_effect_old_leak" text="Renkaassa on reikä ja se on liian vanha korjattavaksi."/>
         <text name="rms_tyre_air_effect_cut" text="Rengas on viilletty ja se on vaihdettava."/>
@@ -1070,17 +1070,21 @@
         <text name="rms_tyre_air_effect_plug" text="Väliaikainen korjaus. Korjauta rengas korjaamolla."/>
         <text name="rms_inflator_name" text="Renkaantäyttösarja"/>
         <text name="rms_inflator_function" text="Tällä sarjalla voit tarkistaa ja säätää renkaidesi paineen. Täyttöä varten se on liitettävä traktoriin tai kompressoriin."/>
+        <text name="rms_gun_name" text="Renkaantäyttöpistooli"/>
+        <text name="rms_gun_function" text="Tällä pistoolilla voit tarkistaa ja säätää renkaidesi paineen, myös kuorma-autojen. Täyttöä varten se on liitettävä traktoriin, kuorma-autoon tai kompressoriin."/>
         <text name="rms_inflator_inflate" text="Täytä"/>
         <text name="rms_inflator_deflate" text="Tyhjennä"/>
         <text name="rms_inflator_inflating" text="Täytetään..."/>
         <text name="rms_inflator_deflating" text="Tyhjennetään..."/>
         <text name="rms_inflator_close" text="Sulje venttiili"/>
         <text name="rms_inflator_read" text="Sulje venttiili, niin voit lukea paineen."/>
+        <text name="rms_inflator_release" text="Vapauta liipaisin, niin voit lukea paineen."/>
         <text name="rms_hose_plug" text="Liitä letku"/>
         <text name="rms_hose_unplug" text="Irrota letku"/>
-        <text name="rms_hose_missing" text="Liitä letku ensin traktorin punaiseen ilmaliittimeen tai kompressoriin."/>
-        <text name="rms_hose_engine_off" text="Traktorin moottori on sammutettu. Käynnistä se, jotta saat ilmaa."/>
-        <text name="rms_inflator_limit" text="Tämän sarjan enimmäispaine on %s bar. Säädätä paine korjaamolla."/>
+        <text name="rms_hose_missing" text="Liitä letku ensin traktorin tai kuorma-auton punaiseen ilmaliittimeen tai kompressoriin."/>
+        <text name="rms_hose_engine_off" text="Ajoneuvon moottori on sammutettu. Käynnistä se, jotta saat ilmaa."/>
+        <text name="rms_inflator_limit" text="Tämän sarjan enimmäispaine on %s bar. Käytä renkaantäyttöpistoolia tai korjaamoa."/>
+        <text name="rms_inflator_source_reached" text="Renkaan paine on sama kuin käytettävissä olevan ilman."/>
         <text name="rms_inflator_lost" text="Tämä rengas on vaihdettava."/>
         <text name="rms_hose_reach" text="Ilmaletku estää sinua menemästä pidemmälle. Irtoaa %.1f m päästä!"/>
         <text name="rms_plugkit_name" text="Renkaan paikkaussarja tulpilla"/>
@@ -1092,7 +1096,7 @@
         <text name="rms_plugkit_lost" text="Tätä rengasta ei voi korjata. Se on vaihdettava."/>
         <text name="rms_plugkit_empty" text="Sarjassa ei ole enää paikkatulppia."/>
         <text name="rms_compressor_name" text="Kompressori 200 l"/>
-        <text name="rms_compressor_function" text="Tämä kompressori antaa renkaantäyttösarjalle ja paineilmapuhaltimelle ilmaa ajoneuvojesi ja laitteidesi renkaiden täyttöön ja jäähdyttimien puhdistukseen."/>
+        <text name="rms_compressor_function" text="Tämä kompressori antaa renkaantäyttösarjalle, renkaantäyttöpistoolille ja paineilmapuhaltimelle ilmaa ajoneuvojesi ja laitteidesi renkaiden täyttöön ja jäähdyttimien puhdistukseen."/>
         <text name="rms_compressor_pressure" text="Säiliön paine"/>
         <text name="rms_tyre_cause_pressure" text="Kulunut liian matalasta paineesta"/>
         <text name="rms_tyre_legend_air" text="Vihreä alue: pellon ja tien paineet"/>

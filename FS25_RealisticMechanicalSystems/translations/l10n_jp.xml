@@ -952,7 +952,7 @@
         <text name="rms_footcheck_hint_tyre_load" text="%s：摩耗が早いです。荷重がサイズの許容を超えています。"/>
         <text name="rms_footcheck_hint_tyre_field" text="%s：畑用の空気圧です。道路に出る前に%s barまで空気を入れてください。"/>
         <text name="rms_footcheck_hint_tyre_inflate" text="%s：%s bar、適正は%s bar。空気を入れてください。"/>
-        <text name="rms_footcheck_hint_tyre_inflate_workshop" text="%s：%s bar、適正は%s bar。整備工場で空気圧を調整してください。"/>
+        <text name="rms_footcheck_hint_tyre_inflate_workshop" text="%s：%s bar、適正は%s bar。空気入れガンか整備工場を利用してください。"/>
         <text name="rms_footcheck_hint_tyre_inflate_high" text="%s：%s bar、適正は%s bar。空気を少し抜いてください。"/>
         <text name="rms_footcheck_hint_tyre_inflate_cab" text="%s：%s bar、適正は%s bar。キャブから空気圧を調整してください。"/>
         <text name="rms_footcheck_hint_tyre_leak" text="%s：トレッドに穴があき、空気が漏れています。修理してください。"/>
@@ -1060,7 +1060,7 @@
         <text name="rms_tyre_air_effect_low" text="空気圧の低いタイヤは早く摩耗します。"/>
         <text name="rms_tyre_air_effect_high" text="空気圧の高すぎるタイヤは畑でのグリップが落ちます。"/>
         <text name="rms_tyre_air_effect_overloaded" text="荷重が大きすぎて速く走れません。"/>
-        <text name="rms_tyre_air_effect_workshop" text="この空気圧は整備工場でのみ調整できます。"/>
+        <text name="rms_tyre_air_effect_workshop" text="この空気圧には空気入れガンか整備工場が必要です。"/>
         <text name="rms_tyre_air_effect_leak" text="タイヤがパンクして空気が漏れています。"/>
         <text name="rms_tyre_air_effect_old_leak" text="タイヤがパンクし、古すぎて修理できません。"/>
         <text name="rms_tyre_air_effect_cut" text="タイヤが切れています。交換が必要です。"/>
@@ -1070,17 +1070,21 @@
         <text name="rms_tyre_air_effect_plug" text="応急修理です。整備工場でタイヤを修理してください。"/>
         <text name="rms_inflator_name" text="タイヤ空気入れキット"/>
         <text name="rms_inflator_function" text="このキットで、タイヤの空気圧を確認して調整できます。空気を入れるには、トラクターかコンプレッサーに接続してください。"/>
+        <text name="rms_gun_name" text="タイヤ空気入れガン"/>
+        <text name="rms_gun_function" text="このガンで、トラックを含むタイヤの空気圧を確認して調整できます。空気を入れるには、トラクター、トラック、コンプレッサーのいずれかに接続してください。"/>
         <text name="rms_inflator_inflate" text="空気を入れる"/>
         <text name="rms_inflator_deflate" text="空気を抜く"/>
         <text name="rms_inflator_inflating" text="空気を入れています..."/>
         <text name="rms_inflator_deflating" text="空気を抜いています..."/>
         <text name="rms_inflator_close" text="バルブを閉じる"/>
         <text name="rms_inflator_read" text="バルブを閉じて空気圧を確認してください。"/>
+        <text name="rms_inflator_release" text="トリガーを離して空気圧を確認してください。"/>
         <text name="rms_hose_plug" text="ホースを接続"/>
         <text name="rms_hose_unplug" text="ホースを外す"/>
-        <text name="rms_hose_missing" text="まずホースをトラクターの赤いエアカプラーかコンプレッサーに接続してください。"/>
-        <text name="rms_hose_engine_off" text="トラクターのエンジンが止まっています。エンジンをかけて空気を送ってください。"/>
-        <text name="rms_inflator_limit" text="このキットは%s barまでしか入れられません。整備工場で空気圧を調整してください。"/>
+        <text name="rms_hose_missing" text="まずホースをトラクターかトラックの赤いエアカプラー、またはコンプレッサーに接続してください。"/>
+        <text name="rms_hose_engine_off" text="車両のエンジンが止まっています。エンジンをかけて空気を送ってください。"/>
+        <text name="rms_inflator_limit" text="このキットは%s barまでしか入れられません。空気入れガンか整備工場を利用してください。"/>
+        <text name="rms_inflator_source_reached" text="タイヤの空気圧が供給側の圧力に達しました。"/>
         <text name="rms_inflator_lost" text="このタイヤは交換が必要です。"/>
         <text name="rms_hose_reach" text="エアホースがこれ以上進むのを妨げています。あと%.1f mで外れます！"/>
         <text name="rms_plugkit_name" text="タイヤ修理プラグキット"/>
@@ -1092,7 +1096,7 @@
         <text name="rms_plugkit_lost" text="このタイヤは修理できません。交換が必要です。"/>
         <text name="rms_plugkit_empty" text="このキットにはもうプラグがありません。"/>
         <text name="rms_compressor_name" text="コンプレッサー 200 L"/>
-        <text name="rms_compressor_function" text="このコンプレッサーは空気入れキットとエアブロワーに空気を供給し、車両や作業機のタイヤの空気入れとラジエーターの清掃に使います。"/>
+        <text name="rms_compressor_function" text="このコンプレッサーは空気入れキット、空気入れガン、エアブロワーに空気を供給し、車両や作業機のタイヤの空気入れとラジエーターの清掃に使います。"/>
         <text name="rms_compressor_pressure" text="タンクの圧力"/>
         <text name="rms_tyre_cause_pressure" text="空気圧不足による摩耗"/>
         <text name="rms_tyre_legend_air" text="緑の範囲：畑と道路の空気圧"/>

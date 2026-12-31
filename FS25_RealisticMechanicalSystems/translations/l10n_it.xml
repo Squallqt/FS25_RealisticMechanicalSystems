@@ -952,7 +952,7 @@
         <text name="rms_footcheck_hint_tyre_load" text="%s: si usura in fretta, il carico supera quanto permette la sua misura."/>
         <text name="rms_footcheck_hint_tyre_field" text="%s: pressione da campo. Gonfiare a %s bar prima di andare su strada."/>
         <text name="rms_footcheck_hint_tyre_inflate" text="%s: %s bar invece di %s bar. Gonfiare il pneumatico."/>
-        <text name="rms_footcheck_hint_tyre_inflate_workshop" text="%s: %s bar invece di %s bar. Far regolare la pressione in officina."/>
+        <text name="rms_footcheck_hint_tyre_inflate_workshop" text="%s: %s bar invece di %s bar. Usare la pistola di gonfiaggio o l'officina."/>
         <text name="rms_footcheck_hint_tyre_inflate_high" text="%s: %s bar invece di %s bar. Togliere un po' d'aria."/>
         <text name="rms_footcheck_hint_tyre_inflate_cab" text="%s: %s bar invece di %s bar. Regolare la pressione dalla cabina."/>
         <text name="rms_footcheck_hint_tyre_leak" text="%s: il battistrada è forato e il pneumatico perde aria. Ripararlo."/>
@@ -1060,7 +1060,7 @@
         <text name="rms_tyre_air_effect_low" text="Un pneumatico poco gonfio si usura più in fretta."/>
         <text name="rms_tyre_air_effect_high" text="Un pneumatico troppo gonfio aderisce meno nel campo."/>
         <text name="rms_tyre_air_effect_overloaded" text="Il carico è troppo alto per viaggiare veloci."/>
-        <text name="rms_tyre_air_effect_workshop" text="Questa pressione si regola solo in officina."/>
+        <text name="rms_tyre_air_effect_workshop" text="Questa pressione richiede la pistola di gonfiaggio o l'officina."/>
         <text name="rms_tyre_air_effect_leak" text="Il pneumatico è forato e perde aria."/>
         <text name="rms_tyre_air_effect_old_leak" text="Il pneumatico è forato e troppo vecchio per essere riparato."/>
         <text name="rms_tyre_air_effect_cut" text="Il pneumatico è tagliato e va sostituito."/>
@@ -1070,17 +1070,21 @@
         <text name="rms_tyre_air_effect_plug" text="Riparazione provvisoria. Far riparare il pneumatico in officina."/>
         <text name="rms_inflator_name" text="Kit di gonfiaggio"/>
         <text name="rms_inflator_function" text="Con questo kit è possibile controllare e regolare la pressione dei pneumatici. Per gonfiare, va collegato a un trattore o a un compressore."/>
+        <text name="rms_gun_name" text="Pistola di gonfiaggio"/>
+        <text name="rms_gun_function" text="Con questa pistola è possibile controllare e regolare la pressione dei pneumatici, anche quelli dei camion. Per gonfiare, va collegata a un trattore, a un camion o a un compressore."/>
         <text name="rms_inflator_inflate" text="Gonfiare"/>
         <text name="rms_inflator_deflate" text="Sgonfiare"/>
         <text name="rms_inflator_inflating" text="Gonfiaggio in corso..."/>
         <text name="rms_inflator_deflating" text="Sgonfiaggio in corso..."/>
         <text name="rms_inflator_close" text="Chiudere la valvola"/>
         <text name="rms_inflator_read" text="Chiudere la valvola per leggere la pressione."/>
+        <text name="rms_inflator_release" text="Rilasciare il grilletto per leggere la pressione."/>
         <text name="rms_hose_plug" text="Collegare il tubo"/>
         <text name="rms_hose_unplug" text="Scollegare il tubo"/>
-        <text name="rms_hose_missing" text="Collegare prima il tubo all'attacco rosso dell'aria di un trattore o a un compressore."/>
-        <text name="rms_hose_engine_off" text="Il motore del trattore è spento. Avviarlo per fornire aria."/>
-        <text name="rms_inflator_limit" text="Questo kit non supera %s bar. Far regolare la pressione in officina."/>
+        <text name="rms_hose_missing" text="Collegare prima il tubo all'attacco rosso dell'aria di un trattore o di un camion, o a un compressore."/>
+        <text name="rms_hose_engine_off" text="Il motore del veicolo è spento. Avviarlo per fornire aria."/>
+        <text name="rms_inflator_limit" text="Questo kit non supera %s bar. Usare la pistola di gonfiaggio o l'officina."/>
+        <text name="rms_inflator_source_reached" text="Il pneumatico ha raggiunto la pressione dell'aria disponibile."/>
         <text name="rms_inflator_lost" text="Questo pneumatico va sostituito."/>
         <text name="rms_hose_reach" text="Il tubo dell'aria ti impedisce di andare oltre. Disattivazione tra %.1f m!"/>
         <text name="rms_plugkit_name" text="Kit di riparazione a strisce"/>
@@ -1092,7 +1096,7 @@
         <text name="rms_plugkit_lost" text="Questo pneumatico non può essere riparato. Va sostituito."/>
         <text name="rms_plugkit_empty" text="Questo kit non contiene più strisce."/>
         <text name="rms_compressor_name" text="Compressore 200 l"/>
-        <text name="rms_compressor_function" text="Questo compressore fornisce aria al kit di gonfiaggio e al soffiatore per gonfiare i pneumatici e pulire i radiatori di veicoli e attrezzi."/>
+        <text name="rms_compressor_function" text="Questo compressore fornisce aria al kit di gonfiaggio, alla pistola di gonfiaggio e al soffiatore per gonfiare i pneumatici e pulire i radiatori di veicoli e attrezzi."/>
         <text name="rms_compressor_pressure" text="Pressione del serbatoio"/>
         <text name="rms_tyre_cause_pressure" text="Usura da pressione troppo bassa"/>
         <text name="rms_tyre_legend_air" text="Zona verde: pressioni da campo e da strada"/>

@@ -952,7 +952,7 @@
         <text name="rms_footcheck_hint_tyre_load" text="%s: 빨리 마모됩니다. 하중이 규격이 허용하는 값을 넘습니다."/>
         <text name="rms_footcheck_hint_tyre_field" text="%s: 밭 공기압입니다. 도로에 나가기 전에 %s bar까지 공기를 넣으십시오."/>
         <text name="rms_footcheck_hint_tyre_inflate" text="%s: %s bar, 적정 %s bar. 공기를 넣으십시오."/>
-        <text name="rms_footcheck_hint_tyre_inflate_workshop" text="%s: %s bar, 적정 %s bar. 정비소에서 공기압을 조절하십시오."/>
+        <text name="rms_footcheck_hint_tyre_inflate_workshop" text="%s: %s bar, 적정 %s bar. 공기 주입 건이나 정비소를 이용하십시오."/>
         <text name="rms_footcheck_hint_tyre_inflate_high" text="%s: %s bar, 적정 %s bar. 공기를 조금 빼십시오."/>
         <text name="rms_footcheck_hint_tyre_inflate_cab" text="%s: %s bar, 적정 %s bar. 운전실에서 공기압을 조절하십시오."/>
         <text name="rms_footcheck_hint_tyre_leak" text="%s: 트레드에 구멍이 나서 공기가 새고 있습니다. 수리하십시오."/>
@@ -1060,7 +1060,7 @@
         <text name="rms_tyre_air_effect_low" text="공기압이 낮은 타이어는 더 빨리 마모됩니다."/>
         <text name="rms_tyre_air_effect_high" text="공기압이 너무 높은 타이어는 밭에서 접지력이 떨어집니다."/>
         <text name="rms_tyre_air_effect_overloaded" text="하중이 너무 커서 빨리 달릴 수 없습니다."/>
-        <text name="rms_tyre_air_effect_workshop" text="이 공기압은 정비소에서만 조절할 수 있습니다."/>
+        <text name="rms_tyre_air_effect_workshop" text="이 공기압은 공기 주입 건이나 정비소가 필요합니다."/>
         <text name="rms_tyre_air_effect_leak" text="타이어에 구멍이 나서 공기가 새고 있습니다."/>
         <text name="rms_tyre_air_effect_old_leak" text="타이어에 구멍이 났고 너무 오래되어 수리할 수 없습니다."/>
         <text name="rms_tyre_air_effect_cut" text="타이어가 잘려 교체해야 합니다."/>
@@ -1070,17 +1070,21 @@
         <text name="rms_tyre_air_effect_plug" text="임시 수리입니다. 정비소에서 타이어를 수리하십시오."/>
         <text name="rms_inflator_name" text="타이어 공기 주입 키트"/>
         <text name="rms_inflator_function" text="이 키트로 타이어 공기압을 확인하고 조절할 수 있습니다. 공기를 넣으려면 트랙터나 컴프레서에 연결하십시오."/>
+        <text name="rms_gun_name" text="타이어 공기 주입 건"/>
+        <text name="rms_gun_function" text="이 주입 건으로 트럭을 포함한 타이어의 공기압을 확인하고 조절할 수 있습니다. 공기를 넣으려면 트랙터, 트럭 또는 컴프레서에 연결하십시오."/>
         <text name="rms_inflator_inflate" text="공기 넣기"/>
         <text name="rms_inflator_deflate" text="공기 빼기"/>
         <text name="rms_inflator_inflating" text="공기를 넣는 중..."/>
         <text name="rms_inflator_deflating" text="공기를 빼는 중..."/>
         <text name="rms_inflator_close" text="밸브 닫기"/>
         <text name="rms_inflator_read" text="공기압을 확인하려면 밸브를 닫으십시오."/>
+        <text name="rms_inflator_release" text="공기압을 확인하려면 트리거를 놓으십시오."/>
         <text name="rms_hose_plug" text="호스 연결"/>
         <text name="rms_hose_unplug" text="호스 분리"/>
-        <text name="rms_hose_missing" text="먼저 호스를 트랙터의 빨간색 에어 커플링이나 컴프레서에 연결하십시오."/>
-        <text name="rms_hose_engine_off" text="트랙터 엔진이 꺼져 있습니다. 공기를 공급하려면 시동을 거십시오."/>
-        <text name="rms_inflator_limit" text="이 키트는 %s bar를 넘을 수 없습니다. 정비소에서 공기압을 조절하십시오."/>
+        <text name="rms_hose_missing" text="먼저 호스를 트랙터나 트럭의 빨간색 에어 커플링 또는 컴프레서에 연결하십시오."/>
+        <text name="rms_hose_engine_off" text="차량 엔진이 꺼져 있습니다. 공기를 공급하려면 시동을 거십시오."/>
+        <text name="rms_inflator_limit" text="이 키트는 %s bar를 넘을 수 없습니다. 공기 주입 건이나 정비소를 이용하십시오."/>
+        <text name="rms_inflator_source_reached" text="타이어 공기압이 공급되는 공기의 압력에 도달했습니다."/>
         <text name="rms_inflator_lost" text="이 타이어는 교체해야 합니다."/>
         <text name="rms_hose_reach" text="에어 호스 때문에 더 이상 갈 수 없습니다. %.1f m 후 분리됩니다!"/>
         <text name="rms_plugkit_name" text="타이어 플러그 수리 키트"/>
@@ -1092,7 +1096,7 @@
         <text name="rms_plugkit_lost" text="이 타이어는 수리할 수 없습니다. 교체해야 합니다."/>
         <text name="rms_plugkit_empty" text="이 키트에는 플러그가 남아 있지 않습니다."/>
         <text name="rms_compressor_name" text="컴프레서 200 L"/>
-        <text name="rms_compressor_function" text="이 컴프레서는 공기 주입 키트와 에어 블로워에 공기를 공급하여 차량과 장비의 타이어에 공기를 넣고 라디에이터를 청소합니다."/>
+        <text name="rms_compressor_function" text="이 컴프레서는 공기 주입 키트, 공기 주입 건, 에어 블로워에 공기를 공급하여 차량과 장비의 타이어에 공기를 넣고 라디에이터를 청소합니다."/>
         <text name="rms_compressor_pressure" text="탱크 압력"/>
         <text name="rms_tyre_cause_pressure" text="낮은 공기압으로 인한 마모"/>
         <text name="rms_tyre_legend_air" text="초록색 구간: 밭과 도로 공기압"/>

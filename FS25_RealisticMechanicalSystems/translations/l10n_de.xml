@@ -952,7 +952,7 @@
         <text name="rms_footcheck_hint_tyre_load" text="%s: verschleißt schnell, die Last ist höher, als seine Größe erlaubt."/>
         <text name="rms_footcheck_hint_tyre_field" text="%s: Felddruck. Vor der Straßenfahrt auf %s bar aufpumpen."/>
         <text name="rms_footcheck_hint_tyre_inflate" text="%s: %s bar statt %s bar. Reifen aufpumpen."/>
-        <text name="rms_footcheck_hint_tyre_inflate_workshop" text="%s: %s bar statt %s bar. Druck in der Werkstatt einstellen lassen."/>
+        <text name="rms_footcheck_hint_tyre_inflate_workshop" text="%s: %s bar statt %s bar. Die Reifenfüllpistole oder die Werkstatt nutzen."/>
         <text name="rms_footcheck_hint_tyre_inflate_high" text="%s: %s bar statt %s bar. Luft ablassen."/>
         <text name="rms_footcheck_hint_tyre_inflate_cab" text="%s: %s bar statt %s bar. Druck in der Kabine einstellen."/>
         <text name="rms_footcheck_hint_tyre_leak" text="%s: Die Lauffläche hat ein Loch und der Reifen verliert Luft. Reifen reparieren."/>
@@ -1060,7 +1060,7 @@
         <text name="rms_tyre_air_effect_low" text="Ein Reifen mit zu wenig Druck verschleißt schneller."/>
         <text name="rms_tyre_air_effect_high" text="Ein Reifen mit zu viel Druck hat auf dem Feld weniger Grip."/>
         <text name="rms_tyre_air_effect_overloaded" text="Die Last ist zu hoch, um schnell zu fahren."/>
-        <text name="rms_tyre_air_effect_workshop" text="Dieser Druck lässt sich nur in der Werkstatt einstellen."/>
+        <text name="rms_tyre_air_effect_workshop" text="Dieser Druck braucht die Reifenfüllpistole oder die Werkstatt."/>
         <text name="rms_tyre_air_effect_leak" text="Der Reifen hat ein Loch und verliert Luft."/>
         <text name="rms_tyre_air_effect_old_leak" text="Der Reifen hat ein Loch und ist zu alt für eine Reparatur."/>
         <text name="rms_tyre_air_effect_cut" text="Der Reifen ist aufgeschnitten und muss ersetzt werden."/>
@@ -1070,17 +1070,21 @@
         <text name="rms_tyre_air_effect_plug" text="Provisorische Reparatur. Reifen in der Werkstatt reparieren lassen."/>
         <text name="rms_inflator_name" text="Reifenfüllset"/>
         <text name="rms_inflator_function" text="Mit diesem Set lässt sich der Reifendruck prüfen und einstellen. Zum Aufpumpen muss es an einen Traktor oder einen Kompressor angeschlossen werden."/>
+        <text name="rms_gun_name" text="Reifenfüllpistole"/>
+        <text name="rms_gun_function" text="Mit dieser Pistole lässt sich der Reifendruck prüfen und einstellen, auch bei Lkw. Zum Aufpumpen muss sie an einen Traktor, einen Lkw oder einen Kompressor angeschlossen werden."/>
         <text name="rms_inflator_inflate" text="Aufpumpen"/>
         <text name="rms_inflator_deflate" text="Luft ablassen"/>
         <text name="rms_inflator_inflating" text="Wird aufgepumpt..."/>
         <text name="rms_inflator_deflating" text="Luft wird abgelassen..."/>
         <text name="rms_inflator_close" text="Ventil schließen"/>
         <text name="rms_inflator_read" text="Schließen Sie das Ventil, um den Druck abzulesen."/>
+        <text name="rms_inflator_release" text="Lassen Sie den Abzug los, um den Druck abzulesen."/>
         <text name="rms_hose_plug" text="Schlauch anschließen"/>
         <text name="rms_hose_unplug" text="Schlauch abnehmen"/>
-        <text name="rms_hose_missing" text="Zuerst den Schlauch an den roten Kupplungskopf eines Traktors oder an einen Kompressor anschließen."/>
-        <text name="rms_hose_engine_off" text="Der Motor des Traktors ist aus. Für die Luftversorgung starten."/>
-        <text name="rms_inflator_limit" text="Dieses Set schafft höchstens %s bar. Den Druck in der Werkstatt einstellen lassen."/>
+        <text name="rms_hose_missing" text="Zuerst den Schlauch an den roten Kupplungskopf eines Traktors oder Lkw oder an einen Kompressor anschließen."/>
+        <text name="rms_hose_engine_off" text="Der Motor des Fahrzeugs ist aus. Für die Luftversorgung starten."/>
+        <text name="rms_inflator_limit" text="Dieses Set schafft höchstens %s bar. Die Reifenfüllpistole oder die Werkstatt nutzen."/>
+        <text name="rms_inflator_source_reached" text="Der Reifen hat den Druck der verfügbaren Luft erreicht."/>
         <text name="rms_inflator_lost" text="Dieser Reifen muss ersetzt werden."/>
         <text name="rms_hose_reach" text="Der Luftschlauch reicht nicht weiter. Trennung in %.1f m!"/>
         <text name="rms_plugkit_name" text="Reifenreparaturset mit Stopfen"/>
@@ -1092,7 +1096,7 @@
         <text name="rms_plugkit_lost" text="Dieser Reifen lässt sich nicht reparieren. Er muss ersetzt werden."/>
         <text name="rms_plugkit_empty" text="Dieses Set enthält keine Reparaturstopfen mehr."/>
         <text name="rms_compressor_name" text="Kompressor 200 l"/>
-        <text name="rms_compressor_function" text="Dieser Kompressor versorgt das Reifenfüllset und das Druckluftgebläse mit Luft, um die Reifen von Fahrzeugen und Geräten aufzupumpen und ihre Kühler auszublasen."/>
+        <text name="rms_compressor_function" text="Dieser Kompressor versorgt das Reifenfüllset, die Reifenfüllpistole und das Druckluftgebläse mit Luft, um die Reifen von Fahrzeugen und Geräten aufzupumpen und ihre Kühler auszublasen."/>
         <text name="rms_compressor_pressure" text="Kesseldruck"/>
         <text name="rms_tyre_cause_pressure" text="Verschleiß durch zu wenig Druck"/>
         <text name="rms_tyre_legend_air" text="Grüne Zone: Feld- und Straßendruck"/>

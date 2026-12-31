@@ -1,9 +1,10 @@
 -- Copyright © 2026 Squallqt. All rights reserved.
 
----Tyre inflator with its gauge, that inflates on the air of its hose and lets air out too
+---Tyre inflator with its gauge, a valve or a trigger, that inflates on the air of its hose and lets air out too
 RMS_TyreInflator = {}
 
 local specName = "spec_" .. g_currentModName .. ".rmsTyreInflator"
+local XML_KEY = "handTool.rmsTyreInflator"
 local modDirectory = g_currentModDirectory
 
 RMS_TyreInflator.WORK = { NONE = 0, INFLATE = 1, DEFLATE = 2, DONE = 3 }
@@ -11,9 +12,12 @@ RMS_TyreInflator.WORK = { NONE = 0, INFLATE = 1, DEFLATE = 2, DONE = 3 }
 local WORK = RMS_TyreInflator.WORK
 local WARNING_DURATION = 2200 -- ms
 local PRESSURE_STEP = 0.05 -- bar, half of what its gauge reads
-local GAUGE_TOP, GAUGE_TURN, GAUGE_SPEED = 4, math.rad(270), 4 -- bar, turn of its needle, bar/s
-local VALVE_OPEN = math.rad(90)
+local GAUGE_TURN = math.rad(270)
 local MS_PER_SECOND = 1000
+local WHIP_WAY_OUT, WHIP_FALL = 0.45, 1.2 -- m the whip goes on by the way it leaves the gun, share of its length it comes down by
+local WHIP_ASIDE = 0.04 -- share of its length its end hangs aside by, on the side it leaves the gun
+local WHIP_ABOVE_FLOOR, SHORTEST_WHIP = 0.03, 0.2 -- m
+local WHIP_SWING_TIME, WIDEST_SWING = 90, 0.5 -- ms its end stays behind the gun, share of its length it swings by at the most
 local LIMIT = RMS_Config.TYRES.AIR.INFLATOR_LIMIT -- bar
 local ACTIONS = { [WORK.INFLATE] = "ACTIVATE_HANDTOOL", [WORK.DEFLATE] = "ACTIVATE_HANDTOOL_SECONDARY" }
 local KEY_TEXTS = { [WORK.INFLATE] = "rms_inflator_inflate", [WORK.DEFLATE] = "rms_inflator_deflate" }
@@ -21,10 +25,17 @@ local STATE_KEYS = { [WORK.INFLATE] = "rms_inflator_inflating", [WORK.DEFLATE] =
 
 source(modDirectory .. "events/RMS_TyreInflatorEvent.lua")
 
----Shows a warning to the local player, its figure being the limit of the inflator
+---Shows a warning to the local player, its figure being the limit of the limiter
 -- @param string textKey l10n key of the warning
 local function warn(textKey)
     g_currentMission:showBlinkingWarning(string.format(g_i18n:getText(textKey), RMS_TyreWorkshop.formatPressure(LIMIT)), WARNING_DURATION)
+end
+
+---Returns the pressure the inflator goes up to, the one of its limiter or of the air it is given
+-- @param table spec inflator specialization, its hose on a source
+-- @return float top pressure (bar)
+local function getTop(spec)
+    return spec.hasLimiter and LIMIT or spec.line:getPressure()
 end
 
 ---Returns why the inflator does nothing to a tyre
@@ -39,10 +50,16 @@ local function getRefusal(spec, work, vehicle, part, tyre)
         return "rms_inflator_lost"
     elseif work == WORK.DEFLATE then
         return nil
-    elseif RMS_TyreAir.getPressure(vehicle, part, tyre) > LIMIT - PRESSURE_STEP then
+    end
+    local pressure = RMS_TyreAir.getPressure(vehicle, part, tyre)
+    if spec.hasLimiter and pressure > LIMIT - PRESSURE_STEP then
         return "rms_inflator_limit"
     end
-    return spec.line:getRefusal()
+    local refusal = spec.line:getRefusal()
+    if refusal == nil and pressure > getTop(spec) - PRESSURE_STEP then
+        return "rms_inflator_source_reached"
+    end
+    return refusal
 end
 
 ---Returns the free air that goes through the open valve
@@ -54,13 +71,16 @@ local function getFlow(spec, pressure)
         return RMS_TyrePressure.getPurgeFlow(spec.tyre.volume)
     end
     spec.sourceFlow = spec.line:getFlow(pressure)
-    return spec.sourceFlow * math.clamp((LIMIT - pressure) / (LIMIT - RMS_Config.TYRES.AIR.LIMITER_START), 0, 1)
+    if spec.hasLimiter then
+        return spec.sourceFlow * math.clamp((LIMIT - pressure) / (LIMIT - RMS_Config.TYRES.AIR.LIMITER_START), 0, 1)
+    end
+    return math.min(spec.sourceFlow, RMS_TyrePressure.getHoseFlow(pressure, getTop(spec)))
 end
 
 ---Returns the pressure the gauge reads
 -- @param table spec inflator specialization
 -- @param float pressure pressure of the tyre (bar)
--- @return float shown pressure (bar), up to the one of the limiter with the valve open
+-- @return float shown pressure (bar), up to the one the inflator goes to with the valve open
 local function getShownPressure(spec, pressure)
     local C = RMS_Config.TYRES.AIR
     if spec.work == WORK.NONE then
@@ -74,7 +94,7 @@ local function getShownPressure(spec, pressure)
         local a, b = (1 - ratio) ^ 2 - ratio ^ 2, ratio * after
         before = (math.sqrt(b ^ 2 + a * (after ^ 2 + (before * (1 - ratio)) ^ 2)) - b) / a
     end
-    return math.clamp(before - C.ATMOSPHERE, pressure, math.max(pressure, LIMIT))
+    return math.clamp(before - C.ATMOSPHERE, pressure, math.max(pressure, getTop(spec)))
 end
 
 ---Tells whether a tyre still stands at the end of the hose
@@ -106,17 +126,69 @@ end
 -- @param float pressure pressure (bar)
 -- @param float dt time since the last frame (ms)
 local function turnNeedle(spec, pressure, dt)
-    local step = GAUGE_SPEED * dt / MS_PER_SECOND
-    local shown = spec.shownPressure + math.clamp(math.min(pressure, GAUGE_TOP) - spec.shownPressure, -step, step)
+    local step = spec.gaugeTop * dt / MS_PER_SECOND
+    local shown = spec.shownPressure + math.clamp(math.min(pressure, spec.gaugeTop) - spec.shownPressure, -step, step)
     if shown ~= spec.shownPressure then
         spec.shownPressure = shown
-        setRotation(spec.needle, 0, 0, -GAUGE_TURN * shown / GAUGE_TOP)
+        setRotation(spec.needle, 0, 0, -GAUGE_TURN * shown / spec.gaugeTop)
     end
+end
+
+---Shows the whip hanging from the gun, or wound on the compressor the gun is stored on
+-- @param table whip whip of the gun
+-- @param boolean isHeld true for a gun in hand
+local function showWhip(whip, isHeld)
+    setVisibility(whip.held, isHeld)
+    setVisibility(whip.stored, not isHeld)
+    whip.endX, whip.endZ = nil, nil
+end
+
+---Lets the whip hang from the gun, its end behind the moves of the player
+-- @param table whip whip of the gun
+-- @param entityId body node of the player, on the floor
+-- @param float dt time since the last frame (ms)
+local function hangWhip(whip, body, dt)
+    local tube = whip.tube
+    local x, y, z = getWorldTranslation(tube)
+    local _, floor, _ = getWorldTranslation(body)
+    local length = math.clamp(y - floor - WHIP_ABOVE_FLOOR, SHORTEST_WHIP, whip.length)
+    local outX, _, outZ = localDirectionToWorld(tube, 0, 0, 1)
+    local restX, restZ = x + outX * length * WHIP_ASIDE, z + outZ * length * WHIP_ASIDE
+    local late = math.exp(-dt / WHIP_SWING_TIME)
+    local swingX, swingZ = ((whip.endX or restX) - restX) * late, ((whip.endZ or restZ) - restZ) * late
+    local swing, widest = MathUtil.vector2Length(swingX, swingZ), length * WIDEST_SWING
+    if swing > widest then
+        swingX, swingZ, swing = swingX * widest / swing, swingZ * widest / swing, widest
+    end
+    local drop = math.sqrt(length ^ 2 - swing ^ 2)
+    whip.endX, whip.endZ = restX + swingX, restZ + swingZ
+
+    local dx, dy, dz = worldDirectionToLocal(tube, whip.endX - x, -drop, whip.endZ - z)
+    local fallX, fallY, fallZ = worldDirectionToLocal(tube, swingX, -drop, swingZ)
+    -- the shader starts from half of cv3 - cv0 and ends with half of cv4 - cv1, cv2 at zero for one bend only
+    setShaderParameter(tube, "cv0", dx, dy, dz - 2 * WHIP_WAY_OUT, 0, false)
+    setShaderParameter(tube, "cv2", 0, 0, 0, 0, false)
+    setShaderParameter(tube, "cv3", dx, dy, dz, 0, false)
+    setShaderParameter(tube, "cv4", 2 * WHIP_FALL * fallX, 2 * WHIP_FALL * fallY, 2 * WHIP_FALL * fallZ, 0, false)
+    setWorldTranslation(whip.chuck, whip.endX, y - drop, whip.endZ)
+    I3DUtil.setWorldDirection(whip.chuck, swingX, -drop, swingZ, localDirectionToWorld(body, 0, 0, 1))
 end
 
 ---
 function RMS_TyreInflator.prerequisitesPresent(specializations)
     return true
+end
+
+---
+function RMS_TyreInflator.registerXMLPaths(schema)
+    schema:setXMLSpecializationType("RMSTyreInflator")
+    schema:register(XMLValueType.FLOAT, XML_KEY .. "#gaugeTop", "Top of its gauge, in bar")
+    schema:register(XMLValueType.BOOL, XML_KEY .. "#hasLimiter", "Whether its limiter closes before the top of the source", false)
+    schema:register(XMLValueType.BOOL, XML_KEY .. "#hasTrigger", "Whether the air goes through as long as the key is held, else until the next click", false)
+    schema:register(XMLValueType.VECTOR_ROT, XML_KEY .. "#inflateRotation", "Rotation of the valve while it inflates")
+    schema:register(XMLValueType.VECTOR_ROT, XML_KEY .. "#deflateRotation", "Rotation of the valve while it lets air out")
+    schema:register(XMLValueType.FLOAT, XML_KEY .. "#whipLength", "Length its whip hangs by in hand, in m, for a gun with one")
+    schema:setXMLSpecializationType()
 end
 
 ---
@@ -128,8 +200,8 @@ end
 
 ---
 function RMS_TyreInflator.registerEventListeners(handToolType)
-    for _, name in ipairs({ "onLoad", "onDelete", "onUpdate", "onWriteStream", "onReadStream", "onHeldEnd", "onCarryingPlayerEnteredVehicle",
-        "onRegisterActionEvents" }) do
+    for _, name in ipairs({ "onLoad", "onDelete", "onUpdate", "onWriteStream", "onReadStream", "onHeldStart", "onHeldEnd",
+        "onCarryingPlayerEnteredVehicle", "onRegisterActionEvents" }) do
         SpecializationUtil.registerEventListener(handToolType, name, RMS_TyreInflator)
     end
 end
@@ -139,11 +211,23 @@ function RMS_TyreInflator:onLoad(xmlFile, baseDirectory)
     local spec = self[specName]
     spec.work, spec.eventIds = WORK.NONE, {}
     spec.shownPressure, spec.flow, spec.sourceFlow, spec.number = 0, 0, 0, 0
+    spec.gaugeTop = xmlFile:getValue(XML_KEY .. "#gaugeTop")
+    spec.hasLimiter, spec.hasTrigger = xmlFile:getValue(XML_KEY .. "#hasLimiter", false), xmlFile:getValue(XML_KEY .. "#hasTrigger", false)
+    spec.valveRotations = { [WORK.NONE] = { 0, 0, 0 }, [WORK.INFLATE] = xmlFile:getValue(XML_KEY .. "#inflateRotation", nil, true),
+        [WORK.DEFLATE] = xmlFile:getValue(XML_KEY .. "#deflateRotation", nil, true) }
     local components, mappings = self.components, self.i3dMappings
     spec.needle = I3DUtil.indexToObject(components, "needle", mappings)
     spec.valve = I3DUtil.indexToObject(components, "valveHandle", mappings)
     spec.line = RMS_AirLine.new(self, I3DUtil.indexToObject(components, "hoseCoupler", mappings),
-        I3DUtil.indexToObject(components, "brakeHead", mappings))
+        mappings.brakeHead ~= nil and mappings.brakeHead.nodeId or nil)
+    local whipLength = xmlFile:getValue(XML_KEY .. "#whipLength")
+    if whipLength ~= nil then
+        spec.whip = { length = whipLength }
+        for field, name in pairs({ stored = "hoseStored", held = "hoseHeld", tube = "hoseTube", chuck = "hoseChuck" }) do
+            spec.whip[field] = I3DUtil.indexToObject(components, name, mappings)
+        end
+        showWhip(spec.whip, false)
+    end
 
     if self.isClient then
         local soundsFile = loadXMLFile("rmsTyreInflatorSounds", modDirectory .. "sounds/rms_sounds.xml")
@@ -195,7 +279,11 @@ function RMS_TyreInflator:setRMSTyreInflatorState(work, source, outletIndex, veh
     if work == WORK.DONE and (spec.work == WORK.NONE or number ~= spec.number) then
         -- the player has closed the valve or gone on to another work since
         return
-    elseif work == WORK.DONE or tyre == nil then
+    end
+    if work == WORK.DONE and spec.work == WORK.INFLATE and not spec.hasLimiter and RMS_Utils.getLocalCarrier(self) ~= nil then
+        warn("rms_inflator_source_reached")
+    end
+    if work == WORK.DONE or tyre == nil then
         work, vehicle, part, tyre = WORK.NONE, nil, nil, nil
     end
     spec.line:plug(source, outletIndex)
@@ -210,7 +298,7 @@ function RMS_TyreInflator:setRMSTyreInflatorState(work, source, outletIndex, veh
     end
     spec.work, spec.vehicle, spec.part, spec.tyre, spec.number = work, vehicle, part, tyre, number or spec.number
     spec.valveFlow = tyre ~= nil and RMS_TyrePressure.getValveFlow(tyre.volume) or nil
-    setRotation(spec.valve, 0, work ~= WORK.NONE and VALVE_OPEN or 0, 0)
+    setRotation(spec.valve, unpack(spec.valveRotations[work]))
     if self.isClient then
         RMS_SoundManager.setSamplePlaying(spec.inflateSample, work == WORK.INFLATE)
         RMS_SoundManager.setSamplePlaying(spec.deflateSample, work == WORK.DEFLATE)
@@ -240,7 +328,8 @@ function RMS_TyreInflator:writeRMSTyreWork(reading)
     if spec.work == WORK.NONE then
         return
     end
-    reading.workState, reading.workDetail = g_i18n:getText(STATE_KEYS[spec.work]), g_i18n:getText("rms_inflator_read")
+    reading.workState = g_i18n:getText(STATE_KEYS[spec.work])
+    reading.workDetail = g_i18n:getText(spec.hasTrigger and "rms_inflator_release" or "rms_inflator_read")
     air.pressure, air.text = spec.shownPressure, RMS_TyreWorkshop.formatPressure(spec.shownPressure)
     air.name, air.level = "", 0
     air.effect, air.detail, air.advice = nil, nil, nil
@@ -299,8 +388,11 @@ local function offer(spec, player, dt)
     local outletText = not isOpen and tyre == nil and spec.line:getOffer(player, dt) or nil
     for work, eventId in ipairs(spec.eventIds) do
         local text = work == WORK.INFLATE and outletText or nil
+        if spec.hasTrigger then
+            RMS_HeldKeys.set(ACTIONS[work], text == nil)
+        end
         if isOpen then
-            text = work == spec.work and "rms_inflator_close" or nil
+            text = work == spec.work and (spec.hasTrigger and KEY_TEXTS[work] or "rms_inflator_close") or nil
         elseif tyre ~= nil then
             text = KEY_TEXTS[work]
         end
@@ -320,15 +412,15 @@ local function moveAir(inflator, dt)
     spec.flow = getFlow(spec, pressure)
     local reach = RMS_TyrePressure.getRate(volume, spec.flow) * dt / MS_PER_SECOND * g_currentMission:getEffectiveTimeScale()
     local source, isInflating = spec.line.source, spec.work == WORK.INFLATE
-    local change = isInflating and math.clamp(LIMIT - pressure, 0, reach) or -math.min(pressure, reach)
+    local change = isInflating and math.clamp(getTop(spec) - pressure, 0, reach) or -math.min(pressure, reach)
     if inflator.isServer and isInflating and source.drawRMSAir ~= nil then
-        change = source:drawRMSAir(change * volume, pressure) / volume
+        change = source:drawRMSAir(change * volume, pressure, volume) / volume
     end
     if change ~= 0 then
         local move = inflator.isServer and RMS_TyreAir.addAir or RMS_TyreAir.foreseeAir
         move(spec.vehicle, spec.part, spec.tyre, change)
     end
-    local left = isInflating and LIMIT - PRESSURE_STEP - pressure - change or pressure + change
+    local left = isInflating and getTop(spec) - PRESSURE_STEP - pressure - change or pressure + change
     if left <= 0 and inflator.isServer then
         share(inflator, WORK.DONE, source, spec.line.outletIndex)
     end
@@ -369,6 +461,9 @@ function RMS_TyreInflator:onUpdate(dt)
     if self.isClient then
         turnNeedle(spec, readGauge(spec, player), dt)
         spec.line:update()
+        if spec.whip ~= nil and self:getIsHeld() then
+            hangWhip(spec.whip, self:getCarryingPlayer().graphicsComponent.graphicsRootNode, dt)
+        end
     end
 end
 
@@ -378,23 +473,23 @@ function RMS_TyreInflator:onRegisterActionEvents()
         return
     end
 
-    local eventIds = self[specName].eventIds
+    local spec = self[specName]
     for work, action in ipairs(ACTIONS) do
-        local _, eventId = self:addActionEvent(action, self, RMS_TyreInflator.onAction, false, true, false, false, nil)
+        local _, eventId = self:addActionEvent(action, self, RMS_TyreInflator.onAction, spec.hasTrigger, true, false, false, nil)
         g_inputBinding:setActionEventTextPriority(eventId, work == WORK.INFLATE and GS_PRIO_VERY_HIGH or GS_PRIO_HIGH)
-        eventIds[work] = eventId
+        spec.eventIds[work] = eventId
     end
 end
 
 ---
-function RMS_TyreInflator:onAction(actionName)
+function RMS_TyreInflator:onAction(actionName, inputValue)
     local spec, player = self[specName], RMS_Utils.getLocalCarrier(self)
-    local work = table.find(ACTIONS, actionName)
+    local work, isLetGo = table.find(ACTIONS, actionName), inputValue == 0
     if player == nil then
         return
-    elseif spec.work == WORK.NONE then
+    elseif spec.work == WORK.NONE and not isLetGo then
         start(self, player, work)
-    elseif spec.work == work then
+    elseif spec.work == work and isLetGo == spec.hasTrigger then
         share(self, WORK.NONE, spec.line.source, spec.line.outletIndex)
     end
 end
@@ -409,7 +504,24 @@ local function putAway(inflator)
 end
 
 ---
+function RMS_TyreInflator:onHeldStart()
+    local whip = self[specName].whip
+    if whip ~= nil then
+        showWhip(whip, true)
+    end
+end
+
+---
 function RMS_TyreInflator:onHeldEnd()
+    local whip = self[specName].whip
+    if whip ~= nil then
+        showWhip(whip, false)
+    end
+    if self[specName].hasTrigger and RMS_Utils.getLocalCarrier(self) ~= nil then
+        for _, action in ipairs(ACTIONS) do
+            RMS_HeldKeys.set(action, false)
+        end
+    end
     putAway(self)
 end
 

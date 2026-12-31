@@ -38,6 +38,44 @@ local function show(compressor, isLoading)
     end
 end
 
+---Shows in the empty tool holder the outline of the tool the player carries to it, the one of the holder for any other
+-- @param table compressor air compressor
+local function showDummies(compressor)
+    local spec = compressor[specName]
+    local holder, isShown = spec.dummyHolder, false
+    if holder.isPlayerInRange then
+        local tool = g_localPlayer:getHeldHandTool()
+        isShown = holder.handTool == nil and tool ~= nil and tool.configFileName == spec.dummyToolFilename
+        compressor:raiseActive()
+    end
+    -- each outline loads on its own
+    if spec.dummy ~= nil then
+        setVisibility(spec.dummy, isShown)
+        if isShown and holder.dummyHandTool ~= nil then
+            setVisibility(holder.dummyHandTool, false)
+        end
+    end
+end
+
+---Loads the outline of a second tool one of its tool holders takes, shown by that holder alone
+-- @param table compressor air compressor
+-- @param string key key of the outline
+local function loadDummy(compressor, key)
+    local spec, xmlFile, directory = compressor[specName], compressor.xmlFile, compressor.baseDirectory
+    local holderType = xmlFile:getValue(key .. "#holderType")
+    for _, holder in ipairs(compressor.spec_handToolHolders.handToolHolders) do
+        if holder.holderType == holderType then
+            spec.dummyHolder, spec.dummyToolFilename = holder, Utils.getFilename(xmlFile:getValue(key .. "#handToolFilename"), directory)
+            holder.updateDummyHandTool = function()
+                HandToolHolder.updateDummyHandTool(holder)
+                showDummies(compressor)
+            end
+            spec.dummyRequestId = g_i3DManager:loadSharedI3DFileAsync(Utils.getFilename(xmlFile:getValue(key .. "#filename"), directory),
+                false, false, RMS_AirCompressor.onDummyLoaded, compressor)
+        end
+    end
+end
+
 ---Gives the tank a pressure and starts or stops the motor as its switch does, on the server
 -- @param table compressor air compressor
 -- @param float pressure pressure (bar)
@@ -69,6 +107,9 @@ function RMS_AirCompressor.initSpecialization()
     schema:setXMLSpecializationType("RMSAirCompressor")
     schema:register(XMLValueType.NODE_INDEX, key .. "#outlet", "Outlet the hose of a hand tool plugs on")
     schema:register(XMLValueType.NODE_INDEX, key .. "#needle", "Needle of the gauge of the tank")
+    schema:register(XMLValueType.STRING, key .. ".dummy#holderType", "Type of the tool holder that takes a second hand tool")
+    schema:register(XMLValueType.STRING, key .. ".dummy#handToolFilename", "File of that hand tool")
+    schema:register(XMLValueType.STRING, key .. ".dummy#filename", "File of its outline, shown while the player carries it in range")
     AnimationManager.registerAnimationNodesXMLPaths(schema, key .. ".animationNodes")
     for _, name in ipairs({ "start", "work", "stop" }) do
         SoundManager.registerSampleXMLPaths(schema, key .. ".sounds", name)
@@ -82,6 +123,7 @@ end
 ---
 function RMS_AirCompressor.registerFunctions(vehicleType)
     SpecializationUtil.registerFunction(vehicleType, "getRMSAirOutlet", RMS_AirCompressor.getRMSAirOutlet)
+    SpecializationUtil.registerFunction(vehicleType, "getRMSAirPressure", RMS_AirCompressor.getRMSAirPressure)
     SpecializationUtil.registerFunction(vehicleType, "getRMSAirFlow", RMS_AirCompressor.getRMSAirFlow)
     SpecializationUtil.registerFunction(vehicleType, "drawRMSAir", RMS_AirCompressor.drawRMSAir)
 end
@@ -93,7 +135,8 @@ end
 
 ---
 function RMS_AirCompressor.registerEventListeners(vehicleType)
-    for _, name in ipairs({ "onLoad", "onDelete", "onUpdate", "onReadStream", "onWriteStream", "onReadUpdateStream", "onWriteUpdateStream" }) do
+    for _, name in ipairs({ "onLoad", "onPostLoad", "onDelete", "onUpdate", "onReadStream", "onWriteStream", "onReadUpdateStream",
+        "onWriteUpdateStream" }) do
         SpecializationUtil.registerEventListener(vehicleType, name, RMS_AirCompressor)
     end
 end
@@ -122,8 +165,29 @@ function RMS_AirCompressor:onLoad(savegame)
 end
 
 ---
+function RMS_AirCompressor:onPostLoad(savegame)
+    if self.isClient then
+        loadDummy(self, "vehicle.rmsAirCompressor.dummy")
+    end
+end
+
+---
+function RMS_AirCompressor:onDummyLoaded(i3dNode)
+    if i3dNode ~= 0 then
+        local spec = self[specName]
+        spec.dummy = getChildAt(i3dNode, 0)
+        link(spec.dummyHolder.holderNode, spec.dummy)
+        delete(i3dNode)
+        spec.dummyHolder:updateDummyHandTool()
+    end
+end
+
+---
 function RMS_AirCompressor:onDelete()
     local spec = self[specName]
+    if spec.dummyRequestId ~= nil then
+        g_i3DManager:releaseSharedI3DFile(spec.dummyRequestId)
+    end
     if spec.samples ~= nil then
         g_soundManager:deleteSamples(spec.samples)
         g_animationManager:deleteAnimations(spec.animationNodes)
@@ -142,6 +206,12 @@ function RMS_AirCompressor:getRMSAirOutlet()
     return self[specName].outlet
 end
 
+---Returns the pressure of its tank
+-- @return float pressure pressure (bar)
+function RMS_AirCompressor:getRMSAirPressure()
+    return self[specName].pressure
+end
+
 ---Returns the free air it gives
 -- @param float pressure pressure it goes to (bar)
 -- @return float flow flow (l/min), the one of its pump once the tank is down to that pressure
@@ -153,10 +223,12 @@ end
 ---Takes air from the tank, on the server
 -- @param float air air asked for (bar l)
 -- @param float pressure pressure it goes to (bar)
--- @return float given air given (bar l), none once the tank is down to that pressure
-function RMS_AirCompressor:drawRMSAir(air, pressure)
+-- @param float? tyreVolume volume of the tyre it goes to (l), nil in the open
+-- @return float given air given (bar l), none once the tank is down to the pressure it goes to
+function RMS_AirCompressor:drawRMSAir(air, pressure, tyreVolume)
     local spec, volume = self[specName], RMS_Config.TYRES.AIR.TANK.volume
-    local given = math.min(air, math.max(spec.pressure - pressure, 0) * volume)
+    local shared = tyreVolume ~= nil and volume * tyreVolume / (volume + tyreVolume) or volume
+    local given = math.min(air, math.max(spec.pressure - pressure, 0) * shared)
     setPressure(self, spec.pressure - given / volume)
     self:raiseActive()
     return given
@@ -170,6 +242,9 @@ function RMS_AirCompressor:onUpdate(dt)
         local elapsed = dt / MS_PER_SECOND * g_currentMission:getEffectiveTimeScale()
         setPressure(self, spec.pressure + RMS_TyrePressure.getRate(C.volume, C.flow) * elapsed)
         self:raiseActive()
+    end
+    if spec.dummyHolder ~= nil and spec.dummyHolder.isPlayerInRange then
+        spec.dummyHolder:updateDummyHandTool()
     end
 end
 

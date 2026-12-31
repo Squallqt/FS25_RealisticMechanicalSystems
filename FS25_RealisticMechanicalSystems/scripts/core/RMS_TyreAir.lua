@@ -309,7 +309,7 @@ local function getRoadSpeed(vehicle, tyre)
     return math.min(speed, RMS_TyrePressure.getTopSpeed(tyre.loadTable))
 end
 
----Returns the pressure of roads of a tyre: the one its load calls for, with some more under a trailer as far as its table and the inflator go
+---Returns the pressure of roads of a tyre: the one its load calls for, with some more under a trailer, within its table and a top of its own
 -- @param table vehicle vehicle
 -- @param table tyre tyre
 -- @param float load load (t)
@@ -320,7 +320,7 @@ local function getRoadPressure(vehicle, tyre, load)
     if not vehicle.spec_rmsTyreWear.isTrailed then
         return pressure
     end
-    return math.max(math.min(pressure + C.PRESSURE.TOWED_ROAD_EXTRA, pressures[#pressures], C.AIR.INFLATOR_LIMIT), pressure)
+    return math.max(math.min(pressure + C.PRESSURE.TOWED_ROAD_EXTRA, pressures[#pressures], C.PRESSURE.TOWED_ROAD_TOP), pressure)
 end
 
 ---Works out the pressures the load of a wheel calls for, a tyre never weighed on roads before then having the one of roads

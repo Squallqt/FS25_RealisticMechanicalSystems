@@ -952,7 +952,7 @@
         <text name="rms_footcheck_hint_tyre_load" text="%s: быстро изнашивается, нагрузка больше, чем допускает размер."/>
         <text name="rms_footcheck_hint_tyre_field" text="%s: давление для поля. Подкачайте их до %s бар перед выездом на дорогу."/>
         <text name="rms_footcheck_hint_tyre_inflate" text="%s: %s бар вместо %s бар. Подкачайте шину."/>
-        <text name="rms_footcheck_hint_tyre_inflate_workshop" text="%s: %s бар вместо %s бар. Настройте давление в мастерской."/>
+        <text name="rms_footcheck_hint_tyre_inflate_workshop" text="%s: %s бар вместо %s бар. Используйте пистолет для подкачки или мастерскую."/>
         <text name="rms_footcheck_hint_tyre_inflate_high" text="%s: %s бар вместо %s бар. Выпустите немного воздуха."/>
         <text name="rms_footcheck_hint_tyre_inflate_cab" text="%s: %s бар вместо %s бар. Настройте давление из кабины."/>
         <text name="rms_footcheck_hint_tyre_leak" text="%s: протектор проколот, шина теряет воздух. Почините её."/>
@@ -1060,7 +1060,7 @@
         <text name="rms_tyre_air_effect_low" text="Недокачанная шина изнашивается быстрее."/>
         <text name="rms_tyre_air_effect_high" text="Перекачанная шина хуже держит в поле."/>
         <text name="rms_tyre_air_effect_overloaded" text="Нагрузка слишком велика для быстрой езды."/>
-        <text name="rms_tyre_air_effect_workshop" text="Это давление настраивается только в мастерской."/>
+        <text name="rms_tyre_air_effect_workshop" text="Нужен пистолет для подкачки или мастерская."/>
         <text name="rms_tyre_air_effect_leak" text="Шина проколота и теряет воздух."/>
         <text name="rms_tyre_air_effect_old_leak" text="Шина проколота и слишком стара для ремонта."/>
         <text name="rms_tyre_air_effect_cut" text="Шина разрезана, её нужно заменить."/>
@@ -1070,17 +1070,21 @@
         <text name="rms_tyre_air_effect_plug" text="Временный ремонт. Почините шину в мастерской."/>
         <text name="rms_inflator_name" text="Набор для подкачки шин"/>
         <text name="rms_inflator_function" text="С этим набором можно проверить и настроить давление в шинах. Чтобы накачать шину, подключите его к трактору или компрессору."/>
+        <text name="rms_gun_name" text="Пистолет для подкачки"/>
+        <text name="rms_gun_function" text="С этим пистолетом можно проверить и настроить давление в шинах, в том числе у грузовиков. Чтобы накачать шину, подключите его к трактору, грузовику или компрессору."/>
         <text name="rms_inflator_inflate" text="Накачать"/>
         <text name="rms_inflator_deflate" text="Спустить"/>
         <text name="rms_inflator_inflating" text="Идёт накачка..."/>
         <text name="rms_inflator_deflating" text="Идёт спуск воздуха..."/>
         <text name="rms_inflator_close" text="Закрыть кран"/>
         <text name="rms_inflator_read" text="Закройте кран, чтобы узнать давление."/>
+        <text name="rms_inflator_release" text="Отпустите курок, чтобы узнать давление."/>
         <text name="rms_hose_plug" text="Подключить шланг"/>
         <text name="rms_hose_unplug" text="Отключить шланг"/>
-        <text name="rms_hose_missing" text="Сначала подключите шланг к красному пневморазъёму трактора или к компрессору."/>
-        <text name="rms_hose_engine_off" text="Двигатель трактора выключен. Запустите его, чтобы подать воздух."/>
-        <text name="rms_inflator_limit" text="Этот набор не поднимает давление выше %s бар. Настройте давление в мастерской."/>
+        <text name="rms_hose_missing" text="Сначала подключите шланг к красному пневморазъёму трактора или грузовика либо к компрессору."/>
+        <text name="rms_hose_engine_off" text="Двигатель машины выключен. Запустите его, чтобы подать воздух."/>
+        <text name="rms_inflator_limit" text="Этот набор не поднимает давление выше %s бар. Используйте пистолет для подкачки или мастерскую."/>
+        <text name="rms_inflator_source_reached" text="Давление в шине сравнялось с давлением подаваемого воздуха."/>
         <text name="rms_inflator_lost" text="Эту шину нужно заменить."/>
         <text name="rms_hose_reach" text="Воздушный шланг не даёт отойти дальше. Отключение через %.1f м!"/>
         <text name="rms_plugkit_name" text="Набор жгутов для шин"/>
@@ -1092,7 +1096,7 @@
         <text name="rms_plugkit_lost" text="Эту шину нельзя починить. Её нужно заменить."/>
         <text name="rms_plugkit_empty" text="В этом наборе больше нет жгутов."/>
         <text name="rms_compressor_name" text="Компрессор 200 л"/>
-        <text name="rms_compressor_function" text="Этот компрессор подаёт воздух в набор для подкачки и воздуходувку, чтобы накачать шины и продуть радиаторы вашей техники и оборудования."/>
+        <text name="rms_compressor_function" text="Этот компрессор подаёт воздух в набор для подкачки, пистолет для подкачки и воздуходувку, чтобы накачать шины и продуть радиаторы вашей техники и оборудования."/>
         <text name="rms_compressor_pressure" text="Давление в баке"/>
         <text name="rms_tyre_cause_pressure" text="Износ от низкого давления"/>
         <text name="rms_tyre_legend_air" text="Зелёная зона: давление для поля и дороги"/>

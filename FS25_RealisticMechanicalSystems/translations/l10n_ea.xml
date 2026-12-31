@@ -952,7 +952,7 @@
         <text name="rms_footcheck_hint_tyre_load" text="%s: se gasta rápido, la carga supera lo que permite su medida."/>
         <text name="rms_footcheck_hint_tyre_field" text="%s: presión de campo. Ínflelas a %s bar antes de salir a la carretera."/>
         <text name="rms_footcheck_hint_tyre_inflate" text="%s: %s bar en lugar de %s bar. Ínflela."/>
-        <text name="rms_footcheck_hint_tyre_inflate_workshop" text="%s: %s bar en lugar de %s bar. Haga ajustar la presión en el taller."/>
+        <text name="rms_footcheck_hint_tyre_inflate_workshop" text="%s: %s bar en lugar de %s bar. Use la pistola de inflado o el taller."/>
         <text name="rms_footcheck_hint_tyre_inflate_high" text="%s: %s bar en lugar de %s bar. Desínflela un poco."/>
         <text name="rms_footcheck_hint_tyre_inflate_cab" text="%s: %s bar en lugar de %s bar. Ajuste la presión desde la cabina."/>
         <text name="rms_footcheck_hint_tyre_leak" text="%s: la banda de rodadura está perforada y la llanta pierde aire. Repárela."/>
@@ -1060,7 +1060,7 @@
         <text name="rms_tyre_air_effect_low" text="Una llanta poco inflada se desgasta más rápido."/>
         <text name="rms_tyre_air_effect_high" text="Una llanta muy inflada agarra menos en el campo."/>
         <text name="rms_tyre_air_effect_overloaded" text="La carga es demasiado alta para circular rápido."/>
-        <text name="rms_tyre_air_effect_workshop" text="Esta presión solo se ajusta en el taller."/>
+        <text name="rms_tyre_air_effect_workshop" text="Esta presión requiere la pistola de inflado o el taller."/>
         <text name="rms_tyre_air_effect_leak" text="La llanta está ponchada y pierde aire."/>
         <text name="rms_tyre_air_effect_old_leak" text="La llanta está ponchada y es demasiado vieja para repararla."/>
         <text name="rms_tyre_air_effect_cut" text="La llanta está cortada y debe reemplazarse."/>
@@ -1070,17 +1070,21 @@
         <text name="rms_tyre_air_effect_plug" text="Reparación provisional. Haga reparar la llanta en el taller."/>
         <text name="rms_inflator_name" text="Kit de inflado"/>
         <text name="rms_inflator_function" text="Con este kit, puede revisar y ajustar la presión de sus llantas. Para inflar, conéctelo a un tractor o a un compresor."/>
+        <text name="rms_gun_name" text="Pistola de inflado"/>
+        <text name="rms_gun_function" text="Con esta pistola, puede revisar y ajustar la presión de sus llantas, incluidas las de camión. Para inflar, conéctela a un tractor, a un camión o a un compresor."/>
         <text name="rms_inflator_inflate" text="Inflar"/>
         <text name="rms_inflator_deflate" text="Desinflar"/>
         <text name="rms_inflator_inflating" text="Inflado en curso..."/>
         <text name="rms_inflator_deflating" text="Desinflado en curso..."/>
         <text name="rms_inflator_close" text="Cerrar la válvula"/>
         <text name="rms_inflator_read" text="Cierre la válvula para leer la presión."/>
+        <text name="rms_inflator_release" text="Suelte el gatillo para leer la presión."/>
         <text name="rms_hose_plug" text="Conectar la manguera"/>
         <text name="rms_hose_unplug" text="Desconectar la manguera"/>
-        <text name="rms_hose_missing" text="Primero conecte la manguera al acople de aire rojo de un tractor o a un compresor."/>
-        <text name="rms_hose_engine_off" text="El motor del tractor está apagado. Enciéndalo para suministrar aire."/>
-        <text name="rms_inflator_limit" text="Este kit no supera los %s bar. Ajuste la presión en el taller."/>
+        <text name="rms_hose_missing" text="Primero conecte la manguera al acople de aire rojo de un tractor o de un camión, o a un compresor."/>
+        <text name="rms_hose_engine_off" text="El motor del vehículo está apagado. Enciéndalo para suministrar aire."/>
+        <text name="rms_inflator_limit" text="Este kit no supera los %s bar. Use la pistola de inflado o el taller."/>
+        <text name="rms_inflator_source_reached" text="La llanta alcanzó la presión del aire disponible."/>
         <text name="rms_inflator_lost" text="Esta llanta debe reemplazarse."/>
         <text name="rms_hose_reach" text="La manguera de aire le impide ir más lejos. ¡Desactivación en %.1f m!"/>
         <text name="rms_plugkit_name" text="Kit de reparación con mechas"/>
@@ -1092,7 +1096,7 @@
         <text name="rms_plugkit_lost" text="Esta llanta no se puede reparar. Debe reemplazarse."/>
         <text name="rms_plugkit_empty" text="A este kit no le quedan mechas."/>
         <text name="rms_compressor_name" text="Compresor 200 l"/>
-        <text name="rms_compressor_function" text="Este compresor suministra aire al kit de inflado y al soplador para inflar las llantas y limpiar los radiadores de sus vehículos y equipos."/>
+        <text name="rms_compressor_function" text="Este compresor suministra aire al kit de inflado, a la pistola de inflado y al soplador para inflar las llantas y limpiar los radiadores de sus vehículos y equipos."/>
         <text name="rms_compressor_pressure" text="Presión del tanque"/>
         <text name="rms_tyre_cause_pressure" text="Desgaste por presión demasiado baja"/>
         <text name="rms_tyre_legend_air" text="Zona verde: presiones de campo y de carretera"/>

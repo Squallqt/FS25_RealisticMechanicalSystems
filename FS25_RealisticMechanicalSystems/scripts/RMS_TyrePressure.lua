@@ -205,6 +205,16 @@ function RMS_TyrePressure.getPurgeFlow(volume)
     return C.flow * (volume / C.volume) ^ C.exponent
 end
 
+---Returns the free air a hose lets through from its source to a tyre
+-- @param float pressure pressure of the tyre (bar)
+-- @param float sourcePressure pressure of the source (bar)
+-- @return float flow flow (l/min), 0 once both pressures are the same
+function RMS_TyrePressure.getHoseFlow(pressure, sourcePressure)
+    local C = RMS_Config.TYRES.AIR
+    local ratio = (pressure + C.ATMOSPHERE) / (sourcePressure + C.ATMOSPHERE)
+    return C.COMPRESSOR_FLOW * math.sqrt(1 - math.clamp((ratio - C.CRITICAL_RATIO) / (1 - C.CRITICAL_RATIO), 0, 1) ^ 2)
+end
+
 ---Returns what the open valve of a tyre lets through, for each bar before it
 -- @param float volume air it holds (l)
 -- @return float flow free air (l/min) by absolute bar
