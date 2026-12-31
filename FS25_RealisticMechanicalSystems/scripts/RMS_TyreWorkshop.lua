@@ -479,9 +479,29 @@ function RMS_TyreWorkshop.readGroup(vehicle, group)
         status = status or getStatus(vehicle, worst), isDue = worstShare >= 1, replacementShare = worstShare }
 end
 
+---Returns the job the tyres and tracks of a group call for
+-- @param table vehicle vehicle
+-- @param table group group of RMS_TyreWear
+-- @return string? job RMS_TyreWorkshop.JOB, nil when they call for none
+local function getGroupJob(vehicle, group)
+    local hasRepair, hasLoss, isLow = false, false, false
+    for _, part in ipairs(group.parts) do
+        hasLoss = hasLoss or RMS_TyreWear.getReplacementShare(vehicle, part) >= 1
+        for _, tyre in ipairs(part.tyres) do
+            local air = readAir(vehicle, part, tyre)
+            if air ~= nil then
+                hasLoss = hasLoss or air.isLost
+                hasRepair = hasRepair or RMS_TyreAir.getIsRepairable(vehicle, part, tyre)
+                isLow = isLow or air.state == "low" or air.state == "high" or air.state == "flat"
+            end
+        end
+    end
+    return hasLoss and JOB.NEW or hasRepair and JOB.REPAIR or isLow and JOB.PRESSURE or nil
+end
+
 ---Reads the groups a player sees, the tyres a steel track covers only once due
 -- @param table vehicle vehicle
--- @return table readings readings from front to rear, empty on a vehicle without tyre wear
+-- @return table readings readings from front to rear with the job of those due, empty on a vehicle without tyre wear
 function RMS_TyreWorkshop.readGroups(vehicle)
     local readings = {}
     if not RMS_TyreWear.getIsFollowed(vehicle) then
@@ -490,6 +510,7 @@ function RMS_TyreWorkshop.readGroups(vehicle)
     for _, group in ipairs(vehicle.spec_rmsTyreWear.groups) do
         local reading = RMS_TyreWorkshop.readGroup(vehicle, group)
         if reading.isDue or not group.parts[1].isCovered then
+            reading.job = reading.isDue and getGroupJob(vehicle, group) or nil
             table.insert(readings, reading)
         end
     end
@@ -587,22 +608,15 @@ end
 -- @param string? choice choice of getChoices
 -- @return string job RMS_TyreWorkshop.JOB
 function RMS_TyreWorkshop.getDefaultJob(vehicle, choice)
-    local hasRepair, hasLoss, isLow = false, false, false
+    local position, calledJobs = RMS_TyreWorkshop.getPosition(choice), {}
     for _, group in ipairs(vehicle.spec_rmsTyreWear.groups) do
-        local position = RMS_TyreWorkshop.getPosition(choice)
-        for _, part in ipairs((position == nil or group.position == position) and group.parts or {}) do
-            hasLoss = hasLoss or RMS_TyreWear.getReplacementShare(vehicle, part) >= 1
-            for _, tyre in ipairs(part.tyres) do
-                local air = readAir(vehicle, part, tyre)
-                if air ~= nil then
-                    hasLoss = hasLoss or air.isLost
-                    hasRepair = hasRepair or RMS_TyreAir.getIsRepairable(vehicle, part, tyre)
-                    isLow = isLow or air.state == "low" or air.state == "high" or air.state == "flat"
-                end
-            end
+        local job = (position == nil or group.position == position) and getGroupJob(vehicle, group) or nil
+        if job ~= nil then
+            calledJobs[job] = true
         end
     end
-    local job = hasLoss and JOB.NEW or hasRepair and JOB.REPAIR or isLow and JOB.PRESSURE or JOB.NEW
+    local job = calledJobs[JOB.NEW] and JOB.NEW or calledJobs[JOB.REPAIR] and JOB.REPAIR or calledJobs[JOB.PRESSURE] and JOB.PRESSURE
+        or JOB.NEW
     return RMS_TyreWorkshop.getIsJobUseful(vehicle, choice, job) and job or JOB.NEW
 end
 

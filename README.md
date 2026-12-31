@@ -252,6 +252,7 @@ Left of the speed dial, RMS shows the dashboard of the machine's age and equipme
 - **Its controllers light a lamp for the faults they detect.** A gearbox fault turns the gearbox oil lamp into a gear with an exclamation mark; a PTO, front-wheel drive or diff lock fault turns its own symbol orange or red; the others light their lamp or the warning triangle. As a fault appears, its lamp blinks with a beep, the brake lamp staying steady, and the triangle flashes with it. A PTO that drops out, will not engage, will not turn or will not release, a gearbox that slips or misses a gear, and a remote valve that does not follow light their lamp from the moment it happens until the engine stops; a dead sensor or solenoid lights it again at every start.
 - **Recent machines carry a controller for each function.** A large tractor built from 2003 and a tractor whose engine is Stage IV or V add Brakes, Front Axle Suspension, Steering, Lighting and Armrest controllers, a harvester of the same generation Steering and Lighting; a tractor with an ISOBUS socket adds an ISOBUS controller; a harvester a Header Control, and a forage harvester a Metal Detector. Each watches its own parts: a trailer brake valve that no longer builds its pressure lights the brake lamp orange; an automatic park brake whose control has failed no longer applies itself, though it still applies by hand; a failed front axle height sensor locks the suspension, which then rides like the rear axle, and a leaking suspension cylinder lets the front settle on its stops once the engine stops, and rise again once it runs with the park brake released, then stay down on the move; a failed guidance wheel angle sensor refuses the automatic steering; a failed armrest lever sensor leaves a hydraulic function deaf to its lever; a failed ISOBUS controller keeps an implement plugged in over ISOBUS from starting; a failed header clutch keeps the harvest from starting; a failed auger solenoid keeps the unloading auger folded; a blown bulb is seen as it blows. They light the warning triangle orange, or the brake lamp, and store their code; the scan finds the electronic ones.
 - **An older machine, and a car or a truck of any year,** shows its lamps alone, without a figure, beside its water gauge.
+- **A cab screen that writes the battery voltage in figures**, from the game or from DashboardLive, shows the voltage of RMS, `24 V` machines included. A needle or a bar keeps its own value, and so does the voltage of a traction battery.
 
 ## Engine Load
 
@@ -471,6 +472,50 @@ These commands serve to test the mod. Unless noted, a command acts on the vehicl
 | `rms_setTyreAir <bar\|road\|field> [front\|rear\|support\|towed\|left\|right]` | Sets the pressure of the tyres: in bar, `road` for the one of roads, `field` for the lowest one of fields |
 | `rms_setPuncture <slow\|fast\|none> [front\|rear\|support\|towed\|left\|right]` | Makes a hole in the tyres: `slow` empties them in ten hours, `fast` in minutes and cannot be repaired, `none` makes them whole again |
 | `rms_setSoot <0.0-1.44>` | Sets the soot of the particulate filter: `1` calls a regeneration, `1.44` saturates the filter |
+
+## For Modders
+
+RMS lends its readings to cabs and to other mods. They read what the player already knows of a machine and change nothing on it. The names below stay the same from one release to the next.
+
+### In the XML of a machine or a screen
+
+RMS adds these values to the dashboards of the game: `rms.lamp`, `rms.fourWheelDrive`, `rms.differentialLock`, `rms.parkBrakeEngaged`, `rms.gearboxOilTemperature` (up to 150 °C, 0 on a machine whose RMS dashboard does not show it) and `rms.circuitVoltage` (up to 30 V). Needles and bars start at 0. Without power each of these figures reads 0 and each of these states is off, as on the RMS dashboard. `rms.lamp` takes the lamp in `rmsLamp` and lights with the one of the RMS dashboard, blinking included: `pto`, `frontDrive` and `diffLock` for their faults, and also while they are engaged; `rmsLampColor` (`RED`, `AMBER`, `GREEN` or `BLUE`) keeps it to one colour.
+
+```xml
+<rms>
+    <dashboards>
+        <dashboard displayType="VISIBILITY" valueType="rms.lamp" rmsLamp="engineOil" node="lampOil"/>
+    </dashboards>
+</rms>
+```
+
+`vehicle.rms.dashboards` is read by RMS alone. The same line also works in `vehicle.dashboard.default` and in a shared screen, where the game skips it with a warning in the log when RMS is missing.
+
+Lamps: `engineOil`, `battery`, `coolant`, `engine`, `brakes`, `parkBrake`, `preheat`, `particulateFilter`, `adBlue`, `service`, `gearboxOil`, `gearbox`, `pto`, `frontDrive`, `diffLock`, `fanReversal`, `tractionBattery`, `limitedPower` and `warning`.
+
+### In Lua
+
+Read the table once the savegame is loaded: a mod whose name comes first is loaded before RMS.
+
+```lua
+local api = FS25_RealisticMechanicalSystems ~= nil and FS25_RealisticMechanicalSystems.RMS_Api or nil
+```
+
+| Function | Returns |
+| --- | --- |
+| `getIsTracked(vehicle)` | `true` when RMS follows the machine |
+| `getLamps(vehicle)` | `OFF`, `AMBER`, `RED`, `GREEN` or `BLUE` for each lamp the machine carries, blinking with the RMS dashboard while it shows this machine, steady otherwise |
+| `getGauges(vehicle)` | `coolantTemperature`, `gearboxOilTemperature`, `voltage` and `engineLoad` (0 to 1), those its dashboard shows now |
+| `getDrivetrain(vehicle)` | `fourWheelDrive`, `differentialLock`, `isAutomatic` and `parkBrake` |
+| `getReportedCondition(vehicle)` | `condition`, `text`, `isComplete`, `systems` and `hours` since, from the last inspection, or from a complete one before it while both hold; `isOutdated` once that inspection no longer holds, as the workshop shows it |
+| `getKnownFaults(vehicle)` | `name`, `stageText`, `stage` and `stageCount` of each breakdown the player found |
+| `getNextService(vehicle)` | `text`, `isOverdue`, and `hoursLeft` or `monthsLeft` |
+| `getGreasing(vehicle)` | `duePoints`, `totalPoints` and `status` (`done`, `due` or `late`), implements included |
+| `getTyres(vehicle)` | `name`, `position`, `isTrack`, `text` and `job` for each axle, implements included; `job` is `replace`, `repair` or `inflate`, `nil` with nothing to do now |
+| `getWorkshop(vehicle)` | `text` and `hoursLeft` of the work under way |
+| `getEnginePower(vehicle)` | the power the software and the derates leave, then the stock power (kW); the loss of a breakdown is left out |
+
+A function returns `nil` on a machine RMS does not follow, `getIsTracked` `false` and `getTyres` an empty list. `RMS_Api.VERSION` is `1`.
 
 ## Changelog
 

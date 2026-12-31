@@ -185,6 +185,7 @@ source(g_currentModDirectory .. "scripts/RMS_Leasing.lua")
 source(g_currentModDirectory .. "scripts/RMS_Welcome.lua")
 source(g_currentModDirectory .. "scripts/RMS_HudLayout.lua")
 source(g_currentModDirectory .. "scripts/RMS_Hud.lua")
+source(g_currentModDirectory .. "scripts/RMS_Api.lua")
 source(g_currentModDirectory .. "scripts/RMS_HeldKeys.lua")
 source(g_currentModDirectory .. "scripts/RMS_ToolCheckSound.lua")
 source(g_currentModDirectory .. "scripts/RMS_HitchAim.lua")
@@ -937,8 +938,7 @@ function RMS_Main.populateCellForItemInSection(frame, superFunc, list, section, 
     if spec == nil or spec.isUntracked then
         return
     end
-    local condition, isComplete = vehicle:getReportedCondition()
-    local _, isOutdated = vehicle:getInspectionReportAge()
+    local condition, isComplete, isOutdated = vehicle:getReportedCondition()
     local conditionLabel = cell:getAttribute("damage")
     conditionLabel:setText(RMS_Utils.describeCondition(condition, isComplete))
     if isOutdated then

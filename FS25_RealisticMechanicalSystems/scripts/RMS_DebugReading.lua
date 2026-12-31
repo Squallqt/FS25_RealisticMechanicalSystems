@@ -434,9 +434,8 @@ local function readService(vehicle, spec, groups)
         item("ISOBUS socket", yesNo(RMS_DiagnosticTool.getHasIsobusSocket(vehicle))),
         item("front axle", RMS_Breakdowns.getFrontAxleState(vehicle))}))
 
-    local report = R.getReferenceReport(vehicle)
+    local report, hours, isOutdated = R.getReferenceReport(vehicle)
     if report ~= nil then
-        local hours, isOutdated = vehicle:getInspectionReportAge()
         local kind = report.type == R.STATUS.INSPECTION and plainKey(report.firstChoice) .. " inspection" or plainKey(report.type)
         table.insert(rows, itemsRow("Report", {item(kind, string.format("%.1f h ago%s", hours, isOutdated and " (out of date)" or ""), isOutdated)}))
     else
@@ -761,14 +760,12 @@ local function readFaults(vehicle, spec, reading)
     end
     table.sort(reading.faults, function(a, b) return a.name < b.name end)
 
-    local colors, LAMP = RMS_Breakdowns.COLORS, RMS_DebugReading.LAMP
-    local lampOf = {[colors.CRITICAL] = LAMP.RED, [colors.WARNING] = LAMP.AMBER, [colors.COOL] = LAMP.BLUE, [RMS_Hud.GAME_GREEN_TINT] = LAMP.GREEN}
-    local lampColors = RMS_Hud.getLampColors(vehicle, vehicle:getMotorState(), RMS_Hud.getCvtFaultColor(vehicle), vehicle:getNextService(), {}, {})
+    local LAMP, colorNames = RMS_DebugReading.LAMP, RMS_Hud.readLamps(vehicle)
     local lamps = {}
     for _, id in ipairs(RMS_Hud.INDICATOR_ORDER) do
-        if lampColors[id] ~= colors.DEFAULT and R.getIsTelltaleFitted(vehicle, id) then
-            table.insert(lamps, {id = id, text = RMS_DebugReading.getLampName(id),
-                color = lampOf[RMS_Hud.getLitLampColor(id, lampColors[id], vehicle)]})
+        local color = LAMP[colorNames[id]]
+        if color ~= nil then
+            table.insert(lamps, {id = id, text = RMS_DebugReading.getLampName(id), color = color})
         end
     end
     local readCodes, powerFault = RMS_DiagnosticTool.readFaultCodes(vehicle)

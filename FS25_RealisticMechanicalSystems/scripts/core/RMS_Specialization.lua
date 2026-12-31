@@ -202,6 +202,7 @@ source(g_currentModDirectory .. "scripts/core/RMS_Greasing.lua")
 source(g_currentModDirectory .. "scripts/core/RMS_Drivetrain.lua")
 source(g_currentModDirectory .. "scripts/core/RMS_Steering.lua")
 source(g_currentModDirectory .. "scripts/core/RMS_ElectricDrive.lua")
+source(g_currentModDirectory .. "scripts/RMS_CabDisplays.lua")
 
 -- the short name each wear cause is saved under, system by system
 RealisticMechanicalSystems.WEAR_CAUSE_ALIASES = {
@@ -274,6 +275,11 @@ function RealisticMechanicalSystems.raiseRMSDirty(vehicle, groupBits)
     end
 
     vehicle:raiseDirtyFlags(spec.rmsDirtyFlag)
+end
+
+---
+function RealisticMechanicalSystems:onRegisterDashboardValueTypes()
+    RMS_CabDisplays.register(self)
 end
 
 ---Sets the user exclusion flag and replicates it
@@ -449,6 +455,7 @@ local function getSyncGroups()
         { group = GROUP.TELEMETRY, watches = {
             watch("workedMs", 60000.0), watch("_fuelUsageRaw", 0.3),
             watch("engineWorkShare", 0.01), watch("motorDemand", 0.01),
+            watch("engineTorqueCap", 0.01), watch("engineRpmCap", 0.5),
             watch("drivenWheelSlip", 0.01),
             watch(function(_, spec) return spec.fuelReading.isParticulateFilterRegenerating end),
             watch(RMS_DiagnosticTool.getRegenerationState), watch(RMS_DiagnosticTool.getRegenerationProgress, 0.01),
@@ -718,6 +725,7 @@ function RealisticMechanicalSystems.initSpecialization()
     local entry = base .. ".serviceRecords.entry(?)"
     register(entry, LOG_ENTRY_ATTRIBUTES)
     register(entry .. ".stateThen", LOG_CONDITION_ATTRIBUTES)
+    RMS_CabDisplays.registerXMLPaths(schema)
     schema:setXMLSpecializationType()
 
     RMS_Thermal.registerReversibleFan()
@@ -744,6 +752,7 @@ function RealisticMechanicalSystems.registerEventListeners(vehicleType)
     SpecializationUtil.registerEventListener(vehicleType, "onDelete", RealisticMechanicalSystems)
     SpecializationUtil.registerEventListener(vehicleType, "onLoad", RealisticMechanicalSystems)
     SpecializationUtil.registerEventListener(vehicleType, "onPostLoad", RealisticMechanicalSystems)
+    SpecializationUtil.registerEventListener(vehicleType, "onRegisterDashboardValueTypes", RealisticMechanicalSystems)
     SpecializationUtil.registerEventListener(vehicleType, "onSaleItemSet", RealisticMechanicalSystems)
 end
 

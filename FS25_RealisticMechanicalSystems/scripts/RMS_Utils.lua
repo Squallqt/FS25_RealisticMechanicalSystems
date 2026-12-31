@@ -4155,8 +4155,8 @@ end
 -- @param table vehicle vehicle
 -- @return table reading texts, colours and ratios of the reading
 function RMS_Utils.getInspectionReading(vehicle)
-    local reportHours, isOutdated = vehicle:getInspectionReportAge()
-    local condition, isConditionComplete = vehicle:getReportedCondition()
+    local reportHours = vehicle:getInspectionReportAge()
+    local condition, isConditionComplete, isOutdated = vehicle:getReportedCondition()
     return {
         isOutdated = isOutdated,
         ageText = RMS_Utils.formatReportAge(reportHours),

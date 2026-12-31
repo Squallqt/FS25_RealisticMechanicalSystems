@@ -1591,22 +1591,27 @@ local function getReportAge(vehicle, report)
     return hours, isOutdated
 end
 
----Returns the report the screens read their figures from
+---Returns the report the screens and the other mods read their figures from: the last one, or a complete one before it while both hold
 -- @return table? report log entry, nil without a report
+-- @return float? hours work hours since this report
+-- @return boolean isOutdated true when this report no longer holds
 function RealisticMechanicalSystems:getReferenceReport()
     local log = self.spec_RealisticMechanicalSystems.serviceRecords
-    local newest = nil
+    local newest, newestHours = nil, nil
     for index = #log, 1, -1 do
         local entry = log[index]
-        if RealisticMechanicalSystems.getHasReport(entry) then
-            newest = newest or entry
-            if RealisticMechanicalSystems.getIsFullReport(entry) then
-                local _, isOutdated = getReportAge(self, entry)
-                return isOutdated and newest or entry
+        local isFull = RealisticMechanicalSystems.getIsFullReport(entry)
+        if RealisticMechanicalSystems.getHasReport(entry) and (newest == nil or isFull) then
+            local hours, isOutdated = getReportAge(self, entry)
+            if isFull and not isOutdated or newest == nil and isOutdated then
+                return entry, hours, isOutdated
+            elseif isFull then
+                break
             end
+            newest, newestHours = entry, hours
         end
     end
-    return newest
+    return newest, newestHours, false
 end
 
 ---Returns the newest complete report with part wear and its age
@@ -1626,17 +1631,18 @@ end
 
 ---Returns the condition the reference report recorded
 -- @return float condition condition, 0 without a log, 1 without a report
--- @return boolean? isComplete true from a complete report
+-- @return boolean? isComplete true from a complete report, nil without a report
+-- @return boolean isOutdated true when this report no longer holds
 function RealisticMechanicalSystems:getReportedCondition()
     if #self.spec_RealisticMechanicalSystems.serviceRecords == 0 then
-        return 0
+        return 0, nil, false
     end
 
-    local report = RealisticMechanicalSystems.getReferenceReport(self)
+    local report, _, isOutdated = RealisticMechanicalSystems.getReferenceReport(self)
     if report ~= nil then
-        return report.stateThen.condition, RealisticMechanicalSystems.getIsFullReport(report)
+        return report.stateThen.condition, RealisticMechanicalSystems.getIsFullReport(report), isOutdated
     end
-    return 1.0
+    return 1.0, nil, false
 end
 
 ---Tells how old the newest inspection report is, and whether it still holds
@@ -2815,7 +2821,30 @@ local function getClockHours(hour, workHours)
     return hours
 end
 
----Returns how long a service keeps the machine, the hours its workshop is closed counted
+---Returns the hours on the clock a service takes from the time it counts from, the hours its workshop is closed counted
+-- @param table vehicle vehicle
+-- @param string serviceKind RealisticMechanicalSystems.STATUS of the service
+-- @param string? firstChoice first option of the service
+-- @param string? secondChoice second option of the service
+-- @param string? otherWorkshop workshop, nil for the vehicle's
+-- @return float duration hours from getServiceCountStart
+local function getCountedDuration(vehicle, serviceKind, firstChoice, secondChoice, otherWorkshop)
+    local spec = vehicle.spec_RealisticMechanicalSystems
+    if serviceKind == RealisticMechanicalSystems.STATUS.READY then
+        return 0
+    end
+    local workshopKind = otherWorkshop or spec.workshopKind
+    local workTime = vehicle:getIsInWorkshop() and getServiceTimeLeft(spec)
+        or getServiceWorkDurationMs(vehicle, serviceKind, firstChoice, secondChoice, workshopKind)
+    if workTime <= 0 then
+        return 0
+    elseif RMS_Main:getIsWorkshopAlwaysOpen(workshopKind) then
+        return workTime / 3600000
+    end
+    return getClockHours(getServiceCountStart(spec) / 3600000 % 24, workTime / 3600000)
+end
+
+---Returns how long a service keeps the machine from now, the hours its workshop is closed counted
 -- @param string? serviceKind RealisticMechanicalSystems.STATUS of the service, nil for the running one
 -- @param string? firstChoice first option of the service
 -- @param string? secondChoice second option of the service
@@ -2823,19 +2852,9 @@ end
 -- @return float duration hours the service takes on the clock
 function RealisticMechanicalSystems:getWorkshopDuration(serviceKind, firstChoice, secondChoice, otherWorkshop)
     local spec = self.spec_RealisticMechanicalSystems
-    serviceKind = serviceKind or spec.currentState
-    if serviceKind == RealisticMechanicalSystems.STATUS.READY then
-        return 0
-    end
-    local workshopKind = otherWorkshop or spec.workshopKind
-    local workTime = self:getIsInWorkshop() and getServiceTimeLeft(spec)
-        or getServiceWorkDurationMs(self, serviceKind, firstChoice, secondChoice, workshopKind)
-    if workTime <= 0 then
-        return 0
-    elseif RMS_Main:getIsWorkshopAlwaysOpen(workshopKind) then
-        return workTime / 3600000
-    end
-    return getClockHours(getServiceCountStart(spec) / 3600000 % 24, workTime / 3600000)
+    local duration = getCountedDuration(self, serviceKind or spec.currentState, firstChoice, secondChoice, otherWorkshop)
+    -- a closed workshop takes no step, the clock runs on
+    return math.max(duration - (RMS_Thermal.getWorldTimeMS() - getServiceCountStart(spec)) / 3600000, 0)
 end
 
 ---Returns when a service would end
@@ -2852,7 +2871,7 @@ function RealisticMechanicalSystems:getWorkshopFinishTime(serviceKind, firstChoi
         return 0
     end
     local newestFirst, newestSecond = self:getNewestServiceChoices()
-    local duration = self:getWorkshopDuration(serviceKind, firstChoice or newestFirst, secondChoice or newestSecond, otherWorkshop)
+    local duration = getCountedDuration(self, serviceKind, firstChoice or newestFirst, secondChoice or newestSecond, otherWorkshop)
     if duration <= 0 then
         return environment.dayTime / 3600000, 0
     end

@@ -932,18 +932,22 @@ PowerConsumer.getMaxPtoRpm = Utils.overwrittenFunction(PowerConsumer.getMaxPtoRp
     return math.min(rpm, (spec.engineRpmCap or math.huge) - RPM_CAP_RAMP) / ptoRatio
 end)
 
+---Returns the share of its torque the breakdowns and the worn parts leave the engine, the same at every speed
+-- @param table vehicle vehicle
+-- @return float share share, 0.2 to 1
+function RMS_Breakdowns.getFaultTorqueShare(vehicle)
+    local effect = vehicle.spec_RealisticMechanicalSystems.faultEffects.ENGINE_TORQUE_CHANGE
+    return effect ~= nil and math.max(1 + effect.value, 0.2) or 1
+end
+
 ---
 VehicleMotor.getTorqueCurveValue = Utils.overwrittenFunction(VehicleMotor.getTorqueCurveValue, function(self, superFunc, rpm)
     local torque = superFunc(self, rpm)
     local vehicle = self.vehicle
     local spec = getLoadedSpec(vehicle)
     if spec ~= nil then
-        local effect = spec.faultEffects.ENGINE_TORQUE_CHANGE
-        if effect ~= nil then
-            torque = torque * math.max((1 + effect.value), 0.2)
-        end
-        torque = torque * RMS_EngineRemap.getTorqueFactor(vehicle) * RMS_Breakdowns.getTorqueLimit(vehicle)
-            * getSpeedCapShare(vehicle, rpm)
+        torque = torque * RMS_Breakdowns.getFaultTorqueShare(vehicle) * RMS_EngineRemap.getTorqueFactor(vehicle)
+            * RMS_Breakdowns.getTorqueLimit(vehicle) * getSpeedCapShare(vehicle, rpm)
     end
     return torque
 end)

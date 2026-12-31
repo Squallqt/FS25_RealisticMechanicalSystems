@@ -145,6 +145,7 @@ function RMS_Hud:new()
     end
     self.lampStates = {}
     self.lampColors, self.routineLamps, self.resolvedLamps = {}, {}, {}
+    self.drawnLoop = 0
     self.dashboardLamps = { count = 0 }
     self.telemetryText = {}
     self.shownMasses = {}
@@ -180,6 +181,7 @@ function RMS_Hud:setVehicle(vehicle)
     end
     self.vehicle = vehicle
     self.lampStates = {}
+    self.drawnLoop = 0
     self.vehicleDashboard = nil
     self.powerReading = nil
 end
@@ -456,16 +458,14 @@ end
 -- @param table? nextService next service
 -- @param table lampColors colors by lamp, filled
 -- @param table isRoutine routine lamps by lamp, filled
--- @param boolean? isUnpowered no current in the circuit, read when nil
+-- @param boolean isUnpowered no current in the circuit
+-- @param boolean? isDrawn true when the dashboard draws them, a lamp then staying lit until the ignition is off
 -- @return table lampColors colors by lamp
 -- @return table isRoutine routine lamps by lamp
-function RMS_Hud.getLampColors(vehicle, motorState, cvtFaultColor, nextService, lampColors, isRoutine, isUnpowered)
+function RMS_Hud.getLampColors(vehicle, motorState, cvtFaultColor, nextService, lampColors, isRoutine, isUnpowered, isDrawn)
     local spec = vehicle.spec_RealisticMechanicalSystems
     local colors = RMS_Breakdowns.COLORS
     local priority = RMS_Breakdowns.COLOR_RANK
-    if isUnpowered == nil then
-        isUnpowered = RMS_Electrical.getIsUnpowered(vehicle)
-    end
     local isOff = motorState == MotorState.OFF or isUnpowered
 
     -- a routine lamp is a check or a normal operation: no blink, no beep
@@ -474,8 +474,11 @@ function RMS_Hud.getLampColors(vehicle, motorState, cvtFaultColor, nextService, 
         isRoutine[id] = nil
         local light = spec.faultLamps[id]
         if light ~= nil then
-            light.isActive = not isOff and not light.darkWhen(vehicle) and (light.isActive or light.litWhen(vehicle))
-            if light.isActive then
+            local isLit = not isOff and not light.darkWhen(vehicle) and (light.isActive or light.litWhen(vehicle))
+            if isDrawn then
+                light.isActive = isLit
+            end
+            if isLit then
                 lampColors[id] = light.color
             end
             for faultId, color in pairs(light.seenColors) do
@@ -568,6 +571,126 @@ function RMS_Hud.getLampColors(vehicle, motorState, cvtFaultColor, nextService, 
     return lampColors, isRoutine
 end
 
+---Tells whether the gauges and the screen are powered: from the ignition on, while the circuit has current
+-- @param integer motorState MotorState
+-- @param boolean isUnpowered no current in the circuit
+-- @return boolean isPowered true when they are
+function RMS_Hud.getIsPowered(motorState, isUnpowered)
+    return motorState ~= MotorState.OFF and not isUnpowered
+end
+
+---Returns the colour of the park brake lamp
+-- @param table vehicle vehicle
+-- @param boolean isPowered true when the dashboard is powered
+-- @return table color rgba color
+function RMS_Hud.getParkBrakeColor(vehicle, isPowered)
+    local colors = RMS_Breakdowns.COLORS
+    return isPowered and RMS_Drivetrain.getIsParkBrakeEngaged(vehicle) and colors.CRITICAL or colors.DEFAULT
+end
+
+---Returns the name of the colour of a lamp
+-- @param table? color rgba color, nil for an unlit lamp
+-- @return string name "RED", "AMBER", "GREEN", "BLUE" or "OFF"
+local function getColorName(color)
+    local colors = RMS_Breakdowns.COLORS
+    if color == colors.CRITICAL then
+        return "RED"
+    elseif color == colors.WARNING then
+        return "AMBER"
+    elseif color == colors.COOL then
+        return "BLUE"
+    elseif color == RMS_Hud.GAME_GREEN_TINT then
+        return "GREEN"
+    end
+    return "OFF"
+end
+
+---Returns the colour of the PTO symbol without a fault
+-- @param boolean isTurning true while the PTO turns
+-- @param table idleColor rgba color of a PTO at rest
+-- @return table color rgba color
+local function getPtoColor(isTurning, idleColor)
+    return isTurning and RMS_Hud.GAME_GREEN_TINT or idleColor
+end
+
+---Returns the colour a symbol of the drivetrain or the PTO has without a fault
+-- @param string id lamp
+-- @param table vehicle vehicle
+-- @param float time time of the blink (ms)
+-- @return table? color rgba color, nil for another lamp and on a dashboard without the symbol
+local function getSymbolStateColor(id, vehicle, time)
+    if id == "pto" and RealisticMechanicalSystems.getIsTelltaleFitted(vehicle, id) then
+        return getPtoColor(RMS_Utils.getPtoDisplay(vehicle), RMS_Breakdowns.COLORS.DEFAULT)
+    elseif id == "diffLock" and RMS_Drivetrain.getIsAvailable(vehicle) then
+        return RMS_Hud.getDiffLockColor(RMS_Drivetrain.getState(vehicle), time)
+    elseif id == "frontDrive" and RMS_Drivetrain.getIsAvailable(vehicle) and RMS_Drivetrain.getHasCenterDifferential(vehicle) then
+        return RMS_Hud.getFrontWheelDriveColor(RMS_Drivetrain.getState(vehicle), vehicle)
+    end
+    return nil
+end
+
+---Returns the colour of a symbol of the drivetrain or the PTO, its fault first
+-- @param table faultColor rgba color of its fault
+-- @param table shownColor rgba color its fault shows now, blinking
+-- @param table stateColor rgba color without a fault
+-- @return table color rgba color
+local function getSymbolColor(faultColor, shownColor, stateColor)
+    return faultColor ~= RMS_Breakdowns.COLORS.DEFAULT and shownColor or stateColor
+end
+
+---Tells whether the lamp of the gearbox oil gives its place to the fault of the gearbox
+-- @param table lampColors colors by lamp
+-- @return boolean isReplaced true when it does
+local function getIsOilLampReplaced(lampColors)
+    return lampColors.gearbox ~= RMS_Breakdowns.COLORS.DEFAULT
+end
+
+---Reads the lamps a machine carries
+-- @param table vehicle vehicle
+-- @param table? hud dashboard that has just drawn them, read as it shows them, nil to read a lamp that blinks as lit
+-- @return table lamps color name by lamp
+function RMS_Hud.readLamps(vehicle, hud)
+    local motorState, isUnpowered = vehicle:getMotorState(), RMS_Electrical.getIsUnpowered(vehicle)
+    local isPowered = RMS_Hud.getIsPowered(motorState, isUnpowered)
+    local time = hud ~= nil and g_time or 0
+    local lampColors = hud ~= nil and hud.lampColors
+        or RMS_Hud.getLampColors(vehicle, motorState, RMS_Hud.getCvtFaultColor(vehicle), vehicle:getNextService(), {}, {}, isUnpowered)
+    local lamps = {}
+    for _, id in ipairs(RMS_Hud.INDICATOR_ORDER) do
+        local stateColor = getSymbolStateColor(id, vehicle, time)
+        if stateColor ~= nil or RealisticMechanicalSystems.getIsTelltaleFitted(vehicle, id) then
+            local color = hud ~= nil and hud.resolvedLamps[id] or RMS_Hud.getLitLampColor(id, lampColors[id], vehicle)
+            if stateColor ~= nil and isPowered then
+                color = getSymbolColor(lampColors[id], color, stateColor)
+            end
+            lamps[id] = getColorName(color)
+        end
+    end
+    if lamps.transmission ~= nil and getIsOilLampReplaced(lampColors) then
+        lamps.transmission = "OFF"
+    end
+    if RMS_Drivetrain.getIsParkBrakeManaged(vehicle) then
+        lamps.parkBrake = getColorName(RMS_Hud.getParkBrakeColor(vehicle, isPowered))
+    end
+    local adBlueLevel = RMS_AdBlue.getLevel(vehicle)
+    if adBlueLevel ~= nil then
+        lamps.adBlue = getColorName(RMS_AdBlue.getLampColor(adBlueLevel, time))
+    end
+    return lamps
+end
+
+---Reads the lamps a machine carries as its dashboard shows them now, blinking with it, once per frame
+-- @param table vehicle vehicle
+-- @return table lamps color name by lamp
+function RMS_Hud.readShownLamps(vehicle)
+    local spec, hud = vehicle.spec_RealisticMechanicalSystems, RMS_Main.hud
+    if spec.shownLampsLoop ~= g_updateLoopIndex then
+        local isDrawn = hud ~= nil and hud.vehicle == vehicle and g_updateLoopIndex - hud.drawnLoop <= 1
+        spec.shownLamps, spec.shownLampsLoop = RMS_Hud.readLamps(vehicle, isDrawn and hud or nil), g_updateLoopIndex
+    end
+    return spec.shownLamps
+end
+
 ---Returns the colour of the gearbox fault CVT Addon reports
 -- @param table vehicle vehicle
 -- @return table color rgba color of the fault
@@ -622,6 +745,15 @@ function RMS_Hud.getHasScreen(vehicle)
     return RMS_Utils.getHasDashboardScreen(vehicle)
 end
 
+---Tells whether the screen of a machine writes a reading, the reducer of an electric one having its lamp alone
+-- @param table vehicle vehicle
+-- @param string id reading
+-- @return boolean hasReading true when it does
+function RMS_Hud.getHasReading(vehicle, id)
+    return RMS_Hud.getHasScreen(vehicle) and RealisticMechanicalSystems.getIsTelltaleFitted(vehicle, id)
+        and not (id == "transmission" and vehicle.spec_RealisticMechanicalSystems.isElectricMachine)
+end
+
 ---Returns the picture of a dashboard lamp
 -- @param string id lamp
 -- @param table spec RMS specialization of the vehicle
@@ -648,7 +780,7 @@ end
 -- @return string picto picture
 -- @return table color rgba color
 function RMS_Hud:getDashboardLamp(id, lamp, spec, isRoadVehicle, isMachine)
-    if id == "transmission" and self.lampColors.gearbox ~= RMS_Breakdowns.COLORS.DEFAULT then
+    if id == "transmission" and getIsOilLampReplaced(self.lampColors) then
         return "transmissionFault", lamp.gearbox
     end
     return RMS_Hud.getDashboardPicto(id, spec, isRoadVehicle, isMachine), lamp[id]
@@ -699,13 +831,10 @@ function RMS_Hud.getDashboardContent(vehicle)
             windows[#windows + 1] = id
         end
     end
-    local spec = vehicle.spec_RealisticMechanicalSystems
     local readingOrder = hasScreen and RMS_Hud.DASHBOARD.READINGS or RMS_Hud.DASHBOARD.LEGACY_READINGS
     for _, id in ipairs(readingOrder) do
         if isFitted(vehicle, id) then
-            -- an electric's reducer has its lamp, no oil reading
-            local isReading = hasScreen and not (id == "transmission" and spec.isElectricMachine)
-            local list = isReading and readings or windows
+            local list = RMS_Hud.getHasReading(vehicle, id) and readings or windows
             list[#list + 1] = id
         end
     end
@@ -783,6 +912,13 @@ local function formatTenths(value)
     return string.format("%d%s%d", math.floor(tenths / 10), g_i18n.decimalSeparator, tenths % 10)
 end
 
+---Returns the gearbox oil temperature the dashboard shows
+-- @param table spec RMS specialization of the vehicle
+-- @return float temperature temperature (°C)
+function RMS_Hud.getGearboxOilTemperature(spec)
+    return math.min(spec.gearboxOilTemp, RMS_Config.THERMAL.OIL_GAUGE_MAX)
+end
+
 ---Returns a reading's figure and its unit
 -- @param table vehicle vehicle
 -- @param table spec RMS specialization of the vehicle
@@ -799,8 +935,7 @@ function RMS_Hud.getReading(vehicle, spec, id, nextService)
         end
         return formatTenths(nextService.hoursRun), "/" .. RMS_Utils.formatIntervalHours(nextService.interval)
     elseif id == "transmission" then
-        local temperature = math.min(spec.gearboxOilTemp, RMS_Config.THERMAL.OIL_GAUGE_MAX)
-        return string.format("%.0f", g_i18n:getTemperature(temperature)), g_i18n:getTemperatureUnit()
+        return string.format("%.0f", g_i18n:getTemperature(RMS_Hud.getGearboxOilTemperature(spec))), g_i18n:getTemperatureUnit()
     end
     return formatTenths(RMS_Electrical.getCircuitVoltage(vehicle)), "V"
 end
@@ -2040,17 +2175,17 @@ function RMS_Hud:drawGaugePanel()
     local content, isRoadVehicle, isMachine = dashboard.content, dashboard.isRoad, dashboard.isMachine
     local isUnpowered = RMS_Electrical.getIsUnpowered(vehicle)
     local lampColors, isRoutine = RMS_Hud.getLampColors(vehicle, motorState, RMS_Hud.getCvtFaultColor(vehicle),
-        content.nextService, self.lampColors, self.routineLamps, isUnpowered)
+        content.nextService, self.lampColors, self.routineLamps, isUnpowered, true)
 
     speedMeter.speedTextSize = self:scalePixelToScreenHeight(43)
     local posX, posY = speedMeter.speedBg:getPosition()
     posX, posY = posX + speedMeter.speedGaugeCenterOffsetX, posY + speedMeter.speedGaugeCenterOffsetY
-    -- the gauges and the screen are powered from the ignition on, while the circuit has current
-    local isPowered = motorState ~= MotorState.OFF and not isUnpowered
+    local isPowered = RMS_Hud.getIsPowered(motorState, isUnpowered)
     local lamp = self:resolveLampColors(spec, lampColors, isRoutine, dashboard.shown, isMotorOn)
     if content.hasParkBrake then
-        lamp.parkBrake = isPowered and RMS_Drivetrain.getIsParkBrakeEngaged(vehicle) and colors.CRITICAL or colors.DEFAULT
+        lamp.parkBrake = RMS_Hud.getParkBrakeColor(vehicle, isPowered)
     end
+    self.drawnLoop = g_updateLoopIndex
 
     local white = FIGURE_COLOR
     for index, part in ipairs(dashboard.parts) do
@@ -2379,15 +2514,6 @@ function RMS_Hud:drawEngineBlock(posX, posY, content, lamp, vehicle, spec, isRoa
     end
 end
 
----Returns the colour of a drivetrain symbol, its fault first
--- @param string id lamp of the fault
--- @param table lamp colors by lamp
--- @param table color rgba color without a fault
--- @return table color rgba color
-function RMS_Hud:getSymbolColor(id, lamp, color)
-    return self.lampColors[id] ~= RMS_Breakdowns.COLORS.DEFAULT and lamp[id] or color
-end
-
 ---Returns the front-wheel drive symbol's colour
 -- @param table state drivetrain state
 -- @param table vehicle vehicle
@@ -2445,7 +2571,8 @@ function RMS_Hud:drawDriveBlock(posX, posY, content, lamp, vehicle, spec, isPowe
         local ink = layout.inks[window.picto]
         local color = lamp[window.picto]
         if window.picto == "diffLock" then
-            color = self:getSymbolColor("diffLock", lamp, isPowered and RMS_Hud.getDiffLockColor(state, g_time) or colors.DEFAULT)
+            color = getSymbolColor(self.lampColors.diffLock, lamp.diffLock,
+                isPowered and RMS_Hud.getDiffLockColor(state, g_time) or colors.DEFAULT)
         end
         addLamp(lamps, window.picto, x - self:scalePixelToScreenWidth((ink[1] + ink[2]) * 0.5),
             y - self:scalePixelToScreenHeight((ink[3] + ink[4]) * 0.5), color, true)
@@ -2453,18 +2580,15 @@ function RMS_Hud:drawDriveBlock(posX, posY, content, lamp, vehicle, spec, isPowe
 
     if drive.pto ~= nil then
         local isTurning, rpm = RMS_Utils.getPtoDisplay(vehicle)
-        local color = isPowered and FIGURE_COLOR or colors.DEFAULT
-        if isPowered and isTurning then
-            color = RMS_Hud.GAME_GREEN_TINT
-        end
+        local color = isPowered and getPtoColor(isTurning, FIGURE_COLOR) or colors.DEFAULT
         local showRpm = isPowered and (rpm ~= nil or isTurning)
         local value = showRpm and (rpm ~= nil and string.format("%.0f", rpm) or "-") or ""
         local unit = isPowered and rpm ~= nil and g_i18n:getText("rms_hud_pto_rpm_unit") or ""
         self:drawSymbolFigure(posX + self:scalePixelToScreenWidth(drive.pto[1]), posY + self:scalePixelToScreenHeight(drive.pto[2]),
-            "pto", self:getSymbolColor("pto", lamp, color), value, unit, FIGURE_COLOR, showRpm, lamps, true)
+            "pto", getSymbolColor(self.lampColors.pto, lamp.pto, color), value, unit, FIGURE_COLOR, showRpm, lamps, true)
     end
     if drive.fwd ~= nil then
-        local color = self:getSymbolColor("frontDrive", lamp, getFrontWheelDriveSymbolColor(state, vehicle, isPowered))
+        local color = getSymbolColor(self.lampColors.frontDrive, lamp.frontDrive, getFrontWheelDriveSymbolColor(state, vehicle, isPowered))
         self:drawSymbolFigure(posX + self:scalePixelToScreenWidth(drive.fwd[1]), posY + self:scalePixelToScreenHeight(drive.fwd[2]),
             "frontWheelDrive", color, RMS_Hud.getDriveModeText(state), "", getFigureColor(color), isPowered, lamps, true)
     end
@@ -3048,8 +3172,8 @@ function RMS_Hud:addInfoLines(box)
 
     RMS_Hud.addAdBlueLine(self, box)
 
-    local _, isReportOutdated = self:getInspectionReportAge()
-    box:addLine(g_i18n:getText('rms_garage_label_condition'), RMS_Utils.describeCondition(self:getReportedCondition()), isReportOutdated)
+    local condition, isComplete, isOutdated = self:getReportedCondition()
+    box:addLine(g_i18n:getText('rms_garage_label_condition'), RMS_Utils.describeCondition(condition, isComplete), isOutdated)
     if spec.batteryIsolated then
         box:addLine(g_i18n:getText("rms_battery_isolator_info"), nil, true)
     end

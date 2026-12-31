@@ -305,6 +305,24 @@ end
 
 local TRIP_FUEL = { "tripFuelLitres", "tripEngineTime", "tripWorkFuelLitres", "tripWorkedHectares" }
 
+---Writes the torque and speed caps of the derates
+-- @param table spec RMS specialization of the vehicle
+-- @param integer streamId stream id
+local function writeDerate(spec, streamId)
+    streamWriteFloat32(streamId, spec.engineTorqueCap)
+    if streamWriteBool(streamId, spec.engineRpmCap ~= nil) then
+        streamWriteFloat32(streamId, spec.engineRpmCap)
+    end
+end
+
+---Reads the torque and speed caps of the derates
+-- @param table spec RMS specialization of the vehicle
+-- @param integer streamId stream id
+local function readDerate(spec, streamId)
+    spec.engineTorqueCap = streamReadFloat32(streamId)
+    spec.engineRpmCap = streamReadBool(streamId) and streamReadFloat32(streamId) or nil
+end
+
 ---Writes the trip fuel and work counters
 -- @param table spec RMS specialization of the vehicle
 -- @param integer streamId stream id
@@ -399,6 +417,7 @@ function RealisticMechanicalSystems:onWriteStream(streamId, connection)
     streamWriteFloat32(streamId, spec._fuelUsageRaw)
     streamWriteFloat32(streamId, spec.engineWorkShare)
     streamWriteFloat32(streamId, spec.motorDemand)
+    writeDerate(spec, streamId)
 
     -- thermal state
     writeThermalState(self, spec, streamId)
@@ -484,6 +503,7 @@ function RealisticMechanicalSystems:onReadStream(streamId, connection)
     spec._fuelUsageRaw = syncFuelRaw
     spec.engineWorkShare = streamReadFloat32(streamId)
     spec.motorDemand = streamReadFloat32(streamId)
+    readDerate(spec, streamId)
     self.spec_motorized.lastFuelUsage = syncFuelRaw
 
     -- thermal state
@@ -576,6 +596,7 @@ function RealisticMechanicalSystems:onWriteUpdateStream(streamId, connection, di
             streamWriteFloat32(streamId, spec._fuelUsageRaw)
             streamWriteFloat32(streamId, spec.engineWorkShare)
             streamWriteFloat32(streamId, spec.motorDemand)
+            writeDerate(spec, streamId)
             streamWriteFloat32(streamId, RealisticMechanicalSystems.toFiniteNumber(spec.drivenWheelSlip, 0, 0, 1))
             streamWriteFloat32(streamId, spec.fuelReading.wetStackingLevel)
             streamWriteFloat32(streamId, spec.fuelReading.particulateFilterLevel)
@@ -658,6 +679,7 @@ function RealisticMechanicalSystems:onReadUpdateStream(streamId, timestamp, conn
             spec._fuelUsageRaw = streamReadFloat32(streamId)
             spec.engineWorkShare = streamReadFloat32(streamId)
             spec.motorDemand = streamReadFloat32(streamId)
+            readDerate(spec, streamId)
             spec.drivenWheelSlip = streamReadFloat32(streamId)
             spec.fuelReading.wetStackingLevel = streamReadFloat32(streamId)
             spec.fuelReading.particulateFilterLevel = streamReadFloat32(streamId)
