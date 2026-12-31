@@ -2,17 +2,28 @@
 <texture>
     <meta>
         <filename>rms_hitch.dds</filename>
-        <size width="512" height="512"/>
+        <size width="1024" height="1024"/>
     </meta>
     <slices>
         <slice id="air" uvs="8px 8px 160px 160px"/>
-        <slice id="electric" uvs="176px 8px 160px 160px"/>
-        <slice id="hook" uvs="344px 8px 160px 160px"/>
-        <slice id="hydraulic" uvs="8px 176px 160px 160px"/>
-        <slice id="pto" uvs="176px 176px 160px 160px"/>
-        <slice id="ring" uvs="344px 176px 160px 160px"/>
-        <slice id="threePoint" uvs="8px 344px 160px 160px"/>
-        <slice id="topLink" uvs="176px 344px 160px 160px"/>
-        <slice id="transfer" uvs="344px 344px 160px 160px"/>
+        <slice id="ball" uvs="176px 8px 160px 160px"/>
+        <slice id="bigBag" uvs="344px 8px 160px 160px"/>
+        <slice id="clevis" uvs="512px 8px 160px 160px"/>
+        <slice id="electric" uvs="680px 8px 160px 160px"/>
+        <slice id="fifthWheel" uvs="848px 8px 160px 160px"/>
+        <slice id="header" uvs="8px 176px 160px 160px"/>
+        <slice id="hookLift" uvs="176px 176px 160px 160px"/>
+        <slice id="hydraulic" uvs="344px 176px 160px 160px"/>
+        <slice id="loader" uvs="512px 176px 160px 160px"/>
+        <slice id="loaderTool" uvs="680px 176px 160px 160px"/>
+        <slice id="pin" uvs="848px 176px 160px 160px"/>
+        <slice id="pto" uvs="8px 344px 160px 160px"/>
+        <slice id="ring" uvs="176px 344px 160px 160px"/>
+        <slice id="skidSteer" uvs="344px 344px 160px 160px"/>
+        <slice id="telehandler" uvs="512px 344px 160px 160px"/>
+        <slice id="threePoint" uvs="680px 344px 160px 160px"/>
+        <slice id="topLink" uvs="848px 344px 160px 160px"/>
+        <slice id="transfer" uvs="8px 512px 160px 160px"/>
+        <slice id="wheelLoader" uvs="176px 512px 160px 160px"/>
     </slices>
 </texture>

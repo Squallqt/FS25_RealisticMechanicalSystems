@@ -28,6 +28,11 @@ local ACTION = { ATTACH = 1, DETACH = 2, COUPLING = 3, TAKE = 4, STOW = 5, PLUG 
 local HOSE_ACTIONS = { [ACTION.TAKE] = "TAKE", [ACTION.STOW] = "STOW", [ACTION.PLUG] = "PLUG", [ACTION.UNPLUG] = "UNPLUG" } -- name in RMS_Hitch.ACTION
 local ACTION_TEXTS = { [ACTION.TAKE] = "rms_hitch_take", [ACTION.STOW] = "rms_hitch_stow", [ACTION.PLUG] = "rms_hitch_plug",
     [ACTION.UNPLUG] = "rms_hitch_unplug" }
+local PICTOS = { "threePoint", "clevis", "ball", "fifthWheel", "header", "loader", "loaderTool", "telehandler", "wheelLoader", "skidSteer",
+    "hookLift", "bigBag", "pin", "pto", "hydraulic", "electric", "air", "topLink", "transfer", "ring" }
+local HITCH_PICTOS = { implement = "threePoint", trailer = "clevis", trailerLow = "ball", trailerCar = "ball", semitrailerCar = "ball",
+    semitrailer = "fifthWheel", cutter = "header", cutterHarvester = "header", attachableFrontloader = "loader", frontloader = "loaderTool",
+    telehandler = "telehandler", wheelLoader = "wheelLoader", skidSteer = "skidSteer", hookLift = "hookLift", bigBag = "bigBag" } -- by joint type name
 local AIR_NAMES = { airdoubleyellow = "rms_hitch_air_yellow", airdoublered = "rms_hitch_air_red" }
 
 local points, shown, timer = {}, {}, INTERVAL
@@ -36,14 +41,18 @@ local blink = { couplings = {}, endTime = 0 }
 -- hoses in the hand of the local player that find every socket taken
 local stranded = {}
 local overlays, glyph
+local hitchPictos = {}
 local eventId
 local sight = {}
 
 ---Creates the overlays from the loaded atlas
 function RMS_HitchAim.createOverlays()
     overlays = {}
-    for _, name in ipairs({ "threePoint", "hook", "pto", "hydraulic", "electric", "air", "topLink", "transfer", "ring" }) do
+    for _, name in ipairs(PICTOS) do
         overlays[name] = g_overlayManager:createOverlay("rms_Hitch." .. name, 0, 0, 0, 0)
+    end
+    for typeName, picto in pairs(HITCH_PICTOS) do
+        hitchPictos[AttacherJoints.jointTypeNameToInt[typeName]] = picto
     end
     glyph = InputGlyphElement.new(g_inputDisplayManager, KEY_HEIGHT * g_pixelSizeScaledX, KEY_HEIGHT * g_pixelSizeScaledY)
     g_messageCenter:subscribe(MessageType.INPUT_MODE_CHANGED, RMS_HitchAim.readKey, RMS_HitchAim)
@@ -182,6 +191,18 @@ local function addHoses(found, vehicle, family, name, userId, hasHandFull)
     end
 end
 
+---Returns the pictogram of the part an attacher joint holds an implement with
+-- @param table joint attacher joint
+-- @return string picto name of the pictogram
+local function getHitchPicto(joint)
+    local picto = hitchPictos[joint.jointType]
+    -- a linkage without arms and a fifth wheel that cannot turn are locked with pins
+    if picto == "threePoint" and joint.bottomArm == nil and joint.topArm == nil or picto == "fifthWheel" and joint.lowerRotLimit[2] == 0 then
+        return "pin"
+    end
+    return picto or "pin"
+end
+
 ---Adds the hitch and the couplings of an attached implement
 -- @param table found points found
 -- @param table vehicle implement
@@ -197,7 +218,7 @@ local function addCouplings(found, vehicle, userId, hasHandFull)
     -- a wagon of a train or a weight the game attaches by itself is never detached by hand
     if attachable.attacherJoint.allowsDetaching ~= false and not attachable.isAdditionalAttachment then
         table.insert(found, { vehicle = vehicle, node = joint.jointTransform, action = ACTION.DETACH, isDone = true, isHeld = true,
-            picto = joint.jointType == AttacherJoints.JOINTTYPE_IMPLEMENT and "threePoint" or "hook", name = "rms_hitch_hitch" })
+            picto = getHitchPicto(joint), name = "rms_hitch_hitch" })
     end
     if not RMS_Hitch.getIsManual() then
         return
@@ -265,7 +286,7 @@ local function addAttach(found, vehicle, node)
             local input = findAttachable(vehicle, joint)
             if input ~= nil and not RMS_Hitch.getIsLeftToGame(input.vehicle) then
                 table.insert(found, { vehicle = input.vehicle, node = joint.jointTransform, action = ACTION.ATTACH, isDone = false,
-                    picto = joint.jointType == AttacherJoints.JOINTTYPE_IMPLEMENT and "threePoint" or "hook", name = "rms_hitch_hitch",
+                    picto = getHitchPicto(joint), name = "rms_hitch_hitch",
                     info = { attacherVehicle = vehicle, attacherVehicleJointDescIndex = jointDescIndex, attachable = input.vehicle,
                         attachableJointDescIndex = input.jointIndex } })
             end
