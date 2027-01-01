@@ -1011,6 +1011,9 @@
         <text name="rms_tyre_axle_left" text="%d. aks, sol"/>
         <text name="rms_tyre_axle_right" text="%d. aks, sağ"/>
         <text name="rms_tyre_axle_middle" text="%d. aks"/>
+        <text name="rms_tyre_twin_inner" text="%s (iç)"/>
+        <text name="rms_tyre_twin_middle" text="%s (orta)"/>
+        <text name="rms_tyre_twin_outer" text="%s (dış)"/>
         <text name="rms_tyre_unit" text="mm"/>
         <text name="rms_tyre_status_good" text="İyi durumda"/>
         <text name="rms_tyre_cause_road" text="Yol nedeniyle aşınma"/>
@@ -1094,7 +1097,7 @@
         <text name="rms_hose_unplug" text="Hortumu çıkar"/>
         <text name="rms_hose_missing" text="Önce hortumu bir traktörün veya kamyonun kırmızı hava bağlantısına ya da bir kompresöre bağlayın."/>
         <text name="rms_hose_engine_off" text="Aracın motoru kapalı. Hava sağlamak için çalıştırın."/>
-        <text name="rms_inflator_limit" text="Bu kit en fazla %s bar basar. Şişirme tabancasını veya atölyeyi kullanın."/>
+        <text name="rms_inflator_limit" text="Bu kit %s barı aşamaz. Şişirme tabancasını veya atölyeyi kullanın."/>
         <text name="rms_inflator_source_reached" text="Lastik, mevcut havanın basıncına ulaştı."/>
         <text name="rms_inflator_lost" text="Bu lastik değiştirilmelidir."/>
         <text name="rms_hose_reach" text="Hava hortumu daha ileri gitmenizi engelliyor. %.1f m sonra ayrılacak!"/>

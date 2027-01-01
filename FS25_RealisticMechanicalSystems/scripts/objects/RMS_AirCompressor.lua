@@ -42,18 +42,21 @@ end
 -- @param table compressor air compressor
 local function showDummies(compressor)
     local spec = compressor[specName]
-    local holder, isShown = spec.dummyHolder, false
+    local holder, tool = spec.dummyHolder, nil
     if holder.isPlayerInRange then
-        local tool = g_localPlayer:getHeldHandTool()
-        isShown = holder.handTool == nil and tool ~= nil and tool.configFileName == spec.dummyToolFilename
+        tool = g_localPlayer:getHeldHandTool()
         compressor:raiseActive()
     end
+    spec.toolInRange = tool
     -- each outline loads on its own
+    local isShown = spec.dummy ~= nil and holder.handTool == nil and tool ~= nil and tool.configFileName == spec.dummyToolFilename
     if spec.dummy ~= nil then
         setVisibility(spec.dummy, isShown)
-        if isShown and holder.dummyHandTool ~= nil then
-            setVisibility(holder.dummyHandTool, false)
-        end
+    end
+    if not isShown then
+        HandToolHolder.updateDummyHandTool(holder)
+    elseif holder.dummyHandTool ~= nil then
+        setVisibility(holder.dummyHandTool, false)
     end
 end
 
@@ -67,7 +70,6 @@ local function loadDummy(compressor, key)
         if holder.holderType == holderType then
             spec.dummyHolder, spec.dummyToolFilename = holder, Utils.getFilename(xmlFile:getValue(key .. "#handToolFilename"), directory)
             holder.updateDummyHandTool = function()
-                HandToolHolder.updateDummyHandTool(holder)
                 showDummies(compressor)
             end
             spec.dummyRequestId = g_i3DManager:loadSharedI3DFileAsync(Utils.getFilename(xmlFile:getValue(key .. "#filename"), directory),
@@ -244,7 +246,10 @@ function RMS_AirCompressor:onUpdate(dt)
         self:raiseActive()
     end
     if spec.dummyHolder ~= nil and spec.dummyHolder.isPlayerInRange then
-        spec.dummyHolder:updateDummyHandTool()
+        self:raiseActive()
+        if g_localPlayer:getHeldHandTool() ~= spec.toolInRange then
+            spec.dummyHolder:updateDummyHandTool()
+        end
     end
 end
 

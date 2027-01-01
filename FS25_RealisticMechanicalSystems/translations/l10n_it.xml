@@ -1011,6 +1011,9 @@
         <text name="rms_tyre_axle_left" text="Asse %d, sinistra"/>
         <text name="rms_tyre_axle_right" text="Asse %d, destra"/>
         <text name="rms_tyre_axle_middle" text="Asse %d"/>
+        <text name="rms_tyre_twin_inner" text="%s (interno)"/>
+        <text name="rms_tyre_twin_middle" text="%s (centrale)"/>
+        <text name="rms_tyre_twin_outer" text="%s (esterno)"/>
         <text name="rms_tyre_unit" text="mm"/>
         <text name="rms_tyre_status_good" text="Buono stato"/>
         <text name="rms_tyre_cause_road" text="Usura da strada"/>

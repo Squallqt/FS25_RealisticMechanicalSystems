@@ -1011,6 +1011,9 @@
         <text name="rms_tyre_axle_left" text="Poros %d, kiri"/>
         <text name="rms_tyre_axle_right" text="Poros %d, kanan"/>
         <text name="rms_tyre_axle_middle" text="Poros %d"/>
+        <text name="rms_tyre_twin_inner" text="%s (dalam)"/>
+        <text name="rms_tyre_twin_middle" text="%s (tengah)"/>
+        <text name="rms_tyre_twin_outer" text="%s (luar)"/>
         <text name="rms_tyre_unit" text="mm"/>
         <text name="rms_tyre_status_good" text="Kondisi baik"/>
         <text name="rms_tyre_cause_road" text="Aus karena jalan"/>

@@ -961,7 +961,7 @@
         <text name="rms_footcheck_hint_tyre_road" text="%s: gasta rápido, esta máquina roda muito na estrada."/>
         <text name="rms_footcheck_hint_tyre_slip" text="%s: gasta rápido, esta roda patina muito."/>
         <text name="rms_footcheck_hint_tyre_load" text="%s: gasta rápido, a carga passa do que a medida permite."/>
-        <text name="rms_footcheck_hint_tyre_field" text="%s: pressão de campo. Encha-os a %s bar antes de pegar a estrada."/>
+        <text name="rms_footcheck_hint_tyre_field" text="%s: pressão de campo. Encha até %s bar antes de pegar a estrada."/>
         <text name="rms_footcheck_hint_tyre_inflate" text="%s: %s bar em vez de %s bar. Encha-o."/>
         <text name="rms_footcheck_hint_tyre_inflate_workshop" text="%s: %s bar em vez de %s bar. Use a pistola de calibragem ou a oficina."/>
         <text name="rms_footcheck_hint_tyre_inflate_high" text="%s: %s bar em vez de %s bar. Retire um pouco de ar."/>
@@ -1011,6 +1011,9 @@
         <text name="rms_tyre_axle_left" text="Eixo %d, esquerda"/>
         <text name="rms_tyre_axle_right" text="Eixo %d, direita"/>
         <text name="rms_tyre_axle_middle" text="Eixo %d"/>
+        <text name="rms_tyre_twin_inner" text="%s (interno)"/>
+        <text name="rms_tyre_twin_middle" text="%s (central)"/>
+        <text name="rms_tyre_twin_outer" text="%s (externo)"/>
         <text name="rms_tyre_unit" text="mm"/>
         <text name="rms_tyre_status_good" text="Bom estado"/>
         <text name="rms_tyre_cause_road" text="Desgaste pela estrada"/>

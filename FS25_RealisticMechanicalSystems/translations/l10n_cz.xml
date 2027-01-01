@@ -961,7 +961,7 @@
         <text name="rms_footcheck_hint_tyre_road" text="%s: rychle se opotřebovává, tento stroj hodně jezdí po silnici."/>
         <text name="rms_footcheck_hint_tyre_slip" text="%s: rychle se opotřebovává, toto kolo hodně prokluzuje."/>
         <text name="rms_footcheck_hint_tyre_load" text="%s: rychle se opotřebovává, zatížení překračuje to, co dovoluje její rozměr."/>
-        <text name="rms_footcheck_hint_tyre_field" text="%s: tlak pro pole. Před jízdou po silnici je dohustěte na %s bar."/>
+        <text name="rms_footcheck_hint_tyre_field" text="%s: tlak pro pole. Před jízdou po silnici dohustěte na %s bar."/>
         <text name="rms_footcheck_hint_tyre_inflate" text="%s: %s bar místo %s bar. Dohustěte ji."/>
         <text name="rms_footcheck_hint_tyre_inflate_workshop" text="%s: %s bar místo %s bar. Použijte pistoli na huštění nebo dílnu."/>
         <text name="rms_footcheck_hint_tyre_inflate_high" text="%s: %s bar místo %s bar. Upusťte trochu vzduchu."/>
@@ -1011,6 +1011,9 @@
         <text name="rms_tyre_axle_left" text="Náprava %d, vlevo"/>
         <text name="rms_tyre_axle_right" text="Náprava %d, vpravo"/>
         <text name="rms_tyre_axle_middle" text="Náprava %d"/>
+        <text name="rms_tyre_twin_inner" text="%s (vnitřní)"/>
+        <text name="rms_tyre_twin_middle" text="%s (prostřední)"/>
+        <text name="rms_tyre_twin_outer" text="%s (vnější)"/>
         <text name="rms_tyre_unit" text="mm"/>
         <text name="rms_tyre_status_good" text="Dobrý stav"/>
         <text name="rms_tyre_cause_road" text="Opotřebení jízdou po silnici"/>

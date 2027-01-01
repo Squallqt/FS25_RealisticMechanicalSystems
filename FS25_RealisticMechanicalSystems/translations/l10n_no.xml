@@ -961,7 +961,7 @@
         <text name="rms_footcheck_hint_tyre_road" text="%s: slites fort, denne maskinen kjører mye på vei."/>
         <text name="rms_footcheck_hint_tyre_slip" text="%s: slites fort, dette hjulet spinner mye."/>
         <text name="rms_footcheck_hint_tyre_load" text="%s: slites fort, lasten er høyere enn størrelsen tillater."/>
-        <text name="rms_footcheck_hint_tyre_field" text="%s: trykk for jordet. Pump dem til %s bar før du kjører ut på veien."/>
+        <text name="rms_footcheck_hint_tyre_field" text="%s: trykk for jordet. Pump opp til %s bar før du kjører ut på veien."/>
         <text name="rms_footcheck_hint_tyre_inflate" text="%s: %s bar i stedet for %s bar. Pump dekket."/>
         <text name="rms_footcheck_hint_tyre_inflate_workshop" text="%s: %s bar i stedet for %s bar. Bruk dekkpumpepistolen eller verkstedet."/>
         <text name="rms_footcheck_hint_tyre_inflate_high" text="%s: %s bar i stedet for %s bar. Slipp ut litt luft."/>
@@ -1011,6 +1011,9 @@
         <text name="rms_tyre_axle_left" text="Aksel %d, venstre"/>
         <text name="rms_tyre_axle_right" text="Aksel %d, høyre"/>
         <text name="rms_tyre_axle_middle" text="Aksel %d"/>
+        <text name="rms_tyre_twin_inner" text="%s (indre)"/>
+        <text name="rms_tyre_twin_middle" text="%s (midterste)"/>
+        <text name="rms_tyre_twin_outer" text="%s (ytre)"/>
         <text name="rms_tyre_unit" text="mm"/>
         <text name="rms_tyre_status_good" text="God stand"/>
         <text name="rms_tyre_cause_road" text="Slitasje av veikjøring"/>

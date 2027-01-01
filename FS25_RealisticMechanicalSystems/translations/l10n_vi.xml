@@ -1011,6 +1011,9 @@
         <text name="rms_tyre_axle_left" text="Trục %d, bên trái"/>
         <text name="rms_tyre_axle_right" text="Trục %d, bên phải"/>
         <text name="rms_tyre_axle_middle" text="Trục %d"/>
+        <text name="rms_tyre_twin_inner" text="%s (phía trong)"/>
+        <text name="rms_tyre_twin_middle" text="%s (ở giữa)"/>
+        <text name="rms_tyre_twin_outer" text="%s (phía ngoài)"/>
         <text name="rms_tyre_unit" text="mm"/>
         <text name="rms_tyre_status_good" text="Tình trạng tốt"/>
         <text name="rms_tyre_cause_road" text="Mòn do đường"/>

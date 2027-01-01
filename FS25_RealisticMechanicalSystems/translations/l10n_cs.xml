@@ -1011,6 +1011,9 @@
         <text name="rms_tyre_axle_left" text="第 %d 轴左侧"/>
         <text name="rms_tyre_axle_right" text="第 %d 轴右侧"/>
         <text name="rms_tyre_axle_middle" text="第 %d 轴"/>
+        <text name="rms_tyre_twin_inner" text="%s (内侧)"/>
+        <text name="rms_tyre_twin_middle" text="%s (中间)"/>
+        <text name="rms_tyre_twin_outer" text="%s (外侧)"/>
         <text name="rms_tyre_unit" text="mm"/>
         <text name="rms_tyre_status_good" text="状况良好"/>
         <text name="rms_tyre_cause_road" text="公路行驶导致磨损"/>
@@ -1094,7 +1097,7 @@
         <text name="rms_hose_unplug" text="断开软管"/>
         <text name="rms_hose_missing" text="请先将软管连接到拖拉机或卡车的红色气路接头，或连接到空气压缩机。"/>
         <text name="rms_hose_engine_off" text="车辆发动机已关闭。请启动发动机以供气。"/>
-        <text name="rms_inflator_limit" text="此套件最高只能充到 %s bar。请使用轮胎充气枪或前往维修车间。"/>
+        <text name="rms_inflator_limit" text="此套件无法超过 %s bar。请使用轮胎充气枪或前往维修车间。"/>
         <text name="rms_inflator_source_reached" text="轮胎气压已达到可用气源的压力。"/>
         <text name="rms_inflator_lost" text="此轮胎必须更换。"/>
         <text name="rms_hose_reach" text="空气软管限制您继续前进。%.1f 米后断开！"/>

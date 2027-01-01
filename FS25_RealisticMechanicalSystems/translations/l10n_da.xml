@@ -961,7 +961,7 @@
         <text name="rms_footcheck_hint_tyre_road" text="%s: slides hurtigt, denne maskine kører meget på vej."/>
         <text name="rms_footcheck_hint_tyre_slip" text="%s: slides hurtigt, dette hjul spinner meget."/>
         <text name="rms_footcheck_hint_tyre_load" text="%s: slides hurtigt, lasten er højere, end størrelsen tillader."/>
-        <text name="rms_footcheck_hint_tyre_field" text="%s: marktryk. Pump dem til %s bar, før du kører ud på vejen."/>
+        <text name="rms_footcheck_hint_tyre_field" text="%s: marktryk. Pump op til %s bar, før du kører ud på vejen."/>
         <text name="rms_footcheck_hint_tyre_inflate" text="%s: %s bar i stedet for %s bar. Pump dækket."/>
         <text name="rms_footcheck_hint_tyre_inflate_workshop" text="%s: %s bar i stedet for %s bar. Brug dækpumpepistolen eller værkstedet."/>
         <text name="rms_footcheck_hint_tyre_inflate_high" text="%s: %s bar i stedet for %s bar. Luk lidt luft ud."/>
@@ -1011,6 +1011,9 @@
         <text name="rms_tyre_axle_left" text="Aksel %d, venstre"/>
         <text name="rms_tyre_axle_right" text="Aksel %d, højre"/>
         <text name="rms_tyre_axle_middle" text="Aksel %d"/>
+        <text name="rms_tyre_twin_inner" text="%s (indre)"/>
+        <text name="rms_tyre_twin_middle" text="%s (midterste)"/>
+        <text name="rms_tyre_twin_outer" text="%s (ydre)"/>
         <text name="rms_tyre_unit" text="mm"/>
         <text name="rms_tyre_status_good" text="God stand"/>
         <text name="rms_tyre_cause_road" text="Slid pga. vejkørsel"/>

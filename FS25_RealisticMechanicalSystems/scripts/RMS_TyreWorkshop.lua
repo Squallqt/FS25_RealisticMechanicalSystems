@@ -402,7 +402,7 @@ local function noteAir(reading, note)
             note(WATCH, "rms_footcheck_hint_tyre_unload", name)
         end
     elseif (air.state == "low" or air.state == "high") and not air.isSetFromCab then
-        local suffix = air.isBeyondKit and "_workshop" or air.state == "high" and "_high" or ""
+        local suffix = air.state == "high" and "_high" or air.isBeyondKit and "_workshop" or ""
         note(WATCH, "rms_footcheck_hint_tyre_inflate" .. suffix, name, air.text, RMS_TyreWorkshop.formatPressure(air.road))
     end
     if tyre.isPlugged and not air.isLost then
@@ -410,25 +410,128 @@ local function noteAir(reading, note)
     end
 end
 
----Tells what a check finds on the tyres and tracks: a line for each wheel to replace or soon to, then why the worst one wears
+---Names the tyres that share a side of an axle: from the middle outwards, up an arm folded upright, or left and right of the middle
+-- @param table row readings of readPart, with their place across the vehicle and their reach from its middle
+local function nameTwins(row)
+    if row[1].side == "middle" then
+        for _, reading in ipairs(row) do
+            reading.side = reading.across > 0 and "left" or "right"
+            reading.name = getPartName(reading)
+        end
+        return
+    end
+    table.sort(row, function(a, b)
+        return a.reach < b.reach
+    end)
+    for index, reading in ipairs(row) do
+        local place = index == 1 and "inner" or index == #row and "outer" or "middle"
+        reading.name = string.format(g_i18n:getText("rms_tyre_twin_" .. place), reading.name)
+    end
+end
+
+---Reads the air of each tyre of a group, twin tyres under their own names
+-- @param table vehicle vehicle
+-- @param table group group of RMS_TyreWear
+-- @return table readings readings of readPart
+-- @return boolean isWhole false with a tyre not weighed yet
+local function readGroupAir(vehicle, group)
+    local readings, rows, isWhole = {}, {}, true
+    for _, part in ipairs(group.parts) do
+        for _, tyre in ipairs(part.hasAir and part.tyres or {}) do
+            local reading = RMS_TyreWorkshop.readPart(vehicle, part, tyre)
+            if reading.air ~= nil and reading.air.tyre == tyre then
+                local across, up = localToLocal(tyre.visualPart.node, vehicle.rootNode, 0, 0, 0)
+                reading.across, reading.reach = across, MathUtil.vector2Length(across, up)
+                table.insert(readings, reading)
+                local key = reading.axle .. reading.side
+                rows[key] = rows[key] or {}
+                table.insert(rows[key], reading)
+            else
+                isWhole = false
+            end
+        end
+    end
+    for _, row in pairs(rows) do
+        if #row > 1 then
+            nameTwins(row)
+        end
+    end
+    return readings, isWhole
+end
+
+---Tells what the cab has to set for a group of tyres: a line for each of its axles, or one for both where they call for the same
+-- @param table group group of RMS_TyreWear
+-- @param table readings readings of readPart
+-- @param function note called with the level of a line, its l10n key and the values of its format
+local function noteCabAir(group, readings, note)
+    local axles = {}
+    for _, reading in ipairs(readings) do
+        local air = reading.air
+        if air.isSetFromCab then
+            local axle, name = axles[#axles], reading.part.cabAxle .. "Tyre"
+            if axle == nil or axle.name ~= name then
+                axle = { name = name }
+                table.insert(axles, axle)
+            end
+            -- the cab sets an axle for its tyre that calls for the most
+            if (air.state == "low" or air.state == "high") and (axle.air == nil or air.road > axle.air.road) then
+                axle.air = air
+            end
+        end
+    end
+    local first, last = axles[1], axles[2]
+    if last ~= nil and first.air ~= nil and last.air ~= nil and first.air.text == last.air.text and first.air.roadText == last.air.roadText then
+        table.remove(axles)
+    end
+    for _, axle in ipairs(axles) do
+        if axle.air ~= nil then
+            note(WATCH, "rms_footcheck_hint_tyre_inflate_cab", RMS_TyreWorkshop.getName(#axles == 1 and group.name or axle.name), axle.air.text,
+                RMS_TyreWorkshop.formatPressure(axle.air.road))
+        end
+    end
+end
+
+---Tells what a check finds on the air of a group of tyres: a line for each tyre, or one for all where they call for the same
+-- @param table vehicle vehicle
+-- @param table group group of RMS_TyreWear
+-- @param function note called with the level of a line, its l10n key and the values of its format
+local function noteGroupAir(vehicle, group, note)
+    local readings, areAlike = readGroupAir(vehicle, group)
+    local fieldReadings = {}
+    for _, reading in ipairs(readings) do
+        local air = reading.air
+        noteAir(reading, note)
+        if air.state == "field" and not air.isSetFromCab and not air.isLost then
+            table.insert(fieldReadings, reading)
+        end
+        areAlike = areAlike and air.roadText == readings[1].air.roadText
+    end
+    noteCabAir(group, readings, note)
+    if areAlike and #fieldReadings > 1 and #fieldReadings == #readings then
+        note(FINE, "rms_footcheck_hint_tyre_field", RMS_TyreWorkshop.getName(group.name),
+            RMS_TyreWorkshop.formatPressure(readings[1].air.road))
+        return
+    end
+    for _, reading in ipairs(fieldReadings) do
+        note(FINE, "rms_footcheck_hint_tyre_field", reading.name, RMS_TyreWorkshop.formatPressure(reading.air.road))
+    end
+end
+
+---Tells what a check finds on the tyres and tracks: their air, a line for each wheel to replace or soon to, then why the worst one wears
 -- @param table vehicle vehicle
 -- @param table axles readings of readAxles
 -- @param function note called with the level of a line, 0 for advice, 1 to watch, 2 to settle now, its l10n key and the values of its format
 function RMS_TyreWorkshop.noteRemarks(vehicle, axles, note)
+    if not RMS_TyreWear.getIsFollowed(vehicle) then
+        return
+    end
     local STATUS, worst, isRefitDue = RMS_TyreWorkshop.STATUS, nil, false
+    for _, group in ipairs(vehicle.spec_rmsTyreWear.groups) do
+        noteGroupAir(vehicle, group, note)
+    end
     for _, axle in ipairs(axles) do
-        local axleReading = nil
         for _, side in ipairs(RMS_TyreWorkshop.SIDES) do
             local reading = axle[side]
-            if reading ~= nil and reading.air ~= nil then
-                local air = reading.air
-                noteAir(reading, note)
-                -- a line for the axle where both its tyres are set at once, or call for the same later
-                if air.isSetFromCab and (air.state == "low" or air.state == "high")
-                    or air.state == "field" and not air.isSetFromCab and not air.isBeyondKit then
-                    axleReading = reading
-                end
-            end
             if reading ~= nil and reading.status ~= STATUS.GOOD then
                 local name, level = reading.name, reading.isDue and SETTLE or WATCH
                 if reading.status == STATUS.CRACKED then
@@ -441,14 +544,6 @@ function RMS_TyreWorkshop.noteRemarks(vehicle, axles, note)
                 end
                 isRefitDue = isRefitDue or reading.isDue
                 worst = (worst == nil or reading.replacementShare > worst.replacementShare) and reading or worst
-            end
-        end
-        if axleReading ~= nil then
-            local name, road = RMS_TyreWorkshop.getName(axleReading.part.position .. "Tyre"), RMS_TyreWorkshop.formatPressure(axleReading.air.road)
-            if axleReading.air.isSetFromCab then
-                note(WATCH, "rms_footcheck_hint_tyre_inflate_cab", name, axleReading.air.text, road)
-            else
-                note(FINE, "rms_footcheck_hint_tyre_field", name, road)
             end
         end
     end

@@ -104,7 +104,7 @@
       <CustomParameter name="cv0" value="-0.093 -0.22 -0.558 1"/>
       <CustomParameter name="cv3" value="-0.093 -0.22 0.142 0"/>
       <CustomParameter name="cv4" value="0 -0.6 0 1"/>
-      <CustomParameter name="lengthAndDiameter" value="0.2 1"/>
+      <CustomParameter name="lengthAndDiameter" value="1.39 1"/>
     </Material>
     <Material name="gunLead" materialId="9" customShaderId="4">
       <Texture fileId="12"/>

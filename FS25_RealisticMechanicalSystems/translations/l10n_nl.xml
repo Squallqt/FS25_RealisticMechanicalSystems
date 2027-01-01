@@ -961,7 +961,7 @@
         <text name="rms_footcheck_hint_tyre_road" text="%s: slijt snel, deze machine rijdt veel op de weg."/>
         <text name="rms_footcheck_hint_tyre_slip" text="%s: slijt snel, dit wiel slipt veel."/>
         <text name="rms_footcheck_hint_tyre_load" text="%s: slijt snel, de last is hoger dan de maat toelaat."/>
-        <text name="rms_footcheck_hint_tyre_field" text="%s: velddruk. Pomp ze op tot %s bar voordat je de weg op gaat."/>
+        <text name="rms_footcheck_hint_tyre_field" text="%s: velddruk. Oppompen tot %s bar voordat je de weg op gaat."/>
         <text name="rms_footcheck_hint_tyre_inflate" text="%s: %s bar in plaats van %s bar. Pomp de band op."/>
         <text name="rms_footcheck_hint_tyre_inflate_workshop" text="%s: %s bar in plaats van %s bar. Gebruik het bandenpomppistool of de werkplaats."/>
         <text name="rms_footcheck_hint_tyre_inflate_high" text="%s: %s bar in plaats van %s bar. Laat wat lucht ontsnappen."/>
@@ -1011,6 +1011,9 @@
         <text name="rms_tyre_axle_left" text="As %d, links"/>
         <text name="rms_tyre_axle_right" text="As %d, rechts"/>
         <text name="rms_tyre_axle_middle" text="As %d"/>
+        <text name="rms_tyre_twin_inner" text="%s (binnen)"/>
+        <text name="rms_tyre_twin_middle" text="%s (midden)"/>
+        <text name="rms_tyre_twin_outer" text="%s (buiten)"/>
         <text name="rms_tyre_unit" text="mm"/>
         <text name="rms_tyre_status_good" text="Goede staat"/>
         <text name="rms_tyre_cause_road" text="Slijtage door de weg"/>

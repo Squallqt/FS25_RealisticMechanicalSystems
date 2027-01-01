@@ -961,7 +961,7 @@
         <text name="rms_footcheck_hint_tyre_road" text="%s: slits fort, den här maskinen kör mycket på väg."/>
         <text name="rms_footcheck_hint_tyre_slip" text="%s: slits fort, det här hjulet spinner mycket."/>
         <text name="rms_footcheck_hint_tyre_load" text="%s: slits fort, lasten är högre än storleken tillåter."/>
-        <text name="rms_footcheck_hint_tyre_field" text="%s: fälttryck. Pumpa dem till %s bar innan du kör ut på vägen."/>
+        <text name="rms_footcheck_hint_tyre_field" text="%s: fälttryck. Pumpa till %s bar innan du kör ut på vägen."/>
         <text name="rms_footcheck_hint_tyre_inflate" text="%s: %s bar i stället för %s bar. Pumpa däcket."/>
         <text name="rms_footcheck_hint_tyre_inflate_workshop" text="%s: %s bar i stället för %s bar. Använd däckpumpspistolen eller verkstaden."/>
         <text name="rms_footcheck_hint_tyre_inflate_high" text="%s: %s bar i stället för %s bar. Släpp ut lite luft."/>
@@ -1011,6 +1011,9 @@
         <text name="rms_tyre_axle_left" text="Axel %d, vänster"/>
         <text name="rms_tyre_axle_right" text="Axel %d, höger"/>
         <text name="rms_tyre_axle_middle" text="Axel %d"/>
+        <text name="rms_tyre_twin_inner" text="%s (inre)"/>
+        <text name="rms_tyre_twin_middle" text="%s (mitten)"/>
+        <text name="rms_tyre_twin_outer" text="%s (yttre)"/>
         <text name="rms_tyre_unit" text="mm"/>
         <text name="rms_tyre_status_good" text="Gott skick"/>
         <text name="rms_tyre_cause_road" text="Slitage av väg"/>

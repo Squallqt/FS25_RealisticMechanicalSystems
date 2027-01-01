@@ -961,7 +961,7 @@
         <text name="rms_footcheck_hint_tyre_road" text="%s: kuluu nopeasti, tällä koneella ajetaan paljon tiellä."/>
         <text name="rms_footcheck_hint_tyre_slip" text="%s: kuluu nopeasti, tämä pyörä luistaa paljon."/>
         <text name="rms_footcheck_hint_tyre_load" text="%s: kuluu nopeasti, kuorma ylittää renkaan koon salliman."/>
-        <text name="rms_footcheck_hint_tyre_field" text="%s: peltopaine. Täytä ne %s bariin ennen tielle lähtöä."/>
+        <text name="rms_footcheck_hint_tyre_field" text="%s: peltopaine. Täytä %s bariin ennen tielle lähtöä."/>
         <text name="rms_footcheck_hint_tyre_inflate" text="%s: %s bar, pitäisi olla %s bar. Täytä rengas."/>
         <text name="rms_footcheck_hint_tyre_inflate_workshop" text="%s: %s bar, pitäisi olla %s bar. Käytä renkaantäyttöpistoolia tai korjaamoa."/>
         <text name="rms_footcheck_hint_tyre_inflate_high" text="%s: %s bar, pitäisi olla %s bar. Päästä ilmaa pois."/>
@@ -1011,6 +1011,9 @@
         <text name="rms_tyre_axle_left" text="Akseli %d, vasen"/>
         <text name="rms_tyre_axle_right" text="Akseli %d, oikea"/>
         <text name="rms_tyre_axle_middle" text="Akseli %d"/>
+        <text name="rms_tyre_twin_inner" text="%s (sisempi)"/>
+        <text name="rms_tyre_twin_middle" text="%s (keskimmäinen)"/>
+        <text name="rms_tyre_twin_outer" text="%s (ulompi)"/>
         <text name="rms_tyre_unit" text="mm"/>
         <text name="rms_tyre_status_good" text="Hyvä kunto"/>
         <text name="rms_tyre_cause_road" text="Kulunut tieajossa"/>

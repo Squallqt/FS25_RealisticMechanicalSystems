@@ -1011,6 +1011,9 @@
         <text name="rms_tyre_axle_left" text="第%d軸・左"/>
         <text name="rms_tyre_axle_right" text="第%d軸・右"/>
         <text name="rms_tyre_axle_middle" text="第%d軸"/>
+        <text name="rms_tyre_twin_inner" text="%s (内側)"/>
+        <text name="rms_tyre_twin_middle" text="%s (中央)"/>
+        <text name="rms_tyre_twin_outer" text="%s (外側)"/>
         <text name="rms_tyre_unit" text="mm"/>
         <text name="rms_tyre_status_good" text="良好"/>
         <text name="rms_tyre_cause_road" text="道路走行による摩耗"/>
@@ -1094,7 +1097,7 @@
         <text name="rms_hose_unplug" text="ホースを外す"/>
         <text name="rms_hose_missing" text="まずホースをトラクターかトラックの赤いエアカプラー、またはコンプレッサーに接続してください。"/>
         <text name="rms_hose_engine_off" text="車両のエンジンが止まっています。エンジンをかけて空気を送ってください。"/>
-        <text name="rms_inflator_limit" text="このキットは%s barまでしか入れられません。空気入れガンか整備工場を利用してください。"/>
+        <text name="rms_inflator_limit" text="このキットは%s barを超えられません。空気入れガンか整備工場を利用してください。"/>
         <text name="rms_inflator_source_reached" text="タイヤの空気圧が供給側の圧力に達しました。"/>
         <text name="rms_inflator_lost" text="このタイヤは交換が必要です。"/>
         <text name="rms_hose_reach" text="エアホースがこれ以上進むのを妨げています。あと%.1f mで外れます！"/>

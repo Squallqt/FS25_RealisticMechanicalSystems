@@ -961,7 +961,7 @@
         <text name="rms_footcheck_hint_tyre_road" text="%s: wears fast, this machine drives a lot on roads."/>
         <text name="rms_footcheck_hint_tyre_slip" text="%s: wears fast, this wheel slips a lot."/>
         <text name="rms_footcheck_hint_tyre_load" text="%s: wears fast, its load is more than its size allows."/>
-        <text name="rms_footcheck_hint_tyre_field" text="%s: field pressure. Inflate them to %s bar before going on the road."/>
+        <text name="rms_footcheck_hint_tyre_field" text="%s: field pressure. Inflate to %s bar before going on the road."/>
         <text name="rms_footcheck_hint_tyre_inflate" text="%s: %s bar instead of %s bar. Inflate it."/>
         <text name="rms_footcheck_hint_tyre_inflate_workshop" text="%s: %s bar instead of %s bar. Use the inflation gun or the workshop."/>
         <text name="rms_footcheck_hint_tyre_inflate_high" text="%s: %s bar instead of %s bar. Let some air out."/>
@@ -1011,6 +1011,9 @@
         <text name="rms_tyre_axle_left" text="Axle %d, left"/>
         <text name="rms_tyre_axle_right" text="Axle %d, right"/>
         <text name="rms_tyre_axle_middle" text="Axle %d"/>
+        <text name="rms_tyre_twin_inner" text="%s (inner)"/>
+        <text name="rms_tyre_twin_middle" text="%s (middle)"/>
+        <text name="rms_tyre_twin_outer" text="%s (outer)"/>
         <text name="rms_tyre_unit" text="mm"/>
         <text name="rms_tyre_status_good" text="Good condition"/>
         <text name="rms_tyre_cause_road" text="Worn by road driving"/>

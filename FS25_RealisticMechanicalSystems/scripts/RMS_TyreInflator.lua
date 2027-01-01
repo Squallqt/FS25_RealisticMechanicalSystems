@@ -14,10 +14,10 @@ local WARNING_DURATION = 2200 -- ms
 local PRESSURE_STEP = 0.05 -- bar, half of what its gauge reads
 local GAUGE_TURN = math.rad(270)
 local MS_PER_SECOND = 1000
-local WHIP_WAY_OUT, WHIP_FALL = 0.45, 1.2 -- m the whip goes on by the way it leaves the gun, share of its length it comes down by
-local WHIP_ASIDE = 0.04 -- share of its length its end hangs aside by, on the side it leaves the gun
+local WHIP_WAY_OUT, WHIP_FALL = 0.45, 1.2 -- m, share of its length
+local WHIP_ASIDE = 0.04 -- share of its length
 local WHIP_ABOVE_FLOOR, SHORTEST_WHIP = 0.03, 0.2 -- m
-local WHIP_SWING_TIME, WIDEST_SWING = 90, 0.5 -- ms its end stays behind the gun, share of its length it swings by at the most
+local WHIP_SWING_TIME, WIDEST_SWING = 90, 0.5 -- ms, share of its length
 local LIMIT = RMS_Config.TYRES.AIR.INFLATOR_LIMIT -- bar
 local ACTIONS = { [WORK.INFLATE] = "ACTIVATE_HANDTOOL", [WORK.DEFLATE] = "ACTIVATE_HANDTOOL_SECONDARY" }
 local KEY_TEXTS = { [WORK.INFLATE] = "rms_inflator_inflate", [WORK.DEFLATE] = "rms_inflator_deflate" }
@@ -25,10 +25,11 @@ local STATE_KEYS = { [WORK.INFLATE] = "rms_inflator_inflating", [WORK.DEFLATE] =
 
 source(modDirectory .. "events/RMS_TyreInflatorEvent.lua")
 
----Shows a warning to the local player, its figure being the limit of the limiter
+---Shows a warning to the local player
 -- @param string textKey l10n key of the warning
-local function warn(textKey)
-    g_currentMission:showBlinkingWarning(string.format(g_i18n:getText(textKey), RMS_TyreWorkshop.formatPressure(LIMIT)), WARNING_DURATION)
+-- @param float? limit pressure of its figure (bar), the one of the limiter by default
+local function warn(textKey, limit)
+    g_currentMission:showBlinkingWarning(string.format(g_i18n:getText(textKey), RMS_TyreWorkshop.formatPressure(limit or LIMIT)), WARNING_DURATION)
 end
 
 ---Returns the pressure the inflator goes up to, the one of its limiter or of the air it is given
@@ -38,28 +39,50 @@ local function getTop(spec)
     return spec.hasLimiter and LIMIT or spec.line:getPressure()
 end
 
----Returns why the inflator does nothing to a tyre
+---Tells whether a tyre holds more than the gauge of a kit may take
+-- @param table spec inflator specialization
+-- @param float pressure pressure of the tyre (bar)
+-- @return boolean isBeyondGauge false for a gun
+local function getIsBeyondGauge(spec, pressure)
+    return spec.hasLimiter and pressure > spec.gaugeTop
+end
+
+---Tells whether the inflator does nothing to a tyre, and why
 -- @param table spec inflator specialization
 -- @param integer work RMS_TyreInflator.WORK asked for
 -- @param table vehicle vehicle
 -- @param table part tyre part of RMS_TyreWear
 -- @param table tyre tyre of the part
--- @return string? refusal l10n key of the reason, nil when it works
+-- @return boolean isRefused true when it does nothing
+-- @return string? refusal l10n key of the reason, nil for a tyre already empty
 local function getRefusal(spec, work, vehicle, part, tyre)
     if tyre.isRuined or tyre.leak == RMS_TyreAir.LEAK.STONE then
-        return "rms_inflator_lost"
-    elseif work == WORK.DEFLATE then
-        return nil
+        return true, "rms_inflator_lost"
     end
     local pressure = RMS_TyreAir.getPressure(vehicle, part, tyre)
-    if spec.hasLimiter and pressure > LIMIT - PRESSURE_STEP then
-        return "rms_inflator_limit"
+    if work == WORK.DEFLATE then
+        if getIsBeyondGauge(spec, pressure) then
+            return true, "rms_inflator_limit"
+        end
+        return pressure <= 0, nil
+    elseif spec.hasLimiter and pressure > LIMIT - PRESSURE_STEP then
+        return true, "rms_inflator_limit"
     end
     local refusal = spec.line:getRefusal()
     if refusal == nil and pressure > getTop(spec) - PRESSURE_STEP then
-        return "rms_inflator_source_reached"
+        refusal = "rms_inflator_source_reached"
     end
-    return refusal
+    return refusal ~= nil, refusal
+end
+
+---Says why the inflator does nothing to a tyre
+-- @param table spec inflator specialization
+-- @param string? refusal l10n key of the reason
+-- @param integer work RMS_TyreInflator.WORK asked for
+local function warnRefusal(spec, refusal, work)
+    if refusal ~= nil then
+        warn(refusal, work == WORK.DEFLATE and spec.gaugeTop or nil)
+    end
 end
 
 ---Returns the free air that goes through the open valve
@@ -115,10 +138,11 @@ end
 -- @param table? vehicle vehicle of the tyre at work
 -- @param table? part tyre part of RMS_TyreWear
 -- @param table? tyre tyre of the part
-local function share(inflator, work, source, outlet, vehicle, part, tyre)
+-- @param string? refusal l10n key of what ends the work
+local function share(inflator, work, source, outlet, vehicle, part, tyre, refusal)
     local tyreIndex = tyre ~= nil and table.find(part.tyres, tyre) or nil
     RMS_TyreInflatorEvent.send(inflator, work, source, outlet, vehicle, part ~= nil and part.key or nil, tyreIndex,
-        inflator[specName].number)
+        inflator[specName].number, refusal)
 end
 
 ---Turns the needle of the gauge to a pressure, at its own speed
@@ -165,9 +189,8 @@ local function hangWhip(whip, body, dt)
 
     local dx, dy, dz = worldDirectionToLocal(tube, whip.endX - x, -drop, whip.endZ - z)
     local fallX, fallY, fallZ = worldDirectionToLocal(tube, swingX, -drop, swingZ)
-    -- the shader starts from half of cv3 - cv0 and ends with half of cv4 - cv1, cv2 at zero for one bend only
+    -- cv0 and cv4 only give the directions of the ends
     setShaderParameter(tube, "cv0", dx, dy, dz - 2 * WHIP_WAY_OUT, 0, false)
-    setShaderParameter(tube, "cv2", 0, 0, 0, 0, false)
     setShaderParameter(tube, "cv3", dx, dy, dz, 0, false)
     setShaderParameter(tube, "cv4", 2 * WHIP_FALL * fallX, 2 * WHIP_FALL * fallY, 2 * WHIP_FALL * fallZ, 0, false)
     setWorldTranslation(whip.chuck, whip.endX, y - drop, whip.endZ)
@@ -193,7 +216,7 @@ end
 
 ---
 function RMS_TyreInflator.registerFunctions(handToolType)
-    for _, name in ipairs({ "setRMSTyreInflatorState", "getRMSTyreAtWork", "leaveRMSTyre", "writeRMSTyreWork" }) do
+    for _, name in ipairs({ "setRMSTyreInflatorState", "getRMSTyreRefusal", "getRMSTyreAtWork", "leaveRMSTyre", "writeRMSTyreWork" }) do
         SpecializationUtil.registerFunction(handToolType, name, RMS_TyreInflator[name])
     end
 end
@@ -272,17 +295,27 @@ end
 -- @param string? partKey key of its tyre part in RMS_TyreWear
 -- @param integer? tyreIndex tyre of the part
 -- @param integer? number number of the last work, nil when it is known
-function RMS_TyreInflator:setRMSTyreInflatorState(work, source, outletIndex, vehicle, partKey, tyreIndex, number)
+-- @param string? refusal l10n key of what ends the work or refuses it, told to its player
+function RMS_TyreInflator:setRMSTyreInflatorState(work, source, outletIndex, vehicle, partKey, tyreIndex, number, refusal)
     local spec = self[specName]
     local part = vehicle ~= nil and vehicle.spec_rmsTyreWear.partsByKey[partKey] or nil
     local tyre = part ~= nil and part.tyres[tyreIndex] or nil
-    if work == WORK.DONE and (spec.work == WORK.NONE or number ~= spec.number) then
-        -- the player has closed the valve or gone on to another work since
+    if work == WORK.DONE and number ~= spec.number then
+        -- the player has gone on to another work since
         return
     end
-    if work == WORK.DONE and spec.work == WORK.INFLATE and not spec.hasLimiter and RMS_Utils.getLocalCarrier(self) ~= nil then
-        warn("rms_inflator_source_reached")
+    if refusal ~= nil and RMS_Utils.getLocalCarrier(self) ~= nil then
+        warnRefusal(spec, refusal, spec.askedWork)
     end
+    if work == WORK.DONE and spec.work == WORK.NONE then
+        spec.isAsking = false
+        return
+    elseif (work == WORK.INFLATE or work == WORK.DEFLATE) and not self.isServer and RMS_Utils.getLocalCarrier(self) ~= nil
+        and not (spec.isAsking and number == spec.number) then
+        -- the player let go before the server granted it
+        return
+    end
+    spec.isAsking = false
     if work == WORK.DONE or tyre == nil then
         work, vehicle, part, tyre = WORK.NONE, nil, nil, nil
     end
@@ -303,6 +336,22 @@ function RMS_TyreInflator:setRMSTyreInflatorState(work, source, outletIndex, veh
         RMS_SoundManager.setSamplePlaying(spec.inflateSample, work == WORK.INFLATE)
         RMS_SoundManager.setSamplePlaying(spec.deflateSample, work == WORK.DEFLATE)
     end
+end
+
+---Tells whether the inflator does nothing to a tyre a player asks for, and why, on the server
+-- @param integer work RMS_TyreInflator.WORK asked for
+-- @param table? vehicle vehicle, nil once it or the source of the air is gone
+-- @param string partKey key of its tyre part in RMS_TyreWear
+-- @param integer tyreIndex tyre of the part
+-- @return boolean isRefused true when it does nothing
+-- @return string? refusal l10n key of the reason, nil without any to tell
+function RMS_TyreInflator:getRMSTyreRefusal(work, vehicle, partKey, tyreIndex)
+    local part = vehicle ~= nil and vehicle.spec_rmsTyreWear.partsByKey[partKey] or nil
+    local tyre = part ~= nil and part.tyres[tyreIndex] or nil
+    if tyre == nil then
+        return true, nil
+    end
+    return getRefusal(self[specName], work, vehicle, part, tyre)
 end
 
 ---Returns the tyre the inflator is on, the one at work or the last one
@@ -352,13 +401,16 @@ local function start(inflator, player, work)
         end
         return
     end
-    local refusal = getRefusal(spec, work, vehicle, part, tyre)
-    if refusal ~= nil then
-        warn(refusal)
-    elseif work == WORK.INFLATE or RMS_TyreAir.getPressure(vehicle, part, tyre) > 0 then
-        spec.number = spec.number + 1
-        share(inflator, work, spec.line.source, spec.line.outletIndex, vehicle, part, tyre)
+    local isRefused, refusal = getRefusal(spec, work, vehicle, part, tyre)
+    -- a client reads rounded pressures: its server judges the work, an inflation once its hose is plugged
+    local isAsking = g_server == nil and (work == WORK.DEFLATE or spec.line.source ~= nil)
+    if isRefused and not isAsking then
+        warnRefusal(spec, refusal, work)
+        return
     end
+    spec.number = spec.number + 1
+    spec.askedWork, spec.isAsking = work, isAsking
+    share(inflator, work, spec.line.source, spec.line.outletIndex, vehicle, part, tyre)
 end
 
 ---Closes the valve once the tyre is out of reach or its air is gone
@@ -375,6 +427,13 @@ local function followWork(inflator, player)
     share(inflator, WORK.NONE, spec.line.source, spec.line.outletIndex)
 end
 
+---Returns the work a key has set off, the server granting it yet or not
+-- @param table spec inflator specialization
+-- @return integer work RMS_TyreInflator.WORK
+local function getKeyWork(spec)
+    return spec.isAsking and spec.askedWork or spec.work
+end
+
 ---Offers what the keys do to the open valve, else to the tyre looked at, or to the outlet looked at
 -- @param table spec inflator specialization
 -- @param table player player carrying it
@@ -384,7 +443,8 @@ local function offer(spec, player, dt)
         return
     end
     local _, _, tyre = RMS_TyreAim.getTyre()
-    local isOpen = spec.work ~= WORK.NONE
+    local openWork = getKeyWork(spec)
+    local isOpen = openWork ~= WORK.NONE
     local outletText = not isOpen and tyre == nil and spec.line:getOffer(player, dt) or nil
     for work, eventId in ipairs(spec.eventIds) do
         local text = work == WORK.INFLATE and outletText or nil
@@ -392,7 +452,7 @@ local function offer(spec, player, dt)
             RMS_HeldKeys.set(ACTIONS[work], text == nil)
         end
         if isOpen then
-            text = work == spec.work and (spec.hasTrigger and KEY_TEXTS[work] or "rms_inflator_close") or nil
+            text = work == openWork and (spec.hasTrigger and KEY_TEXTS[work] or "rms_inflator_close") or nil
         elseif tyre ~= nil then
             text = KEY_TEXTS[work]
         end
@@ -409,6 +469,11 @@ end
 local function moveAir(inflator, dt)
     local spec = inflator[specName]
     local pressure, volume = RMS_TyreAir.getPressure(spec.vehicle, spec.part, spec.tyre), spec.tyre.volume
+    if inflator.isServer and spec.work == WORK.DEFLATE and getIsBeyondGauge(spec, pressure) then
+        -- someone else has inflated it since
+        share(inflator, WORK.DONE, spec.line.source, spec.line.outletIndex, nil, nil, nil, "rms_inflator_limit")
+        return
+    end
     spec.flow = getFlow(spec, pressure)
     local reach = RMS_TyrePressure.getRate(volume, spec.flow) * dt / MS_PER_SECOND * g_currentMission:getEffectiveTimeScale()
     local source, isInflating = spec.line.source, spec.work == WORK.INFLATE
@@ -422,7 +487,8 @@ local function moveAir(inflator, dt)
     end
     local left = isInflating and getTop(spec) - PRESSURE_STEP - pressure - change or pressure + change
     if left <= 0 and inflator.isServer then
-        share(inflator, WORK.DONE, source, spec.line.outletIndex)
+        share(inflator, WORK.DONE, source, spec.line.outletIndex, nil, nil, nil,
+            isInflating and not spec.hasLimiter and "rms_inflator_source_reached" or nil)
     end
 end
 
@@ -487,10 +553,10 @@ function RMS_TyreInflator:onAction(actionName, inputValue)
     local work, isLetGo = table.find(ACTIONS, actionName), inputValue == 0
     if player == nil then
         return
-    elseif spec.work == WORK.NONE and not isLetGo then
-        start(self, player, work)
-    elseif spec.work == work and isLetGo == spec.hasTrigger then
+    elseif getKeyWork(spec) == work and isLetGo == spec.hasTrigger then
         share(self, WORK.NONE, spec.line.source, spec.line.outletIndex)
+    elseif getKeyWork(spec) == WORK.NONE and not isLetGo then
+        start(self, player, work)
     end
 end
 

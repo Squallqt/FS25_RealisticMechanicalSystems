@@ -961,7 +961,7 @@
         <text name="rms_footcheck_hint_tyre_road" text="%s: швидко зношується, ця машина багато їздить дорогами."/>
         <text name="rms_footcheck_hint_tyre_slip" text="%s: швидко зношується, це колесо багато буксує."/>
         <text name="rms_footcheck_hint_tyre_load" text="%s: швидко зношується, навантаження більше, ніж дозволяє розмір."/>
-        <text name="rms_footcheck_hint_tyre_field" text="%s: тиск для поля. Підкачайте їх до %s бар перед виїздом на дорогу."/>
+        <text name="rms_footcheck_hint_tyre_field" text="%s: тиск для поля. Підкачайте до %s бар перед виїздом на дорогу."/>
         <text name="rms_footcheck_hint_tyre_inflate" text="%s: %s бар замість %s бар. Підкачайте шину."/>
         <text name="rms_footcheck_hint_tyre_inflate_workshop" text="%s: %s бар замість %s бар. Скористайтеся пістолетом для підкачки або майстернею."/>
         <text name="rms_footcheck_hint_tyre_inflate_high" text="%s: %s бар замість %s бар. Випустіть трохи повітря."/>
@@ -1011,6 +1011,9 @@
         <text name="rms_tyre_axle_left" text="Вісь %d, ліворуч"/>
         <text name="rms_tyre_axle_right" text="Вісь %d, праворуч"/>
         <text name="rms_tyre_axle_middle" text="Вісь %d"/>
+        <text name="rms_tyre_twin_inner" text="%s (внутрішня)"/>
+        <text name="rms_tyre_twin_middle" text="%s (середня)"/>
+        <text name="rms_tyre_twin_outer" text="%s (зовнішня)"/>
         <text name="rms_tyre_unit" text="мм"/>
         <text name="rms_tyre_status_good" text="Добрий стан"/>
         <text name="rms_tyre_cause_road" text="Знос від їзди дорогами"/>
@@ -1094,7 +1097,7 @@
         <text name="rms_hose_unplug" text="Від'єднати шланг"/>
         <text name="rms_hose_missing" text="Спочатку під'єднайте шланг до червоного пневмороз'єму трактора чи вантажівки або до компресора."/>
         <text name="rms_hose_engine_off" text="Двигун машини вимкнено. Запустіть його, щоб подати повітря."/>
-        <text name="rms_inflator_limit" text="Цей набір не піднімає тиск вище %s бар. Скористайтеся пістолетом для підкачки або майстернею."/>
+        <text name="rms_inflator_limit" text="Цей набір не може перевищити %s бар. Скористайтеся пістолетом для підкачки або майстернею."/>
         <text name="rms_inflator_source_reached" text="Тиск у шині зрівнявся з тиском доступного повітря."/>
         <text name="rms_inflator_lost" text="Цю шину треба замінити."/>
         <text name="rms_hose_reach" text="Повітряний шланг не дає відійти далі. Від'єднання через %.1f м!"/>

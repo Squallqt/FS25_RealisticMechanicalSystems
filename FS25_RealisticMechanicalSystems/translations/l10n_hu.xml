@@ -961,7 +961,7 @@
         <text name="rms_footcheck_hint_tyre_road" text="%s: gyorsan kopik, ez a gép sokat jár úton."/>
         <text name="rms_footcheck_hint_tyre_slip" text="%s: gyorsan kopik, ez a kerék sokat csúszik."/>
         <text name="rms_footcheck_hint_tyre_load" text="%s: gyorsan kopik, a terhelés több, mint amit a mérete enged."/>
-        <text name="rms_footcheck_hint_tyre_field" text="%s: földi nyomás. Útra hajtás előtt fújja fel őket %s barra."/>
+        <text name="rms_footcheck_hint_tyre_field" text="%s: földi nyomás. Útra hajtás előtt %s barra kell felfújni."/>
         <text name="rms_footcheck_hint_tyre_inflate" text="%s: %s bar %s bar helyett. Fújja fel."/>
         <text name="rms_footcheck_hint_tyre_inflate_workshop" text="%s: %s bar %s bar helyett. Használja a gumifújó pisztolyt vagy a műhelyt."/>
         <text name="rms_footcheck_hint_tyre_inflate_high" text="%s: %s bar %s bar helyett. Engedjen ki egy kis levegőt."/>
@@ -1011,6 +1011,9 @@
         <text name="rms_tyre_axle_left" text="%d. tengely, bal"/>
         <text name="rms_tyre_axle_right" text="%d. tengely, jobb"/>
         <text name="rms_tyre_axle_middle" text="%d. tengely"/>
+        <text name="rms_tyre_twin_inner" text="%s (belső)"/>
+        <text name="rms_tyre_twin_middle" text="%s (középső)"/>
+        <text name="rms_tyre_twin_outer" text="%s (külső)"/>
         <text name="rms_tyre_unit" text="mm"/>
         <text name="rms_tyre_status_good" text="Jó állapot"/>
         <text name="rms_tyre_cause_road" text="Kopás az úti használattól"/>
@@ -1094,7 +1097,7 @@
         <text name="rms_hose_unplug" text="Tömlő leválasztása"/>
         <text name="rms_hose_missing" text="Először csatlakoztassa a tömlőt egy traktor vagy egy teherautó piros levegőcsatlakozójához, vagy egy kompresszorhoz."/>
         <text name="rms_hose_engine_off" text="A jármű motorja áll. Indítsa be, hogy levegőt adjon."/>
-        <text name="rms_inflator_limit" text="Ez a készlet legfeljebb %s bar nyomást ad. Használja a gumifújó pisztolyt vagy a műhelyt."/>
+        <text name="rms_inflator_limit" text="Ez a készlet nem mehet %s bar fölé. Használja a gumifújó pisztolyt vagy a műhelyt."/>
         <text name="rms_inflator_source_reached" text="A gumi elérte a rendelkezésre álló levegő nyomását."/>
         <text name="rms_inflator_lost" text="Ezt a gumit ki kell cserélni."/>
         <text name="rms_hose_reach" text="A levegőtömlő nem enged tovább menni. Lecsatlakozás %.1f m múlva!"/>

@@ -961,7 +961,7 @@
         <text name="rms_footcheck_hint_tyre_road" text="%s: se uzează repede, acest utilaj merge mult pe drum."/>
         <text name="rms_footcheck_hint_tyre_slip" text="%s: se uzează repede, această roată patinează mult."/>
         <text name="rms_footcheck_hint_tyre_load" text="%s: se uzează repede, sarcina depășește ce permite dimensiunea."/>
-        <text name="rms_footcheck_hint_tyre_field" text="%s: presiune de câmp. Umflați-le la %s bar înainte de a ieși pe drum."/>
+        <text name="rms_footcheck_hint_tyre_field" text="%s: presiune de câmp. De umflat la %s bar înainte de a ieși pe drum."/>
         <text name="rms_footcheck_hint_tyre_inflate" text="%s: %s bar în loc de %s bar. Umflați anvelopa."/>
         <text name="rms_footcheck_hint_tyre_inflate_workshop" text="%s: %s bar în loc de %s bar. Folosiți pistolul de umflare sau atelierul."/>
         <text name="rms_footcheck_hint_tyre_inflate_high" text="%s: %s bar în loc de %s bar. Scoateți puțin aer."/>
@@ -1011,6 +1011,9 @@
         <text name="rms_tyre_axle_left" text="Axa %d, stânga"/>
         <text name="rms_tyre_axle_right" text="Axa %d, dreapta"/>
         <text name="rms_tyre_axle_middle" text="Axa %d"/>
+        <text name="rms_tyre_twin_inner" text="%s (interior)"/>
+        <text name="rms_tyre_twin_middle" text="%s (mijloc)"/>
+        <text name="rms_tyre_twin_outer" text="%s (exterior)"/>
         <text name="rms_tyre_unit" text="mm"/>
         <text name="rms_tyre_status_good" text="Stare bună"/>
         <text name="rms_tyre_cause_road" text="Uzură din cauza drumului"/>
