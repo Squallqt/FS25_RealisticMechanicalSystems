@@ -177,6 +177,22 @@ function RMS_Hitch.getHitch(vehicle)
     return attacherVehicle, attacherVehicle:getImplementByObject(vehicle)
 end
 
+---Returns the height of a PTO of a machine over an attacher joint at rest, where the game judges the shaft
+-- @param table output PTO output of the machine
+-- @param table joint attacher joint of that machine
+-- @return float height height in the frame of the joint (m)
+local function getRestHeight(output, joint)
+    local _, height, _ = localToLocal(output.outputNode, joint.jointTransformOrig, 0, 0, 0)
+    if joint.transNode == nil then
+        return height
+    end
+    -- a hitch that slides is moved to the height of the drawbar as the game attaches the implement
+    local x, y, z = getTranslation(joint.transNode)
+    local rest = joint.transNodeOrgTrans
+    local _, shift, _ = localDirectionToLocal(getParent(joint.transNode), joint.jointTransformOrig, rest[1] - x, rest[2] - y, rest[3] - z)
+    return height - shift
+end
+
 ---Tells whether the game takes a shaft off a trailer attacher joint, where it would go through the drawbar
 -- @param table input PTO input of the implement
 -- @param table output PTO output of the machine
@@ -188,8 +204,8 @@ local function getIsShaftBarred(input, output, joint)
         and jointType ~= AttacherJoints.JOINTTYPE_TRAILERCAR then
         return false
     end
-    local _, y, _ = localToLocal(output.outputNode, joint.jointTransform, 0, 0, 0)
-    return input.aboveAttacher and y < 0 or not input.aboveAttacher and y > 0
+    local height = getRestHeight(output, joint)
+    return input.aboveAttacher and height < 0 or not input.aboveAttacher and height > 0
 end
 
 ---Returns the PTOs of a machine the shafts of an implement mount on
@@ -1784,6 +1800,14 @@ function RMS_Hitch.warnAtWheel(vehicle, reason)
     end
 end
 
+---Tells whether an implement the game lifts by a step of its folding is folded beyond it
+-- @param table vehicle implement
+-- @return boolean isLifted true for one whose hitch is left to the game
+local function getIsLiftedByFolding(vehicle)
+    local foldable = vehicle.spec_foldable
+    return foldable ~= nil and foldable.foldMiddleAnimTime ~= nil and not vehicle:getIsUnfolded()
+end
+
 ---Tells whether an implement stays on the ground once attached
 -- @param table vehicle implement
 -- @param integer inputJointDescIndex input attacher joint it is attached by
@@ -1829,11 +1853,14 @@ function RMS_Hitch.attachImplementFromInfo(vehicle, superFunc, info)
     end
     spec.laysOnSwitch = hoses ~= nil and not hoses.connectionHosesActive or nil
     shareState(attachable, unplugged, nil, uncoupled, HOSES.STOW)
-    -- the game lifts an implement it attaches unless the attacher joint is lowered by default
-    local isDefaultLowered = joint.isDefaultLowered
-    joint.isDefaultLowered = isDefaultLowered or joint.allowsLowering and getStaysLowered(attachable, info.attachableJointDescIndex)
+    -- the game lifts an implement it attaches unless the attacher joint is lowered by default; some take the state of their folding instead
+    local input = attachable:getInputAttacherJointByJointDescIndex(info.attachableJointDescIndex)
+    local isDefaultLowered, usesFolding = joint.isDefaultLowered, input.useFoldingLoweredState
+    local isKept = joint.allowsLowering and getStaysLowered(attachable, info.attachableJointDescIndex)
+    joint.isDefaultLowered = isDefaultLowered or isKept
+    input.useFoldingLoweredState = usesFolding and (not isKept or getIsLiftedByFolding(attachable))
     local isAttached = superFunc(vehicle, info)
-    joint.isDefaultLowered = isDefaultLowered
+    joint.isDefaultLowered, input.useFoldingLoweredState = isDefaultLowered, usesFolding
     -- read on the implement: another mod may drop what the game returns
     if attachable:getAttacherVehicle() ~= info.attacherVehicle then
         resetAll(attachable)
@@ -2675,7 +2702,9 @@ function RMS_Hitch.update(dt)
             feedAgain(rootVehicle)
         end
     end
-    if #loaded > 0 then
+    -- the game attaches the vehicles it loads one after the other
+    local isLoading = g_currentMission.vehicleSystem.loadedVehicles ~= nil
+    if #loaded > 0 and not isLoading then
         local implements = loaded
         loaded = {}
         -- every implement has its hoses back before the families of any are worked out: they share the sockets of a machine
@@ -2706,12 +2735,14 @@ function RMS_Hitch.update(dt)
         end
         local isManual = RMS_Hitch.getIsManual()
         for vehicle, time in pairs(lacking) do
-            local rootVehicle = vehicle.rootVehicle
-            lacking[vehicle] = RMS_Hitch.getIsDriverless(rootVehicle) and time + CHECK_INTERVAL or 0
-            if vehicle:getAttacherVehicle() == nil then
-                resetAll(vehicle)
-            elseif not isManual or rootVehicle:getIsAIActive() or lacking[vehicle] >= RMS_Hitch.DRIVERLESS_TIME then
-                plugAll(vehicle)
+            if not isLoading and vehicle:getIsSynchronized() then
+                local rootVehicle = vehicle.rootVehicle
+                lacking[vehicle] = RMS_Hitch.getIsDriverless(rootVehicle) and time + CHECK_INTERVAL or 0
+                if vehicle:getAttacherVehicle() == nil then
+                    resetAll(vehicle)
+                elseif not isManual or rootVehicle:getIsAIActive() or lacking[vehicle] >= RMS_Hitch.DRIVERLESS_TIME then
+                    plugAll(vehicle)
+                end
             end
         end
     end
