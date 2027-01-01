@@ -1,12 +1,13 @@
 -- Copyright © 2026 Squallqt. All rights reserved.
 
----Hoses of attached implements carried by players, drawn from the implement to the hand
+---Hoses carried by players, drawn from their machine to the hand
 RMS_HitchHand = {}
 
 local SLIP_REACH = 1.2 -- m past the length of a hose
 local WARNING_MARGIN = 0.5 -- m before a hose slips out of the hand
 local HAND_HEIGHT = 0.6 -- m above the root node of a player
 local EYE_OFFSET = { 0.24, -0.3, -0.6 } -- m from the camera of the player who carries
+local LINK_EYE_OFFSET = { 0.35, -0.5, -1 } -- m from that camera, for the hose of a link
 local SPACING = 0.022 -- m between the plugs of one handful
 local REACH_SHARE = 0.97 -- share of the length of a hose its drawn end stays within
 local WARNING_INTERVAL = 500 -- ms
@@ -33,6 +34,10 @@ local function show(entry)
     local hose, vehicle = entry.hose, entry.vehicle
     entry.node = createTransformGroup("rmsHeldHose")
     link(getRootNode(), entry.node)
+    if entry.link ~= nil then
+        ObjectChangeUtil.setObjectChanges(hose.objectChanges, true, vehicle, vehicle.setMovingToolDirty)
+        return
+    end
     local adapterName = hose.adapterName or "DEFAULT"
     local adapter, reference = nil, nil
     if adapterName ~= "NONE" then
@@ -55,11 +60,14 @@ end
 -- @param table vehicle implement
 -- @param table hose hose of the game
 -- @param integer userId user id of the player
-function RMS_HitchHand.hold(vehicle, hose, userId)
+-- @param table? link link of a hose that goes to another machine than the one ahead
+function RMS_HitchHand.hold(vehicle, hose, userId, link)
     if find(vehicle, hose) ~= nil then
         return
     end
-    table.insert(held, { vehicle = vehicle, hose = hose, userId = userId })
+    local isLink = link ~= nil
+    table.insert(held, { vehicle = vehicle, hose = hose, userId = userId, link = link, startNode = isLink and getParent(hose.node) or hose.hoseNode,
+        length = isLink and link.length or hose.length })
 end
 
 ---Takes a hose out of the hand that carries it, hidden until the game lays it on a socket
@@ -71,12 +79,16 @@ function RMS_HitchHand.release(vehicle, hose)
         return
     end
     local entry = table.remove(held, index)
-    if entry.node ~= nil then
+    if entry.node == nil then
+        return
+    elseif entry.link ~= nil then
+        vehicle:disconnectCustomHoseNode(hose, entry.link.target)
+    else
         setVisibility(hose.visibilityNode, false)
         ObjectChangeUtil.setObjectChanges(hose.objectChanges, false, vehicle, vehicle.setMovingToolDirty)
         hose.targetNode = nil
-        delete(entry.node)
     end
+    delete(entry.node)
 end
 
 ---Takes every hose of an implement out of the hands that carry them
@@ -115,16 +127,17 @@ end
 
 ---Returns where the hand that carries a hose is
 -- @param table player player who carries
+-- @param boolean isLink true for the hose of a link
 -- @return float x x (world)
 -- @return float y y (world)
 -- @return float z z (world)
 -- @return float sideX x of the direction the plugs of a handful are laid along (world)
 -- @return float sideY y (world)
 -- @return float sideZ z (world)
-local function getHandPlace(player)
+local function getHandPlace(player, isLink)
     if player == g_localPlayer and player.camera.isFirstPerson then
         local camera = getCamera()
-        local x, y, z = localToWorld(camera, EYE_OFFSET[1], EYE_OFFSET[2], EYE_OFFSET[3])
+        local x, y, z = localToWorld(camera, unpack(isLink and LINK_EYE_OFFSET or EYE_OFFSET))
         return x, y, z, localDirectionToWorld(camera, 1, 0, 0)
     end
     local model = player.graphicsComponent.model
@@ -144,17 +157,21 @@ end
 local function follow(entry, hand, rank)
     local hose = entry.hose
     local x, y, z = hand[1] + hand[4] * rank * SPACING, hand[2] + hand[5] * rank * SPACING, hand[3] + hand[6] * rank * SPACING
-    local startX, startY, startZ = getWorldTranslation(hose.hoseNode)
+    local startX, startY, startZ = getWorldTranslation(entry.startNode)
     local dx, dy, dz = x - startX, y - startY, z - startZ
     local distance = math.max(MathUtil.vector3Length(dx, dy, dz), 0.01)
-    local reach = hose.length * REACH_SHARE
+    local reach = entry.length * REACH_SHARE
     if distance > reach then
         x, y, z = startX + dx / distance * reach, startY + dy / distance * reach, startZ + dz / distance * reach
     end
     setWorldTranslation(entry.node, x, y, z)
     -- the plug points away from the implement, nearly level
     setDirection(entry.node, dx / distance, dy / distance * 0.3 + 0.05, dz / distance, 0, 1, 0)
-    entry.vehicle:updateConnectionHose(hose, 0)
+    if entry.link ~= nil then
+        entry.vehicle:updateCustomHoseNode(hose, entry)
+    else
+        entry.vehicle:updateConnectionHose(hose, 0)
+    end
 end
 
 ---Tells how far past where a carried hose slips out of his hand its player stands
@@ -163,9 +180,15 @@ end
 -- @return float excess distance past that place (m), negative before it
 local function getExcess(entry, player)
     local hose = entry.hose
+    local distance
+    if entry.link ~= nil then
+        distance = math.min(RMS_HitchAim.getFlatDistance(entry.startNode, player.rootNode),
+            RMS_HitchAim.getFlatDistance(entry.link.stowNode, player.rootNode))
+    else
+        distance = math.min(calcDistanceFrom(hose.hoseNode, player.rootNode), calcDistanceFrom(RMS_Hitch.getStowNode(hose), player.rootNode))
+    end
     -- its length and an arm, and never nearer than its pictograms on the implement are reached from
-    local distance = math.min(calcDistanceFrom(hose.hoseNode, player.rootNode), calcDistanceFrom(RMS_Hitch.getStowNode(hose), player.rootNode))
-    return distance - math.max(hose.length + SLIP_REACH, RMS_HitchAim.REACH)
+    return distance - math.max(entry.length + SLIP_REACH, RMS_HitchAim.REACH)
 end
 
 ---Follows the carried hoses: drawn, and stowed once their player has left, sits in a machine or walks too far
@@ -191,7 +214,7 @@ function RMS_HitchHand.update(dt)
                 if entry.node == nil then
                     show(entry)
                 end
-                hands[entry.userId] = hands[entry.userId] or { getHandPlace(player) }
+                hands[entry.userId] = hands[entry.userId] or { getHandPlace(player, entry.link ~= nil) }
                 follow(entry, hands[entry.userId], ranks[entry.userId] - (counts[entry.userId] + 1) / 2)
             end
             if player == g_localPlayer and not entry.isLeaving then
@@ -208,7 +231,11 @@ function RMS_HitchHand.update(dt)
         RMS_Hitch.stowHeld(entry.vehicle, entry.userId)
     end
     for _, entry in ipairs(slipped) do
-        RMS_HitchHoseEvent.sendRequest(entry.vehicle, RMS_Hitch.ACTION.STOW, 0, entry.hose.index, 0)
+        if entry.link ~= nil then
+            RMS_HitchLinkEvent.sendRequest(entry.vehicle, entry.link.index, RMS_Hitch.ACTION.STOW)
+        else
+            RMS_HitchHoseEvent.sendRequest(entry.vehicle, RMS_Hitch.ACTION.STOW, 0, entry.hose.index, 0)
+        end
     end
 
     warningTimer = warningTimer + dt

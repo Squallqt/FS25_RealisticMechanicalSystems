@@ -11,7 +11,7 @@ RMS_Hitch.DRIVERLESS_TIME = 5000 -- ms
 RMS_Hitch.HEIGHT = { NONE = 0, UP = 1, DOWN = 2 }
 RMS_Hitch.ACTION = { TAKE = 1, STOW = 2, PLUG = 3, UNPLUG = 4 }
 RMS_Hitch.HOSES = { KEEP = 0, STOW = 1, RESET = 2 }
-RMS_Hitch.REFUSALS = { "rms_hitch_no_socket", "rms_hitch_yellow_first", "rms_hitch_red_first" }
+RMS_Hitch.REFUSALS = { "rms_hitch_no_socket", "rms_hitch_yellow_first", "rms_hitch_red_first", "rms_hitch_missing_transfer" }
 
 local FAMILY = RMS_Hitch.FAMILY
 local HEIGHT = RMS_Hitch.HEIGHT
@@ -33,6 +33,7 @@ local ELECTRIC_WORDS = { "electric", "isobus", "cable", "camera" }
 local TRANSFER_REFUSAL = "rms_hitch_missing_transfer"
 local SAVE_KEY = "vehicles.vehicle(?).rmsHitch#unplugged"
 local HOSES_SAVE_KEY = "vehicles.vehicle(?).rmsHitch#hoses"
+local LINKS_SAVE_KEY = "vehicles.vehicle(?).rmsHitch#links"
 local HEIGHT_SAVE_KEY = "vehicles.vehicle(?).rmsHitch#height"
 local CHECK_INTERVAL = 500 -- ms
 local DRIVERLESS_SPEED = 1 -- km/h
@@ -99,12 +100,13 @@ local function getHoseFamily(hoseType)
     return HOSE_FAMILIES[name]
 end
 
----Tells whether an implement brakes by the air of the machine ahead
+---Tells whether an implement has a hose of a family for the machine ahead
 -- @param table vehicle implement
--- @return boolean hasAirLine true with an air line of its own
-function RMS_Hitch.getHasAirLine(vehicle)
+-- @param integer family family
+-- @return boolean hasHose true with one
+function RMS_Hitch.getHasHose(vehicle, family)
     for _, hose in ipairs(vehicle.spec_connectionHoses ~= nil and vehicle.spec_connectionHoses.hoseNodes or {}) do
-        if getHoseFamily(hose.type) == FAMILY.AIR then
+        if getHoseFamily(hose.type) == family then
             return true
         end
     end
@@ -114,7 +116,7 @@ end
 ---Returns the family a coupling of its own belongs to: the current for one named after a cable, else the oil
 -- @param string customType type of the coupling
 -- @return integer family family
-local function getCustomFamily(customType)
+function RMS_Hitch.getCustomFamily(customType)
     local name = string.lower(customType)
     for _, word in ipairs(ELECTRIC_WORDS) do
         if string.find(name, word, 1, true) ~= nil then
@@ -435,12 +437,12 @@ local function forEachCustomCoupling(vehicle, inputJointDescIndex, attacherVehic
     local spec, offered = vehicle.spec_connectionHoses, attacherVehicle.spec_connectionHoses
     local targets = offered ~= nil and offered.customHoseTargetsByAttacher[jointDescIndex] or nil
     for _, customHose in ipairs(spec.customHosesByInputAttacher[inputJointDescIndex] or {}) do
-        callback(getCustomFamily(customHose.type), customHose, customHose.connectedTarget, getIsCustomOffered(customHose, targets), customHose,
+        callback(RMS_Hitch.getCustomFamily(customHose.type), customHose, customHose.connectedTarget, getIsCustomOffered(customHose, targets), customHose,
             targets)
     end
     local hoses = offered ~= nil and offered.customHosesByAttacher[jointDescIndex] or nil
     for _, customTarget in ipairs(spec.customHoseTargetsByInputAttacher[inputJointDescIndex] or {}) do
-        callback(getCustomFamily(customTarget.type), customTarget.connectedHose, customTarget, getIsCustomOffered(customTarget, hoses),
+        callback(RMS_Hitch.getCustomFamily(customTarget.type), customTarget.connectedHose, customTarget, getIsCustomOffered(customTarget, hoses),
             customTarget, hoses)
     end
 end
@@ -1116,6 +1118,16 @@ local function settleHoses(vehicle)
     showHeldHoses(vehicle)
 end
 
+---Follows an implement as long as a coupling of its hitch, or a hose that links it to another machine, is off
+-- @param table vehicle implement
+function RMS_Hitch.refreshLacking(vehicle)
+    local isLacking = RMS_HitchLink.getHasOff(vehicle)
+    for family = 1, NUM_FAMILIES do
+        isLacking = isLacking or not vehicle.spec_rmsHitch.plugged[family]
+    end
+    lacking[vehicle] = isLacking and (lacking[vehicle] or 0) or nil
+end
+
 ---Sets the couplings of an implement and carries each change out, the same way before and after its hitch
 -- @param table vehicle implement
 -- @param table plugged true for each plugged family, by family
@@ -1135,17 +1147,15 @@ function RMS_Hitch.setState(vehicle, plugged, coupled, hoses)
             setCouplersJoined(vehicle, family, coupled[family])
         end
     end
-    local isLacking = false
     for family = 1, NUM_FAMILIES do
         local isPlugged = plugged[family]
-        isLacking = isLacking or not isPlugged
         if spec.plugged[family] ~= isPlugged then
             spec.plugged[family] = isPlugged
             lacking[vehicle] = lacking[vehicle] or 0
             applyFamily(vehicle, family, isPlugged)
         end
     end
-    lacking[vehicle] = isLacking and (lacking[vehicle] or 0) or nil
+    RMS_Hitch.refreshLacking(vehicle)
     RMS_HitchAim.refresh()
 end
 
@@ -1202,7 +1212,7 @@ end
 -- @param float x x of the coupling (world)
 -- @param float y y (world)
 -- @param float z z (world)
-local function playGesture(vehicle, family, isPlugged, x, y, z)
+function RMS_Hitch.playGesture(vehicle, family, isPlugged, x, y, z)
     local name = RMS_Hitch.FAMILY_NAMES[family]
     RMS_Hitch.playSound(vehicle, "hitch" .. string.upper(string.sub(name, 1, 1)) .. string.sub(name, 2) .. (isPlugged and "On" or "Off"), x, y, z)
 end
@@ -1230,7 +1240,7 @@ function RMS_Hitch.applyState(vehicle, plugged, gesture, coupled, hoses)
         x, y, z = getGesturePlace(vehicle, gesture)
     end
     if x ~= nil and not isHeard then
-        playGesture(vehicle, gesture, isOn, x, y, z)
+        RMS_Hitch.playGesture(vehicle, gesture, isOn, x, y, z)
     end
 end
 
@@ -1259,7 +1269,7 @@ end
 ---Tells whether the couplings of an implement count as plugged whatever its hoses, as in the game
 -- @param table vehicle implement
 -- @return boolean isAuto true with the couplings not plugged by hand, or for a contract implement
-local function getIsAuto(vehicle)
+function RMS_Hitch.getIsAuto(vehicle)
     return not RMS_Hitch.getIsManual() or RMS_Hitch.getIsLeftToGame(vehicle)
 end
 
@@ -1269,7 +1279,7 @@ end
 -- @return boolean isJoined true with its coupler joined and no hose left off, stowed or in a hand, that a socket is meant for
 local function getIsFamilyJoined(vehicle, family)
     local spec = vehicle.spec_rmsHitch
-    if getIsAuto(vehicle) then
+    if RMS_Hitch.getIsAuto(vehicle) then
         return true
     elseif spec.coupled[family] == false then
         return false
@@ -1345,7 +1355,7 @@ function RMS_Hitch.setHose(vehicle, hoseIndex, targetIndex, holderId, isGesture)
         RMS_HitchHand.hold(vehicle, hose, holderId)
     end
     if isGesture and vehicle.isClient and x ~= nil and not isHeard then
-        playGesture(vehicle, getHoseFamily(hose.type), target ~= nil, x, y, z)
+        RMS_Hitch.playGesture(vehicle, getHoseFamily(hose.type), target ~= nil, x, y, z)
     end
     RMS_HitchAim.refresh()
 end
@@ -1366,6 +1376,7 @@ end
 -- @param table vehicle implement
 -- @param integer? userId user id of the only player whose hoses are stowed, nil for every player
 function RMS_Hitch.stowHeld(vehicle, userId)
+    RMS_HitchLink.stowHeld(vehicle, userId)
     local dropped = {}
     for index, holderId in pairs(vehicle.spec_rmsHitch.holders) do
         if userId == nil or holderId == userId then
@@ -1413,6 +1424,7 @@ local function plugAll(vehicle)
     plugged[FAMILY.PTO], plugged[FAMILY.TOP_LINK] = true, true
     shareState(vehicle, plugged, nil, getEvenCouplers(true))
     shareFamilies(vehicle)
+    RMS_HitchLink.joinAll(vehicle)
 end
 
 ---Forgets the couplings of an implement that is not attached, on the server
@@ -1523,7 +1535,7 @@ local function refreshPipes(carrier)
             for _, hose in ipairs(dropped) do
                 shareHose(vehicle, hose)
             end
-            if getIsAuto(vehicle) then
+            if RMS_Hitch.getIsAuto(vehicle) then
                 plugFamily(vehicle, FAMILY.TRANSFER)
             end
         end
@@ -1561,10 +1573,10 @@ function RMS_Hitch.requestPlugged(vehicle, family, isPlugged, isCoupler)
     shareState(vehicle, plugged, family)
 end
 
----Tells a player why the server refuses what he asks of a hose
+---Tells a player why the server refuses what he asks
 -- @param table player player
 -- @param string reason l10n key
-local function tell(player, reason)
+function RMS_Hitch.tell(player, reason)
     if player == g_localPlayer then
         g_currentMission:showBlinkingWarning(g_i18n:getText(reason), RMS_Hitch.WARNING_DURATION)
     else
@@ -1590,7 +1602,7 @@ function RMS_Hitch.requestHose(vehicle, player, action, family, hoseIndex, targe
     local target = targetIndex ~= 0 and attacherVehicle.spec_connectionHoses.targetNodes[targetIndex] or nil
     local refusal = RMS_Hitch.getGestureRefusal(vehicle, family, action, single, target)
     if refusal ~= nil then
-        tell(player, refusal)
+        RMS_Hitch.tell(player, refusal)
         return
     end
     -- one hose in the hand at a time, whatever two requests that cross ask for
@@ -1600,7 +1612,7 @@ function RMS_Hitch.requestHose(vehicle, player, action, family, hoseIndex, targe
     local hoses = single ~= nil and { single } or RMS_Hitch.getHoses(vehicle, family)
     if action == ACTION.PLUG and single == nil then
         if plugFamily(vehicle, family, userId, true) then
-            tell(player, "rms_hitch_no_socket")
+            RMS_Hitch.tell(player, "rms_hitch_no_socket")
         end
     else
         local isGesture = true
@@ -1728,7 +1740,7 @@ end
 
 ---Returns the couplings that still hold an attached implement on its machine
 -- @param table vehicle implement
--- @return table couplings implement and family of each coupling that holds it
+-- @return table couplings implement and family of each coupling that holds it, and the link of a hose to another machine
 function RMS_Hitch.getPluggedCouplings(vehicle)
     local couplings = {}
     local needs = not RMS_Hitch.getIsLeftToGame(vehicle) and RMS_Hitch.getIsManual() and RMS_Hitch.getAttachedNeeds(vehicle) or nil
@@ -1736,6 +1748,9 @@ function RMS_Hitch.getPluggedCouplings(vehicle)
         if needs ~= nil and needs[family] and RMS_Hitch.getIsHeld(vehicle, family) then
             table.insert(couplings, { vehicle = vehicle, family = family })
         end
+    end
+    for _, link in ipairs(needs ~= nil and RMS_HitchLink.getPluggedLinks(vehicle) or {}) do
+        table.insert(couplings, { vehicle = link.vehicle, family = link.family, link = link })
     end
     return couplings
 end
@@ -1746,7 +1761,7 @@ end
 function RMS_Hitch.getDetachWarning(couplings)
     local names = {}
     for _, coupling in ipairs(couplings) do
-        table.insert(names, g_i18n:getText("rms_hitch_" .. RMS_Hitch.FAMILY_NAMES[coupling.family]))
+        table.addElement(names, g_i18n:getText("rms_hitch_" .. RMS_Hitch.FAMILY_NAMES[coupling.family]))
     end
     if #names == 0 then
         return nil
@@ -1763,7 +1778,7 @@ end
 ---Tells the local player at the wheel of a machine why its hitch refuses a key
 -- @param table vehicle vehicle of the hitch
 -- @param string reason l10n key
-local function warnAtWheel(vehicle, reason)
+function RMS_Hitch.warnAtWheel(vehicle, reason)
     if g_localPlayer ~= nil and g_localPlayer:getCurrentVehicle() == vehicle.rootVehicle then
         warn(g_i18n:getText(reason))
     end
@@ -1999,7 +2014,7 @@ function RMS_Hitch.setConnectionHosesActive(vehicle, superFunc, isActive)
         return
     elseif not isActive then
         RMS_Hitch.stowHeld(vehicle)
-    elseif spec.laysOnSwitch or getIsAuto(vehicle) then
+    elseif spec.laysOnSwitch or RMS_Hitch.getIsAuto(vehicle) then
         -- hoses the game kept off at the hitch are plugged as the game does when it switches them on
         spec.laysOnSwitch = nil
         for _, family in ipairs(HOSE_FAMILY_LIST) do
@@ -2023,7 +2038,11 @@ end
 ---
 function RMS_Hitch.connectCustomHoseNode(vehicle, superFunc, customHose, customTarget, targetObject)
     local spec = vehicle.spec_rmsHitch
-    if spec ~= nil and not spec.coupled[getCustomFamily(customHose.type)] then
+    if RMS_Hitch.getHitch(vehicle) ~= targetObject and RMS_Hitch.getHitch(targetObject) ~= vehicle then
+        if not RMS_HitchLink.follow(customHose, customTarget) then
+            return
+        end
+    elseif spec ~= nil and not spec.coupled[RMS_Hitch.getCustomFamily(customHose.type)] then
         return
     end
     return superFunc(vehicle, customHose, customTarget, targetObject)
@@ -2123,7 +2142,7 @@ end
 -- @param table vehicle vehicle
 -- @return boolean isDry true without its hydraulics
 function RMS_Hitch.getIsDry(vehicle)
-    return not RMS_Hitch.getIsLive(vehicle, FAMILY.HYDRAULIC)
+    return not RMS_Hitch.getIsLive(vehicle, FAMILY.HYDRAULIC) or RMS_HitchLink.getIsDry(vehicle)
 end
 
 ---Returns the callbacks of the powered keys the hydraulics of an implement do not move
@@ -2188,8 +2207,8 @@ end
 
 ---
 function RMS_Hitch.setFoldState(vehicle, superFunc, direction, moveToMiddle, noEventSend)
-    if not noEventSend and not RMS_Hitch.getIsPlugged(vehicle, FAMILY.TOP_LINK) then
-        warnAtWheel(vehicle, "rms_hitch_missing_topLink")
+    if not noEventSend and direction ~= 0 and not RMS_Hitch.getIsPlugged(vehicle, FAMILY.TOP_LINK) then
+        RMS_Hitch.warnAtWheel(vehicle, "rms_hitch_missing_topLink")
         return
     end
     return superFunc(vehicle, direction, moveToMiddle, noEventSend)
@@ -2198,8 +2217,8 @@ end
 ---
 function RMS_Hitch.runFoldEvent(event, superFunc, connection)
     local vehicle = event.object
-    if not connection:getIsServer() and vehicle ~= nil and vehicle:getIsSynchronized()
-        and not RMS_Hitch.getIsPlugged(vehicle, FAMILY.TOP_LINK) then
+    if not connection:getIsServer() and vehicle ~= nil and vehicle:getIsSynchronized() and (not RMS_Hitch.getIsPlugged(vehicle, FAMILY.TOP_LINK)
+        or event.direction ~= 0 and vehicle.spec_foldable.requiresPower and RMS_HitchLink.getIsDry(vehicle)) then
         local spec = vehicle.spec_foldable
         connection:sendEvent(FoldableSetFoldDirectionEvent.new(vehicle, spec.foldMoveDirection, spec.moveToMiddle))
         return
@@ -2291,7 +2310,7 @@ function RMS_Hitch.refuseJointMove(vehicle, jointDescIndex, moveDown, noEventSen
     end
     local reason = RMS_Hitch.getJointMoveRefusal(vehicle, jointDescIndex, moveDown)
     if reason ~= nil then
-        warnAtWheel(vehicle, reason)
+        RMS_Hitch.warnAtWheel(vehicle, reason)
     end
     return reason ~= nil
 end
@@ -2303,7 +2322,7 @@ function RMS_Hitch.setLowered(vehicle, superFunc, lowered)
     superFunc(vehicle, lowered)
     isFollowing = wasFollowing
     if lowered and getIsKeptEmpty(vehicle, true) then
-        warnAtWheel(vehicle, TRANSFER_REFUSAL)
+        RMS_Hitch.warnAtWheel(vehicle, TRANSFER_REFUSAL)
     end
 end
 
@@ -2565,7 +2584,7 @@ local function finishLoading(vehicle)
             coupled[family] = coupled[family] or not (RMS_Hitch.getHasCoupler(vehicle, family))
         end
         shareState(vehicle, plugged, nil, coupled)
-        if getIsAuto(vehicle) then
+        if RMS_Hitch.getIsAuto(vehicle) then
             plugAll(vehicle)
         else
             shareFamilies(vehicle)
@@ -2643,6 +2662,7 @@ end
 ---Called on every frame
 -- @param float dt time since the last frame (ms)
 function RMS_Hitch.update(dt)
+    RMS_HitchLink.update()
     if next(refed) ~= nil then
         local roots = {}
         for vehicle in pairs(refed) do
@@ -2700,7 +2720,7 @@ end
 
 ---Reads the couplings the hitch of an attached implement asks for
 -- @param table vehicle implement
--- @return table couplings name of each family asked for, whether it is joined, and how many of its hoses are among those followed
+-- @return table couplings name of each family asked for and of each link, whether it is joined, and the count of its hoses joined and wanted
 function RMS_Hitch.readCouplings(vehicle)
     local needs = vehicle.spec_rmsHitch ~= nil and RMS_Hitch.getIsManual() and RMS_Hitch.getAttachedNeeds(vehicle) or nil
     local couplings = {}
@@ -2715,6 +2735,9 @@ function RMS_Hitch.readCouplings(vehicle)
                 joined = isCounted and joined or nil })
         end
     end
+    for _, link in ipairs(RMS_HitchLink.getLinks(vehicle)) do
+        table.insert(couplings, { name = RMS_Hitch.FAMILY_NAMES[link.family] .. "Link", isPlugged = RMS_HitchLink.getIsJoined(link) })
+    end
     return couplings
 end
 
@@ -2727,6 +2750,7 @@ end
 function RMS_Hitch.initSpecialization()
     Vehicle.xmlSchemaSavegame:register(XMLValueType.STRING, SAVE_KEY, "Couplings left unplugged")
     Vehicle.xmlSchemaSavegame:register(XMLValueType.STRING, HOSES_SAVE_KEY, "Socket of each hose plugged by hand")
+    Vehicle.xmlSchemaSavegame:register(XMLValueType.STRING, LINKS_SAVE_KEY, "Hoses plugged by hand to a machine it is not attached to")
     Vehicle.xmlSchemaSavegame:register(XMLValueType.FLOAT, HEIGHT_SAVE_KEY, "Height of the hitch an implement sets itself")
 end
 
@@ -2741,6 +2765,7 @@ end
 function RMS_Hitch:onPreLoad(savegame)
     local spec = self.spec_rmsHitch
     spec.plugged, spec.coupled, spec.holders, spec.relays = getEvenState(true), getEvenCouplers(true), {}, {}
+    spec.links, spec.linked, spec.linkHolders = {}, {}, {}
     -- with the setting off everything is plugged, each hose on the socket it was saved on; another mod attaching by hand keeps them
     local isSaved = savegame ~= nil and not savegame.resetVehicles and not RMS_Hitch.getIsHandledByOtherMod()
     local isManual = isSaved and RMS_Hitch.getIsManual()
@@ -2771,10 +2796,18 @@ function RMS_Hitch:onPreLoad(savegame)
         end
     end
     spec.plugsFamilies = spec.sockets ~= nil and hoses == nil
+    local joined = isSaved and savegame.xmlFile:getValue(savegame.key .. ".rmsHitch#links") or nil
+    if joined ~= nil then
+        spec.savedLinks = {}
+        for index in string.gmatch(joined, "%d+") do
+            spec.savedLinks[tonumber(index)] = true
+        end
+    end
 end
 
 ---
 function RMS_Hitch:onDelete()
+    RMS_HitchLink.forgetAll(self)
     lacking[self] = nil
     RMS_HitchHand.releaseAll(self)
     freeTopArm(self)
@@ -2788,7 +2821,9 @@ end
 function RMS_Hitch:onPostAttach(attacherVehicle, inputJointDescIndex, jointDescIndex, loadFromSavegame)
     local spec = self.spec_rmsHitch
     local hoses = self.spec_connectionHoses
+    spec.isFromSavegame = loadFromSavegame
     refreshPipes(attacherVehicle)
+    RMS_HitchLink.showSockets(self)
     -- with another mod attaching by hand, the hoses are its own and none is followed
     if spec.sockets == nil and hoses ~= nil and not RMS_Hitch.getIsHandledByOtherMod() then
         followHoses(self)
@@ -2799,7 +2834,7 @@ function RMS_Hitch:onPostAttach(attacherVehicle, inputJointDescIndex, jointDescI
     if loadFromSavegame and self.isServer then
         -- what is still off is plugged once every implement has its saved sockets back: two of them may share those of a machine
         table.insert(loaded, self)
-    elseif self.isServer and getIsAuto(self) then
+    elseif self.isServer and RMS_Hitch.getIsAuto(self) then
         plugAll(self)
     end
     -- the game has just laid the top arm on the implement
@@ -2827,6 +2862,7 @@ end
 ---
 function RMS_Hitch:onPreDetach(attacherVehicle)
     self.spec_rmsHitch.leftMachine = attacherVehicle
+    RMS_HitchLink.forgetAll(self)
 end
 
 ---
@@ -2834,7 +2870,7 @@ function RMS_Hitch:onPostDetach()
     local spec = self.spec_rmsHitch
     RMS_HitchHand.releaseAll(self)
     spec.plugged, spec.coupled, spec.holders, spec.sockets = getEvenState(true), getEvenCouplers(true), {}, nil
-    spec.relays, spec.laysOnSwitch = {}, nil
+    spec.relays, spec.laysOnSwitch, spec.isFromSavegame = {}, nil, nil
     lacking[self] = nil
     freeTopArm(self)
     refreshPipes(spec.leftMachine)
@@ -2861,7 +2897,10 @@ function RMS_Hitch:saveToXMLFile(xmlFile, key, usedModNames)
                 table.insert(names, name .. COUPLER_SUFFIX)
             end
         end
-        xmlFile:setValue(key .. "#unplugged", table.concat(names, " "))
+        -- the hose of a link is kept apart
+        if #names > 0 then
+            xmlFile:setValue(key .. "#unplugged", table.concat(names, " "))
+        end
     end
     -- a hose in a hand is saved stowed
     local sockets = self.spec_rmsHitch.sockets
@@ -2874,6 +2913,10 @@ function RMS_Hitch:saveToXMLFile(xmlFile, key, usedModNames)
             end
         end
         xmlFile:setValue(key .. "#hoses", #laid > 0 and table.concat(laid, " ") or "-")
+    end
+    local joined = RMS_HitchLink.getSaved(self)
+    if joined ~= nil then
+        xmlFile:setValue(key .. "#links", joined)
     end
     -- the game lifts an implement that sets the height of its hitch itself at each loading
     local control = self.spec_attacherJointControl
@@ -2932,6 +2975,7 @@ function RMS_Hitch:onWriteStream(streamId, connection)
         streamWriteUInt8(streamId, relayIndex)
         streamWriteUInt8(streamId, spec.relays[relayIndex])
     end
+    RMS_HitchLink.writeStream(self, streamId)
 end
 
 ---
@@ -2957,6 +3001,7 @@ function RMS_Hitch:onReadStream(streamId, connection)
         local relayIndex = streamReadUInt8(streamId)
         RMS_Hitch.setRelay(self, relayIndex, streamReadUInt8(streamId))
     end
+    RMS_HitchLink.readStream(self, streamId)
 end
 
 FillUnit.addFillTypeSources = Utils.overwrittenFunction(FillUnit.addFillTypeSources, RMS_Hitch.addFillTypeSources)

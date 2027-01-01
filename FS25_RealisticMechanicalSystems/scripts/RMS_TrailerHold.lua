@@ -1058,7 +1058,7 @@ function RMS_TrailerHold:onLoadFinished(savegame)
         return
     end
     -- the game loads the hoses after the vehicle itself
-    spec.hasAir = RMS_Hitch.getHasAirLine(self)
+    spec.hasAir = RMS_Hitch.getHasHose(self, RMS_Hitch.FAMILY.AIR)
     if self.isServer then
         fresh[self] = true
     end

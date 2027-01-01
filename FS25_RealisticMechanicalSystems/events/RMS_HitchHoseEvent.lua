@@ -80,7 +80,7 @@ function RMS_HitchHoseEvent:writeStream(streamId, connection)
         streamWriteUInt8(streamId, self.targetIndex)
     elseif self.refusal ~= nil then
         streamWriteUIntN(streamId, KIND.REFUSAL, 2)
-        streamWriteUIntN(streamId, self.refusal, 2)
+        streamWriteUIntN(streamId, self.refusal, 3)
     elseif self.relayIndex ~= nil then
         streamWriteUIntN(streamId, KIND.RELAY, 2)
         NetworkUtil.writeNodeObject(streamId, self.vehicle)
@@ -109,7 +109,7 @@ function RMS_HitchHoseEvent:readStream(streamId, connection)
     else
         local kind = streamReadUIntN(streamId, 2)
         if kind == KIND.REFUSAL then
-            self.refusal = streamReadUIntN(streamId, 2)
+            self.refusal = streamReadUIntN(streamId, 3)
         elseif kind == KIND.RELAY then
             self.vehicle = NetworkUtil.readNodeObject(streamId)
             self.relayIndex = streamReadUInt8(streamId)

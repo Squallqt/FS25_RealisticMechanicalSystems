@@ -195,6 +195,32 @@ local function addHoses(found, vehicle, family, name, userId, hasHandFull)
     end
 end
 
+---Adds the hoses that link an attached implement to another machine than the one ahead
+-- @param table found points found
+-- @param table vehicle implement
+-- @param integer userId user id of the local player
+-- @param boolean hasHandFull true while the local player carries a hose
+local function addLinks(found, vehicle, userId, hasHandFull)
+    for _, link in ipairs(RMS_HitchLink.getLinks(vehicle)) do
+        local name = RMS_Hitch.FAMILY_NAMES[link.family]
+        local isJoined, holderId = RMS_HitchLink.getIsJoined(link), RMS_HitchLink.getHolder(link)
+        local function add(action, node)
+            table.insert(found, { vehicle = vehicle, action = action, family = link.family, link = link, picto = name, name = "rms_hitch_" .. name,
+                node = node, isDone = isJoined, isIdle = hasHandFull and action == ACTION.UNPLUG and not link.isBundle })
+        end
+        if isJoined then
+            add(ACTION.UNPLUG, link.target.node)
+        elseif link.isBundle then
+            add(ACTION.PLUG, link.target.node)
+        elseif holderId == userId then
+            add(ACTION.STOW, link.stowNode)
+            add(ACTION.PLUG, link.target.node)
+        elseif holderId == nil and not hasHandFull then
+            add(ACTION.TAKE, link.stowNode)
+        end
+    end
+end
+
 ---Returns the pictogram of the part an attacher joint holds an implement with
 -- @param table joint attacher joint
 -- @return string picto name of the pictogram
@@ -245,6 +271,7 @@ local function addCouplings(found, vehicle, userId, hasHandFull)
             addHoses(found, vehicle, family, name, userId, hasHandFull)
         end
     end
+    addLinks(found, vehicle, userId, hasHandFull)
 end
 
 ---Tells whether an input attacher joint faces an attacher joint as the attach key of the game asks
@@ -322,6 +349,16 @@ local function getScreenPlace(point)
     return x, y
 end
 
+---Returns how far a player stands from the place right under or over a node
+-- @param entityId node node
+-- @param entityId playerNode node of the player
+-- @return float distance distance on the level (m)
+function RMS_HitchAim.getFlatDistance(node, playerNode)
+    local x, _, z = getWorldTranslation(node)
+    local playerX, _, playerZ = getWorldTranslation(playerNode)
+    return MathUtil.vector2Length(x - playerX, z - playerZ)
+end
+
 ---Sizes the pictogram of a point by its distance
 -- @param table point point
 local function size(point)
@@ -330,14 +367,14 @@ local function size(point)
     point.alpha = MathUtil.lerp(1, FAR_ALPHA, share)
 end
 
----Tells whether two points stand for the same hitch, coupling, hose, socket, park brake or chocks
+---Tells whether two points stand for the same hitch, coupling, hose, socket, link, park brake or chocks
 -- @param table? first point
 -- @param table? second point
 -- @return boolean isSame true for the same one
 local function getIsSame(first, second)
     return first ~= nil and second ~= nil and first.vehicle == second.vehicle and first.action == second.action
         and first.family == second.family and first.hose == second.hose and first.target == second.target
-        and first.isCoupler == second.isCoupler and first.part == second.part
+        and first.isCoupler == second.isCoupler and first.link == second.link and first.part == second.part
 end
 
 ---Tells whether the key of a point takes off what it stands for
@@ -471,7 +508,7 @@ local function attach(player, info)
 end
 
 ---Blinks the pictograms of the couplings that refuse a detach
--- @param table couplings implement and family of each coupling still plugged
+-- @param table couplings implement, family and link of each coupling still plugged
 function RMS_HitchAim.blink(couplings)
     blink.couplings, blink.endTime = couplings, g_time + BLINK_TIME
 end
@@ -484,7 +521,7 @@ local function getIsBlinkedOff(point)
         return false
     end
     for _, coupling in ipairs(blink.couplings) do
-        if coupling.vehicle == point.vehicle and coupling.family == point.family then
+        if coupling.vehicle == point.vehicle and coupling.family == point.family and coupling.link == point.link then
             return true
         end
     end
@@ -542,7 +579,7 @@ local function onInput(inputComponent, _, inputValue)
     end
 
     local hoseAction = RMS_Hitch.ACTION[HOSE_ACTIONS[point.action]]
-    local refusal = RMS_Hitch.getGestureRefusal(point.vehicle, point.family, hoseAction, point.hose, point.target)
+    local refusal = point.link == nil and RMS_Hitch.getGestureRefusal(point.vehicle, point.family, hoseAction, point.hose, point.target) or nil
     if refusal ~= nil then
         held.isConsumed = true
         g_currentMission:showBlinkingWarning(g_i18n:getText(refusal), RMS_Hitch.WARNING_DURATION)
@@ -551,13 +588,19 @@ local function onInput(inputComponent, _, inputValue)
     local hoseIndex, targetIndex = point.hose ~= nil and point.hose.index or 0, point.target ~= nil and point.target.index or 0
     if point.action == ACTION.TAKE or point.action == ACTION.STOW then
         held.isConsumed = true
-        RMS_HitchHoseEvent.sendRequest(point.vehicle, hoseAction, point.family, hoseIndex, 0)
+        if point.link ~= nil then
+            RMS_HitchLinkEvent.sendRequest(point.vehicle, point.link.index, hoseAction)
+        else
+            RMS_HitchHoseEvent.sendRequest(point.vehicle, hoseAction, point.family, hoseIndex, 0)
+        end
         return
     end
     held.time = held.time + g_currentDt
     if held.time >= RMS_OnFootKeys.HOLD_TIME then
         held.time, held.isConsumed = 0, true
-        if hoseAction ~= nil then
+        if point.link ~= nil then
+            RMS_HitchLinkEvent.sendRequest(point.vehicle, point.link.index, hoseAction)
+        elseif hoseAction ~= nil then
             RMS_HitchHoseEvent.sendRequest(point.vehicle, hoseAction, point.family, hoseIndex, targetIndex)
         else
             RMS_HitchEvent.send(point.vehicle, point.family, not point.isHeld, point.isCoupler == true)
@@ -585,6 +628,8 @@ local function layOut(player)
             point.x, point.y = getScreenPlace(point)
             if point.x ~= nil then
                 point.distance = calcDistanceFrom(point.node, player.rootNode)
+                -- a link runs above the head of the player, over the drawbar
+                point.reach = point.link ~= nil and RMS_HitchAim.getFlatDistance(point.node, player.rootNode) or point.distance
                 size(point)
                 table.insert(laid, point)
             end
@@ -605,7 +650,7 @@ local function getLooked()
     local closest, closestGap = nil, AIM_RADIUS
     for _, point in ipairs(shown) do
         local gap = MathUtil.vector2Length((point.x - 0.5) * g_screenAspectRatio, point.y - 0.5)
-        if point.distance <= REACH and gap < closestGap and not point.isIdle then
+        if point.reach <= REACH and gap < closestGap and not point.isIdle then
             closest, closestGap = point, gap
         end
     end
