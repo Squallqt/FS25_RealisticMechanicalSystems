@@ -474,6 +474,11 @@
     </hitchTopLinkOff>
     <hitchTransferOn template="latchSmall" />
     <hitchTransferOff template="latchSmall" />
+    <!-- Trailer hold -->
+    <trailerBrakeOn template="metalHandleRotate" />
+    <trailerBrakeOff template="metalHandleRotate" />
+    <trailerChocksOn template="smallImp" />
+    <trailerChocksOff template="smallImp" />
     <!-- Battery isolator -->
     <batteryIsolator file="sounds/batteryIsolator.ogg" linkNode="0>" innerRadius="1.0" outerRadius="30.0" volumeScale="2.57" >
         <volume indoor="0.1" outdoor="1.0" />

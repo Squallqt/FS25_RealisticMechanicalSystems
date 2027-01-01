@@ -109,6 +109,17 @@
         <text name="rms_hitch_red_first" text="Сначала отключите красный шланг."/>
         <text name="rms_hoseByHose_label" text="Шланги по одному"/>
         <text name="rms_hoseByHose_tooltip" text="Определяет, берётся ли и подключается ли каждый гидравлический шланг, каждый транспортный шланг, каждый воздушный шланг и каждый кабель отдельно, к выбранному разъёму. Если выключено, шланги одного вида берутся и подключаются вместе."/>
+        <text name="rms_trailerHoldEnabled_label" text="Стояночный тормоз и упоры"/>
+        <text name="rms_trailerHoldEnabled_tooltip" text="Определяет, ставятся ли и снимаются ли стояночный тормоз и противооткатные упоры прицепов пешком. Если выключено, отцепленные прицепы стоят сами."/>
+        <text name="rms_trailerHold_brake" text="Стояночный тормоз"/>
+        <text name="rms_trailerHold_chocks" text="Противооткатные упоры"/>
+        <text name="rms_trailerHold_apply" text="Затянуть"/>
+        <text name="rms_trailerHold_release" text="Отпустить"/>
+        <text name="rms_trailerHold_place" text="Поставить"/>
+        <text name="rms_trailerHold_remove" text="Убрать"/>
+        <text name="rms_trailerHold_brake_first" text="Сначала отпустите стояночный тормоз прицепа."/>
+        <text name="rms_trailerHold_chocks_first" text="Сначала уберите упоры прицепа."/>
+        <text name="rms_trailerHold_loose" text="Прицеп без тормоза и упоров: на склоне он может укатиться."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Выхлопной дым"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Определяет, соответствует ли выхлопной дым реальному состоянию двигателя: чёрный при нехватке воздуха, синий при сгорании масла, белый при выходе несгоревшего топлива, гуще под нагрузкой. Старая техника дымит гораздо сильнее современной."/>
         <text name="rms_drivetrainEnabled_label" text="Управление 4WD и блокировкой дифференциала"/>

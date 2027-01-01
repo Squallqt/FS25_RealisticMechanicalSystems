@@ -109,6 +109,17 @@
         <text name="rms_hitch_red_first" text="Koppla från den röda slangen först."/>
         <text name="rms_hoseByHose_label" text="Slangar en i taget"/>
         <text name="rms_hoseByHose_tooltip" text="Avgör om varje hydraulslang, varje transportslang, varje tryckluftsslang och varje kabel tas och ansluts för sig, till den valda anslutningen. Avstängt tas och ansluts slangar av samma slag tillsammans."/>
+        <text name="rms_trailerHoldEnabled_label" text="Parkeringsbroms och hjulklossar"/>
+        <text name="rms_trailerHoldEnabled_tooltip" text="Avgör om släpens parkeringsbroms och hjulklossar sätts på och tas bort till fots. Avstängt står frånkopplade släp still av sig själva."/>
+        <text name="rms_trailerHold_brake" text="Parkeringsbroms"/>
+        <text name="rms_trailerHold_chocks" text="Hjulklossar"/>
+        <text name="rms_trailerHold_apply" text="Dra åt"/>
+        <text name="rms_trailerHold_release" text="Lossa"/>
+        <text name="rms_trailerHold_place" text="Lägg"/>
+        <text name="rms_trailerHold_remove" text="Ta bort"/>
+        <text name="rms_trailerHold_brake_first" text="Lossa släpets parkeringsbroms först."/>
+        <text name="rms_trailerHold_chocks_first" text="Ta bort släpets hjulklossar först."/>
+        <text name="rms_trailerHold_loose" text="Släpet är varken bromsat eller klossat: det kan rulla iväg i en backe."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Avgasrök"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Avgör huruvida avgasröken följer motorns verkliga skick: svart vid luftbrist, blå när olja bränns, vit när bränsle kommer ut oförbränt, tätare under belastning. Gamla maskiner ryker mycket mer än moderna."/>
         <text name="rms_drivetrainEnabled_label" text="Hantering av fyrhjulsdrift och differentialspärr"/>

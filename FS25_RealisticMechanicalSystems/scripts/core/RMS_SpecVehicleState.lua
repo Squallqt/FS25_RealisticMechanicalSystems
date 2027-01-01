@@ -12,6 +12,21 @@ local function getHarvestRotSpeed(motor, rotSpeed)
     return math.max(rotSpeed, workRotSpeed)
 end
 
+---Returns the force the brakes of a vehicle alone put on the ground
+-- @param table vehicle vehicle with wheels
+-- @param float? pedal brake pedal of every wheel, nil for the one each wheel on the ground has
+-- @param boolean? isOnGround true to leave out the wheels in the air whatever the pedal
+-- @return float force force (kN)
+function RealisticMechanicalSystems.getOwnBrakingForce(vehicle, pedal, isOnGround)
+    local force, brakeForce = 0, vehicle:getBrakeForce()
+    for _, wheel in ipairs(vehicle.spec_wheels.wheels) do
+        if wheel.physics.hasGroundContact or pedal ~= nil and not isOnGround then
+            force = force + brakeForce * (pedal or wheel.brakePedal) * wheel.physics.brakeFactor / wheel.physics.radius
+        end
+    end
+    return force
+end
+
 ---Returns the force the brakes of a vehicle and of what it tows put on the ground
 -- @param table vehicle vehicle
 -- @param float? pedal brake pedal of every wheel, nil for the one each wheel on the ground has
@@ -20,12 +35,7 @@ function RealisticMechanicalSystems.getBrakingForce(vehicle, pedal)
     local force = 0
     for _, child in ipairs(vehicle.childVehicles) do
         if child.spec_wheels ~= nil then
-            local brakeForce = child:getBrakeForce()
-            for _, wheel in ipairs(child.spec_wheels.wheels) do
-                if pedal ~= nil or wheel.physics.hasGroundContact then
-                    force = force + brakeForce * (pedal or wheel.brakePedal) * wheel.physics.brakeFactor / wheel.physics.radius
-                end
-            end
+            force = force + RealisticMechanicalSystems.getOwnBrakingForce(child, pedal)
         end
     end
     return force
@@ -315,27 +325,15 @@ function RealisticMechanicalSystems.getDrivenWheelMotion(vehicle)
     return wheelCount > 0 and speedSum / wheelCount or 0, slipPower
 end
 
----Stores the tyre friction and the share of hard ground under the wheels
--- @param table vehicle vehicle
-local function updateWheelGroundState(vehicle)
-    local spec_wheels = vehicle.spec_wheels
-    local spec = vehicle.spec_RealisticMechanicalSystems
-
-    local frictionSum = 0
-    local frictionCount = 0
-    local surfaceFactorSum = 0
-    local groundedWheelCount = 0
-    for _, wheel in ipairs(spec_wheels.wheels) do
+---Returns how hard the ground is under the wheels of a vehicle
+-- @param table vehicle vehicle with wheels
+-- @return float hardness 0 in a field or in the air, 1 on a road
+function RealisticMechanicalSystems.getGroundHardness(vehicle)
+    local sum, count = 0, 0
+    for _, wheel in ipairs(vehicle.spec_wheels.wheels) do
         local physics = wheel.physics
         if physics.hasGroundContact then
-            groundedWheelCount = groundedWheelCount + 1
-
-            local coeff = physics.tireGroundFrictionCoeff
-            if coeff > 0 then
-                frictionSum = frictionSum + coeff
-                frictionCount = frictionCount + 1
-            end
-
+            count = count + 1
             local densityType = physics.densityType or FieldGroundType.NONE
             local groundDepth = math.clamp(physics.groundDepth, 0, 1)
             local groundType = WheelsUtil.getGroundType(
@@ -344,15 +342,32 @@ local function updateWheelGroundState(vehicle)
                 groundDepth
             )
             if groundType == WheelsUtil.GROUND_ROAD then
-                surfaceFactorSum = surfaceFactorSum + 1
+                sum = sum + 1
             elseif groundType == WheelsUtil.GROUND_HARD_TERRAIN then
-                surfaceFactorSum = surfaceFactorSum + (1 - groundDepth)
+                sum = sum + (1 - groundDepth)
             end
+        end
+    end
+    return count > 0 and sum / count or 0
+end
+
+---Stores the tyre friction and the share of hard ground under the wheels
+-- @param table vehicle vehicle
+local function updateWheelGroundState(vehicle)
+    local spec = vehicle.spec_RealisticMechanicalSystems
+
+    local frictionSum = 0
+    local frictionCount = 0
+    for _, wheel in ipairs(vehicle.spec_wheels.wheels) do
+        local coeff = wheel.physics.tireGroundFrictionCoeff
+        if wheel.physics.hasGroundContact and coeff > 0 then
+            frictionSum = frictionSum + coeff
+            frictionCount = frictionCount + 1
         end
     end
 
     spec.meanTyreGrip = frictionCount > 0 and frictionSum / frictionCount or 0
-    spec.avgGroundSurfaceFactor = groundedWheelCount > 0 and surfaceFactorSum / groundedWheelCount or 0
+    spec.avgGroundSurfaceFactor = RealisticMechanicalSystems.getGroundHardness(vehicle)
 end
 
 local HYDRAULIC_LIFT_RATIO_DEADBAND = 0.05

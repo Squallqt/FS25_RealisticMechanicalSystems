@@ -109,6 +109,17 @@
         <text name="rms_hitch_red_first" text="Deconectați mai întâi conducta roșie."/>
         <text name="rms_hoseByHose_label" text="Furtunuri unul câte unul"/>
         <text name="rms_hoseByHose_tooltip" text="Stabilește dacă fiecare furtun hidraulic, fiecare furtun de transfer, fiecare conductă de aer și fiecare cablu se ia și se conectează separat, la priza aleasă. Dezactivat, furtunurile de același fel se iau și se conectează împreună."/>
+        <text name="rms_trailerHoldEnabled_label" text="Frână de parcare și cale"/>
+        <text name="rms_trailerHoldEnabled_tooltip" text="Stabilește dacă frâna de parcare și calele remorcilor se pun și se scot pe jos. Dezactivat, remorcile decuplate stau singure pe loc."/>
+        <text name="rms_trailerHold_brake" text="Frână de parcare"/>
+        <text name="rms_trailerHold_chocks" text="Cale de roată"/>
+        <text name="rms_trailerHold_apply" text="Strângere"/>
+        <text name="rms_trailerHold_release" text="Eliberare"/>
+        <text name="rms_trailerHold_place" text="Punere"/>
+        <text name="rms_trailerHold_remove" text="Scoatere"/>
+        <text name="rms_trailerHold_brake_first" text="Eliberați mai întâi frâna de parcare a remorcii."/>
+        <text name="rms_trailerHold_chocks_first" text="Scoateți mai întâi calele remorcii."/>
+        <text name="rms_trailerHold_loose" text="Remorcă nefrânată și fără cale: poate porni la vale."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Fum de eșapament"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Stabilește dacă fumul de evacuare urmează starea reală a motorului: negru când lipsește aerul, albastru când arde ulei, alb când iese combustibil nears, mai dens sub sarcină. Utilajele vechi scot mult mai mult fum decât cele moderne."/>
         <text name="rms_drivetrainEnabled_label" text="Gestionarea 4x4 și a blocării diferențialului"/>

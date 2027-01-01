@@ -446,13 +446,34 @@ WheelVisualPartTire.update = Utils.overwrittenFunction(WheelVisualPartTire.updat
     return changed, suspensionLength
 end)
 
----
-WheelChock.update = Utils.overwrittenFunction(WheelChock.update, function(self, superFunc, ...)
-    local part, offset = self.wheel.physics.rmsPart, self.wheelRadiusOffset
-    if part ~= nil then
-        self.wheelRadiusOffset = offset + part.drop - (part.look ~= nil and part.look.space or 0)
+---Returns how much lower than its physics the game draws a wheel, its tyres squashed by their load
+-- @param table wheel wheel
+-- @return float height height (m)
+local function getDrawnLoss(wheel)
+    -- the game loads the chocks of a wheel before its tyres
+    local height, visualWheels = 0, wheel.visualWheels or {}
+    local visualWheel = visualWheels[#visualWheels]
+    for _, visualPart in ipairs(visualWheel ~= nil and visualWheel.visualParts or {}) do
+        if visualPart.deformation ~= nil then
+            local raisedPart = visualPart.rmsRaisedPart
+            height = height + (raisedPart ~= nil and RMS_TyreLook.getHubLoss(raisedPart, visualPart) or visualPart.deformation)
+        end
     end
-    local isUpdated = superFunc(self, ...)
-    self.wheelRadiusOffset = offset
-    return isUpdated
+    return height
+end
+
+---
+WheelChock.update = Utils.overwrittenFunction(WheelChock.update, function(self, superFunc, isStowed)
+    local wheel, part = self.wheel, self.wheel.physics.rmsPart
+    RMS_TrailerHold.standUp(self)
+    -- the game deletes a chock without a holder it loads stowed, tied to nothing
+    if self.node ~= nil and self.parkingNode == nil and getParent(self.node) ~= wheel.node then
+        link(wheel.node, self.node)
+    end
+    -- the game leaves a stowed chock the height its wheel had when it was last placed
+    self.wheelRadiusOffset = getDrawnLoss(wheel)
+    if part ~= nil then
+        self.wheelRadiusOffset = self.wheelRadiusOffset + part.drop - (part.look ~= nil and part.look.space or 0)
+    end
+    return superFunc(self, RMS_TrailerHold.getIsStowed(self, isStowed))
 end)

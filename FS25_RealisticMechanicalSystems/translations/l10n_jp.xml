@@ -109,6 +109,17 @@
         <text name="rms_hitch_red_first" text="先に赤色のエアホースを取り外してください。"/>
         <text name="rms_hoseByHose_label" text="ホースを1本ずつ"/>
         <text name="rms_hoseByHose_tooltip" text="油圧ホース、搬送ホース、エアホース、ケーブルを1本ずつ持ち、選んだ接続口に接続するかどうかを決めます。オフの場合、同じ種類のホースをまとめて持ち、接続します。"/>
+        <text name="rms_trailerHoldEnabled_label" text="駐車ブレーキと輪止め"/>
+        <text name="rms_trailerHoldEnabled_tooltip" text="トレーラーの駐車ブレーキと輪止めを徒歩で掛け外しするかどうかを決めます。オフの場合、切り離したトレーラーは自動的に止まったままになります。"/>
+        <text name="rms_trailerHold_brake" text="駐車ブレーキ"/>
+        <text name="rms_trailerHold_chocks" text="輪止め"/>
+        <text name="rms_trailerHold_apply" text="掛ける"/>
+        <text name="rms_trailerHold_release" text="解除する"/>
+        <text name="rms_trailerHold_place" text="置く"/>
+        <text name="rms_trailerHold_remove" text="外す"/>
+        <text name="rms_trailerHold_brake_first" text="先にトレーラーの駐車ブレーキを解除してください。"/>
+        <text name="rms_trailerHold_chocks_first" text="先にトレーラーの輪止めを外してください。"/>
+        <text name="rms_trailerHold_loose" text="ブレーキも輪止めもないトレーラーは、坂で動き出すことがあります。"/>
         <text name="rms_exhaustSmokeEnabled_label" text="排気煙"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="排気煙をエンジンの実際の状態に合わせるか設定します。空気不足では黒、オイルが燃えると青、未燃焼の燃料が出ると白になり、負荷がかかると濃くなります。古い機械は新しい機械よりはるかに多く煙を出します。"/>
         <text name="rms_drivetrainEnabled_label" text="4駆・デフロック管理"/>

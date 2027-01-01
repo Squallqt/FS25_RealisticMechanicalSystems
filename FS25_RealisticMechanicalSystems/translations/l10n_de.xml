@@ -109,6 +109,17 @@
         <text name="rms_hitch_red_first" text="Trennt zuerst die rote Leitung."/>
         <text name="rms_hoseByHose_label" text="Schläuche einzeln"/>
         <text name="rms_hoseByHose_tooltip" text="Legt fest, ob jeder Hydraulikschlauch, jeder Förderschlauch, jede Druckluftleitung und jedes Kabel einzeln genommen und am gewählten Anschluss angeschlossen wird. Ausgeschaltet werden die Schläuche einer Art zusammen genommen und angeschlossen."/>
+        <text name="rms_trailerHoldEnabled_label" text="Feststellbremse und Unterlegkeile"/>
+        <text name="rms_trailerHoldEnabled_tooltip" text="Legt fest, ob die Feststellbremse und die Unterlegkeile der Anhänger zu Fuß gesetzt und entfernt werden. Ausgeschaltet stehen abgekuppelte Anhänger von selbst fest."/>
+        <text name="rms_trailerHold_brake" text="Feststellbremse"/>
+        <text name="rms_trailerHold_chocks" text="Unterlegkeile"/>
+        <text name="rms_trailerHold_apply" text="Anziehen"/>
+        <text name="rms_trailerHold_release" text="Lösen"/>
+        <text name="rms_trailerHold_place" text="Anlegen"/>
+        <text name="rms_trailerHold_remove" text="Entfernen"/>
+        <text name="rms_trailerHold_brake_first" text="Löst zuerst die Feststellbremse des Anhängers."/>
+        <text name="rms_trailerHold_chocks_first" text="Entfernt zuerst die Unterlegkeile des Anhängers."/>
+        <text name="rms_trailerHold_loose" text="Anhänger weder gebremst noch gesichert: Er kann am Hang wegrollen."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Abgasrauch"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Legt fest, ob die Abgasfahne dem tatsächlichen Motorzustand folgt: schwarz bei Luftmangel, blau beim Verbrennen von Öl, weiß bei unverbrannt austretendem Kraftstoff, dichter unter Last. Alte Maschinen rauchen viel stärker als moderne."/>
         <text name="rms_drivetrainEnabled_label" text="Verwaltung von Allrad und Differentialsperre"/>

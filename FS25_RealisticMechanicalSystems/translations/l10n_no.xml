@@ -109,6 +109,17 @@
         <text name="rms_hitch_red_first" text="Koble fra den røde slangen først."/>
         <text name="rms_hoseByHose_label" text="Slanger én om gangen"/>
         <text name="rms_hoseByHose_tooltip" text="Bestemmer om hver hydraulikkslange, hver transportslange, hver trykkluftslange og hver kabel tas og kobles til for seg, på den valgte tilkoblingen. Når den er av, tas og kobles slanger av samme slag til samlet."/>
+        <text name="rms_trailerHoldEnabled_label" text="Parkeringsbrems og hjulklosser"/>
+        <text name="rms_trailerHoldEnabled_tooltip" text="Bestemmer om parkeringsbremsen og hjulklossene på tilhengere settes på og tas av til fots. Når den er av, holder frakoblede tilhengere av seg selv."/>
+        <text name="rms_trailerHold_brake" text="Parkeringsbrems"/>
+        <text name="rms_trailerHold_chocks" text="Hjulklosser"/>
+        <text name="rms_trailerHold_apply" text="Sett på"/>
+        <text name="rms_trailerHold_release" text="Løsne"/>
+        <text name="rms_trailerHold_place" text="Legg"/>
+        <text name="rms_trailerHold_remove" text="Fjern"/>
+        <text name="rms_trailerHold_brake_first" text="Løsne parkeringsbremsen på tilhengeren først."/>
+        <text name="rms_trailerHold_chocks_first" text="Fjern hjulklossene på tilhengeren først."/>
+        <text name="rms_trailerHold_loose" text="Tilhengeren er verken bremset eller klosset: den kan rulle bort i en bakke."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Eksosrøyk"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Angir hvorvidt eksosrøyken følger motorens faktiske tilstand: svart ved luftmangel, blå når den brenner olje, hvit når drivstoff slipper ut uforbrent, tettere under belastning. Gamle maskiner ryker langt mer enn moderne."/>
         <text name="rms_drivetrainEnabled_label" text="Styring av firehjulstrekk og differensialsperre"/>

@@ -109,6 +109,17 @@
         <text name="rms_hitch_red_first" text="Hãy tháo ống màu đỏ trước."/>
         <text name="rms_hoseByHose_label" text="Nối từng ống"/>
         <text name="rms_hoseByHose_tooltip" text="Quyết định mỗi ống thủy lực, mỗi ống chuyển liệu, mỗi ống khí nén và mỗi dây cáp có được cầm và nối riêng vào ổ cắm đã chọn hay không. Khi tắt, các ống cùng loại được cầm và nối cùng lúc."/>
+        <text name="rms_trailerHoldEnabled_label" text="Phanh đỗ và chèn bánh xe"/>
+        <text name="rms_trailerHoldEnabled_tooltip" text="Quyết định phanh đỗ và chèn bánh của rơ-moóc có được đặt và tháo khi đi bộ hay không. Khi tắt, rơ-moóc đã tháo tự đứng yên."/>
+        <text name="rms_trailerHold_brake" text="Phanh đỗ"/>
+        <text name="rms_trailerHold_chocks" text="Chèn bánh xe"/>
+        <text name="rms_trailerHold_apply" text="Kéo phanh"/>
+        <text name="rms_trailerHold_release" text="Nhả phanh"/>
+        <text name="rms_trailerHold_place" text="Đặt"/>
+        <text name="rms_trailerHold_remove" text="Lấy ra"/>
+        <text name="rms_trailerHold_brake_first" text="Hãy nhả phanh đỗ của rơ-moóc trước."/>
+        <text name="rms_trailerHold_chocks_first" text="Hãy lấy chèn bánh của rơ-moóc ra trước."/>
+        <text name="rms_trailerHold_loose" text="Rơ-moóc chưa phanh và chưa chèn bánh: nó có thể trôi xuống dốc."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Khói xả"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Xác định xem khói xả có theo tình trạng thực của động cơ hay không: đen khi thiếu không khí, xanh khi đốt dầu, trắng khi nhiên liệu thoát ra chưa cháy, đặc hơn khi chịu tải. Máy cũ thải nhiều khói hơn hẳn máy hiện đại."/>
         <text name="rms_drivetrainEnabled_label" text="Quản lý 4WD và khóa vi sai"/>

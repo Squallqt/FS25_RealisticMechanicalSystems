@@ -109,6 +109,17 @@
         <text name="rms_hitch_red_first" text="Desconecte primeiro a linha vermelha."/>
         <text name="rms_hoseByHose_label" text="Mangueiras uma a uma"/>
         <text name="rms_hoseByHose_tooltip" text="Determina se cada mangueira hidráulica, cada mangueira de transferência, cada linha de ar e cada cabo é pego e conectado sozinho, na tomada escolhida. Desligado, as mangueiras de um mesmo tipo são pegas e conectadas juntas."/>
+        <text name="rms_trailerHoldEnabled_label" text="Freio de estacionamento e calços"/>
+        <text name="rms_trailerHoldEnabled_tooltip" text="Determina se o freio de estacionamento e os calços dos reboques são colocados e retirados a pé. Desligado, os reboques desengatados ficam parados sozinhos."/>
+        <text name="rms_trailerHold_brake" text="Freio de estacionamento"/>
+        <text name="rms_trailerHold_chocks" text="Calços"/>
+        <text name="rms_trailerHold_apply" text="Apertar"/>
+        <text name="rms_trailerHold_release" text="Soltar"/>
+        <text name="rms_trailerHold_place" text="Colocar"/>
+        <text name="rms_trailerHold_remove" text="Retirar"/>
+        <text name="rms_trailerHold_brake_first" text="Solte primeiro o freio de estacionamento do reboque."/>
+        <text name="rms_trailerHold_chocks_first" text="Retire primeiro os calços do reboque."/>
+        <text name="rms_trailerHold_loose" text="Reboque sem freio nem calços: ele pode descer a ladeira sozinho."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Fumaça do escapamento"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Define se a fumaça do escapamento segue o estado real do motor: preta quando falta ar, azul quando queima óleo, branca quando o combustível sai sem queimar, mais densa sob carga. Máquinas antigas fumaçam muito mais que as modernas."/>
         <text name="rms_drivetrainEnabled_label" text="Gestão do 4x4 e do bloqueio do diferencial"/>

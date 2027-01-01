@@ -109,6 +109,17 @@
         <text name="rms_hitch_red_first" text="Irrota ensin punainen letku."/>
         <text name="rms_hoseByHose_label" text="Letkut yksitellen"/>
         <text name="rms_hoseByHose_tooltip" text="Määrittää, otetaanko ja kytketäänkö jokainen hydrauliletku, siirtoletku, paineilmaletku ja kaapeli erikseen valittuun liitäntään. Pois päältä saman lajin letkut otetaan ja kytketään yhdessä."/>
+        <text name="rms_trailerHoldEnabled_label" text="Seisontajarru ja pyöräkiilat"/>
+        <text name="rms_trailerHoldEnabled_tooltip" text="Määrittää, kytketäänkö perävaunujen seisontajarru ja asetetaanko pyöräkiilat jalan. Pois päältä irrotetut perävaunut pysyvät itsestään paikallaan."/>
+        <text name="rms_trailerHold_brake" text="Seisontajarru"/>
+        <text name="rms_trailerHold_chocks" text="Pyöräkiilat"/>
+        <text name="rms_trailerHold_apply" text="Kiristä"/>
+        <text name="rms_trailerHold_release" text="Vapauta"/>
+        <text name="rms_trailerHold_place" text="Aseta"/>
+        <text name="rms_trailerHold_remove" text="Poista"/>
+        <text name="rms_trailerHold_brake_first" text="Vapauta ensin perävaunun seisontajarru."/>
+        <text name="rms_trailerHold_chocks_first" text="Poista ensin perävaunun pyöräkiilat."/>
+        <text name="rms_trailerHold_loose" text="Perävaunua ei ole jarrutettu eikä kiilattu: se voi lähteä vierimään rinteessä."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Pakokaasusavu"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Määrittää, seuraako pakokaasusavu moottorin todellista kuntoa: mustaa ilman puuttuessa, sinistä öljyn palaessa, valkoista polttoaineen poistuessa palamatta, paksumpaa kuormitettuna. Vanhat koneet savuttavat paljon enemmän kuin nykyaikaiset."/>
         <text name="rms_drivetrainEnabled_label" text="Nelivedon ja tasauspyörästön lukon hallinta"/>

@@ -109,6 +109,17 @@
         <text name="rms_hitch_red_first" text="Спочатку від'єднайте червоний шланг."/>
         <text name="rms_hoseByHose_label" text="Шланги по одному"/>
         <text name="rms_hoseByHose_tooltip" text="Визначає, чи кожен гідравлічний шланг, кожен транспортний шланг, кожен повітряний шланг і кожен кабель береться та під'єднується окремо, до вибраного роз'єму. Якщо вимкнено, шланги одного виду беруться та під'єднуються разом."/>
+        <text name="rms_trailerHoldEnabled_label" text="Стоянкове гальмо та упори"/>
+        <text name="rms_trailerHoldEnabled_tooltip" text="Визначає, чи ставляться та знімаються стоянкове гальмо й противідкатні упори причепів пішки. Якщо вимкнено, відчеплені причепи стоять самі."/>
+        <text name="rms_trailerHold_brake" text="Стоянкове гальмо"/>
+        <text name="rms_trailerHold_chocks" text="Противідкатні упори"/>
+        <text name="rms_trailerHold_apply" text="Затягнути"/>
+        <text name="rms_trailerHold_release" text="Відпустити"/>
+        <text name="rms_trailerHold_place" text="Поставити"/>
+        <text name="rms_trailerHold_remove" text="Прибрати"/>
+        <text name="rms_trailerHold_brake_first" text="Спочатку відпустіть стоянкове гальмо причепа."/>
+        <text name="rms_trailerHold_chocks_first" text="Спочатку приберіть упори причепа."/>
+        <text name="rms_trailerHold_loose" text="Причіп без гальма та упорів: на схилі він може покотитися."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Вихлопний дим"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Визначає, чи відповідає вихлопний дим фактичному стану двигуна: чорний за браку повітря, синій при спалюванні оливи, білий при виході незгорілого палива, густіший під навантаженням. Стара техніка димить значно більше за сучасну."/>
         <text name="rms_drivetrainEnabled_label" text="Керування 4WD і блокуванням диференціала"/>

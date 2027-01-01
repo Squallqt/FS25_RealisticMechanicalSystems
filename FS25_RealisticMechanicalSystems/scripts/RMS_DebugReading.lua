@@ -883,7 +883,7 @@ local function readEffortSources(tool, items)
     end
 end
 
----Reads the implements attached, their greasing, their effort and their couplings, through the chain
+---Reads the implements attached, their greasing, their effort, their couplings and what holds them, through the chain
 -- @param table vehicle vehicle
 -- @param table tools implements read
 -- @return table tools implements read
@@ -904,6 +904,9 @@ local function readTools(vehicle, tools)
         for _, coupling in ipairs(RMS_Hitch.readCouplings(tool)) do
             local count = coupling.wanted ~= nil and string.format(" %d/%d", coupling.joined, coupling.wanted) or ""
             table.insert(items, item(coupling.name, (coupling.isPlugged and "plugged" or "unplugged") .. count, not coupling.isPlugged))
+        end
+        for _, part in ipairs(RMS_TrailerHold.readParts(tool)) do
+            table.insert(items, item(part.name, part.isHeld and "on" or "off", part.isHeld))
         end
         table.insert(tools, {name = tool:getFullName(), items = items})
         readTools(tool, tools)

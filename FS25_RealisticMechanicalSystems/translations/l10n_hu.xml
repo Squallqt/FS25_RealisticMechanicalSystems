@@ -109,6 +109,17 @@
         <text name="rms_hitch_red_first" text="Előbb válaszd le a piros tömlőt."/>
         <text name="rms_hoseByHose_label" text="Tömlők egyenként"/>
         <text name="rms_hoseByHose_tooltip" text="Meghatározza, hogy minden hidraulikatömlőt, szállítótömlőt, levegőtömlőt és kábelt külön kell-e felvenni és a kiválasztott csatlakozóra csatlakoztatni. Kikapcsolva az azonos fajtájú tömlők együtt vehetők fel és csatlakoztathatók."/>
+        <text name="rms_trailerHoldEnabled_label" text="Rögzítőfék és kerékék"/>
+        <text name="rms_trailerHoldEnabled_tooltip" text="Meghatározza, hogy a pótkocsik rögzítőfékét és kerékékeit gyalog kell-e behúzni, lerakni és eltávolítani. Kikapcsolva a lekapcsolt pótkocsik maguktól állva maradnak."/>
+        <text name="rms_trailerHold_brake" text="Rögzítőfék"/>
+        <text name="rms_trailerHold_chocks" text="Kerékékek"/>
+        <text name="rms_trailerHold_apply" text="Behúzás"/>
+        <text name="rms_trailerHold_release" text="Kiengedés"/>
+        <text name="rms_trailerHold_place" text="Lerakás"/>
+        <text name="rms_trailerHold_remove" text="Eltávolítás"/>
+        <text name="rms_trailerHold_brake_first" text="Előbb engedd ki a pótkocsi rögzítőfékét."/>
+        <text name="rms_trailerHold_chocks_first" text="Előbb vedd el a pótkocsi kerékékeit."/>
+        <text name="rms_trailerHold_loose" text="A pótkocsi nincs befékezve és kiékelve: lejtőn elgurulhat."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Kipufogófüst"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Meghatározza, hogy a kipufogófüst kövesse-e a motor valós állapotát: levegőhiánynál fekete, olajégetésnél kék, elégetlen üzemanyagnál fehér, terhelés alatt sűrűbb. A régi gépek sokkal jobban füstölnek a moderneknél."/>
         <text name="rms_drivetrainEnabled_label" text="Az összkerékhajtás és a differenciálzár kezelése"/>

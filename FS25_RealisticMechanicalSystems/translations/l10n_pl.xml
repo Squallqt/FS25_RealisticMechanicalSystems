@@ -109,6 +109,17 @@
         <text name="rms_hitch_red_first" text="Najpierw odłącz czerwony przewód."/>
         <text name="rms_hoseByHose_label" text="Przewody pojedynczo"/>
         <text name="rms_hoseByHose_tooltip" text="Określa, czy każdy wąż hydrauliczny, każdy wąż transportowy, każdy przewód powietrza i każdy kabel bierze się i podłącza osobno, do wybranego gniazda. Po wyłączeniu przewody jednego rodzaju bierze się i podłącza razem."/>
+        <text name="rms_trailerHoldEnabled_label" text="Hamulec postojowy i kliny"/>
+        <text name="rms_trailerHoldEnabled_tooltip" text="Określa, czy hamulec postojowy i kliny przyczep zakłada się i zdejmuje pieszo. Po wyłączeniu odczepione przyczepy stoją same."/>
+        <text name="rms_trailerHold_brake" text="Hamulec postojowy"/>
+        <text name="rms_trailerHold_chocks" text="Kliny pod koła"/>
+        <text name="rms_trailerHold_apply" text="Zaciągnij"/>
+        <text name="rms_trailerHold_release" text="Zwolnij"/>
+        <text name="rms_trailerHold_place" text="Podłóż"/>
+        <text name="rms_trailerHold_remove" text="Usuń"/>
+        <text name="rms_trailerHold_brake_first" text="Najpierw zwolnij hamulec postojowy przyczepy."/>
+        <text name="rms_trailerHold_chocks_first" text="Najpierw usuń kliny spod kół przyczepy."/>
+        <text name="rms_trailerHold_loose" text="Przyczepa bez hamulca i klinów: może stoczyć się ze wzniesienia."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Dym z wydechu"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Określa, czy dym z wydechu odpowiada rzeczywistemu stanowi silnika: czarny przy braku powietrza, niebieski przy spalaniu oleju, biały przy wydostawaniu się niespalonego paliwa, gęstszy pod obciążeniem. Stare maszyny dymią znacznie bardziej niż nowoczesne."/>
         <text name="rms_drivetrainEnabled_label" text="Sterowanie 4WD i blokadą mechanizmu różnicowego"/>

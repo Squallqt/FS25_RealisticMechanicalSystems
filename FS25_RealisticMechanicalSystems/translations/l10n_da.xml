@@ -109,6 +109,17 @@
         <text name="rms_hitch_red_first" text="Frakobl først den røde slange."/>
         <text name="rms_hoseByHose_label" text="Slanger én ad gangen"/>
         <text name="rms_hoseByHose_tooltip" text="Afgør, om hver hydraulikslange, hver transportslange, hver trykluftslange og hvert kabel tages og tilsluttes for sig, til den valgte tilslutning. Slået fra tages og tilsluttes slanger af samme slags samlet."/>
+        <text name="rms_trailerHoldEnabled_label" text="Parkeringsbremse og stopklodser"/>
+        <text name="rms_trailerHoldEnabled_tooltip" text="Afgør, om anhængernes parkeringsbremse og stopklodser sættes på og tages af til fods. Slået fra holder frakoblede anhængere af sig selv."/>
+        <text name="rms_trailerHold_brake" text="Parkeringsbremse"/>
+        <text name="rms_trailerHold_chocks" text="Stopklodser"/>
+        <text name="rms_trailerHold_apply" text="Træk"/>
+        <text name="rms_trailerHold_release" text="Løsn"/>
+        <text name="rms_trailerHold_place" text="Læg"/>
+        <text name="rms_trailerHold_remove" text="Fjern"/>
+        <text name="rms_trailerHold_brake_first" text="Løsn først anhængerens parkeringsbremse."/>
+        <text name="rms_trailerHold_chocks_first" text="Fjern først anhængerens stopklodser."/>
+        <text name="rms_trailerHold_loose" text="Anhængeren er hverken bremset eller klodset op: den kan rulle væk på en skråning."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Udstødningsrøg"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Afgør, om udstødningsrøgen følger motorens faktiske tilstand: sort ved luftmangel, blå når den brænder olie, hvid når brændstof slipper ud uforbrændt, tættere under belastning. Ældre maskiner ryger langt mere end moderne."/>
         <text name="rms_drivetrainEnabled_label" text="Styring af firehjulstræk og differentialespærre"/>

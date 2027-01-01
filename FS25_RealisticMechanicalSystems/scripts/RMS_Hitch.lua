@@ -7,6 +7,7 @@ RMS_Hitch.FAMILY = { PTO = 1, HYDRAULIC = 2, ELECTRIC = 3, AIR = 4, TOP_LINK = 5
 RMS_Hitch.FAMILY_NAMES = { "pto", "hydraulic", "electric", "air", "topLink", "transfer" }
 RMS_Hitch.OTHER_MODS = { "FS25_attachImplementsManually", "FS25_manualAttach" }
 RMS_Hitch.WARNING_DURATION = 2500 -- ms
+RMS_Hitch.DRIVERLESS_TIME = 5000 -- ms
 RMS_Hitch.HEIGHT = { NONE = 0, UP = 1, DOWN = 2 }
 RMS_Hitch.ACTION = { TAKE = 1, STOW = 2, PLUG = 3, UNPLUG = 4 }
 RMS_Hitch.HOSES = { KEEP = 0, STOW = 1, RESET = 2 }
@@ -35,7 +36,6 @@ local HOSES_SAVE_KEY = "vehicles.vehicle(?).rmsHitch#hoses"
 local HEIGHT_SAVE_KEY = "vehicles.vehicle(?).rmsHitch#height"
 local CHECK_INTERVAL = 500 -- ms
 local DRIVERLESS_SPEED = 1 -- km/h
-local DRIVERLESS_TIME = 5000 -- ms
 local THROTTLE = 0.1 -- share of the pedal
 local LOWERED_GAP = 0.05 -- gap between an attacher joint and the end of its travel the game takes it for arrived within
 
@@ -97,6 +97,18 @@ local function getHoseFamily(hoseType)
         return FAMILY.TRANSFER
     end
     return HOSE_FAMILIES[name]
+end
+
+---Tells whether an implement brakes by the air of the machine ahead
+-- @param table vehicle implement
+-- @return boolean hasAirLine true with an air line of its own
+function RMS_Hitch.getHasAirLine(vehicle)
+    for _, hose in ipairs(vehicle.spec_connectionHoses ~= nil and vehicle.spec_connectionHoses.hoseNodes or {}) do
+        if getHoseFamily(hose.type) == FAMILY.AIR then
+            return true
+        end
+    end
+    return false
 end
 
 ---Returns the family a coupling of its own belongs to: the current for one named after a cable, else the oil
@@ -1137,15 +1149,12 @@ function RMS_Hitch.setState(vehicle, plugged, coupled, hoses)
     RMS_HitchAim.refresh()
 end
 
----Returns the sound of a gesture on an implement, loaded at its first use
+---Returns a sound of a gesture, loaded on its first use
 -- @param table vehicle implement
--- @param integer family family
--- @param boolean isPlugged true once plugged
--- @return table sound sample and the node it plays from
-local function getSound(vehicle, family, isPlugged)
+-- @param string name name of the sound
+-- @return table sound sample and node it is heard from
+local function getSound(vehicle, name)
     local spec = vehicle.spec_rmsHitch
-    local name = "hitch" .. string.upper(string.sub(RMS_Hitch.FAMILY_NAMES[family], 1, 1)) .. string.sub(RMS_Hitch.FAMILY_NAMES[family], 2)
-        .. (isPlugged and "On" or "Off")
     spec.sounds = spec.sounds or {}
     if spec.sounds[name] == nil then
         local soundsFile = loadXMLFile("rmsHitchSounds", modDirectory .. "sounds/rms_sounds.xml")
@@ -1157,6 +1166,18 @@ local function getSound(vehicle, family, isPlugged)
         delete(soundsFile)
     end
     return spec.sounds[name]
+end
+
+---Plays the sound of a gesture on an implement
+-- @param table vehicle implement
+-- @param string name name of the sound
+-- @param float x x of the gesture (world)
+-- @param float y y (world)
+-- @param float z z (world)
+function RMS_Hitch.playSound(vehicle, name, x, y, z)
+    local sound = getSound(vehicle, name)
+    setWorldTranslation(sound.node, x, y, z)
+    g_soundManager:playSample(sound.sample)
 end
 
 ---Returns where the gesture on a coupling of an attached implement is heard
@@ -1174,7 +1195,7 @@ local function getGesturePlace(vehicle, family)
         or attacherVehicle:getAttacherJointByJointDescIndex(implement.jointDescIndex).jointTransform)
 end
 
----Plays the sound of a gesture on an implement
+---Plays the sound of a gesture on a coupling of an implement
 -- @param table vehicle implement
 -- @param integer family family
 -- @param boolean isPlugged true once plugged
@@ -1182,9 +1203,8 @@ end
 -- @param float y y (world)
 -- @param float z z (world)
 local function playGesture(vehicle, family, isPlugged, x, y, z)
-    local sound = getSound(vehicle, family, isPlugged)
-    setWorldTranslation(sound.node, x, y, z)
-    g_soundManager:playSample(sound.sample)
+    local name = RMS_Hitch.FAMILY_NAMES[family]
+    RMS_Hitch.playSound(vehicle, "hitch" .. string.upper(string.sub(name, 1, 1)) .. string.sub(name, 2) .. (isPlugged and "On" or "Off"), x, y, z)
 end
 
 ---Sets the couplings of an implement as the server gives them, with the sound of the gesture that changed one
@@ -2425,13 +2445,14 @@ function RMS_Hitch.brake(vehicle, superFunc, brakePedal, ...)
     if not RMS_Hitch.getIsPlugged(vehicle, FAMILY.AIR) then
         brakePedal = 1
     end
-    return superFunc(vehicle, brakePedal, ...)
+    RMS_TrailerHold.brake(vehicle, superFunc, brakePedal, ...)
 end
 
 ---
 function RMS_Hitch.aiJobStarted(vehicle)
     if vehicle.isServer then
         RMS_Hitch.plugChain(vehicle.rootVehicle)
+        RMS_TrailerHold.releaseChain(vehicle.rootVehicle)
     end
 end
 
@@ -2465,13 +2486,13 @@ end
 ---Tells whether a machine drives with its engine pulling and no player at the wheel
 -- @param table rootVehicle machine at the head of the hitch
 -- @return boolean isDriverless true when it does
-local function getIsDriverless(rootVehicle)
+function RMS_Hitch.getIsDriverless(rootVehicle)
     local isControlled = rootVehicle.getIsControlled ~= nil and rootVehicle:getIsControlled()
     return not isControlled and rootVehicle.getIsMotorStarted ~= nil and rootVehicle:getIsMotorStarted()
         and rootVehicle:getLastSpeed() > DRIVERLESS_SPEED and rootVehicle:getMotor().lastAcceleratorPedal ~= 0
 end
 
----Warns the local driver who pulls away with the air of a trailer unplugged, or works a seeder or a sprayer a transfer hose left off keeps empty
+---Warns the local driver who pulls away with a trailer held or its air unplugged, or works a seeder or a sprayer a transfer hose left off keeps empty
 local function warnDriver()
     local driven = g_localPlayer ~= nil and g_localPlayer:getCurrentVehicle() or nil
     if driven == nil or driven.spec_drivable == nil or driven.spec_motorized == nil then
@@ -2490,7 +2511,7 @@ local function warnDriver()
     local axis = driven.spec_drivable.axisForward
     local isReversing = axis < -THROTTLE and driven.movingDirection <= 0
         and driven.spec_motorized.directionChangeMode ~= VehicleMotor.DIRECTION_CHANGE_MODE_MANUAL
-    if axis < THROTTLE and not isReversing then
+    if axis < THROTTLE and not isReversing and driven:getCruiseControlState() == Drivable.CRUISECONTROL_STATE_OFF then
         return
     end
     for vehicle in pairs(lacking) do
@@ -2498,6 +2519,10 @@ local function warnDriver()
             g_currentMission:showBlinkingWarning(g_i18n:getText("rms_hitch_missing_air"), CHECK_INTERVAL * 2)
             return
         end
+    end
+    local warning = RMS_TrailerHold.getDriveWarning(driven)
+    if warning ~= nil then
+        g_currentMission:showBlinkingWarning(g_i18n:getText(warning), CHECK_INTERVAL * 2)
     end
 end
 
@@ -2645,7 +2670,7 @@ function RMS_Hitch.update(dt)
             end
         end
     end
-    if next(lacking) == nil and next(owed) == nil then
+    if next(lacking) == nil and next(owed) == nil and not RMS_TrailerHold.getIsAnyDragged() then
         return
     end
     checkTimer = checkTimer + dt
@@ -2662,10 +2687,10 @@ function RMS_Hitch.update(dt)
         local isManual = RMS_Hitch.getIsManual()
         for vehicle, time in pairs(lacking) do
             local rootVehicle = vehicle.rootVehicle
-            lacking[vehicle] = getIsDriverless(rootVehicle) and time + CHECK_INTERVAL or 0
+            lacking[vehicle] = RMS_Hitch.getIsDriverless(rootVehicle) and time + CHECK_INTERVAL or 0
             if vehicle:getAttacherVehicle() == nil then
                 resetAll(vehicle)
-            elseif not isManual or rootVehicle:getIsAIActive() or lacking[vehicle] >= DRIVERLESS_TIME then
+            elseif not isManual or rootVehicle:getIsAIActive() or lacking[vehicle] >= RMS_Hitch.DRIVERLESS_TIME then
                 plugAll(vehicle)
             end
         end

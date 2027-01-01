@@ -220,6 +220,7 @@ source(g_currentModDirectory .. "events/RMS_DebugReadingEvent.lua")
 source(g_currentModDirectory .. "events/RMS_HitchEvent.lua")
 source(g_currentModDirectory .. "events/RMS_HitchHoseEvent.lua")
 source(g_currentModDirectory .. "events/RMS_HitchHeightEvent.lua")
+source(g_currentModDirectory .. "events/RMS_TrailerHoldEvent.lua")
 
 
 
@@ -230,13 +231,14 @@ local SPECIALIZATIONS = {
     rmsToolPower = { "RMS_ToolPower", "scripts/RMS_ToolPower.lua" },
     rmsTyreWear = { "RMS_TyreWear", "scripts/core/RMS_TyreWear.lua" },
     rmsHitch = { "RMS_Hitch", "scripts/RMS_Hitch.lua" },
+    rmsTrailerHold = { "RMS_TrailerHold", "scripts/RMS_TrailerHold.lua" },
     RealisticMechanicalSystems = { "RealisticMechanicalSystems", "scripts/core/RMS_Specialization.lua" }
 }
 
 ---Declares the specializations of the mod, the vehicle types taking theirs once the game has them all
 local function declareSpecializations()
     for _, name in ipairs({ "RealisticMechanicalSystems", "rmsImplementGreasing", "rmsHarvestLoad", "rmsToolPower",
-        "rmsTyreWear", "rmsHitch" }) do
+        "rmsTyreWear", "rmsHitch", "rmsTrailerHold" }) do
         local className, filename = unpack(SPECIALIZATIONS[name])
         g_specializationManager:addSpecialization(name, className, modDirectory .. filename, "")
     end
@@ -343,6 +345,10 @@ function RMS_Main.addSpecializationsToTypes()
 		end
 		if vehicleType.specializationsByName.attachable ~= nil and vehicleType.specializationsByName.rmsHitch == nil then
 			addSpecialization(vehicleType, "rmsHitch")
+		end
+		if vehicleType.specializationsByName.attachable ~= nil and getHasTyreWear(vehicleType.specializationsByName)
+			and vehicleType.specializationsByName.rmsTrailerHold == nil then
+			addSpecialization(vehicleType, "rmsTrailerHold")
 		end
 	end
 end
@@ -1228,6 +1234,7 @@ function RMS_Main:update(dt)
     end
 
     RMS_Hitch.update(dt)
+    RMS_TrailerHold.update(dt)
     RMS_HitchHand.update(dt)
     if not g_currentMission:getIsServer() then
         return

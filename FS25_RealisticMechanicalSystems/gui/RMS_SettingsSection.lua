@@ -53,6 +53,8 @@ local SETTINGS = {
         isNeeded = hasHitch, lockReason = "rms_hitch_locked" },
     { row = "rmsHoseByHose", key = "hoseByHose", group = "HITCH", field = "HOSE_BY_HOSE",
         isNeeded = hasHitch, lockReason = "rms_hitch_locked" },
+    { row = "rmsTrailerHoldEnabled", key = "trailerHoldEnabled", group = "TRAILER_HOLD", field = "ENABLED",
+        isNeeded = hasHitch, lockReason = "rms_hitch_locked" },
     { row = "rmsExhaustSmokeEnabled", key = "exhaustSmokeEnabled", group = "EXHAUST", field = "ENABLED", isPlayerSetting = true },
     { row = "rmsInstantInspection", key = "inspectsAtOnce", group = "SERVICES", field = "IMMEDIATE_INSPECTION" },
     { row = "rmsInstantMaintenanceRepair", key = "instantMaintenanceRepair", group = "SERVICES", field = "IMMEDIATE_MAINTENANCE_REPAIR" },
@@ -273,6 +275,9 @@ function RMS_SettingsSection.applyChanges()
     end
     if changed.HITCH then
         RMS_Hitch.refreshAll()
+    end
+    if changed.TRAILER_HOLD then
+        RMS_TrailerHold.refresh()
     end
     if isShared then
         RMS_SettingsSyncEvent.share()

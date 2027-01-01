@@ -109,6 +109,17 @@
         <text name="rms_hitch_red_first" text="請先斷開紅色氣管。"/>
         <text name="rms_hoseByHose_label" text="逐條連接軟管"/>
         <text name="rms_hoseByHose_tooltip" text="決定每條液壓軟管、每條輸送軟管、每條氣管和每條電線是否單獨拿起並連接到所選接口。關閉後，同一類軟管一起拿起並連接。"/>
+        <text name="rms_trailerHoldEnabled_label" text="駐車煞車和輪擋"/>
+        <text name="rms_trailerHoldEnabled_tooltip" text="決定拖車的駐車煞車和輪擋是否需要下車步行設置和取下。關閉後，卸下的拖車會自動停穩。"/>
+        <text name="rms_trailerHold_brake" text="駐車煞車"/>
+        <text name="rms_trailerHold_chocks" text="輪擋"/>
+        <text name="rms_trailerHold_apply" text="拉緊"/>
+        <text name="rms_trailerHold_release" text="鬆開"/>
+        <text name="rms_trailerHold_place" text="放置"/>
+        <text name="rms_trailerHold_remove" text="取走"/>
+        <text name="rms_trailerHold_brake_first" text="請先鬆開拖車的駐車煞車。"/>
+        <text name="rms_trailerHold_chocks_first" text="請先取走拖車的輪擋。"/>
+        <text name="rms_trailerHold_loose" text="拖車未煞車也未墊輪擋，在坡上可能溜走。"/>
         <text name="rms_exhaustSmokeEnabled_label" text="排氣煙霧"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="設定排氣煙霧是否隨發動機實際狀態變化：缺氣時為黑色，燒機油時為藍色，燃油未燃燒就排出時為白色，負荷增大時更濃。舊機器的煙霧遠多於現代機器。"/>
         <text name="rms_drivetrainEnabled_label" text="四輪驅動與差速鎖管理"/>

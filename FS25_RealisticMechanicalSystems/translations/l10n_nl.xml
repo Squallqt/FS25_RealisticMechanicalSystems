@@ -109,6 +109,17 @@
         <text name="rms_hitch_red_first" text="Koppel eerst de rode slang los."/>
         <text name="rms_hoseByHose_label" text="Slangen één voor één"/>
         <text name="rms_hoseByHose_tooltip" text="Bepaalt of elke hydraulische slang, elke transportslang, elke luchtslang en elke kabel afzonderlijk wordt gepakt en op de gekozen aansluiting wordt aangesloten. Uitgeschakeld worden de slangen van één soort samen gepakt en aangesloten."/>
+        <text name="rms_trailerHoldEnabled_label" text="Parkeerrem en wielblokken"/>
+        <text name="rms_trailerHoldEnabled_tooltip" text="Bepaalt of de parkeerrem en de wielblokken van aanhangers te voet worden aangebracht en weggehaald. Uitgeschakeld blijven afgekoppelde aanhangers vanzelf staan."/>
+        <text name="rms_trailerHold_brake" text="Parkeerrem"/>
+        <text name="rms_trailerHold_chocks" text="Wielblokken"/>
+        <text name="rms_trailerHold_apply" text="Aantrekken"/>
+        <text name="rms_trailerHold_release" text="Loszetten"/>
+        <text name="rms_trailerHold_place" text="Plaatsen"/>
+        <text name="rms_trailerHold_remove" text="Weghalen"/>
+        <text name="rms_trailerHold_brake_first" text="Zet eerst de parkeerrem van de aanhanger los."/>
+        <text name="rms_trailerHold_chocks_first" text="Haal eerst de wielblokken van de aanhanger weg."/>
+        <text name="rms_trailerHold_loose" text="Aanhanger niet geremd en niet geblokt: hij kan op een helling wegrollen."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Uitlaatrook"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Bepaalt of de uitlaatrook de werkelijke motorconditie volgt: zwart bij luchtgebrek, blauw bij olieverbranding, wit bij onverbrande brandstof, dikker onder belasting. Oude machines roken veel meer dan moderne."/>
         <text name="rms_drivetrainEnabled_label" text="Beheer van vierwielaandrijving en differentieelslot"/>

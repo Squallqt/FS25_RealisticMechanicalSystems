@@ -109,6 +109,17 @@
         <text name="rms_hitch_red_first" text="Disconnect the red line first."/>
         <text name="rms_hoseByHose_label" text="Hoses One by One"/>
         <text name="rms_hoseByHose_tooltip" text="Determines whether each hydraulic hose, each transfer hose, each air line and each cable is taken and connected on its own, to the socket you choose. When off, the hoses of one kind are taken and connected together."/>
+        <text name="rms_trailerHoldEnabled_label" text="Parking Brake and Wheel Chocks"/>
+        <text name="rms_trailerHoldEnabled_tooltip" text="Determines whether the parking brake and the wheel chocks of trailers are set and taken off on foot. When off, detached trailers hold by themselves."/>
+        <text name="rms_trailerHold_brake" text="Parking brake"/>
+        <text name="rms_trailerHold_chocks" text="Wheel chocks"/>
+        <text name="rms_trailerHold_apply" text="Apply"/>
+        <text name="rms_trailerHold_release" text="Release"/>
+        <text name="rms_trailerHold_place" text="Place"/>
+        <text name="rms_trailerHold_remove" text="Remove"/>
+        <text name="rms_trailerHold_brake_first" text="Release the parking brake of the trailer first."/>
+        <text name="rms_trailerHold_chocks_first" text="Remove the wheel chocks of the trailer first."/>
+        <text name="rms_trailerHold_loose" text="Trailer neither braked nor chocked: it may roll away on a slope."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Exhaust Smoke"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Sets whether the exhaust smoke follows the real state of the engine: black when it lacks air, blue when it burns oil, white when fuel leaves unburnt, thicker under load. Older machines smoke far more than modern ones."/>
         <text name="rms_drivetrainEnabled_label" text="4WD and Differential Lock Management"/>

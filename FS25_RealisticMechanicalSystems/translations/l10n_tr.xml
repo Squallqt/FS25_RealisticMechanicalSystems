@@ -109,6 +109,17 @@
         <text name="rms_hitch_red_first" text="Önce kırmızı hortumu ayırın."/>
         <text name="rms_hoseByHose_label" text="Hortumlar Tek Tek"/>
         <text name="rms_hoseByHose_tooltip" text="Her hidrolik hortumun, her transfer hortumunun, her hava hortumunun ve her kablonun ayrı ayrı alınıp seçilen bağlantıya takılıp takılmayacağını belirler. Kapalıyken aynı türden hortumlar birlikte alınıp takılır."/>
+        <text name="rms_trailerHoldEnabled_label" text="Park Freni ve Takozlar"/>
+        <text name="rms_trailerHoldEnabled_tooltip" text="Römorkların park freninin ve tekerlek takozlarının yaya olarak takılıp çıkarılacağını belirler. Kapalıyken ayrılan römorklar kendiliğinden durur."/>
+        <text name="rms_trailerHold_brake" text="Park freni"/>
+        <text name="rms_trailerHold_chocks" text="Takozlar"/>
+        <text name="rms_trailerHold_apply" text="Çek"/>
+        <text name="rms_trailerHold_release" text="Bırak"/>
+        <text name="rms_trailerHold_place" text="Yerleştir"/>
+        <text name="rms_trailerHold_remove" text="Kaldır"/>
+        <text name="rms_trailerHold_brake_first" text="Önce römorkun park frenini bırakın."/>
+        <text name="rms_trailerHold_chocks_first" text="Önce römorkun takozlarını kaldırın."/>
+        <text name="rms_trailerHold_loose" text="Römork frenlenmedi ve takozlanmadı: yokuşta kayıp gidebilir."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Egzoz Dumanı"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Egzoz dumanının motorun gerçek durumunu izleyip izlemeyeceğini belirler: hava eksikliğinde siyah, yağ yakarken mavi, yakıt yanmadan çıkarken beyaz, yük altında daha yoğun. Eski makineler modern olanlardan çok daha fazla duman çıkarır."/>
         <text name="rms_drivetrainEnabled_label" text="4WD ve Diferansiyel Kilidi Yönetimi"/>

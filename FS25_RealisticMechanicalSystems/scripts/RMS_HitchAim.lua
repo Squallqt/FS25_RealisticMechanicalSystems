@@ -1,6 +1,6 @@
 -- Copyright © 2026 Squallqt. All rights reserved.
 
----Hitch, coupling, hose and socket points a player on foot sees around him, and the one he looks at
+---Hitch, coupling, hose, socket, park brake and chock points a player on foot sees around him, and the one he looks at
 RMS_HitchAim = {}
 
 local INTERVAL = 250 -- ms
@@ -24,12 +24,16 @@ local KEY_GAP = 6 -- reference pixels
 local TEXT_DROP = 0.36 -- share of a text size from its middle down to its baseline
 local BLINK_TIME = 8000 -- ms
 local BLINK_PERIOD = 360 -- ms
-local ACTION = { ATTACH = 1, DETACH = 2, COUPLING = 3, TAKE = 4, STOW = 5, PLUG = 6, UNPLUG = 7 }
+local ACTION = { ATTACH = 1, DETACH = 2, COUPLING = 3, TAKE = 4, STOW = 5, PLUG = 6, UNPLUG = 7, HOLD = 8 }
 local HOSE_ACTIONS = { [ACTION.TAKE] = "TAKE", [ACTION.STOW] = "STOW", [ACTION.PLUG] = "PLUG", [ACTION.UNPLUG] = "UNPLUG" } -- name in RMS_Hitch.ACTION
 local ACTION_TEXTS = { [ACTION.TAKE] = "rms_hitch_take", [ACTION.STOW] = "rms_hitch_stow", [ACTION.PLUG] = "rms_hitch_plug",
     [ACTION.UNPLUG] = "rms_hitch_unplug" }
 local PICTOS = { "threePoint", "clevis", "ball", "fifthWheel", "header", "loader", "loaderTool", "telehandler", "wheelLoader", "skidSteer",
-    "hookLift", "bigBag", "pin", "pto", "hydraulic", "electric", "air", "topLink", "transfer", "ring" }
+    "hookLift", "bigBag", "pin", "pto", "hydraulic", "electric", "air", "topLink", "transfer", "parkBrake", "chocks", "ring" }
+local HOLD_PARTS = {
+    { picto = "parkBrake", name = "rms_trailerHold_brake", set = "rms_trailerHold_apply", free = "rms_trailerHold_release" },
+    { picto = "chocks", name = "rms_trailerHold_chocks", set = "rms_trailerHold_place", free = "rms_trailerHold_remove" }
+}
 local HITCH_PICTOS = { implement = "threePoint", trailer = "clevis", trailerLow = "ball", trailerCar = "ball", semitrailerCar = "ball",
     semitrailer = "fifthWheel", cutter = "header", cutterHarvester = "header", attachableFrontloader = "loader", frontloader = "loaderTool",
     telehandler = "telehandler", wheelLoader = "wheelLoader", skidSteer = "skidSteer", hookLift = "hookLift", bigBag = "bigBag" } -- by joint type name
@@ -294,6 +298,18 @@ local function addAttach(found, vehicle, node)
     end
 end
 
+---Adds the park brake and the chocks of an implement
+-- @param table found points found
+-- @param table vehicle implement
+-- @param entityId node node of the local player
+local function addHold(found, vehicle, node)
+    for _, point in ipairs(RMS_TrailerHold.getPoints(vehicle, node)) do
+        local part = HOLD_PARTS[point.part]
+        table.insert(found, { vehicle = vehicle, node = point.node, action = ACTION.HOLD, part = point.part, index = point.index, isHeld = point.isHeld,
+            isDone = point.isDone, picto = part.picto, name = part.name })
+    end
+end
+
 ---Returns where a point stands on the screen
 -- @param table point point
 -- @return float? x x (screen), nil behind the camera or out of the screen
@@ -314,21 +330,21 @@ local function size(point)
     point.alpha = MathUtil.lerp(1, FAR_ALPHA, share)
 end
 
----Tells whether two points stand for the same hitch, coupling, hose or socket
+---Tells whether two points stand for the same hitch, coupling, hose, socket, park brake or chocks
 -- @param table? first point
 -- @param table? second point
 -- @return boolean isSame true for the same one
 local function getIsSame(first, second)
     return first ~= nil and second ~= nil and first.vehicle == second.vehicle and first.action == second.action
         and first.family == second.family and first.hose == second.hose and first.target == second.target
-        and first.isCoupler == second.isCoupler
+        and first.isCoupler == second.isCoupler and first.part == second.part
 end
 
 ---Tells whether the key of a point takes off what it stands for
 -- @param table point point
--- @return boolean isUndoing true for a plugged hose, a mounted shaft, a fitted top link or a joined coupler
+-- @return boolean isUndoing true for a plugged hose, a mounted shaft, a fitted top link, a joined coupler, a park brake or chocks set
 local function getIsUndoing(point)
-    return point.action == ACTION.UNPLUG or point.action == ACTION.COUPLING and point.isHeld
+    return point.action == ACTION.UNPLUG or (point.action == ACTION.COUPLING or point.action == ACTION.HOLD) and point.isHeld
 end
 
 ---Moves the pictograms too close on the screen apart without crossing, each one from where it stood on the frame before
@@ -371,16 +387,22 @@ end
 -- @return table found points found
 local function search(player)
     local found = { stranded = {} }
-    if not RMS_Hitch.getIsOnFoot() and not RMS_Hitch.getIsManual() then
+    local isHitching = RMS_Hitch.getIsOnFoot() or RMS_Hitch.getIsManual()
+    if not isHitching and not RMS_TrailerHold.getIsActive() then
         return found
     end
     local hasHandFull = #RMS_HitchHand.getHeld(player.userId) > 0
     for _, vehicle in pairs(g_currentMission.vehicleSystem.vehicles) do
         if vehicle.rootNode ~= nil and not vehicle.isDeleted and calcDistanceFrom(vehicle.rootNode, player.rootNode) < VEHICLE_RANGE
             and g_currentMission.accessHandler:canPlayerAccess(vehicle, player) and not vehicle.rootVehicle:getIsAIActive() then
-            addCouplings(found, vehicle, player.userId, hasHandFull)
-            if vehicle.spec_attacherJoints ~= nil then
+            if isHitching then
+                addCouplings(found, vehicle, player.userId, hasHandFull)
+            end
+            if isHitching and vehicle.spec_attacherJoints ~= nil then
                 addAttach(found, vehicle, player.rootNode)
+            end
+            if not hasHandFull then
+                addHold(found, vehicle, player.rootNode)
             end
         end
     end
@@ -425,6 +447,9 @@ local function getActionText(point)
         return g_i18n:getText("action_attach")
     elseif point.action == ACTION.DETACH then
         return g_i18n:getText("action_detach")
+    elseif point.action == ACTION.HOLD then
+        local part = HOLD_PARTS[point.part]
+        return g_i18n:getText(point.isHeld and part.free or part.set)
     end
     return g_i18n:getText(ACTION_TEXTS[point.action] or point.isHeld and "rms_hitch_unplug" or "rms_hitch_plug")
 end
@@ -484,7 +509,7 @@ local function detach(vehicle)
     end
 end
 
----Runs the key on the point looked at: a press attaches, detaches, takes a hose or stows it, a hold plugs or unplugs
+---Runs the key on the point looked at: a press attaches, detaches, takes a hose or stows it, a hold plugs, unplugs, sets or frees
 -- @param table inputComponent input component of the player
 -- @param string _ input action
 -- @param float inputValue input value
@@ -503,6 +528,15 @@ local function onInput(inputComponent, _, inputValue)
             attach(inputComponent.player, point.info)
         else
             detach(point.vehicle)
+        end
+        return
+    end
+
+    if point.action == ACTION.HOLD then
+        held.time = held.time + g_currentDt
+        if held.time >= RMS_OnFootKeys.HOLD_TIME then
+            held.time, held.isConsumed = 0, true
+            RMS_TrailerHoldEvent.send(point.vehicle, point.part, not point.isHeld, point.index)
         end
         return
     end
@@ -611,7 +645,7 @@ function RMS_HitchAim.update(player, dt, canAct)
         held.time = 0
     end
     RMS_HeldKeys.set(InputAction.ATTACH, point ~= nil and (point.action == ACTION.COUPLING or point.action == ACTION.PLUG
-        or point.action == ACTION.UNPLUG))
+        or point.action == ACTION.UNPLUG or point.action == ACTION.HOLD))
     if point ~= nil then
         g_inputBinding:setActionEventText(eventId, getActionText(point))
     end

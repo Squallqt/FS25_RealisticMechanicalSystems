@@ -109,6 +109,17 @@
         <text name="rms_hitch_red_first" text="Lepaskan dulu selang merah."/>
         <text name="rms_hoseByHose_label" text="Selang Satu per Satu"/>
         <text name="rms_hoseByHose_tooltip" text="Menentukan apakah setiap selang hidraulik, selang transfer, selang udara, dan kabel diambil dan disambungkan satu per satu ke soket yang dipilih. Jika dimatikan, selang sejenis diambil dan disambungkan bersama."/>
+        <text name="rms_trailerHoldEnabled_label" text="Rem Parkir dan Ganjal Roda"/>
+        <text name="rms_trailerHoldEnabled_tooltip" text="Menentukan apakah rem parkir dan ganjal roda trailer dipasang dan dilepas sambil berjalan kaki. Jika dimatikan, trailer yang dilepas diam dengan sendirinya."/>
+        <text name="rms_trailerHold_brake" text="Rem parkir"/>
+        <text name="rms_trailerHold_chocks" text="Ganjal roda"/>
+        <text name="rms_trailerHold_apply" text="Pasang"/>
+        <text name="rms_trailerHold_release" text="Bebaskan"/>
+        <text name="rms_trailerHold_place" text="Letakkan"/>
+        <text name="rms_trailerHold_remove" text="Ambil"/>
+        <text name="rms_trailerHold_brake_first" text="Bebaskan dulu rem parkir trailer."/>
+        <text name="rms_trailerHold_chocks_first" text="Ambil dulu ganjal roda trailer."/>
+        <text name="rms_trailerHold_loose" text="Trailer tidak direm dan tidak diganjal: bisa meluncur di lereng."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Asap Knalpot"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Mengatur apakah asap knalpot mengikuti kondisi mesin sebenarnya: hitam saat kekurangan udara, biru saat membakar oli, putih saat bahan bakar keluar tanpa terbakar, lebih pekat saat terbebani. Mesin tua jauh lebih berasap daripada mesin modern."/>
         <text name="rms_drivetrainEnabled_label" text="Pengelolaan 4WD dan Kunci Diferensial"/>

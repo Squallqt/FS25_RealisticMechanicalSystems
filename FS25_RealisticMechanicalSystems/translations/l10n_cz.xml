@@ -109,6 +109,17 @@
         <text name="rms_hitch_red_first" text="Nejprve odpojte červenou hadici."/>
         <text name="rms_hoseByHose_label" text="Hadice po jedné"/>
         <text name="rms_hoseByHose_tooltip" text="Určuje, zda se každá hydraulická hadice, každá dopravní hadice, každá vzduchová hadice a každý kabel bere a zapojuje zvlášť, do zvolené zásuvky. Při vypnutí se hadice jednoho druhu berou a zapojují společně."/>
+        <text name="rms_trailerHoldEnabled_label" text="Parkovací brzda a klíny"/>
+        <text name="rms_trailerHoldEnabled_tooltip" text="Určuje, zda se parkovací brzda a zakládací klíny přívěsů nasazují a odstraňují pěšky. Při vypnutí odpojené přívěsy drží samy."/>
+        <text name="rms_trailerHold_brake" text="Parkovací brzda"/>
+        <text name="rms_trailerHold_chocks" text="Zakládací klíny"/>
+        <text name="rms_trailerHold_apply" text="Zatáhnout"/>
+        <text name="rms_trailerHold_release" text="Uvolnit"/>
+        <text name="rms_trailerHold_place" text="Založit"/>
+        <text name="rms_trailerHold_remove" text="Odebrat"/>
+        <text name="rms_trailerHold_brake_first" text="Nejprve uvolněte parkovací brzdu přívěsu."/>
+        <text name="rms_trailerHold_chocks_first" text="Nejprve odeberte klíny přívěsu."/>
+        <text name="rms_trailerHold_loose" text="Přívěs není zabrzděný ani založený klíny: ve svahu se může rozjet."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Kouř z výfuku"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Určuje, zda kouř z výfuku odpovídá skutečnému stavu motoru: černý při nedostatku vzduchu, modrý při spalování oleje, bílý při úniku nespáleného paliva, hustší při zatížení. Staré stroje kouří mnohem více než moderní."/>
         <text name="rms_drivetrainEnabled_label" text="Správa 4x4 a uzávěrky diferenciálu"/>

@@ -109,6 +109,17 @@
         <text name="rms_hitch_red_first" text="Scollega prima la linea rossa."/>
         <text name="rms_hoseByHose_label" text="Tubi uno a uno"/>
         <text name="rms_hoseByHose_tooltip" text="Stabilisce se ogni tubo idraulico, ogni tubo di trasferimento, ogni linea dell'aria e ogni cavo si prende e si collega da solo, alla presa scelta. Se disattivato, i tubi di uno stesso tipo si prendono e si collegano insieme."/>
+        <text name="rms_trailerHoldEnabled_label" text="Freno di stazionamento e cunei"/>
+        <text name="rms_trailerHoldEnabled_tooltip" text="Stabilisce se il freno di stazionamento e i cunei dei rimorchi si mettono e si tolgono a piedi. Se disattivato, i rimorchi sganciati restano fermi da soli."/>
+        <text name="rms_trailerHold_brake" text="Freno di stazionamento"/>
+        <text name="rms_trailerHold_chocks" text="Cunei"/>
+        <text name="rms_trailerHold_apply" text="Tirare"/>
+        <text name="rms_trailerHold_release" text="Rilasciare"/>
+        <text name="rms_trailerHold_place" text="Mettere"/>
+        <text name="rms_trailerHold_remove" text="Togliere"/>
+        <text name="rms_trailerHold_brake_first" text="Rilascia prima il freno di stazionamento del rimorchio."/>
+        <text name="rms_trailerHold_chocks_first" text="Togli prima i cunei del rimorchio."/>
+        <text name="rms_trailerHold_loose" text="Rimorchio né frenato né bloccato: può muoversi in pendenza."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Fumo di scarico"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Stabilisce se il fumo di scarico segue lo stato reale del motore: nero quando manca aria, blu quando brucia olio, bianco quando esce carburante incombusto, più denso sotto sforzo. Le macchine vecchie fumano molto più di quelle moderne."/>
         <text name="rms_drivetrainEnabled_label" text="Gestione della trazione integrale e del blocco del differenziale"/>

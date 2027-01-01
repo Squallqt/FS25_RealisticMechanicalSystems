@@ -109,6 +109,17 @@
         <text name="rms_hitch_red_first" text="먼저 빨간색 에어 호스를 분리하세요."/>
         <text name="rms_hoseByHose_label" text="호스 하나씩 연결"/>
         <text name="rms_hoseByHose_tooltip" text="유압 호스, 이송 호스, 에어 호스, 케이블을 하나씩 잡아 선택한 연결구에 연결할지 정합니다. 끄면 같은 종류의 호스를 한꺼번에 잡아 연결합니다."/>
+        <text name="rms_trailerHoldEnabled_label" text="주차 브레이크와 고임목"/>
+        <text name="rms_trailerHoldEnabled_tooltip" text="트레일러의 주차 브레이크와 고임목을 도보로 설치하고 제거할지 정합니다. 끄면 분리한 트레일러가 저절로 멈춰 있습니다."/>
+        <text name="rms_trailerHold_brake" text="주차 브레이크"/>
+        <text name="rms_trailerHold_chocks" text="고임목"/>
+        <text name="rms_trailerHold_apply" text="체결"/>
+        <text name="rms_trailerHold_release" text="해제"/>
+        <text name="rms_trailerHold_place" text="설치"/>
+        <text name="rms_trailerHold_remove" text="제거"/>
+        <text name="rms_trailerHold_brake_first" text="먼저 트레일러의 주차 브레이크를 해제하세요."/>
+        <text name="rms_trailerHold_chocks_first" text="먼저 트레일러의 고임목을 제거하세요."/>
+        <text name="rms_trailerHold_loose" text="브레이크도 고임목도 없는 트레일러는 경사에서 굴러갈 수 있습니다."/>
         <text name="rms_exhaustSmokeEnabled_label" text="배기 연기"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="배기 연기가 실제 엔진 상태를 따를지 설정합니다. 공기가 부족하면 검은색, 오일이 타면 파란색, 연료가 타지 않고 나오면 흰색이며 부하가 걸리면 더 진해집니다. 오래된 기계는 최신 기계보다 훨씬 많은 연기를 냅니다."/>
         <text name="rms_drivetrainEnabled_label" text="4WD / 차동 잠금 관리"/>

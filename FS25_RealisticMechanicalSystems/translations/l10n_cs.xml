@@ -109,6 +109,17 @@
         <text name="rms_hitch_red_first" text="请先断开红色气管。"/>
         <text name="rms_hoseByHose_label" text="逐根连接软管"/>
         <text name="rms_hoseByHose_tooltip" text="决定每根液压软管、每根输送软管、每根气管和每根电缆是否单独拿起并连接到所选接口。关闭后，同一类软管一起拿起并连接。"/>
+        <text name="rms_trailerHoldEnabled_label" text="停车制动和轮挡"/>
+        <text name="rms_trailerHoldEnabled_tooltip" text="决定挂车的停车制动和轮挡是否需要下车步行设置和取下。关闭后，摘下的挂车会自动停稳。"/>
+        <text name="rms_trailerHold_brake" text="停车制动"/>
+        <text name="rms_trailerHold_chocks" text="轮挡"/>
+        <text name="rms_trailerHold_apply" text="拉紧"/>
+        <text name="rms_trailerHold_release" text="松开"/>
+        <text name="rms_trailerHold_place" text="放置"/>
+        <text name="rms_trailerHold_remove" text="取走"/>
+        <text name="rms_trailerHold_brake_first" text="请先松开挂车的停车制动。"/>
+        <text name="rms_trailerHold_chocks_first" text="请先取走挂车的轮挡。"/>
+        <text name="rms_trailerHold_loose" text="挂车未制动也未垫轮挡，在坡上可能溜走。"/>
         <text name="rms_exhaustSmokeEnabled_label" text="可见尾气"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="设置可见尾气是否随发动机实际状态变化：缺气时为黑色，烧机油时为蓝色，燃油未燃烧就排出时为白色，负荷增大时更浓。旧机器的可见尾气远多于现代机器。"/>
         <text name="rms_drivetrainEnabled_label" text="四轮驱动与差速锁管理"/>

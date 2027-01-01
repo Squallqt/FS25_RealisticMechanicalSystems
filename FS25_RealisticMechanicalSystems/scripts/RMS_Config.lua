@@ -870,6 +870,10 @@ RMS_Config = {
         HOSE_BY_HOSE = true
     },
 
+    TRAILER_HOLD = {
+        ENABLED = true
+    },
+
     TYRES = {
         ENABLED = true,
         STEP_MS = 500,
@@ -1967,6 +1971,7 @@ RMS_Config.SHARED_SETTINGS = {
     { name = "hitchOnFoot", group = "HITCH", field = "ON_FOOT" },
     { name = "manualCouplings", group = "HITCH", field = "MANUAL_COUPLINGS" },
     { name = "hoseByHose", group = "HITCH", field = "HOSE_BY_HOSE" },
+    { name = "trailerHold", group = "TRAILER_HOLD", field = "ENABLED" },
     { name = "detailedLog", field = "DETAILED_LOG" }
 }
 

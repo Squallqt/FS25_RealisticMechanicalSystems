@@ -67,6 +67,7 @@ local function applySettings(event)
     if hasHitchChanged then
         RMS_Hitch.refreshAll()
     end
+    RMS_TrailerHold.refresh()
     RMS_Main:forceWorkshopUpdate(true)
 end
 

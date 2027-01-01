@@ -109,6 +109,17 @@
         <text name="rms_hitch_red_first" text="Desconecta primero la línea roja."/>
         <text name="rms_hoseByHose_label" text="Mangueras una a una"/>
         <text name="rms_hoseByHose_tooltip" text="Determina si cada manguera hidráulica, cada manguera de transferencia, cada línea de aire y cada cable se toma y se conecta por separado, en la toma elegida. Si se desactiva, las mangueras de un mismo tipo se toman y se conectan juntas."/>
+        <text name="rms_trailerHoldEnabled_label" text="Freno de estacionamiento y calzas"/>
+        <text name="rms_trailerHoldEnabled_tooltip" text="Determina si el freno de estacionamiento y las calzas de los remolques se ponen y se quitan a pie. Si se desactiva, los remolques desenganchados se sostienen solos."/>
+        <text name="rms_trailerHold_brake" text="Freno de estacionamiento"/>
+        <text name="rms_trailerHold_chocks" text="Calzas"/>
+        <text name="rms_trailerHold_apply" text="Apretar"/>
+        <text name="rms_trailerHold_release" text="Soltar"/>
+        <text name="rms_trailerHold_place" text="Poner"/>
+        <text name="rms_trailerHold_remove" text="Quitar"/>
+        <text name="rms_trailerHold_brake_first" text="Suelta primero el freno de estacionamiento del remolque."/>
+        <text name="rms_trailerHold_chocks_first" text="Quita primero las calzas del remolque."/>
+        <text name="rms_trailerHold_loose" text="Remolque sin frenar ni calzar: puede irse cuesta abajo."/>
         <text name="rms_exhaustSmokeEnabled_label" text="Humo de escape"/>
         <text name="rms_exhaustSmokeEnabled_tooltip" text="Establece si el humo del escape sigue el estado real del motor: negro si falta aire, azul si quema aceite, blanco si sale combustible sin quemar, más denso bajo carga. Las máquinas antiguas echan mucho más humo que las modernas."/>
         <text name="rms_drivetrainEnabled_label" text="Gestión del 4x4 y del bloqueo de diferencial"/>
