@@ -129,7 +129,7 @@ function RMS_AirBlower:onLoad(xmlFile, baseDirectory)
     spec.isBlowing, spec.target, spec.distance = false, nil, 0
 
     if self.isClient then
-        local soundsFile = loadXMLFile("rmsAirBlowerSounds", modDirectory .. "sounds/rms_sounds.xml")
+        local soundsFile = loadXMLFile("rmsAirBlowerSounds", modDirectory .. "sounds/sounds.xml")
         spec.blowSample = g_soundManager:loadSampleFromXML(soundsFile, "sounds", "blowerMotor", modDirectory, self.components, 0,
             AudioGroup.VEHICLE, self.i3dMappings, self)
         spec.resistanceSample = g_soundManager:loadSampleFromXML(soundsFile, "sounds", "blowerAirflow", modDirectory,

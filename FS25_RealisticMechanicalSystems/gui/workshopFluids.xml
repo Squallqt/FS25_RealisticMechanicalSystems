@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <texture>
     <meta>
-        <filename>rms_workshopFluids.png</filename>
+        <filename>workshopFluids.png</filename>
         <size width="512" height="512" />
     </meta>
     <slices>

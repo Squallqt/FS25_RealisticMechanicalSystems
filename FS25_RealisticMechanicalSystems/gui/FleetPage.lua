@@ -320,7 +320,7 @@ end
 -- @return table frame fleet frame
 function RMS_FleetPage.register()
     local frame = RMS_FleetPage.new()
-    local filename = RMS_FleetPage.MOD_DIR .. "gui/RMS_FleetPage.xml"
+    local filename = RMS_FleetPage.MOD_DIR .. "gui/FleetPage.xml"
     g_gui:loadGui(filename, "rmsFleetPageLayout", frame, false)
     RMS_Utils.registerScreenFocus(frame)
     return frame

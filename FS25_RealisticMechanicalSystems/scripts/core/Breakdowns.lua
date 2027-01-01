@@ -6,7 +6,7 @@ RMS_Breakdowns = {}
 local BRAKE_SOUND_SPEED_THRESHOLD = 15
 local RPM_CAP_RAMP = 50 -- rpm under a speed cap where the torque falls to zero
 
-source(g_currentModDirectory .. "scripts/core/RMS_BreakdownRegistry.lua")
+source(g_currentModDirectory .. "scripts/core/BreakdownRegistry.lua")
 
 
 RMS_Breakdowns.EFFECT_HANDLERS = {}

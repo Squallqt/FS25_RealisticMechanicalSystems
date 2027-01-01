@@ -1183,7 +1183,7 @@ local function getSound(vehicle, name)
     local spec = vehicle.spec_rmsHitch
     spec.sounds = spec.sounds or {}
     if spec.sounds[name] == nil then
-        local soundsFile = loadXMLFile("rmsHitchSounds", modDirectory .. "sounds/rms_sounds.xml")
+        local soundsFile = loadXMLFile("rmsHitchSounds", modDirectory .. "sounds/sounds.xml")
         -- the game hangs every variant of a sound on the node it is loaded under
         local node = createTransformGroup("rmsHitchSound")
         link(getRootNode(), node)

@@ -302,7 +302,7 @@ function RMS_JumperCables:onLoad(xmlFile, baseDirectory)
     showCables(self)
 
     if self.isClient then
-        local soundsFile = loadXMLFile("rmsJumperCablesSounds", modDirectory .. "sounds/rms_sounds.xml")
+        local soundsFile = loadXMLFile("rmsJumperCablesSounds", modDirectory .. "sounds/sounds.xml")
         spec.connectSample = g_soundManager:loadSampleFromXML(soundsFile, "sounds", "clampFastened", modDirectory, getRootNode(),
             1, AudioGroup.VEHICLE, nil, self)
         spec.disconnectSample = g_soundManager:loadSampleFromXML(soundsFile, "sounds", "clampReleased", modDirectory, getRootNode(),

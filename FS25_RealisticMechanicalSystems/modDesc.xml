@@ -233,19 +233,19 @@ Merci de télécharger ce mod uniquement depuis le ModHub officiel de Farming Si
     <iconFilename>icon_rms.png</iconFilename>
     <multiplayer supported="true"/>
     <extraSourceFiles>
-        <sourceFile filename="scripts/RMS_Main.lua"/>
+        <sourceFile filename="scripts/Main.lua"/>
     </extraSourceFiles>
     <specializations>
-        <specialization name="rmsFluidContainer" className="RMS_FluidContainer" filename="scripts/objects/RMS_FluidContainer.lua"/>
-        <specialization name="rmsGreaseCartridge" className="RMS_GreaseCartridge" filename="scripts/objects/RMS_GreaseCartridge.lua"/>
-        <specialization name="rmsPushDrive" className="RMS_PushDrive" filename="scripts/objects/RMS_PushDrive.lua"/>
-        <specialization name="rmsBatteryCharger" className="RMS_BatteryCharger" filename="scripts/objects/RMS_BatteryCharger.lua"/>
-        <specialization name="rmsAirCompressor" className="RMS_AirCompressor" filename="scripts/objects/RMS_AirCompressor.lua"/>
-        <specialization name="rmsDiagnosticTool" className="RMS_DiagnosticTool" filename="scripts/objects/RMS_DiagnosticTool.lua"/>
-        <specialization name="rmsTowBar" className="RMS_TowBar" filename="scripts/objects/RMS_TowBar.lua"/>
+        <specialization name="rmsFluidContainer" className="RMS_FluidContainer" filename="scripts/objects/FluidContainer.lua"/>
+        <specialization name="rmsGreaseCartridge" className="RMS_GreaseCartridge" filename="scripts/objects/GreaseCartridge.lua"/>
+        <specialization name="rmsPushDrive" className="RMS_PushDrive" filename="scripts/objects/PushDrive.lua"/>
+        <specialization name="rmsBatteryCharger" className="RMS_BatteryCharger" filename="scripts/objects/BatteryCharger.lua"/>
+        <specialization name="rmsAirCompressor" className="RMS_AirCompressor" filename="scripts/objects/AirCompressor.lua"/>
+        <specialization name="rmsDiagnosticTool" className="RMS_DiagnosticTool" filename="scripts/objects/DiagnosticTool.lua"/>
+        <specialization name="rmsTowBar" className="RMS_TowBar" filename="scripts/objects/TowBar.lua"/>
     </specializations>
     <placeableSpecializations>
-        <specialization name="rmsTrolleyPlaceable" className="RMS_TrolleyPlaceable" filename="scripts/objects/RMS_TrolleyPlaceable.lua"/>
+        <specialization name="rmsTrolleyPlaceable" className="RMS_TrolleyPlaceable" filename="scripts/objects/TrolleyPlaceable.lua"/>
     </placeableSpecializations>
     <vehicleTypes>
         <type name="rmsBatteryCharger" parent="baseDrivable" filename="$dataS/scripts/vehicles/Vehicle.lua">

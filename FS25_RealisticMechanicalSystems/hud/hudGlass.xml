@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <texture>
    <meta>
-      <filename>rms_hudGlass.png</filename>
+      <filename>hudGlass.png</filename>
       <size width="2048" height="2048" />
    </meta>
    <slices>

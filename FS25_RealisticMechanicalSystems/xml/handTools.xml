@@ -27,30 +27,30 @@
         <specialization
             name="rmsAirBlower"
             className="RMS_AirBlower"
-            filename="scripts/RMS_AirBlower.lua"/>
+            filename="scripts/AirBlower.lua"/>
         <specialization
             name="rmsJumperCables"
             className="RMS_JumperCables"
-            filename="scripts/RMS_JumperCables.lua"/>
+            filename="scripts/JumperCables.lua"/>
         <specialization
             name="rmsGreaseGun"
             className="RMS_GreaseGun"
-            filename="scripts/RMS_GreaseGun.lua"/>
+            filename="scripts/GreaseGun.lua"/>
         <specialization
             name="rmsFluidHandTool"
             className="RMS_FluidHandTool"
-            filename="scripts/RMS_FluidHandTool.lua"/>
+            filename="scripts/FluidHandTool.lua"/>
         <specialization
             name="rmsDrumPump"
             className="RMS_DrumPump"
-            filename="scripts/RMS_DrumPump.lua"/>
+            filename="scripts/DrumPump.lua"/>
         <specialization
             name="rmsTyreInflator"
             className="RMS_TyreInflator"
-            filename="scripts/RMS_TyreInflator.lua"/>
+            filename="scripts/TyreInflator.lua"/>
         <specialization
             name="rmsPlugKit"
             className="RMS_PlugKit"
-            filename="scripts/RMS_PlugKit.lua"/>
+            filename="scripts/PlugKit.lua"/>
     </specializations>
 </handTools>

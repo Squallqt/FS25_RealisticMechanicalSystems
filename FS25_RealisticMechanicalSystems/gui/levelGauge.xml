@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <texture>
     <meta>
-        <filename>rms_levelGauge.png</filename>
+        <filename>levelGauge.png</filename>
         <size width="256" height="16" />
     </meta>
     <slices>

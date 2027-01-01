@@ -45,7 +45,7 @@ RMS_FluidHandTool.HOSE_WARNING_ID = "rmsDrumPumpHose"
 
 RMS_FluidHandTool.setDowns = {}
 
-source(modDirectory .. "events/RMS_FluidCanisterEvent.lua")
+source(modDirectory .. "events/FluidCanisterEvent.lua")
 
 ---
 function RMS_FluidHandTool.prerequisitesPresent(specializations)
@@ -438,7 +438,7 @@ function RMS_FluidHandTool:setRMSFluidContainer(container, index)
 
         local isWatery = product.compatibleCircuits.coolant or product.compatibleCircuits.adBlue
         local sampleName = spec.isNozzle and "drumPump" or (isWatery and "fluidPourCoolant" or "fluidPourOil")
-        local soundsFile = loadXMLFile("rmsFluidHandToolSounds", modDirectory .. "sounds/rms_sounds.xml")
+        local soundsFile = loadXMLFile("rmsFluidHandToolSounds", modDirectory .. "sounds/sounds.xml")
         spec.samples.pour = g_soundManager:loadSampleFromXML(soundsFile, "sounds", sampleName, modDirectory, self.components, 0,
             AudioGroup.VEHICLE, self.i3dMappings, self)
         delete(soundsFile)

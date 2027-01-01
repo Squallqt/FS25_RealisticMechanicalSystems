@@ -111,7 +111,7 @@ function RMS_AirLine.new(tool, coupler, headNode, aimNode)
         self.coupler, self.headNode = coupler, headNode
         setVisibility(coupler, false)
 
-        local soundsFile = loadXMLFile("rmsAirLineSounds", modDirectory .. "sounds/rms_sounds.xml")
+        local soundsFile = loadXMLFile("rmsAirLineSounds", modDirectory .. "sounds/sounds.xml")
         for field, name in pairs({ plugSample = "airHosePlug", unplugSample = "airHoseUnplug" }) do
             self[field] = g_soundManager:loadSampleFromXML(soundsFile, "sounds", name, modDirectory, getRootNode(), 1, AudioGroup.VEHICLE,
                 nil, tool)

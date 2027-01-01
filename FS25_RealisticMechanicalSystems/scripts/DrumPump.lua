@@ -11,7 +11,7 @@ RMS_DrumPump.TARGET_REFRESH_INTERVAL = 200
 
 RMS_DrumPump.mounted = {}
 
-source(modDirectory .. "events/RMS_DrumPumpEvent.lua")
+source(modDirectory .. "events/DrumPumpEvent.lua")
 
 ---
 function RMS_DrumPump.prerequisitesPresent(specializations)

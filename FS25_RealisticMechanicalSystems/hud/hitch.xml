@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no" ?>
 <texture>
     <meta>
-        <filename>rms_hitch.dds</filename>
+        <filename>hitch.dds</filename>
         <size width="1024" height="1024"/>
     </meta>
     <slices>

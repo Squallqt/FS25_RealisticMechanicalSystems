@@ -24,7 +24,7 @@ local runs = {}
 local function getSamples(vehicle)
     local spec = vehicle.spec_rmsImplementGreasing
     if spec.checkSamples == nil then
-        local soundsFile = loadXMLFile("rmsToolCheckSounds", modDirectory .. "sounds/rms_sounds.xml")
+        local soundsFile = loadXMLFile("rmsToolCheckSounds", modDirectory .. "sounds/sounds.xml")
         spec.checkSamples = {}
         for _, step in ipairs(STEPS) do
             if spec.checkSamples[step.name] == nil then

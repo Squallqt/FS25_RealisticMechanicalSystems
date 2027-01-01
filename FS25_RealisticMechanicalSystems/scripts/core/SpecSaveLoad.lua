@@ -899,7 +899,7 @@ end
 -- @return table samples samples by name
 local function loadMachineSamples(vehicle)
     local directory = RealisticMechanicalSystems.modDirectory
-    local xmlFile = loadXMLFile("rmsSounds", directory .. "sounds/rms_sounds.xml")
+    local xmlFile = loadXMLFile("rmsSounds", directory .. "sounds/sounds.xml")
     local samples = {}
     ---Loads one sound of the file
     -- @param string name name of the sample

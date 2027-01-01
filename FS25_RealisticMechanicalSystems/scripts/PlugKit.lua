@@ -11,7 +11,7 @@ local WARNING_DURATION = 2200 -- ms
 local COUNT_BITS = 4
 local MS_PER_SECOND = 1000
 
-source(modDirectory .. "events/RMS_PlugKitEvent.lua")
+source(modDirectory .. "events/PlugKitEvent.lua")
 
 ---Shows a warning to the local player
 -- @param string textKey l10n key of the warning

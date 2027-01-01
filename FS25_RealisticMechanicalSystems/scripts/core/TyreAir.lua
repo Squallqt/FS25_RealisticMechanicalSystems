@@ -509,7 +509,7 @@ local Follower_mt = { __index = Follower }
 -- @param table tyre leaking tyre
 -- @return table sample sample
 local function loadLeakSample(vehicle, tyre)
-    local soundsFile = loadXMLFile("rmsSounds", modDirectory .. "sounds/rms_sounds.xml")
+    local soundsFile = loadXMLFile("rmsSounds", modDirectory .. "sounds/sounds.xml")
     local source = g_soundManager:loadSampleFromXML(soundsFile, "sounds", getIsSlowLeak(tyre) and "tyreLeak" or "tyreCut", modDirectory,
         vehicle.components, 0, AudioGroup.VEHICLE, vehicle.i3dMappings)
     delete(soundsFile)

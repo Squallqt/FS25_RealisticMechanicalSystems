@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no" ?>
 <texture>
     <meta>
-        <filename>rms_gauge.dds</filename>
+        <filename>gauge.dds</filename>
         <size width="512" height="512"/>
     </meta>
     <slices>

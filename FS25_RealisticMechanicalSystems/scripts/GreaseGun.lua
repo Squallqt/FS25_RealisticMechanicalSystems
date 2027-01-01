@@ -15,7 +15,7 @@ RMS_GreaseGun.HUD_WIDTH = 560
 RMS_GreaseGun.HUD_GUN_HEIGHT = 80
 RMS_GreaseGun.HUD_MACHINE_HEIGHT = 172
 
-source(modDirectory .. "events/RMS_GreaseGunEvent.lua")
+source(modDirectory .. "events/GreaseGunEvent.lua")
 
 ---Returns the grease one point takes, in ml
 -- @return float ml grease of a point (ml)
@@ -88,7 +88,7 @@ function RMS_GreaseGun:onLoad(xmlFile, baseDirectory)
 
     if self.isClient then
         RMS_FluidHandTool.registerOverlays()
-        local soundsFile = loadXMLFile("rmsGreaseGunSounds", modDirectory .. "sounds/rms_sounds.xml")
+        local soundsFile = loadXMLFile("rmsGreaseGunSounds", modDirectory .. "sounds/sounds.xml")
         spec.strokeSample = g_soundManager:loadSampleFromXML(soundsFile, "sounds", "greaseStroke", modDirectory, self.components, 1,
             AudioGroup.VEHICLE, self.i3dMappings, self)
         delete(soundsFile)

@@ -23,7 +23,7 @@ local ACTIONS = { [WORK.INFLATE] = "ACTIVATE_HANDTOOL", [WORK.DEFLATE] = "ACTIVA
 local KEY_TEXTS = { [WORK.INFLATE] = "rms_inflator_inflate", [WORK.DEFLATE] = "rms_inflator_deflate" }
 local STATE_KEYS = { [WORK.INFLATE] = "rms_inflator_inflating", [WORK.DEFLATE] = "rms_inflator_deflating" }
 
-source(modDirectory .. "events/RMS_TyreInflatorEvent.lua")
+source(modDirectory .. "events/TyreInflatorEvent.lua")
 
 ---Shows a warning to the local player
 -- @param string textKey l10n key of the warning
@@ -253,7 +253,7 @@ function RMS_TyreInflator:onLoad(xmlFile, baseDirectory)
     end
 
     if self.isClient then
-        local soundsFile = loadXMLFile("rmsTyreInflatorSounds", modDirectory .. "sounds/rms_sounds.xml")
+        local soundsFile = loadXMLFile("rmsTyreInflatorSounds", modDirectory .. "sounds/sounds.xml")
         for field, name in pairs({ inflateSample = "inflatorFlow", deflateSample = "inflatorPurge" }) do
             spec[field] = g_soundManager:loadSampleFromXML(soundsFile, "sounds", name, modDirectory, self.components, 0, AudioGroup.VEHICLE,
                 self.i3dMappings, self)
