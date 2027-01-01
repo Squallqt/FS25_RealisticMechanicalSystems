@@ -1058,26 +1058,26 @@ source(g_currentModDirectory .. "gui/RMS_SettingsSection.lua")
 source(g_currentModDirectory .. "gui/RMS_Gui.lua")
 
 
-RMS_Main.vehicles = {}
-RMS_Main.numVehicles = 0
+-- its multiples share out a unit evenly, however many they are
+local GOLDEN_RATIO = 0.618034
 
----Puts a machine in the rounds, its first step counted from now
+RMS_Main.vehicles = {}
+RMS_Main.numAddedVehicles = 0
+
+---Puts a machine in the rounds, its first step counted from now, its phase away from those of the machines before it
 -- @param table vehicle vehicle
 function RMS_Main.addVehicle(vehicle)
-    RMS_Main.vehicles[vehicle.uniqueId], RMS_Main.numVehicles = vehicle, RMS_Main.numVehicles + 1
-    vehicle.spec_RealisticMechanicalSystems.roundStepTime = RMS_Main.roundTime
+    local spec = vehicle.spec_RealisticMechanicalSystems
+    RMS_Main.vehicles[vehicle.uniqueId], RMS_Main.numAddedVehicles = vehicle, RMS_Main.numAddedVehicles + 1
+    spec.roundStepTime, spec.roundPhase = RMS_Main.roundTime, RMS_Main.numAddedVehicles * GOLDEN_RATIO % 1
 end
 
----Takes a machine out of the rounds, the next one starting again when it was the last visited
+---Takes a machine out of the rounds
 -- @param table vehicle vehicle
 function RMS_Main.removeVehicle(vehicle)
     local id = vehicle.uniqueId
-    if RMS_Main.vehicles[id] == nil then
-        return
-    end
-    RMS_Main.vehicles[id], RMS_Main.numVehicles = nil, RMS_Main.numVehicles - 1
-    if RMS_Main.lastRoundKey == id then
-        RMS_Main.lastRoundKey = nil
+    if RMS_Main.vehicles[id] ~= nil then
+        RMS_Main.vehicles[id] = nil
     end
 end
 RMS_Main.roundTime = 0
@@ -1195,26 +1195,44 @@ function RMS_Main:onMinuteChanged()
     self.weatherNow = g_currentMission.environment.weather:getCurrentWeatherType()
 end
 
----Steps a tracked machine by the time since its last step
+---Steps a tracked machine up to now, at its turn or before a change the time already passed must not count;
+-- nothing on a client, whose rounds never start
 -- @param table vehicle vehicle
-function RMS_Main:stepVehicle(vehicle)
+function RMS_Main.settleVehicle(vehicle)
     local spec = vehicle.spec_RealisticMechanicalSystems
-    local dt = self.roundTime - spec.roundStepTime
-    spec.roundStepTime = self.roundTime
+    if RMS_Main.vehicles[vehicle.uniqueId] ~= vehicle or spec.roundStepTime >= RMS_Main.roundTime then
+        return
+    end
+    local dt = RMS_Main.roundTime - spec.roundStepTime
+    spec.roundStepTime = RMS_Main.roundTime
     if not spec.isUntracked then
         vehicle:runRoundStep(dt)
     end
 end
 
----Returns the next tracked machine of the round, the first after the last
--- @return table? vehicle vehicle
-function RMS_Main:getNextRoundVehicle()
-    local key, vehicle = next(self.vehicles, self.lastRoundKey)
-    if key == nil then
-        key, vehicle = next(self.vehicles)
+---Tells whether a machine is in use: switched on, driven, in the workshop, or wired to something
+-- @param table vehicle vehicle
+-- @return boolean isInUse false on a machine left parked
+local function getIsInUse(vehicle)
+    local spec = vehicle.spec_RealisticMechanicalSystems
+    return vehicle:getMotorState() ~= MotorState.OFF or vehicle:getIsControlled() or vehicle:getIsInWorkshop()
+        or spec.batteryCharger ~= nil or spec.linkedPowerSource ~= nil or spec.diagnosticTool ~= nil
+        or RMS_ElectricDrive.getIsCharging(vehicle)
+end
+
+---Steps each machine at its turn, the phases spreading the turns over the frames
+-- @param float dt time of the frame (ms)
+function RMS_Main:updateRound(dt)
+    self.roundTime = self.roundTime + dt
+    for _, vehicle in pairs(self.vehicles) do
+        local spec = vehicle.spec_RealisticMechanicalSystems
+        local delay = getIsInUse(vehicle) and RMS_Config.ROUND_STEP_MS or RMS_Config.ROUND_PARKED_STEP_MS
+        local turn = math.floor(self.roundTime / delay + spec.roundPhase)
+        if turn ~= spec.roundTurn then
+            spec.roundTurn = turn
+            RMS_Main.settleVehicle(vehicle)
+        end
     end
-    self.lastRoundKey = key
-    return vehicle
 end
 
 ---
@@ -1238,12 +1256,8 @@ function RMS_Main:update(dt)
     RMS_Hitch.update(dt)
     RMS_TrailerHold.update(dt)
     RMS_HitchHand.update(dt)
-    if not g_currentMission:getIsServer() then
-        return
-    end
-    self.roundTime = self.roundTime + dt
-    for _ = 1, math.min(RMS_Config.ROUND_VEHICLES_PER_FRAME, self.numVehicles) do
-        self:stepVehicle(self:getNextRoundVehicle())
+    if g_currentMission:getIsServer() then
+        self:updateRound(dt)
     end
 end
 

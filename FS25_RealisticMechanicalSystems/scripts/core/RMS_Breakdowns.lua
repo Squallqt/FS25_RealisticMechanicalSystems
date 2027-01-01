@@ -348,57 +348,86 @@ local function getIsUnpowered(vehicle)
     return getRootState(vehicle, RMS_Electrical.getIsUnpowered)
 end
 
----Keeps every failed light circuit out, all of them without current
--- @param table self vehicle
--- @param function superFunc original function
--- @param integer lightsTypesMask light types mask
--- @param boolean force force action
--- @param boolean noEventSend no event send
-function RMS_Breakdowns.setLightsTypesMask(self, superFunc, lightsTypesMask, force, noEventSend)
-    local mask = lightsTypesMask
-    if getRootState(self, RMS_Electrical.getKeepsLightsOff) then
-        if self:getLightsTypesMask() == 0 then
-            return
-        end
-        mask = 0
+-- the light types that draw current: road, rear work and front work
+local DRAWING_LIGHTS = 7
+
+---Returns the breakdown effects the lights of a vehicle follow, its root vehicle's
+-- @param table vehicle vehicle
+-- @return table effects effects by key
+local function getLightEffects(vehicle)
+    local spec = vehicle:getRootVehicle().spec_RealisticMechanicalSystems
+    return spec ~= nil and spec.faultEffects or {}
+end
+
+---Returns the lights left of those asked for: every failed circuit out, all of them without current
+-- @param table vehicle vehicle
+-- @param integer lightsTypesMask light types mask asked for
+-- @return integer mask light types mask
+local function getWorkingLights(vehicle, lightsTypesMask)
+    if getRootState(vehicle, RMS_Electrical.getKeepsLightsOff) then
+        return 0
     end
-    local spec = self:getRootVehicle().spec_RealisticMechanicalSystems
-    local effects = spec ~= nil and spec.faultEffects or {}
+    local mask, effects = lightsTypesMask, getLightEffects(vehicle)
     for effectKey, lightTypeName in pairs(LIGHT_CIRCUITS) do
         if effects[effectKey] ~= nil then
             mask = bit32.band(mask, bit32.bnot(2 ^ Lights[lightTypeName]))
         end
     end
+    return mask
+end
+
+---Tells whether the beacon lights work
+-- @param table vehicle vehicle
+-- @return boolean isWorking false as the lights, or without their circuit
+local function getIsBeaconWorking(vehicle)
+    return getLightEffects(vehicle).BEACON_LIGHTS_FAILURE == nil and not getRootState(vehicle, RMS_Electrical.getKeepsLightsOff)
+end
+
+---Returns the turn lights left of those asked for, off without their circuit or current
+-- @param table vehicle vehicle
+-- @param integer state one of the constants Lights.TURNLIGHT_*
+-- @return integer state one of the constants Lights.TURNLIGHT_*
+local function getWorkingTurnLight(vehicle, state)
+    if getLightEffects(vehicle).TURN_LIGHTS_FAILURE ~= nil or getIsUnpowered(vehicle)
+        or state ~= Lights.TURNLIGHT_HAZARD and getRootState(vehicle, RMS_Electrical.getKeepsLightsOff) then
+        return Lights.TURNLIGHT_OFF
+    end
+    return state
+end
+
+---
+function RMS_Breakdowns.setLightsTypesMask(self, superFunc, lightsTypesMask, force, noEventSend)
+    local current = self:getLightsTypesMask()
+    if current == 0 and getRootState(self, RMS_Electrical.getKeepsLightsOff) then
+        return
+    end
+    local mask = getWorkingLights(self, lightsTypesMask)
+    -- the game adds its own types to the mask, and a worker asks for the same lights at every update
+    if bit32.band(mask, self.spec_lights.maxLightStateMask, DRAWING_LIGHTS) ~= bit32.band(current, DRAWING_LIGHTS) then
+        RMS_Main.settleVehicle(self)
+        mask = getWorkingLights(self, lightsTypesMask)
+    end
     superFunc(self, mask, force, noEventSend)
 end
 
----Keeps the beacon lights out as the lights, or without their circuit
--- @param table self vehicle
--- @param function superFunc original function
--- @param boolean visibility new visibility
--- @param boolean force force action
--- @param boolean noEventSend no event send
+---
 function RMS_Breakdowns.setBeaconLightsVisibility(self, superFunc, visibility, force, noEventSend)
-    local spec = self:getRootVehicle().spec_RealisticMechanicalSystems
-    local effects = spec ~= nil and spec.faultEffects or {}
-    local isKeptOff = getRootState(self, RMS_Electrical.getKeepsLightsOff)
-    superFunc(self, visibility and effects.BEACON_LIGHTS_FAILURE == nil and not isKeptOff, force, noEventSend)
+    local isVisible = visibility and getIsBeaconWorking(self)
+    if isVisible ~= self:getBeaconLightsVisibility() then
+        RMS_Main.settleVehicle(self)
+        isVisible = visibility and getIsBeaconWorking(self)
+    end
+    superFunc(self, isVisible, force, noEventSend)
 end
 
----Keeps the turn and hazard lights out without their circuit or current
--- @param table self vehicle
--- @param function superFunc original function
--- @param integer state one of the constants Lights.TURNLIGHT_*
--- @param boolean force force action
--- @param boolean noEventSend no event send
+---
 function RMS_Breakdowns.setTurnLightState(self, superFunc, state, force, noEventSend)
-    local spec = self:getRootVehicle().spec_RealisticMechanicalSystems
-    local effects = spec ~= nil and spec.faultEffects or {}
-    if effects.TURN_LIGHTS_FAILURE ~= nil or getIsUnpowered(self)
-        or state ~= Lights.TURNLIGHT_HAZARD and getRootState(self, RMS_Electrical.getKeepsLightsOff) then
-        state = Lights.TURNLIGHT_OFF
+    local workingState = getWorkingTurnLight(self, state)
+    if workingState ~= self:getTurnLightState() then
+        RMS_Main.settleVehicle(self)
+        workingState = getWorkingTurnLight(self, state)
     end
-    superFunc(self, state, force, noEventSend)
+    superFunc(self, workingState, force, noEventSend)
 end
 
 ---Puts the lamps out without current, the driver sitting in or not

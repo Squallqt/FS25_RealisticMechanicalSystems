@@ -343,6 +343,7 @@ end
 function RealisticMechanicalSystems:saveToXMLFile(xmlFile, key, usedModNames)
     local spec = self.spec_RealisticMechanicalSystems
     if not spec.isNewToRMS then
+        RMS_Main.settleVehicle(self)
         -- catch up only within the current mission clock
         if self.isServer and not spec.isUntracked and not self:getIsMotorStarted() then
             self:advanceTemperatures(1)

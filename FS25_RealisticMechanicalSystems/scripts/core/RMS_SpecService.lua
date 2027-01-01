@@ -724,6 +724,7 @@ function RealisticMechanicalSystems:beginWorkshopService(serviceKind, workshopKi
     if self:getIsOperating() then
         self:stopMotor()
     end
+    RMS_Main.settleVehicle(self)
 
     clearRunningService(spec)
     spec.workshopKind, spec.serviceReadsFaultCodes = workshopKind, readsCodes
@@ -1452,6 +1453,7 @@ end
 
 ---Stops the running service before its end, the log keeping it as not completed
 function RealisticMechanicalSystems:abortWorkshopService()
+    RMS_Main.settleVehicle(self)
     if not self:getIsInWorkshop() then
         return
     end

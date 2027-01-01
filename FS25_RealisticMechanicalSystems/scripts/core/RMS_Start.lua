@@ -118,6 +118,7 @@ end
 -- @param integer state RMS_Start.STATE
 local function setState(vehicle, state)
     local spec = vehicle.spec_RealisticMechanicalSystems
+    RMS_Main.settleVehicle(vehicle)
     spec.startState = state
     spec.startTimerMs = 0
     if state == RMS_Start.STATE.CRANKING then
@@ -170,6 +171,7 @@ end
 -- @param table vehicle vehicle
 function RMS_Start.reset(vehicle)
     local spec = vehicle.spec_RealisticMechanicalSystems
+    RMS_Main.settleVehicle(vehicle)
     spec.preheatLampTestRemainingMs = 0
     spec.preheatLampTestActive = false
     spec.preheatRemainingMs = 0
@@ -345,6 +347,14 @@ function RMS_Start.onLeaveVehicle(vehicle)
     if vehicle.isServer and RMS_Start.getIsActive(vehicle) then
         abort(vehicle)
     end
+end
+
+---
+function RMS_Start.setMotorState(self, superFunc, motorState, noEventSend)
+    if motorState ~= self:getMotorState() then
+        RMS_Main.settleVehicle(self)
+    end
+    superFunc(self, motorState, noEventSend)
 end
 
 ---Runs the start sequence when one is needed, else the game's start

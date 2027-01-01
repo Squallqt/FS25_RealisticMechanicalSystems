@@ -643,28 +643,19 @@ local function getHasLinkMoved(vehicle)
     return false
 end
 
----Returns the machine linked by cables, unlinked once one of them moves
+---Tells whether the cables between two machines came off, one of them moving or too far
 -- @param table vehicle vehicle
--- @return table? partner machine linked
-local function getCablePartner(vehicle)
-    local partner = vehicle.spec_RealisticMechanicalSystems.linkedPowerSource
-    if partner == nil then
-        return nil
-    end
-
+-- @param table partner machine linked
+-- @return boolean isOff true once they are off
+local function getIsCableOff(vehicle, partner)
     local hasMoved = getHasLinkMoved(vehicle) or getHasLinkMoved(partner)
     if hasMoved then
         readLinkPlaces(vehicle)
         readLinkPlaces(partner)
     end
-    if math.abs(vehicle:getLastSpeed()) > RMS_Electrical.CABLE_PULL_SPEED
+    return math.abs(vehicle:getLastSpeed()) > RMS_Electrical.CABLE_PULL_SPEED
         or math.abs(partner:getLastSpeed()) > RMS_Electrical.CABLE_PULL_SPEED
-        or hasMoved and RMS_BatteryPosts.getLengthBetween(vehicle, partner) > RMS_Hose.KINDS.JUMPER.length then
-        vehicle:disconnectPowerSource()
-        return nil
-    end
-
-    return partner
+        or hasMoved and RMS_BatteryPosts.getLengthBetween(vehicle, partner) > RMS_Hose.KINDS.JUMPER.length
 end
 
 ---Runs a step of this circuit and of its cable partner
@@ -678,7 +669,7 @@ function RMS_Electrical:advanceBattery(dt)
 
     updateBatteryAge(self, spec)
     local node = buildNode(self)
-    local partner = getCablePartner(self)
+    local partner = spec.linkedPowerSource
     if partner ~= nil then
         local partnerSpec = partner.spec_RealisticMechanicalSystems
         updateBatteryAge(partner, partnerSpec)
@@ -698,6 +689,9 @@ function RMS_Electrical:advanceBattery(dt)
 
         spec._electricalSolveStamp = solvedAt
         partnerSpec._electricalSolveStamp = solvedAt
+        if getIsCableOff(self, partner) then
+            self:disconnectPowerSource()
+        end
         return
     end
 
@@ -907,7 +901,9 @@ function RMS_Electrical.setBatteryIsolated(vehicle, isIsolated)
         return
     end
 
+    RMS_Main.settleVehicle(vehicle)
     spec.batteryIsolated = isIsolated
+    RealisticMechanicalSystems.raiseRMSDirty(vehicle, RealisticMechanicalSystems.SYNC_GROUP.ELECTRICAL)
     if isIsolated then
         RMS_Electrical.switchOffAllLights(vehicle)
     end
@@ -1045,6 +1041,11 @@ end
 -- @param table partner other machine
 -- @param boolean isLinked true to link them
 local function setCableLink(vehicle, partner, isLinked)
+    RMS_Main.settleVehicle(vehicle)
+    RMS_Main.settleVehicle(partner)
+    if not isLinked and vehicle.spec_RealisticMechanicalSystems.linkedPowerSource == nil then
+        return
+    end
     vehicle.spec_RealisticMechanicalSystems.linkedPowerSource = isLinked and partner or nil
     partner.spec_RealisticMechanicalSystems.linkedPowerSource = isLinked and vehicle or nil
     for _, machine in ipairs({ vehicle, partner }) do

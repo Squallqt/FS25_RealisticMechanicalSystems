@@ -1456,7 +1456,11 @@ RMS_DiagnosticTool.ACTUATIONS = ACTUATIONS
 -- @param table tool trolley
 -- @param table? actuation test, nil for none
 local function setActuation(tool, actuation)
-    tool[RMS_DiagnosticTool.SPEC_TABLE_NAME].actuation = actuation
+    local spec = tool[RMS_DiagnosticTool.SPEC_TABLE_NAME]
+    if spec.target ~= nil then
+        RMS_Main.settleVehicle(spec.target)
+    end
+    spec.actuation = actuation
     actuatingTools[tool] = actuation ~= nil or nil
 end
 

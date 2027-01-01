@@ -91,6 +91,19 @@ local function snapScreenY(y)
     return math.floor(y * g_screenHeight + 0.5) / g_screenHeight
 end
 
+---Draws a plain rectangle on the overlay given, its color set only when it changes
+-- @param table overlay plain overlay
+-- @param float x left (screen)
+-- @param float y bottom (screen)
+-- @param float width width (screen)
+-- @param float height height (screen)
+-- @param table color rgb color
+-- @param float alpha opacity
+local function drawPlain(overlay, x, y, width, height, color, alpha)
+    overlay:setColor(color[1], color[2], color[3], alpha)
+    renderOverlay(overlay.overlayId, x, y, width, height)
+end
+
 ---Draws a rule of whole pixels; off the grid a line can vanish
 -- @param float x left (screen)
 -- @param float y bottom (screen)
@@ -131,7 +144,8 @@ function RMS_Hud:new()
         piece = g_overlayManager:createOverlay(pieces.window, 0, 0, 0, 0),
         glow = g_overlayManager:createOverlay(pieces.glow, 0, 0, 0, 0),
         stroke = g_overlayManager:createOverlay(pieces.stroke, 0, 0, 0, 0),
-        gauge = g_overlayManager:createOverlay(RMS_HudLayout.gauges.water.piece, 0, 0, 0, 0)
+        gauge = g_overlayManager:createOverlay(RMS_HudLayout.gauges.water.piece, 0, 0, 0, 0),
+        plain = g_overlayManager:createOverlay(g_plainColorSliceId, 0, 0, 0, 0)
     }
     self.glasses = {}
 
@@ -1866,24 +1880,24 @@ function RMS_Hud:drawRoundOutline(left, bottom, right, top, radius, color)
     end
     local size = math.ceil(index * 0.5 + 0.5)
     local width, height = g_screenWidth, g_screenHeight
-    local r, g, b, opacity = color[1], color[2], color[3], color[4]
+    local plain, opacity = self.dashboard.plain, color[4]
     local px, py = 1 / width, 1 / height
     for _, pixel in ipairs(getRingCorner(index)) do
         local xL, xR = (x0 + pixel[1]) / width, (x1 - pixel[1]) / width
         local yB, yT = (y0 + pixel[2]) / height, (y1 - pixel[2]) / height
         local alpha = opacity * pixel[3]
-        drawFilledRect(xL, yT, px, py, r, g, b, alpha)
-        drawFilledRect(xR, yT, px, py, r, g, b, alpha)
-        drawFilledRect(xL, yB, px, py, r, g, b, alpha)
-        drawFilledRect(xR, yB, px, py, r, g, b, alpha)
+        drawPlain(plain, xL, yT, px, py, color, alpha)
+        drawPlain(plain, xR, yT, px, py, color, alpha)
+        drawPlain(plain, xL, yB, px, py, color, alpha)
+        drawPlain(plain, xR, yB, px, py, color, alpha)
     end
     if columns > 2 * size then
-        drawFilledRect((x0 + size) / width, y1 / height, (columns - 2 * size) / width, 1 / height, color[1], color[2], color[3], color[4])
-        drawFilledRect((x0 + size) / width, y0 / height, (columns - 2 * size) / width, 1 / height, color[1], color[2], color[3], color[4])
+        drawPlain(plain, (x0 + size) / width, y1 / height, (columns - 2 * size) / width, py, color, opacity)
+        drawPlain(plain, (x0 + size) / width, y0 / height, (columns - 2 * size) / width, py, color, opacity)
     end
     if rows > 2 * size then
-        drawFilledRect(x0 / width, (y0 + size) / height, 1 / width, (rows - 2 * size) / height, color[1], color[2], color[3], color[4])
-        drawFilledRect(x1 / width, (y0 + size) / height, 1 / width, (rows - 2 * size) / height, color[1], color[2], color[3], color[4])
+        drawPlain(plain, x0 / width, (y0 + size) / height, px, (rows - 2 * size) / height, color, opacity)
+        drawPlain(plain, x1 / width, (y0 + size) / height, px, (rows - 2 * size) / height, color, opacity)
     end
     return x0, y0, x1, y1
 end
@@ -2303,12 +2317,12 @@ function RMS_Hud:drawPodBody(posX, posY, podKey)
     drawFilledRectRound(x0 * pixelX, y0 * pixelY, columns * pixelX, rows * pixelY, rows * pixelY / (2 * corner),
         glass[1], glass[2], glass[3], glass[4])
 
-    local ring, half = RMS_Hud.GAME_GREEN_TINT, rows / 2
-    drawFilledRect((x0 + half) * pixelX, y0 * pixelY, (columns - rows) * pixelX, pixelY, ring[1], ring[2], ring[3], 1)
-    drawFilledRect((x0 + half) * pixelX, y1 * pixelY, (columns - rows) * pixelX, pixelY, ring[1], ring[2], ring[3], 1)
+    local plain, ring, half = self.dashboard.plain, RMS_Hud.GAME_GREEN_TINT, rows / 2
+    drawPlain(plain, (x0 + half) * pixelX, y0 * pixelY, (columns - rows) * pixelX, pixelY, ring, 1)
+    drawPlain(plain, (x0 + half) * pixelX, y1 * pixelY, (columns - rows) * pixelX, pixelY, ring, 1)
     for _, pixel in ipairs(getRingEnd(rows)) do
-        drawFilledRect((x0 + pixel[1]) * pixelX, (y0 + pixel[2]) * pixelY, pixelX, pixelY, ring[1], ring[2], ring[3], pixel[3])
-        drawFilledRect((x1 - pixel[1]) * pixelX, (y0 + pixel[2]) * pixelY, pixelX, pixelY, ring[1], ring[2], ring[3], pixel[3])
+        drawPlain(plain, (x0 + pixel[1]) * pixelX, (y0 + pixel[2]) * pixelY, pixelX, pixelY, ring, pixel[3])
+        drawPlain(plain, (x1 - pixel[1]) * pixelX, (y0 + pixel[2]) * pixelY, pixelX, pixelY, ring, pixel[3])
     end
 end
 
@@ -2338,9 +2352,12 @@ end
 -- @param table segment piece of the gauge
 -- @param table color rgba color
 function RMS_Hud:drawGaugeSegment(posX, posY, segment, color)
-    local id = self.dashboard.gauge.overlayId
-    setOverlayUVs(id, unpack(segment.uvs))
-    setOverlayColor(id, color[1], color[2], color[3], color[4])
+    local gauge = self.dashboard.gauge
+    local id = gauge.overlayId
+    if gauge.uvs ~= segment.uvs then
+        gauge:setUVs(segment.uvs)
+    end
+    gauge:setColor(color[1], color[2], color[3], color[4])
     setOverlayRotation(id, segment.angle, segment.width * 0.5, segment.height * 0.5)
     renderOverlay(id, posX + segment.left, posY + segment.bottom, segment.width, segment.height)
 end

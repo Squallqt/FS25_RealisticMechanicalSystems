@@ -326,6 +326,9 @@ end
 -- @param boolean? suppressNotification true to notify nobody
 function RMS_BatteryCharger.stop(charger, state, reason, suppressNotification)
     local spec = charger[RMS_BatteryCharger.SPEC_TABLE_NAME]
+    if spec.target ~= nil then
+        RMS_Main.settleVehicle(spec.target)
+    end
     local previousState, previousInsufficient, previousTarget = spec.state, spec.insufficient, spec.target
     local targetSpec = spec.target ~= nil and spec.target.spec_RealisticMechanicalSystems or nil
     spec.state = state or RMS_BatteryCharger.STATE.IDLE
@@ -366,6 +369,7 @@ function RMS_BatteryCharger.tryStart(charger, target, requester, restoring, mode
     if reason ~= "ok" then return reason end
     if not restoring and canDisconnect(spec) then return "busy" end
     if mode ~= RMS_BatteryCharger.MODE.START and target.spec_RealisticMechanicalSystems.batteryCharge >= 1 then return "full" end
+    RMS_Main.settleVehicle(target)
     local previousState, previousInsufficient = spec.state, spec.insufficient
     spec.mode = mode
     spec.target = target
