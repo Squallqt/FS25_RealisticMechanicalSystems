@@ -165,6 +165,7 @@ source(g_currentModDirectory .. "scripts/TyreTreadData.lua")
 source(g_currentModDirectory .. "scripts/TyreLoadData.lua")
 source(g_currentModDirectory .. "scripts/TyrePressure.lua")
 source(g_currentModDirectory .. "scripts/core/TyreAir.lua")
+source(g_currentModDirectory .. "scripts/core/Loading.lua")
 source(g_currentModDirectory .. "scripts/TyreLabel.lua")
 source(g_currentModDirectory .. "scripts/TyreLook.lua")
 source(g_currentModDirectory .. "scripts/TyreWorkshop.lua")
@@ -856,15 +857,15 @@ local function moveEntry(list, isEntry, position)
     end
 end
 
----Inserts the RMS page in the shop menu, after the used sales
+---Inserts the RMS page in the shop menu, after the used sales, last without them
 -- @param table menu shop menu
 -- @param table frame fleet frame
 function RMS_Main.insertShopPage(menu, frame)
     local pageName = RMS_FleetPage.PAGE_NAME
     local paging = menu.pagingElement
-    local position
+    local position = #paging.elements + 1
     for index, element in ipairs(paging.elements) do
-        if element == menu.pageUsedSale then
+        if element == menu.pageUsedSale and menu.disabledPages[element] == nil then
             position = index + 1
             break
         end
