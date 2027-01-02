@@ -34,3 +34,6 @@ temp/
 
 # Working docs
 *.md
+!/README*.md
+!/CHANGELOG.md
+!/docs/*.md
