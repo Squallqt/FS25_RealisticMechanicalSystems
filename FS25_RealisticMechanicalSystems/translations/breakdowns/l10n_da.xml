@@ -627,7 +627,7 @@
         <text name="rms_fault_hydraulic_control_valve_malfunction_stage1_description" text="Maskinen mister mindst en femtedel af tophastigheden og rykker let."/>
         <text name="rms_fault_hydraulic_control_valve_malfunction_stage2_description" text="Maskinen mister mindst en fjerdedel af tophastigheden, har lidt mindre kraft og rykker."/>
         <text name="rms_fault_hydraulic_control_valve_malfunction_stage3_description" text="Maskinen mister mindst en tredjedel af tophastigheden, mangler tydeligt kraft og rykker ofte."/>
-        <text name="rms_fault_hydraulic_control_valve_malfunction_stage4_description" text="Maskinen kommer knap over den halve tophastighed, mister næsten en tredjedel af kraften og rykker hele tiden."/>
+        <text name="rms_fault_hydraulic_control_valve_malfunction_stage4_description" text="Maskinen kommer knap over den halve tophastighed, mister næsten en tredjedel af kraften og rykker hele tiden. Fartpiloten kan ikke længere slås til."/>
         <text name="rms_fault_hydraulic_cylinder_seal_wear_stage1_description" text="Det løftede redskab synker meget langsomt af sig selv, hurtigere hvis det er tungt."/>
         <text name="rms_fault_hydraulic_cylinder_seal_wear_stage2_description" text="Det løftede redskab synker langsomt af sig selv, hurtigere hvis det er tungt."/>
         <text name="rms_fault_hydraulic_cylinder_seal_wear_stage3_description" text="Det løftede redskab synker af sig selv, hurtigere og hurtigere."/>
@@ -846,6 +846,7 @@
         <text name="rms_fault_part_vegetable_elevators" text="Elevatorer og transportører"/>
         <text name="rms_fault_harvest_failure_message" text="Høst umulig: en høstdel er i stykker"/>
         <text name="rms_fault_guidance_blocked_message" text="Autostyring umulig: hjulvinkelsensoren er defekt"/>
+        <text name="rms_fault_cruise_control_unavailable_message" text="Fartpilot ikke tilgængelig"/>
         <text name="rms_fault_isobus_blocked_message" text="ISOBUS defekt: redskabet svarer ikke"/>
         <text name="rms_fault_header_engage_blocked_message" text="Skærebordet starter ikke: koblingen er defekt"/>
         <text name="rms_fault_harvest_blockage_message" text="Tilstopning: høsten er stoppet"/>

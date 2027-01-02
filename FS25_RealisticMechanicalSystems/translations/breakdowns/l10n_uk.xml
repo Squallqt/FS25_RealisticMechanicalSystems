@@ -627,7 +627,7 @@
         <text name="rms_fault_hydraulic_control_valve_malfunction_stage1_description" text="Машина втрачає щонайменше п’яту частину максимальної швидкості й злегка смикається."/>
         <text name="rms_fault_hydraulic_control_valve_malfunction_stage2_description" text="Машина втрачає щонайменше чверть максимальної швидкості, їй трохи бракує потужності, і вона смикається."/>
         <text name="rms_fault_hydraulic_control_valve_malfunction_stage3_description" text="Машина втрачає щонайменше третину максимальної швидкості, їй помітно бракує потужності, і вона часто смикається."/>
-        <text name="rms_fault_hydraulic_control_valve_malfunction_stage4_description" text="Машина їде лише трохи швидше за половину максимальної швидкості, втрачає майже третину потужності й постійно смикається."/>
+        <text name="rms_fault_hydraulic_control_valve_malfunction_stage4_description" text="Машина їде лише трохи швидше за половину максимальної швидкості, втрачає майже третину потужності й постійно смикається. Круїз-контроль більше не вмикається."/>
         <text name="rms_fault_hydraulic_cylinder_seal_wear_stage1_description" text="Підняте знаряддя дуже повільно опускається саме, важке — швидше."/>
         <text name="rms_fault_hydraulic_cylinder_seal_wear_stage2_description" text="Підняте знаряддя повільно опускається саме, важке — швидше."/>
         <text name="rms_fault_hydraulic_cylinder_seal_wear_stage3_description" text="Підняте знаряддя опускається саме, дедалі швидше."/>
@@ -846,6 +846,7 @@
         <text name="rms_fault_part_vegetable_elevators" text="Елеватори та транспортери"/>
         <text name="rms_fault_harvest_failure_message" text="Збирання неможливе: збиральний вузол зламано"/>
         <text name="rms_fault_guidance_blocked_message" text="Автопілот неможливий: датчик кута коліс несправний"/>
+        <text name="rms_fault_cruise_control_unavailable_message" text="Круїз-контроль недоступний"/>
         <text name="rms_fault_isobus_blocked_message" text="ISOBUS несправний: знаряддя не відповідає"/>
         <text name="rms_fault_header_engage_blocked_message" text="Жатка не вмикається: муфта несправна"/>
         <text name="rms_fault_harvest_blockage_message" text="Забивання: збирання зупинилося"/>

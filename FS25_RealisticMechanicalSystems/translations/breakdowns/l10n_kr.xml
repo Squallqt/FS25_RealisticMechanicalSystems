@@ -627,7 +627,7 @@
         <text name="rms_fault_hydraulic_control_valve_malfunction_stage1_description" text="기계가 최고 속도의 5분의 1 이상을 잃고 약하게 충격이 생깁니다."/>
         <text name="rms_fault_hydraulic_control_valve_malfunction_stage2_description" text="기계가 최고 속도의 4분의 1 이상을 잃고 힘이 조금 모자라며 충격이 생깁니다."/>
         <text name="rms_fault_hydraulic_control_valve_malfunction_stage3_description" text="기계가 최고 속도의 3분의 1 이상을 잃고 힘이 확연히 모자라며 자주 충격이 생깁니다."/>
-        <text name="rms_fault_hydraulic_control_valve_malfunction_stage4_description" text="기계가 최고 속도의 절반을 겨우 넘기고 출력의 3분의 1 가까이 잃으며 계속 충격이 생깁니다."/>
+        <text name="rms_fault_hydraulic_control_valve_malfunction_stage4_description" text="기계가 최고 속도의 절반을 겨우 넘기고 출력의 3분의 1 가까이 잃으며 계속 충격이 생깁니다. 크루즈 컨트롤도 더 이상 작동하지 않습니다."/>
         <text name="rms_fault_hydraulic_cylinder_seal_wear_stage1_description" text="올린 작업기가 아주 천천히 저절로 내려오고, 무거우면 더 빨리 내려옵니다."/>
         <text name="rms_fault_hydraulic_cylinder_seal_wear_stage2_description" text="올린 작업기가 천천히 저절로 내려오고, 무거우면 더 빨리 내려옵니다."/>
         <text name="rms_fault_hydraulic_cylinder_seal_wear_stage3_description" text="올린 작업기가 저절로 내려오고, 점점 빨라집니다."/>
@@ -846,6 +846,7 @@
         <text name="rms_fault_part_vegetable_elevators" text="엘리베이터와 컨베이어"/>
         <text name="rms_fault_harvest_failure_message" text="수확 불가: 수확 부품이 고장 났습니다"/>
         <text name="rms_fault_guidance_blocked_message" text="자동 조향 불가: 바퀴 각도 센서 고장"/>
+        <text name="rms_fault_cruise_control_unavailable_message" text="크루즈 컨트롤 사용 불가"/>
         <text name="rms_fault_isobus_blocked_message" text="ISOBUS 고장: 작업기가 응답하지 않습니다"/>
         <text name="rms_fault_header_engage_blocked_message" text="헤더가 작동하지 않습니다: 클러치 고장"/>
         <text name="rms_fault_harvest_blockage_message" text="막힘: 수확이 멈췄습니다"/>

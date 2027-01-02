@@ -627,7 +627,7 @@
         <text name="rms_fault_hydraulic_control_valve_malfunction_stage1_description" text="Stroj ztrácí nejméně pětinu nejvyšší rychlosti a lehce cuká."/>
         <text name="rms_fault_hydraulic_control_valve_malfunction_stage2_description" text="Stroj ztrácí nejméně čtvrtinu nejvyšší rychlosti, má o něco menší výkon a cuká."/>
         <text name="rms_fault_hydraulic_control_valve_malfunction_stage3_description" text="Stroj ztrácí nejméně třetinu nejvyšší rychlosti, má zřetelně menší výkon a často cuká."/>
-        <text name="rms_fault_hydraulic_control_valve_malfunction_stage4_description" text="Stroj sotva překročí polovinu nejvyšší rychlosti, ztrácí téměř třetinu výkonu a neustále cuká."/>
+        <text name="rms_fault_hydraulic_control_valve_malfunction_stage4_description" text="Stroj sotva překročí polovinu nejvyšší rychlosti, ztrácí téměř třetinu výkonu a neustále cuká. Tempomat už nelze zapnout."/>
         <text name="rms_fault_hydraulic_cylinder_seal_wear_stage1_description" text="Zvednuté nářadí samo velmi pomalu klesá, rychleji, když je těžké."/>
         <text name="rms_fault_hydraulic_cylinder_seal_wear_stage2_description" text="Zvednuté nářadí samo pomalu klesá, rychleji, když je těžké."/>
         <text name="rms_fault_hydraulic_cylinder_seal_wear_stage3_description" text="Zvednuté nářadí samo klesá, čím dál rychleji."/>
@@ -846,6 +846,7 @@
         <text name="rms_fault_part_vegetable_elevators" text="Elevátory a dopravníky"/>
         <text name="rms_fault_harvest_failure_message" text="Sklizeň nemožná: sklízecí ústrojí je rozbité"/>
         <text name="rms_fault_guidance_blocked_message" text="Automatické řízení nemožné: snímač úhlu kol je porouchaný"/>
+        <text name="rms_fault_cruise_control_unavailable_message" text="Tempomat není k dispozici"/>
         <text name="rms_fault_isobus_blocked_message" text="ISOBUS je porouchaný: nářadí neodpovídá"/>
         <text name="rms_fault_header_engage_blocked_message" text="Žací ústrojí se nerozběhne: spojka je porouchaná"/>
         <text name="rms_fault_harvest_blockage_message" text="Ucpání: sklizeň se zastavila"/>

@@ -627,7 +627,7 @@
         <text name="rms_fault_hydraulic_control_valve_malfunction_stage1_description" text="Máy mất ít nhất một phần năm tốc độ tối đa và hơi giật."/>
         <text name="rms_fault_hydraulic_control_valve_malfunction_stage2_description" text="Máy mất ít nhất một phần tư tốc độ tối đa, hơi yếu và bị giật."/>
         <text name="rms_fault_hydraulic_control_valve_malfunction_stage3_description" text="Máy mất ít nhất một phần ba tốc độ tối đa, yếu rõ rệt và thường bị giật."/>
-        <text name="rms_fault_hydraulic_control_valve_malfunction_stage4_description" text="Máy chỉ chạy nhỉnh hơn một nửa tốc độ tối đa, mất gần một phần ba công suất và giật liên tục."/>
+        <text name="rms_fault_hydraulic_control_valve_malfunction_stage4_description" text="Máy chỉ chạy nhỉnh hơn một nửa tốc độ tối đa, mất gần một phần ba công suất và giật liên tục. Không thể bật kiểm soát hành trình nữa."/>
         <text name="rms_fault_hydraulic_cylinder_seal_wear_stage1_description" text="Nông cụ đang nâng tự hạ xuống rất chậm, nhanh hơn nếu nặng."/>
         <text name="rms_fault_hydraulic_cylinder_seal_wear_stage2_description" text="Nông cụ đang nâng tự hạ xuống chậm, nhanh hơn nếu nặng."/>
         <text name="rms_fault_hydraulic_cylinder_seal_wear_stage3_description" text="Nông cụ đang nâng tự hạ xuống, ngày càng nhanh."/>
@@ -846,6 +846,7 @@
         <text name="rms_fault_part_vegetable_elevators" text="Băng tải và gầu tải"/>
         <text name="rms_fault_harvest_failure_message" text="Không thể thu hoạch: một bộ phận thu hoạch bị hỏng"/>
         <text name="rms_fault_guidance_blocked_message" text="Không thể lái tự động: cảm biến góc bánh xe bị hỏng"/>
+        <text name="rms_fault_cruise_control_unavailable_message" text="Kiểm soát hành trình không khả dụng"/>
         <text name="rms_fault_isobus_blocked_message" text="ISOBUS bị hỏng: nông cụ không phản hồi"/>
         <text name="rms_fault_header_engage_blocked_message" text="Bàn cắt không chạy: ly hợp bị hỏng"/>
         <text name="rms_fault_harvest_blockage_message" text="Tắc nghẽn: việc thu hoạch đã dừng"/>

@@ -627,7 +627,7 @@
         <text name="rms_fault_hydraulic_control_valve_malfunction_stage1_description" text="A máquina perde pelo menos um quinto da velocidade máxima e dá pequenos solavancos."/>
         <text name="rms_fault_hydraulic_control_valve_malfunction_stage2_description" text="A máquina perde pelo menos um quarto da velocidade máxima, tem um pouco menos de potência e dá solavancos."/>
         <text name="rms_fault_hydraulic_control_valve_malfunction_stage3_description" text="A máquina perde pelo menos um terço da velocidade máxima, tem claramente menos potência e dá solavancos muitas vezes."/>
-        <text name="rms_fault_hydraulic_control_valve_malfunction_stage4_description" text="A máquina mal passa de metade da velocidade máxima, perde quase um terço da potência e dá solavancos sem parar."/>
+        <text name="rms_fault_hydraulic_control_valve_malfunction_stage4_description" text="A máquina mal passa de metade da velocidade máxima, perde quase um terço da potência e dá solavancos sem parar. O controlo de cruzeiro já não se ativa."/>
         <text name="rms_fault_hydraulic_cylinder_seal_wear_stage1_description" text="A alfaia levantada desce sozinha muito devagar, mais depressa se for pesada."/>
         <text name="rms_fault_hydraulic_cylinder_seal_wear_stage2_description" text="A alfaia levantada desce sozinha devagar, mais depressa se for pesada."/>
         <text name="rms_fault_hydraulic_cylinder_seal_wear_stage3_description" text="A alfaia levantada desce sozinha, cada vez mais depressa."/>
@@ -846,6 +846,7 @@
         <text name="rms_fault_part_vegetable_elevators" text="Elevadores e transportadores"/>
         <text name="rms_fault_harvest_failure_message" text="Colheita impossível: um órgão de colheita está partido"/>
         <text name="rms_fault_guidance_blocked_message" text="Guiamento impossível: sensor de ângulo da roda avariado"/>
+        <text name="rms_fault_cruise_control_unavailable_message" text="Controlo de cruzeiro indisponível"/>
         <text name="rms_fault_isobus_blocked_message" text="ISOBUS avariado: a alfaia não responde"/>
         <text name="rms_fault_header_engage_blocked_message" text="A plataforma não arranca: embraiagem avariada"/>
         <text name="rms_fault_harvest_blockage_message" text="Encravamento: a colheita parou"/>

@@ -627,7 +627,7 @@
         <text name="rms_fault_hydraulic_control_valve_malfunction_stage1_description" text="Kendaraan kehilangan paling tidak seperlima kecepatan maksimumnya dan sedikit menyentak."/>
         <text name="rms_fault_hydraulic_control_valve_malfunction_stage2_description" text="Kendaraan kehilangan paling tidak seperempat kecepatan maksimumnya, sedikit kurang bertenaga, dan menyentak."/>
         <text name="rms_fault_hydraulic_control_valve_malfunction_stage3_description" text="Kendaraan kehilangan paling tidak sepertiga kecepatan maksimumnya, jelas kurang bertenaga, dan sering menyentak."/>
-        <text name="rms_fault_hydraulic_control_valve_malfunction_stage4_description" text="Kendaraan hampir tidak melewati setengah kecepatan maksimumnya, kehilangan hampir sepertiga dayanya, dan terus menyentak."/>
+        <text name="rms_fault_hydraulic_control_valve_malfunction_stage4_description" text="Kendaraan hampir tidak melewati setengah kecepatan maksimumnya, kehilangan hampir sepertiga dayanya, dan terus menyentak. Cruise control tidak bisa diaktifkan lagi."/>
         <text name="rms_fault_hydraulic_cylinder_seal_wear_stage1_description" text="Implemen yang terangkat turun sendiri sangat perlahan, lebih cepat jika berat."/>
         <text name="rms_fault_hydraulic_cylinder_seal_wear_stage2_description" text="Implemen yang terangkat turun sendiri perlahan, lebih cepat jika berat."/>
         <text name="rms_fault_hydraulic_cylinder_seal_wear_stage3_description" text="Implemen yang terangkat turun sendiri, makin lama makin cepat."/>
@@ -846,6 +846,7 @@
         <text name="rms_fault_part_vegetable_elevators" text="Elevator dan Konveyor"/>
         <text name="rms_fault_harvest_failure_message" text="Panen tidak mungkin: satu bagian panen rusak"/>
         <text name="rms_fault_guidance_blocked_message" text="Kemudi otomatis tidak mungkin: sensor sudut roda rusak"/>
+        <text name="rms_fault_cruise_control_unavailable_message" text="Cruise control tidak tersedia"/>
         <text name="rms_fault_isobus_blocked_message" text="ISOBUS rusak: implemen tidak merespons"/>
         <text name="rms_fault_header_engage_blocked_message" text="Header tidak mau menyala: kopling rusak"/>
         <text name="rms_fault_harvest_blockage_message" text="Penyumbatan: panen terhenti"/>

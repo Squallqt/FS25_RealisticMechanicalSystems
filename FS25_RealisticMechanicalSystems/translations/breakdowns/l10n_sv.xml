@@ -627,7 +627,7 @@
         <text name="rms_fault_hydraulic_control_valve_malfunction_stage1_description" text="Maskinen tappar minst en femtedel av sin toppfart och rycker lätt."/>
         <text name="rms_fault_hydraulic_control_valve_malfunction_stage2_description" text="Maskinen tappar minst en fjärdedel av sin toppfart, har lite mindre kraft och rycker."/>
         <text name="rms_fault_hydraulic_control_valve_malfunction_stage3_description" text="Maskinen tappar minst en tredjedel av sin toppfart, saknar tydligt kraft och rycker ofta."/>
-        <text name="rms_fault_hydraulic_control_valve_malfunction_stage4_description" text="Maskinen kommer knappt över halva toppfarten, tappar nästan en tredjedel av kraften och rycker hela tiden."/>
+        <text name="rms_fault_hydraulic_control_valve_malfunction_stage4_description" text="Maskinen kommer knappt över halva toppfarten, tappar nästan en tredjedel av kraften och rycker hela tiden. Farthållaren går inte längre att slå på."/>
         <text name="rms_fault_hydraulic_cylinder_seal_wear_stage1_description" text="Det lyfta redskapet sjunker mycket långsamt av sig självt, snabbare om det är tungt."/>
         <text name="rms_fault_hydraulic_cylinder_seal_wear_stage2_description" text="Det lyfta redskapet sjunker långsamt av sig självt, snabbare om det är tungt."/>
         <text name="rms_fault_hydraulic_cylinder_seal_wear_stage3_description" text="Det lyfta redskapet sjunker av sig självt, allt snabbare."/>
@@ -846,6 +846,7 @@
         <text name="rms_fault_part_vegetable_elevators" text="Elevatorer och transportörer"/>
         <text name="rms_fault_harvest_failure_message" text="Skörd omöjlig: en skördedel är trasig"/>
         <text name="rms_fault_guidance_blocked_message" text="Autostyrning omöjlig: hjulvinkelgivaren är trasig"/>
+        <text name="rms_fault_cruise_control_unavailable_message" text="Farthållaren är inte tillgänglig"/>
         <text name="rms_fault_isobus_blocked_message" text="ISOBUS trasig: redskapet svarar inte"/>
         <text name="rms_fault_header_engage_blocked_message" text="Skärbordet startar inte: kopplingen är trasig"/>
         <text name="rms_fault_harvest_blockage_message" text="Stopp: skörden har stannat"/>

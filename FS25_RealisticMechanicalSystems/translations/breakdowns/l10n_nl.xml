@@ -627,7 +627,7 @@
         <text name="rms_fault_hydraulic_control_valve_malfunction_stage1_description" text="De machine verliest minstens een vijfde van zijn topsnelheid en geeft kleine schokken."/>
         <text name="rms_fault_hydraulic_control_valve_malfunction_stage2_description" text="De machine verliest minstens een kwart van zijn topsnelheid, heeft iets minder vermogen en schokt."/>
         <text name="rms_fault_hydraulic_control_valve_malfunction_stage3_description" text="De machine verliest minstens een derde van zijn topsnelheid, heeft duidelijk minder vermogen en schokt vaak."/>
-        <text name="rms_fault_hydraulic_control_valve_malfunction_stage4_description" text="De machine haalt amper meer dan de helft van zijn topsnelheid, verliest bijna een derde van zijn vermogen en schokt voortdurend."/>
+        <text name="rms_fault_hydraulic_control_valve_malfunction_stage4_description" text="De machine haalt amper meer dan de helft van zijn topsnelheid, verliest bijna een derde van zijn vermogen en schokt voortdurend. De cruisecontrol schakelt niet meer in."/>
         <text name="rms_fault_hydraulic_cylinder_seal_wear_stage1_description" text="Het geheven werktuig zakt heel langzaam vanzelf, sneller als het zwaar is."/>
         <text name="rms_fault_hydraulic_cylinder_seal_wear_stage2_description" text="Het geheven werktuig zakt langzaam vanzelf, sneller als het zwaar is."/>
         <text name="rms_fault_hydraulic_cylinder_seal_wear_stage3_description" text="Het geheven werktuig zakt vanzelf, steeds sneller."/>
@@ -846,6 +846,7 @@
         <text name="rms_fault_part_vegetable_elevators" text="Elevatoren en transporteurs"/>
         <text name="rms_fault_harvest_failure_message" text="Oogsten onmogelijk: een oogstonderdeel is kapot"/>
         <text name="rms_fault_guidance_blocked_message" text="Automatische besturing onmogelijk: wielhoeksensor defect"/>
+        <text name="rms_fault_cruise_control_unavailable_message" text="Cruisecontrol niet beschikbaar"/>
         <text name="rms_fault_isobus_blocked_message" text="ISOBUS defect: het werktuig reageert niet"/>
         <text name="rms_fault_header_engage_blocked_message" text="Het maaibord start niet: koppeling defect"/>
         <text name="rms_fault_harvest_blockage_message" text="Verstopping: het oogsten is gestopt"/>

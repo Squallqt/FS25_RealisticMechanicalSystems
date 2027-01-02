@@ -627,7 +627,7 @@
         <text name="rms_fault_hydraulic_control_valve_malfunction_stage1_description" text="Die Maschine verliert mindestens ein Fünftel ihrer Höchstgeschwindigkeit und ruckt leicht."/>
         <text name="rms_fault_hydraulic_control_valve_malfunction_stage2_description" text="Die Maschine verliert mindestens ein Viertel ihrer Höchstgeschwindigkeit, hat etwas weniger Leistung und ruckt."/>
         <text name="rms_fault_hydraulic_control_valve_malfunction_stage3_description" text="Die Maschine verliert mindestens ein Drittel ihrer Höchstgeschwindigkeit, hat deutlich weniger Leistung und ruckt oft."/>
-        <text name="rms_fault_hydraulic_control_valve_malfunction_stage4_description" text="Die Maschine fährt kaum mehr als die halbe Höchstgeschwindigkeit, verliert fast ein Drittel ihrer Leistung und ruckt ständig."/>
+        <text name="rms_fault_hydraulic_control_valve_malfunction_stage4_description" text="Die Maschine fährt kaum mehr als die halbe Höchstgeschwindigkeit, verliert fast ein Drittel ihrer Leistung und ruckt ständig. Der Tempomat lässt sich nicht mehr einschalten."/>
         <text name="rms_fault_hydraulic_cylinder_seal_wear_stage1_description" text="Das ausgehobene Gerät sinkt sehr langsam von selbst ab, schneller, wenn es schwer ist."/>
         <text name="rms_fault_hydraulic_cylinder_seal_wear_stage2_description" text="Das ausgehobene Gerät sinkt langsam von selbst ab, schneller, wenn es schwer ist."/>
         <text name="rms_fault_hydraulic_cylinder_seal_wear_stage3_description" text="Das ausgehobene Gerät sinkt von selbst ab, immer schneller."/>
@@ -846,6 +846,7 @@
         <text name="rms_fault_part_vegetable_elevators" text="Elevatoren und Förderbänder"/>
         <text name="rms_fault_harvest_failure_message" text="Ernte unmöglich: ein Ernteorgan ist defekt"/>
         <text name="rms_fault_guidance_blocked_message" text="Lenkautomatik nicht möglich: Radwinkelsensor defekt"/>
+        <text name="rms_fault_cruise_control_unavailable_message" text="Tempomat nicht verfügbar"/>
         <text name="rms_fault_isobus_blocked_message" text="ISOBUS defekt: Das Gerät antwortet nicht"/>
         <text name="rms_fault_header_engage_blocked_message" text="Das Schneidwerk läuft nicht an: Kupplung defekt"/>
         <text name="rms_fault_harvest_blockage_message" text="Verstopfung: die Ernte ist stehen geblieben"/>

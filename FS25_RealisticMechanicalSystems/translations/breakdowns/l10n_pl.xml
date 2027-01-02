@@ -627,7 +627,7 @@
         <text name="rms_fault_hydraulic_control_valve_malfunction_stage1_description" text="Maszyna traci co najmniej jedną piątą prędkości maksymalnej i lekko szarpie."/>
         <text name="rms_fault_hydraulic_control_valve_malfunction_stage2_description" text="Maszyna traci co najmniej jedną czwartą prędkości maksymalnej, ma trochę mniej mocy i szarpie."/>
         <text name="rms_fault_hydraulic_control_valve_malfunction_stage3_description" text="Maszyna traci co najmniej jedną trzecią prędkości maksymalnej, ma wyraźnie mniej mocy i często szarpie."/>
-        <text name="rms_fault_hydraulic_control_valve_malfunction_stage4_description" text="Maszyna ledwo przekracza połowę prędkości maksymalnej, traci prawie jedną trzecią mocy i ciągle szarpie."/>
+        <text name="rms_fault_hydraulic_control_valve_malfunction_stage4_description" text="Maszyna ledwo przekracza połowę prędkości maksymalnej, traci prawie jedną trzecią mocy i ciągle szarpie. Tempomatu nie można już włączyć."/>
         <text name="rms_fault_hydraulic_cylinder_seal_wear_stage1_description" text="Podniesione narzędzie samo opada bardzo powoli, szybciej, jeśli jest ciężkie."/>
         <text name="rms_fault_hydraulic_cylinder_seal_wear_stage2_description" text="Podniesione narzędzie samo opada powoli, szybciej, jeśli jest ciężkie."/>
         <text name="rms_fault_hydraulic_cylinder_seal_wear_stage3_description" text="Podniesione narzędzie samo opada, coraz szybciej."/>
@@ -846,6 +846,7 @@
         <text name="rms_fault_part_vegetable_elevators" text="Elewatory i przenośniki"/>
         <text name="rms_fault_harvest_failure_message" text="Zbiór niemożliwy: zespół żniwny jest uszkodzony"/>
         <text name="rms_fault_guidance_blocked_message" text="Prowadzenie niemożliwe: czujnik kąta skrętu kół uszkodzony"/>
+        <text name="rms_fault_cruise_control_unavailable_message" text="Tempomat niedostępny"/>
         <text name="rms_fault_isobus_blocked_message" text="ISOBUS uszkodzony: narzędzie nie odpowiada"/>
         <text name="rms_fault_header_engage_blocked_message" text="Zespół żniwny się nie włącza: sprzęgło uszkodzone"/>
         <text name="rms_fault_harvest_blockage_message" text="Zapchanie: zbiór został zatrzymany"/>

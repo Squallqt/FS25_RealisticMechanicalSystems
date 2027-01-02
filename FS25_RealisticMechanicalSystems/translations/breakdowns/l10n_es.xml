@@ -627,7 +627,7 @@
         <text name="rms_fault_hydraulic_control_valve_malfunction_stage1_description" text="La máquina pierde al menos una quinta parte de su velocidad máxima y da pequeños tirones."/>
         <text name="rms_fault_hydraulic_control_valve_malfunction_stage2_description" text="La máquina pierde al menos una cuarta parte de su velocidad máxima, le falta un poco de potencia y da tirones."/>
         <text name="rms_fault_hydraulic_control_valve_malfunction_stage3_description" text="La máquina pierde al menos un tercio de su velocidad máxima, le falta claramente potencia y da tirones a menudo."/>
-        <text name="rms_fault_hydraulic_control_valve_malfunction_stage4_description" text="La máquina apenas supera la mitad de su velocidad máxima, pierde casi un tercio de su potencia y da tirones sin parar."/>
+        <text name="rms_fault_hydraulic_control_valve_malfunction_stage4_description" text="La máquina apenas supera la mitad de su velocidad máxima, pierde casi un tercio de su potencia y da tirones sin parar. El control de crucero ya no se activa."/>
         <text name="rms_fault_hydraulic_cylinder_seal_wear_stage1_description" text="El apero levantado baja solo muy despacio, más rápido si pesa mucho."/>
         <text name="rms_fault_hydraulic_cylinder_seal_wear_stage2_description" text="El apero levantado baja solo despacio, más rápido si pesa mucho."/>
         <text name="rms_fault_hydraulic_cylinder_seal_wear_stage3_description" text="El apero levantado baja solo, cada vez más rápido."/>
@@ -846,6 +846,7 @@
         <text name="rms_fault_part_vegetable_elevators" text="Elevadores y transportadores"/>
         <text name="rms_fault_harvest_failure_message" text="Cosecha imposible: un órgano de cosecha está roto"/>
         <text name="rms_fault_guidance_blocked_message" text="Guiado imposible: sensor de ángulo de rueda averiado"/>
+        <text name="rms_fault_cruise_control_unavailable_message" text="Control de crucero no disponible"/>
         <text name="rms_fault_isobus_blocked_message" text="ISOBUS averiado: el apero no responde"/>
         <text name="rms_fault_header_engage_blocked_message" text="El cabezal no se pone en marcha: embrague averiado"/>
         <text name="rms_fault_harvest_blockage_message" text="Atasco: la cosecha se ha detenido"/>

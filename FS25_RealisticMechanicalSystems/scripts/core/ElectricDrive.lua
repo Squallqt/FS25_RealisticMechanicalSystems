@@ -189,10 +189,7 @@ function RMS_ElectricDrive.holdDriveRequest(vehicle, axisForward, isBraking)
         return axisForward
     end
     if RMS_ElectricDrive.getTractionShare(vehicle) == 0 then
-        if not spec.isDriveRequestHeld then
-            spec.isDriveRequestHeld = true
-            vehicle:setCruiseControlState(Drivable.CRUISECONTROL_STATE_OFF)
-        end
+        spec.isDriveRequestHeld = true
     elseif spec.isDriveRequestHeld and axisForward == 0 then
         spec.isDriveRequestHeld = false
     end

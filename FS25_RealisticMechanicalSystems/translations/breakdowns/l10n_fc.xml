@@ -627,7 +627,7 @@
         <text name="rms_fault_hydraulic_control_valve_malfunction_stage1_description" text="La machine perd au moins un cinquième de sa vitesse maximale et donne de petits à-coups."/>
         <text name="rms_fault_hydraulic_control_valve_malfunction_stage2_description" text="La machine perd au moins un quart de sa vitesse maximale, manque un peu de puissance et donne des à-coups."/>
         <text name="rms_fault_hydraulic_control_valve_malfunction_stage3_description" text="La machine perd au moins un tiers de sa vitesse maximale, manque nettement de puissance et donne souvent des à-coups."/>
-        <text name="rms_fault_hydraulic_control_valve_malfunction_stage4_description" text="La machine dépasse à peine la moitié de sa vitesse maximale, perd près d'un tiers de sa puissance et donne des à-coups sans arrêt."/>
+        <text name="rms_fault_hydraulic_control_valve_malfunction_stage4_description" text="La machine dépasse à peine la moitié de sa vitesse maximale, perd près d'un tiers de sa puissance et donne des à-coups sans arrêt. Le régulateur ne s'enclenche plus."/>
         <text name="rms_fault_hydraulic_cylinder_seal_wear_stage1_description" text="L'outil relevé redescend très lentement tout seul, plus vite s'il est lourd."/>
         <text name="rms_fault_hydraulic_cylinder_seal_wear_stage2_description" text="L'outil relevé redescend lentement tout seul, plus vite s'il est lourd."/>
         <text name="rms_fault_hydraulic_cylinder_seal_wear_stage3_description" text="L'outil relevé redescend tout seul, de plus en plus vite."/>
@@ -846,6 +846,7 @@
         <text name="rms_fault_part_vegetable_elevators" text="Élévateurs et convoyeurs"/>
         <text name="rms_fault_harvest_failure_message" text="Récolte impossible : un organe est cassé"/>
         <text name="rms_fault_guidance_blocked_message" text="Guidage impossible : capteur d'angle de roue en panne"/>
+        <text name="rms_fault_cruise_control_unavailable_message" text="Régulateur de vitesse indisponible"/>
         <text name="rms_fault_isobus_blocked_message" text="ISOBUS en panne : l'outil ne répond pas"/>
         <text name="rms_fault_header_engage_blocked_message" text="La coupe ne se met pas en marche : embrayage en panne"/>
         <text name="rms_fault_harvest_blockage_message" text="Bourrage : la récolte s'est arrêtée"/>

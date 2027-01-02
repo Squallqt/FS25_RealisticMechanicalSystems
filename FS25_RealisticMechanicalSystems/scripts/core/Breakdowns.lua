@@ -527,14 +527,10 @@ local function updateMisfireSound(vehicle, cough, dt)
     end
 end
 
----Takes the cruise control off for a cough, kept to give back
--- @param table vehicle vehicle
+---Starts a cough of the engine
 -- @param table cough state of the cough
-function RMS_Breakdowns.startEngineCough(vehicle, cough)
-    cough.status, cough.timer, cough.heldCruise = "CHOKING", 0, vehicle:getCruiseControlState()
-    if cough.heldCruise ~= 0 then
-        vehicle:setCruiseControlState(0, true)
-    end
+function RMS_Breakdowns.startEngineCough(cough)
+    cough.status, cough.timer = "CHOKING", 0
 end
 
 ---Runs the coughs of a hesitating engine, parameters {duration in ms, motorLoad, amplitude}
@@ -550,14 +546,11 @@ local function updateEngineCough(vehicle, dt)
     if cough.status == "CHOKING" then
         cough.timer = cough.timer + dt
         if cough.timer > effect.parameters.duration then
-            if cough.heldCruise ~= 0 then
-                vehicle:setCruiseControlState(cough.heldCruise, true)
-            end
             cough.status, cough.timer = "IDLE", 0
         end
     elseif RMS_Utils.getEngineLoadShare(vehicle) > effect.parameters.motorLoad and vehicle.isServer
         and math.random() < RMS_Utils.getFrameChance(dt, effect.value) then
-        RMS_Breakdowns.startEngineCough(vehicle, cough)
+        RMS_Breakdowns.startEngineCough(cough)
         RMS_EffectSyncEvent.send(vehicle, "ENGINE_HESITATION_ODDS", "CHOKING")
     end
 end
@@ -639,26 +632,48 @@ local function seizeWheel(vehicle, intensity)
         math.max(physics.rotationDamping * (3 + 4 * intensity), 5))
 end
 
+---Returns why the cruise control cannot hold
+-- @param table vehicle vehicle
+-- @return string? reason key of its message, nil while it can hold
+local function getCruiseControlRefusal(vehicle)
+    if RMS_Drivetrain.getIsParkBrakeHeld(vehicle) then
+        return "CRUISE_CONTROL_PARK_BRAKE"
+    elseif vehicle.spec_RealisticMechanicalSystems.faultEffects.ENGINE_LIMP_SYMPTOM ~= nil
+        or RMS_ElectricDrive.getTractionShare(vehicle) == 0 then
+        return "CRUISE_CONTROL_UNAVAILABLE"
+    end
+    return nil
+end
+
+---Takes off a cruise control that cannot hold and tells the driver why
+-- @param table vehicle vehicle
+local function refuseCruiseControl(vehicle)
+    if vehicle:getCruiseControlState() == Drivable.CRUISECONTROL_STATE_OFF then
+        return
+    end
+    local reason = getCruiseControlRefusal(vehicle)
+    if reason ~= nil then
+        vehicle:setCruiseControlState(Drivable.CRUISECONTROL_STATE_OFF)
+        showWarning(vehicle, RMS_Breakdowns.STOP_MESSAGES[reason], 4000)
+        RMS_EffectSyncEvent.send(vehicle, reason, "STOPPED")
+    end
+end
+
 ---
 function RMS_Breakdowns.updateVehiclePhysics(vehicle, superFunc, axisForward, axisSide, doHandbrake, dt)
-    local spec = vehicle.spec_RealisticMechanicalSystems
-    local effects = spec.faultEffects
+    refuseCruiseControl(vehicle)
+
+    local effects = vehicle.spec_RealisticMechanicalSystems.faultEffects
     local isBraking = getIsBraking(vehicle, axisForward, dt)
-    if not isBraking then
-        local cough = spec.effectStates.ENGINE_HESITATION_ODDS
-        if cough ~= nil and cough.status == "CHOKING" then
-            axisForward = axisForward * (1 - effects.ENGINE_HESITATION_ODDS.parameters.amplitude)
-        end
-        local limp = effects.ENGINE_LIMP_SYMPTOM
-        if limp ~= nil then
-            axisForward = math.clamp(axisForward, -1 - limp.value, 1 + limp.value)
-        end
+    local limp = effects.ENGINE_LIMP_SYMPTOM
+    if limp ~= nil and not isBraking then
+        axisForward = math.clamp(axisForward, -1 - limp.value, 1 + limp.value)
     end
     axisForward = RMS_ElectricDrive.holdDriveRequest(vehicle, axisForward, isBraking)
 
     local brake = effects.BRAKE_FORCE_CHANGE
     if brake ~= nil and isBraking then
-        playBrakeSqueal(vehicle, spec, brake, axisForward)
+        playBrakeSqueal(vehicle, vehicle.spec_RealisticMechanicalSystems, brake, axisForward)
         axisForward = axisForward * math.max(1 + brake.value, 0.01)
     end
 
@@ -669,6 +684,20 @@ function RMS_Breakdowns.updateVehiclePhysics(vehicle, superFunc, axisForward, ax
     end
     return acceleration
 end
+
+---
+WheelsUtil.getSmoothedAcceleratorAndBrakePedals = Utils.overwrittenFunction(WheelsUtil.getSmoothedAcceleratorAndBrakePedals,
+    function(vehicle, superFunc, acceleratorPedal, brakePedal, dt)
+        local smoothedAccelerator, smoothedBrake = superFunc(vehicle, acceleratorPedal, brakePedal, dt)
+        local spec = getLoadedSpec(vehicle)
+        if spec ~= nil then
+            local cough = spec.effectStates.ENGINE_HESITATION_ODDS
+            if cough ~= nil and cough.status == "CHOKING" then
+                smoothedAccelerator = smoothedAccelerator * (1 - spec.faultEffects.ENGINE_HESITATION_ODDS.parameters.amplitude)
+            end
+        end
+        return smoothedAccelerator, smoothedBrake
+    end)
 
 ---Makes the game read the torque curve again
 -- @param table vehicle vehicle
@@ -2537,7 +2566,9 @@ RMS_Breakdowns.EFFECT_HANDLERS.ENGINE_STALLS_ODDS = {
     remove = function(vehicle) stopFrameUpdate(vehicle, "ENGINE_STALLS_ODDS") end
 }
 
-RMS_Breakdowns.WORK_STOP_MESSAGES = {
+RMS_Breakdowns.STOP_MESSAGES = {
+    CRUISE_CONTROL_PARK_BRAKE = "rms_drivetrain_warning_parkbrake",
+    CRUISE_CONTROL_UNAVAILABLE = "rms_fault_cruise_control_unavailable_message",
     PTO_AUTO_DISENGAGE_ODDS = "rms_fault_pto_auto_disengage_message",
     FRONT_PTO_AUTO_DISENGAGE_ODDS = "rms_fault_front_pto_auto_disengage_message",
     PTO_CLUTCH_SLIP_SYMPTOM = "rms_fault_pto_clutch_slip_message",
@@ -2571,7 +2602,7 @@ local function newPtoDropHandler(effectKey, side)
             and math.random() < RMS_Utils.getFrameChance(dt, effect.value / 60) then
             RMS_Utils.setConnectedPtoConsumersTurnedOn(vehicle, false, side)
             RMS_Breakdowns.setEffectSeen(vehicle, effectKey)
-            showWarning(vehicle, RMS_Breakdowns.WORK_STOP_MESSAGES[effectKey], 4000)
+            showWarning(vehicle, RMS_Breakdowns.STOP_MESSAGES[effectKey], 4000)
             RMS_EffectSyncEvent.send(vehicle, effectKey, "DISENGAGED")
         end
     end
@@ -2606,7 +2637,7 @@ local function newPtoSlipHandler(effectKey, side)
             slip.timer = 0
             RMS_Utils.setConnectedPtoConsumersTurnedOn(vehicle, false, side)
             RMS_Breakdowns.setEffectSeen(vehicle, effectKey)
-            showWarning(vehicle, RMS_Breakdowns.WORK_STOP_MESSAGES[effectKey], 4000)
+            showWarning(vehicle, RMS_Breakdowns.STOP_MESSAGES[effectKey], 4000)
             RMS_EffectSyncEvent.send(vehicle, effectKey, "STALLED")
         end
     end
@@ -2685,7 +2716,7 @@ local function newHarvestStopHandler(effectKey, isBlockage)
                 RealisticMechanicalSystems.onHeaderBlocked(vehicle)
             end
             RMS_Breakdowns.soundShaftAlarm(vehicle)
-            showWarning(vehicle, RMS_Breakdowns.WORK_STOP_MESSAGES[effectKey], 4000)
+            showWarning(vehicle, RMS_Breakdowns.STOP_MESSAGES[effectKey], 4000)
             RMS_EffectSyncEvent.send(vehicle, effectKey, "STOPPED")
         end
     end
@@ -2704,7 +2735,7 @@ local function stopHarvest(vehicle)
     if vehicle.isServer and vehicle:getIsTurnedOn() then
         vehicle:setIsTurnedOn(false)
         RMS_Breakdowns.soundShaftAlarm(vehicle)
-        showWarning(vehicle, RMS_Breakdowns.WORK_STOP_MESSAGES.HARVEST_FAILURE, 4000)
+        showWarning(vehicle, RMS_Breakdowns.STOP_MESSAGES.HARVEST_FAILURE, 4000)
         RMS_EffectSyncEvent.send(vehicle, "HARVEST_FAILURE", "STOPPED")
     end
 end

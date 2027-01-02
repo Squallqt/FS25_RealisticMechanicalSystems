@@ -627,7 +627,7 @@
         <text name="rms_fault_hydraulic_control_valve_malfunction_stage1_description" text="Makine azami hızının en az beşte birini kaybediyor ve hafifçe sarsılıyor."/>
         <text name="rms_fault_hydraulic_control_valve_malfunction_stage2_description" text="Makine azami hızının en az dörtte birini kaybediyor, gücü biraz eksik ve sarsılıyor."/>
         <text name="rms_fault_hydraulic_control_valve_malfunction_stage3_description" text="Makine azami hızının en az üçte birini kaybediyor, gücü belirgin şekilde eksik ve sık sık sarsılıyor."/>
-        <text name="rms_fault_hydraulic_control_valve_malfunction_stage4_description" text="Makine azami hızının yarısını zar zor aşıyor, gücünün neredeyse üçte birini kaybediyor ve sürekli sarsılıyor."/>
+        <text name="rms_fault_hydraulic_control_valve_malfunction_stage4_description" text="Makine azami hızının yarısını zar zor aşıyor, gücünün neredeyse üçte birini kaybediyor ve sürekli sarsılıyor. Hız sabitleyici artık devreye girmiyor."/>
         <text name="rms_fault_hydraulic_cylinder_seal_wear_stage1_description" text="Kaldırılmış ekipman kendiliğinden çok yavaş iniyor, ağırsa daha hızlı."/>
         <text name="rms_fault_hydraulic_cylinder_seal_wear_stage2_description" text="Kaldırılmış ekipman kendiliğinden yavaş iniyor, ağırsa daha hızlı."/>
         <text name="rms_fault_hydraulic_cylinder_seal_wear_stage3_description" text="Kaldırılmış ekipman kendiliğinden, giderek daha hızlı iniyor."/>
@@ -846,6 +846,7 @@
         <text name="rms_fault_part_vegetable_elevators" text="Elevatörler ve Taşıyıcılar"/>
         <text name="rms_fault_harvest_failure_message" text="Hasat imkânsız: bir hasat organı bozuldu"/>
         <text name="rms_fault_guidance_blocked_message" text="Otomatik dümenleme mümkün değil: tekerlek açı sensörü arızalı"/>
+        <text name="rms_fault_cruise_control_unavailable_message" text="Hız sabitleyici kullanılamıyor"/>
         <text name="rms_fault_isobus_blocked_message" text="ISOBUS arızalı: ekipman yanıt vermiyor"/>
         <text name="rms_fault_header_engage_blocked_message" text="Tabla çalışmıyor: kavrama arızalı"/>
         <text name="rms_fault_harvest_blockage_message" text="Tıkanma: hasat durdu"/>

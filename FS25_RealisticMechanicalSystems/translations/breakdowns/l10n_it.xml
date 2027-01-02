@@ -627,7 +627,7 @@
         <text name="rms_fault_hydraulic_control_valve_malfunction_stage1_description" text="La macchina perde almeno un quinto della velocità massima e dà piccoli strappi."/>
         <text name="rms_fault_hydraulic_control_valve_malfunction_stage2_description" text="La macchina perde almeno un quarto della velocità massima, manca un po' di potenza e dà strappi."/>
         <text name="rms_fault_hydraulic_control_valve_malfunction_stage3_description" text="La macchina perde almeno un terzo della velocità massima, manca nettamente di potenza e dà spesso strappi."/>
-        <text name="rms_fault_hydraulic_control_valve_malfunction_stage4_description" text="La macchina supera a malapena metà della velocità massima, perde quasi un terzo della potenza e dà strappi di continuo."/>
+        <text name="rms_fault_hydraulic_control_valve_malfunction_stage4_description" text="La macchina supera a malapena metà della velocità massima, perde quasi un terzo della potenza e dà strappi di continuo. Il cruise control non si inserisce più."/>
         <text name="rms_fault_hydraulic_cylinder_seal_wear_stage1_description" text="L'attrezzo sollevato si abbassa molto lentamente da solo, più in fretta se è pesante."/>
         <text name="rms_fault_hydraulic_cylinder_seal_wear_stage2_description" text="L'attrezzo sollevato si abbassa lentamente da solo, più in fretta se è pesante."/>
         <text name="rms_fault_hydraulic_cylinder_seal_wear_stage3_description" text="L'attrezzo sollevato si abbassa da solo, sempre più in fretta."/>
@@ -846,6 +846,7 @@
         <text name="rms_fault_part_vegetable_elevators" text="Elevatori e trasportatori"/>
         <text name="rms_fault_harvest_failure_message" text="Raccolta impossibile: un organo di raccolta è rotto"/>
         <text name="rms_fault_guidance_blocked_message" text="Guida impossibile: sensore angolo ruota guasto"/>
+        <text name="rms_fault_cruise_control_unavailable_message" text="Cruise control non disponibile"/>
         <text name="rms_fault_isobus_blocked_message" text="ISOBUS guasto: l'attrezzo non risponde"/>
         <text name="rms_fault_header_engage_blocked_message" text="La testata non parte: frizione guasta"/>
         <text name="rms_fault_harvest_blockage_message" text="Intasamento: la raccolta si è fermata"/>

@@ -627,7 +627,7 @@
         <text name="rms_fault_hydraulic_control_valve_malfunction_stage1_description" text="The machine loses at least a fifth of its top speed and gives small jolts."/>
         <text name="rms_fault_hydraulic_control_valve_malfunction_stage2_description" text="The machine loses at least a quarter of its top speed, is slightly down on power and jolts."/>
         <text name="rms_fault_hydraulic_control_valve_malfunction_stage3_description" text="The machine loses at least a third of its top speed, clearly lacks power and often jolts."/>
-        <text name="rms_fault_hydraulic_control_valve_malfunction_stage4_description" text="The machine barely exceeds half its top speed, loses nearly a third of its power and jolts constantly."/>
+        <text name="rms_fault_hydraulic_control_valve_malfunction_stage4_description" text="The machine barely exceeds half its top speed, loses nearly a third of its power and jolts constantly. Cruise control no longer engages."/>
         <text name="rms_fault_hydraulic_cylinder_seal_wear_stage1_description" text="The raised implement sinks very slowly on its own, faster if it is heavy."/>
         <text name="rms_fault_hydraulic_cylinder_seal_wear_stage2_description" text="The raised implement sinks slowly on its own, faster if it is heavy."/>
         <text name="rms_fault_hydraulic_cylinder_seal_wear_stage3_description" text="The raised implement sinks on its own, faster and faster."/>
@@ -846,6 +846,7 @@
         <text name="rms_fault_part_vegetable_elevators" text="Elevators and Conveyors"/>
         <text name="rms_fault_harvest_failure_message" text="Harvesting impossible: a harvesting part is broken"/>
         <text name="rms_fault_guidance_blocked_message" text="Guidance impossible: wheel angle sensor failed"/>
+        <text name="rms_fault_cruise_control_unavailable_message" text="Cruise control unavailable"/>
         <text name="rms_fault_isobus_blocked_message" text="ISOBUS failed: the implement does not respond"/>
         <text name="rms_fault_header_engage_blocked_message" text="The header does not start: clutch failed"/>
         <text name="rms_fault_harvest_blockage_message" text="Blockage: harvesting has stopped"/>

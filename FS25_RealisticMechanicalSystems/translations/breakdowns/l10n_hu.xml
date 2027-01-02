@@ -627,7 +627,7 @@
         <text name="rms_fault_hydraulic_control_valve_malfunction_stage1_description" text="A gép elveszíti végsebessége legalább ötödét, és kicsit rángat."/>
         <text name="rms_fault_hydraulic_control_valve_malfunction_stage2_description" text="A gép elveszíti végsebessége legalább negyedét, kicsit erőtlenebb, és rángat."/>
         <text name="rms_fault_hydraulic_control_valve_malfunction_stage3_description" text="A gép elveszíti végsebessége legalább harmadát, érezhetően erőtlenebb, és gyakran rángat."/>
-        <text name="rms_fault_hydraulic_control_valve_malfunction_stage4_description" text="A gép alig megy gyorsabban a végsebessége felénél, elveszíti ereje majdnem harmadát, és folyton rángat."/>
+        <text name="rms_fault_hydraulic_control_valve_malfunction_stage4_description" text="A gép alig megy gyorsabban a végsebessége felénél, elveszíti ereje majdnem harmadát, és folyton rángat. A tempomat már nem kapcsolható be."/>
         <text name="rms_fault_hydraulic_cylinder_seal_wear_stage1_description" text="A felemelt munkagép nagyon lassan süllyed magától, gyorsabban, ha nehéz."/>
         <text name="rms_fault_hydraulic_cylinder_seal_wear_stage2_description" text="A felemelt munkagép lassan süllyed magától, gyorsabban, ha nehéz."/>
         <text name="rms_fault_hydraulic_cylinder_seal_wear_stage3_description" text="A felemelt munkagép magától süllyed, egyre gyorsabban."/>
@@ -846,6 +846,7 @@
         <text name="rms_fault_part_vegetable_elevators" text="Felhordók és szállítók"/>
         <text name="rms_fault_harvest_failure_message" text="Betakarítás lehetetlen: egy betakarító egység eltört"/>
         <text name="rms_fault_guidance_blocked_message" text="Az automatikus kormányzás nem lehetséges: a kerékszög-érzékelő hibás"/>
+        <text name="rms_fault_cruise_control_unavailable_message" text="A tempomat nem elérhető"/>
         <text name="rms_fault_isobus_blocked_message" text="Az ISOBUS hibás: a munkagép nem válaszol"/>
         <text name="rms_fault_header_engage_blocked_message" text="A vágóasztal nem indul: a kuplung hibás"/>
         <text name="rms_fault_harvest_blockage_message" text="Dugulás: a betakarítás leállt"/>

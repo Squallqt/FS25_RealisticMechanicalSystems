@@ -627,7 +627,7 @@
         <text name="rms_fault_hydraulic_control_valve_malfunction_stage1_description" text="Maskinen mister minst en femtedel av toppfarten og rykker lett."/>
         <text name="rms_fault_hydraulic_control_valve_malfunction_stage2_description" text="Maskinen mister minst en fjerdedel av toppfarten, har litt mindre kraft og rykker."/>
         <text name="rms_fault_hydraulic_control_valve_malfunction_stage3_description" text="Maskinen mister minst en tredjedel av toppfarten, mangler tydelig kraft og rykker ofte."/>
-        <text name="rms_fault_hydraulic_control_valve_malfunction_stage4_description" text="Maskinen kommer knapt over halve toppfarten, mister nesten en tredjedel av kraften og rykker hele tiden."/>
+        <text name="rms_fault_hydraulic_control_valve_malfunction_stage4_description" text="Maskinen kommer knapt over halve toppfarten, mister nesten en tredjedel av kraften og rykker hele tiden. Fartsholderen kan ikke lenger slås på."/>
         <text name="rms_fault_hydraulic_cylinder_seal_wear_stage1_description" text="Det løftede redskapet synker svært sakte av seg selv, raskere hvis det er tungt."/>
         <text name="rms_fault_hydraulic_cylinder_seal_wear_stage2_description" text="Det løftede redskapet synker sakte av seg selv, raskere hvis det er tungt."/>
         <text name="rms_fault_hydraulic_cylinder_seal_wear_stage3_description" text="Det løftede redskapet synker av seg selv, raskere og raskere."/>
@@ -846,6 +846,7 @@
         <text name="rms_fault_part_vegetable_elevators" text="Elevatorer og transportører"/>
         <text name="rms_fault_harvest_failure_message" text="Høsting umulig: en høstedel er ødelagt"/>
         <text name="rms_fault_guidance_blocked_message" text="Autostyring umulig: hjulvinkelsensoren er defekt"/>
+        <text name="rms_fault_cruise_control_unavailable_message" text="Fartsholder ikke tilgjengelig"/>
         <text name="rms_fault_isobus_blocked_message" text="ISOBUS defekt: redskapet svarer ikke"/>
         <text name="rms_fault_header_engage_blocked_message" text="Skjærebordet starter ikke: koblingen er defekt"/>
         <text name="rms_fault_harvest_blockage_message" text="Tetting: høstingen har stoppet"/>

@@ -627,7 +627,7 @@
         <text name="rms_fault_hydraulic_control_valve_malfunction_stage1_description" text="A máquina perde pelo menos um quinto da velocidade máxima e dá pequenos solavancos."/>
         <text name="rms_fault_hydraulic_control_valve_malfunction_stage2_description" text="A máquina perde pelo menos um quarto da velocidade máxima, tem um pouco menos de potência e dá solavancos."/>
         <text name="rms_fault_hydraulic_control_valve_malfunction_stage3_description" text="A máquina perde pelo menos um terço da velocidade máxima, tem claramente menos potência e dá solavancos muitas vezes."/>
-        <text name="rms_fault_hydraulic_control_valve_malfunction_stage4_description" text="A máquina mal passa de metade da velocidade máxima, perde quase um terço da potência e dá solavancos sem parar."/>
+        <text name="rms_fault_hydraulic_control_valve_malfunction_stage4_description" text="A máquina mal passa de metade da velocidade máxima, perde quase um terço da potência e dá solavancos sem parar. O controle de cruzeiro não ativa mais."/>
         <text name="rms_fault_hydraulic_cylinder_seal_wear_stage1_description" text="O implemento levantado desce sozinho muito devagar, mais rápido se for pesado."/>
         <text name="rms_fault_hydraulic_cylinder_seal_wear_stage2_description" text="O implemento levantado desce sozinho devagar, mais rápido se for pesado."/>
         <text name="rms_fault_hydraulic_cylinder_seal_wear_stage3_description" text="O implemento levantado desce sozinho, cada vez mais rápido."/>
@@ -846,6 +846,7 @@
         <text name="rms_fault_part_vegetable_elevators" text="Elevadores e transportadores"/>
         <text name="rms_fault_harvest_failure_message" text="Colheita impossível: um órgão de colheita está quebrado"/>
         <text name="rms_fault_guidance_blocked_message" text="Piloto automático impossível: sensor de ângulo da roda com defeito"/>
+        <text name="rms_fault_cruise_control_unavailable_message" text="Controle de cruzeiro indisponível"/>
         <text name="rms_fault_isobus_blocked_message" text="ISOBUS com defeito: o implemento não responde"/>
         <text name="rms_fault_header_engage_blocked_message" text="A plataforma não liga: embreagem com defeito"/>
         <text name="rms_fault_harvest_blockage_message" text="Embuchamento: a colheita parou"/>

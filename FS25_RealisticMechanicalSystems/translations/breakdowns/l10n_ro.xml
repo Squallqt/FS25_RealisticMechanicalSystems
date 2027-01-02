@@ -627,7 +627,7 @@
         <text name="rms_fault_hydraulic_control_valve_malfunction_stage1_description" text="Utilajul pierde cel puțin o cincime din viteza maximă și smucește ușor."/>
         <text name="rms_fault_hydraulic_control_valve_malfunction_stage2_description" text="Utilajul pierde cel puțin un sfert din viteza maximă, are puțin mai puțină putere și smucește."/>
         <text name="rms_fault_hydraulic_control_valve_malfunction_stage3_description" text="Utilajul pierde cel puțin o treime din viteza maximă, îi lipsește clar putere și smucește des."/>
-        <text name="rms_fault_hydraulic_control_valve_malfunction_stage4_description" text="Utilajul abia depășește jumătate din viteza maximă, pierde aproape o treime din putere și smucește întruna."/>
+        <text name="rms_fault_hydraulic_control_valve_malfunction_stage4_description" text="Utilajul abia depășește jumătate din viteza maximă, pierde aproape o treime din putere și smucește întruna. Controlul vitezei de croazieră nu se mai activează."/>
         <text name="rms_fault_hydraulic_cylinder_seal_wear_stage1_description" text="Unealta ridicată coboară singură foarte încet, mai repede dacă este grea."/>
         <text name="rms_fault_hydraulic_cylinder_seal_wear_stage2_description" text="Unealta ridicată coboară singură încet, mai repede dacă este grea."/>
         <text name="rms_fault_hydraulic_cylinder_seal_wear_stage3_description" text="Unealta ridicată coboară singură, tot mai repede."/>
@@ -846,6 +846,7 @@
         <text name="rms_fault_part_vegetable_elevators" text="Elevatoare și transportoare"/>
         <text name="rms_fault_harvest_failure_message" text="Recoltare imposibilă: un organ de recoltare este rupt"/>
         <text name="rms_fault_guidance_blocked_message" text="Ghidare imposibilă: senzorul de unghi al roții este defect"/>
+        <text name="rms_fault_cruise_control_unavailable_message" text="Controlul vitezei de croazieră indisponibil"/>
         <text name="rms_fault_isobus_blocked_message" text="ISOBUS defect: unealta nu răspunde"/>
         <text name="rms_fault_header_engage_blocked_message" text="Hederul nu pornește: cuplaj defect"/>
         <text name="rms_fault_harvest_blockage_message" text="Înfundare: recoltarea s-a oprit"/>

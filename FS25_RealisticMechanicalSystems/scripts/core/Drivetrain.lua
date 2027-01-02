@@ -21,6 +21,9 @@ local PARK_STILL_KMH = 0.2
 local PARK_SETTLE_MS = 1000
 local PARK_LOCK_PEDAL = 10
 
+local WORN_BRAKES_LOSS = 0.29 -- share of the braking lost from which a cruise control gets less of it
+local SPENT_BRAKES_LOSS = 0.5 -- share of the braking lost from which the engine alone holds it back
+local CRUISE_DECELERATION = 1.39 -- m/s^2, the most the engine slows a cruise control by
 local DIRECTION_CHANGE_SPEED = 0.0003 -- m/ms, below which a pedal changes direction
 local TRACK_STEER_INPUT_EPSILON = 0.001
 local AXLE_RATIO_MIN_SPEED = 0.05 -- rad/s
@@ -1048,12 +1051,65 @@ function RMS_Drivetrain.getIsRollingFree(vehicle)
     return getIsLeftFree(vehicle) and RMS_Drivetrain.getState(vehicle)._parkSettleMs < PARK_SETTLE_MS
 end
 
+---Returns the brake pedal that puts a force on the ground
+-- @param table vehicle vehicle
+-- @param float force force of the machine and its tools (kN)
+-- @return float pedal brake pedal, 0 to 1
+local function getPedalOfForce(vehicle, force)
+    local brakingForce = RealisticMechanicalSystems.getBrakingForce(vehicle, 1)
+    return brakingForce > 0 and math.min(force / brakingForce, 1) or 0
+end
+
 ---Returns the brake pedal that stands for the rolling resistance of a machine and its tools
 -- @param table vehicle vehicle
 -- @return float pedal brake pedal, 0 to 1
 local function getRollingPedal(vehicle)
-    local brakingForce = RealisticMechanicalSystems.getBrakingForce(vehicle, 1)
-    return brakingForce > 0 and math.min(RealisticMechanicalSystems.getMissingDragForce(vehicle) / brakingForce, 1) or 0
+    return getPedalOfForce(vehicle, RealisticMechanicalSystems.getMissingDragForce(vehicle))
+end
+
+---Returns the brake pedal that stands for what slows a moving machine without its brakes, less what the physics holds back
+-- @param table vehicle vehicle
+-- @return float pedal brake pedal, 0 to 1
+local function getRetardingPedal(vehicle)
+    local motor = vehicle:getMotor()
+    local power
+    if vehicle.spec_RealisticMechanicalSystems.isElectricMachine then
+        local C = RMS_Config.SYSTEMS.ENGINE
+        power = motor.peakMotorPower * (C.FRICTION_TORQUE[#C.FRICTION_TORQUE][2] + C.ACCESSORY_TORQUE)
+    else
+        local rpm = RMS_Utils.hasSteplessGearbox(vehicle) and motor.maxRpm or motor:getLastRealMotorRpm()
+        local friction, accessories = RMS_Utils.getEngineLossTorque(motor, rpm)
+        power = (friction + accessories) * rpm * math.pi / 30
+    end
+    local heldPower = motor:getDampingRateZeroThrottleClutchEngaged() * motor:getMotorRotSpeed() ^ 2
+    local force = RealisticMechanicalSystems.getMissingDragForce(vehicle) + math.max(power - heldPower, 0) / (vehicle:getLastSpeed() / 3.6)
+    local _, rise = localDirectionToWorld(vehicle.rootNode, 0, 0, vehicle.movingDirection)
+    local mostForce = vehicle:getTotalMass() * (CRUISE_DECELERATION + 9.81 * math.max(-rise, 0))
+    return getPedalOfForce(vehicle, math.min(force, mostForce))
+end
+
+---Tells whether the game brakes a machine by itself, over its speed limit or its top speed
+-- @param table vehicle vehicle
+-- @return boolean isOverSpeed true over either
+local function getIsOverSpeed(vehicle)
+    local motor = vehicle:getMotor()
+    local topSpeed = vehicle.movingDirection < 0 and motor:getMaximumBackwardSpeed() or motor:getMaximumForwardSpeed()
+    return vehicle:getLastSpeed() > math.min(motor:getSpeedLimit(), topSpeed * 3.6)
+end
+
+---Returns the brake pedal a cruise control over its speed gets on failing brakes
+-- @param table vehicle vehicle
+-- @param float brakePedal brake pedal the game asks for
+-- @return float pedal brake pedal
+local function getCruiseBrakePedal(vehicle, brakePedal)
+    local spec = RMS_Breakdowns.getLoadedSpec(vehicle)
+    local effect = spec ~= nil and spec.faultEffects.BRAKE_FORCE_CHANGE or nil
+    if effect == nil or vehicle:getCruiseControlState() == Drivable.CRUISECONTROL_STATE_OFF or vehicle:getIsAIActive()
+        or not getIsOverSpeed(vehicle) then
+        return brakePedal
+    end
+    local spentShare = math.clamp((-effect.value - WORN_BRAKES_LOSS) / (SPENT_BRAKES_LOSS - WORN_BRAKES_LOSS), 0, 1)
+    return math.min(brakePedal, MathUtil.lerp(1, getRetardingPedal(vehicle), spentShare))
 end
 
 ---Returns the brake pedal the park brake makes of the one the game asks for
@@ -1080,13 +1136,9 @@ function RMS_Drivetrain.getParkBrakePedal(vehicle, brakePedal)
     return pedal
 end
 
----Applies the brake pedal the park brake leaves
--- @param table vehicle vehicle
--- @param function superFunc original function
--- @param float brakePedal brake pedal the game asks for
--- @param any ... further arguments of the game's function
--- @return any ... what the game's function returns
+---
 function RMS_Drivetrain.brake(vehicle, superFunc, brakePedal, ...)
+    brakePedal = getCruiseBrakePedal(vehicle, brakePedal)
     RMS_Drivetrain.getState(vehicle)._parkGamePedal = brakePedal
 
     return superFunc(vehicle, math.max(RMS_Drivetrain.getParkBrakePedal(vehicle, brakePedal), getParkBrakeDragPedal(vehicle)), ...)
@@ -1099,22 +1151,12 @@ function RMS_Drivetrain.getGameBrakePedal(vehicle)
     return RMS_Drivetrain.getState(vehicle)._parkGamePedal
 end
 
----Runs the park brake around the physics step of the game
--- @param table vehicle vehicle
--- @param function superFunc original function
--- @param float axisForward forward axis
--- @param float axisSide side axis
--- @param boolean doHandbrake true to apply the handbrake
--- @param float dt time of the step (ms)
--- @return float acceleration what the game's function returns
+---
 function RMS_Drivetrain.updateVehiclePhysics(vehicle, superFunc, axisForward, axisSide, doHandbrake, dt)
-    if RMS_Drivetrain.getIsParkBrakeEngaged(vehicle) then
-        if RMS_Drivetrain.getState(vehicle).parkKind == RMS_Drivetrain.PARK_KIND.AUTOMATIC then
-            axisForward = 0
-            doHandbrake = true
-        elseif vehicle:getCruiseControlState() ~= Drivable.CRUISECONTROL_STATE_OFF then
-            vehicle:setCruiseControlState(Drivable.CRUISECONTROL_STATE_OFF)
-        end
+    if RMS_Drivetrain.getIsParkBrakeEngaged(vehicle)
+        and RMS_Drivetrain.getState(vehicle).parkKind == RMS_Drivetrain.PARK_KIND.AUTOMATIC then
+        axisForward = 0
+        doHandbrake = true
     end
 
     local acceleration = superFunc(vehicle, axisForward, axisSide, doHandbrake, dt)
@@ -1499,8 +1541,7 @@ local function updateLocalNotifications(vehicle, state, dt)
 
     state._parkWarningCooldown = math.max(state._parkWarningCooldown - dt, 0)
     if state._parkWarningCooldown <= 0
-            and not getIsParkBrakeSelfActing(vehicle, state)
-            and RMS_Drivetrain.getIsParkBrakeEngaged(vehicle)
+            and RMS_Drivetrain.getIsParkBrakeHeld(vehicle)
             and getThrottle(vehicle) > PARK_THROTTLE_THRESHOLD then
         g_currentMission:showBlinkingWarning(g_i18n:getText("rms_drivetrain_warning_parkbrake"), 2000)
         state._parkWarningCooldown = 4000
@@ -1870,4 +1911,12 @@ end
 function RMS_Drivetrain.getIsParkBrakeEngaged(vehicle)
     return RMS_Drivetrain.getIsParkBrakeManaged(vehicle) and RMS_Drivetrain.getState(vehicle).parkBrake
         and RMS_TowBar.getTowingBar(vehicle) == nil
+end
+
+---Tells whether only the driver releases the engaged park brake
+-- @param table vehicle vehicle
+-- @return boolean isHeld true when only the driver does
+function RMS_Drivetrain.getIsParkBrakeHeld(vehicle)
+    return RMS_Drivetrain.getIsParkBrakeEngaged(vehicle)
+        and not getIsParkBrakeSelfActing(vehicle, RMS_Drivetrain.getState(vehicle))
 end

@@ -627,7 +627,7 @@
         <text name="rms_fault_hydraulic_control_valve_malfunction_stage1_description" text="Машина теряет не меньше пятой части максимальной скорости и слегка дёргается."/>
         <text name="rms_fault_hydraulic_control_valve_malfunction_stage2_description" text="Машина теряет не меньше четверти максимальной скорости, ей немного не хватает мощности, и она дёргается."/>
         <text name="rms_fault_hydraulic_control_valve_malfunction_stage3_description" text="Машина теряет не меньше трети максимальной скорости, ей заметно не хватает мощности, и она часто дёргается."/>
-        <text name="rms_fault_hydraulic_control_valve_malfunction_stage4_description" text="Машина едет лишь чуть быстрее половины максимальной скорости, теряет почти треть мощности и постоянно дёргается."/>
+        <text name="rms_fault_hydraulic_control_valve_malfunction_stage4_description" text="Машина едет лишь чуть быстрее половины максимальной скорости, теряет почти треть мощности и постоянно дёргается. Круиз-контроль больше не включается."/>
         <text name="rms_fault_hydraulic_cylinder_seal_wear_stage1_description" text="Поднятое орудие очень медленно опускается само, тяжёлое — быстрее."/>
         <text name="rms_fault_hydraulic_cylinder_seal_wear_stage2_description" text="Поднятое орудие медленно опускается само, тяжёлое — быстрее."/>
         <text name="rms_fault_hydraulic_cylinder_seal_wear_stage3_description" text="Поднятое орудие опускается само, всё быстрее и быстрее."/>
@@ -846,6 +846,7 @@
         <text name="rms_fault_part_vegetable_elevators" text="Элеваторы и транспортёры"/>
         <text name="rms_fault_harvest_failure_message" text="Уборка невозможна: уборочный узел сломан"/>
         <text name="rms_fault_guidance_blocked_message" text="Автопилот невозможен: датчик угла колёс неисправен"/>
+        <text name="rms_fault_cruise_control_unavailable_message" text="Круиз-контроль недоступен"/>
         <text name="rms_fault_isobus_blocked_message" text="ISOBUS неисправен: орудие не отвечает"/>
         <text name="rms_fault_header_engage_blocked_message" text="Жатка не включается: муфта неисправна"/>
         <text name="rms_fault_harvest_blockage_message" text="Забивание: уборка остановлена"/>

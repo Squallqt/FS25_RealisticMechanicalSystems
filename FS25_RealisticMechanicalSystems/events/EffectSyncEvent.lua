@@ -1,6 +1,7 @@
 -- Copyright © 2026 Squallqt. All rights reserved.
 
----Event of what a breakdown effect did: played on the clients, or told to the server by the player it happened to
+---Event of what a breakdown effect did or why a cruise control went off: played on the clients, or told to the server by the
+-- player it happened to
 RMS_EffectSyncEvent = {}
 local RMS_EffectSyncEvent_mt = Class(RMS_EffectSyncEvent, Event)
 
@@ -16,7 +17,7 @@ end
 
 ---Create new instance of event
 -- @param table vehicle vehicle
--- @param string effectKey effect the event comes from
+-- @param string effectKey effect or reason the event comes from
 -- @param string status status of the effect
 -- @param float? value the lights mask of a flicker, the length in ms of a grind
 -- @return table self instance of event
@@ -76,7 +77,7 @@ local CLIENT_EVENTS = {
     ENGINE_HESITATION_ODDS = function(vehicle, event)
         local cough = getState(vehicle, event.effectKey)
         if cough ~= nil then
-            RMS_Breakdowns.startEngineCough(vehicle, cough)
+            RMS_Breakdowns.startEngineCough(cough)
         end
     end,
     LIGHTS_FLICKER_ODDS = function(vehicle, event)
@@ -128,14 +129,14 @@ function RMS_EffectSyncEvent:run(connection)
     if play ~= nil then
         play(vehicle, self)
     else
-        RMS_Breakdowns.showWarning(vehicle, RMS_Breakdowns.WORK_STOP_MESSAGES[self.effectKey], 4000)
+        RMS_Breakdowns.showWarning(vehicle, RMS_Breakdowns.STOP_MESSAGES[self.effectKey], 4000)
     end
 end
 
 
----Sends the event of an effect from the server to the clients
+---Sends the event of an effect or a reason from the server to the clients
 -- @param table vehicle vehicle
--- @param string effectKey effect
+-- @param string effectKey effect or reason
 -- @param string status status of the effect
 -- @param float? value the lights mask of a flicker, the length in ms of a grind
 function RMS_EffectSyncEvent.send(vehicle, effectKey, status, value)

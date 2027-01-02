@@ -627,7 +627,7 @@
         <text name="rms_fault_hydraulic_control_valve_malfunction_stage1_description" text="車両が最高速度の5分の1以上を失い、軽くガクガクします。"/>
         <text name="rms_fault_hydraulic_control_valve_malfunction_stage2_description" text="車両が最高速度の4分の1以上を失い、少し力が足りず、ガクガクします。"/>
         <text name="rms_fault_hydraulic_control_valve_malfunction_stage3_description" text="車両が最高速度の3分の1以上を失い、力がはっきり足りず、たびたびガクガクします。"/>
-        <text name="rms_fault_hydraulic_control_valve_malfunction_stage4_description" text="車両は最高速度の半分をわずかに超える程度しか出ず、出力の3分の1近くを失い、絶えずガクガクします。"/>
+        <text name="rms_fault_hydraulic_control_valve_malfunction_stage4_description" text="車両は最高速度の半分をわずかに超える程度しか出ず、出力の3分の1近くを失い、絶えずガクガクします。クルーズコントロールも作動しなくなります。"/>
         <text name="rms_fault_hydraulic_cylinder_seal_wear_stage1_description" text="上げた作業機がとてもゆっくりひとりでに下がり、重いほど早く下がります。"/>
         <text name="rms_fault_hydraulic_cylinder_seal_wear_stage2_description" text="上げた作業機がゆっくりひとりでに下がり、重いほど早く下がります。"/>
         <text name="rms_fault_hydraulic_cylinder_seal_wear_stage3_description" text="上げた作業機がひとりでに下がり、どんどん速くなります。"/>
@@ -846,6 +846,7 @@
         <text name="rms_fault_part_vegetable_elevators" text="エレベーターとコンベヤー"/>
         <text name="rms_fault_harvest_failure_message" text="収穫不能：収穫部品が壊れています"/>
         <text name="rms_fault_guidance_blocked_message" text="自動操舵できません：車輪角センサーの故障"/>
+        <text name="rms_fault_cruise_control_unavailable_message" text="クルーズコントロール使用不可"/>
         <text name="rms_fault_isobus_blocked_message" text="ISOBUSの故障：作業機が応答しません"/>
         <text name="rms_fault_header_engage_blocked_message" text="ヘッダーが作動しません：クラッチの故障"/>
         <text name="rms_fault_harvest_blockage_message" text="詰まり：収穫が停止しました"/>

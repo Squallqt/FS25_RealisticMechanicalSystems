@@ -627,7 +627,7 @@
         <text name="rms_fault_hydraulic_control_valve_malfunction_stage1_description" text="机器失去至少五分之一最高速度，轻微冲击。"/>
         <text name="rms_fault_hydraulic_control_valve_malfunction_stage2_description" text="机器失去至少四分之一最高速度，动力略有不足，出现冲击。"/>
         <text name="rms_fault_hydraulic_control_valve_malfunction_stage3_description" text="机器失去至少三分之一最高速度，动力明显不足，经常冲击。"/>
-        <text name="rms_fault_hydraulic_control_valve_malfunction_stage4_description" text="机器只能勉强超过最高速度的一半，失去近三分之一功率，持续冲击。"/>
+        <text name="rms_fault_hydraulic_control_valve_malfunction_stage4_description" text="机器只能勉强超过最高速度的一半，失去近三分之一功率，持续冲击。定速巡航无法再启用。"/>
         <text name="rms_fault_hydraulic_cylinder_seal_wear_stage1_description" text="已升起的农具很慢地自行下降，越重降得越快。"/>
         <text name="rms_fault_hydraulic_cylinder_seal_wear_stage2_description" text="已升起的农具缓慢地自行下降，越重降得越快。"/>
         <text name="rms_fault_hydraulic_cylinder_seal_wear_stage3_description" text="已升起的农具自行下降，越来越快。"/>
@@ -846,6 +846,7 @@
         <text name="rms_fault_part_vegetable_elevators" text="升运器和输送器"/>
         <text name="rms_fault_harvest_failure_message" text="无法收获：一个收获部件已损坏"/>
         <text name="rms_fault_guidance_blocked_message" text="无法自动导航：车轮角度传感器故障"/>
+        <text name="rms_fault_cruise_control_unavailable_message" text="定速巡航不可用"/>
         <text name="rms_fault_isobus_blocked_message" text="ISOBUS故障：农具没有响应"/>
         <text name="rms_fault_header_engage_blocked_message" text="割台无法启动：离合器故障"/>
         <text name="rms_fault_harvest_blockage_message" text="堵塞：收获已停止"/>
