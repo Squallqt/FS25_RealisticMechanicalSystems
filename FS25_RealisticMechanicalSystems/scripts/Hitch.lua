@@ -245,21 +245,21 @@ local function getIsSocketOffered(attacherVehicle, target)
     return pipe == nil or shownPipes[pipe] == true
 end
 
----Counts the sockets a machine has for a hose on an attacher joint, free or taken
+---Returns the sockets a machine has for a hose on an attacher joint, free or taken
 -- @param table attacherVehicle machine
 -- @param integer jointDescIndex attacher joint of that machine
 -- @param table hose hose of the implement
--- @return integer count sockets of its kind
-local function countSockets(attacherVehicle, jointDescIndex, hose)
+-- @return table sockets sockets of its kind
+local function findSockets(attacherVehicle, jointDescIndex, hose)
     local spec = attacherVehicle.spec_connectionHoses
-    local count = 0
+    local sockets = {}
     for _, target in ipairs(spec ~= nil and spec.targetNodesByType[hose.type] or {}) do
         if target.attacherJointIndices[jointDescIndex] ~= nil and target.specType == hose.specType
             and getIsSocketOffered(attacherVehicle, target) then
-            count = count + 1
+            table.insert(sockets, target)
         end
     end
-    return count
+    return sockets
 end
 
 ---Tells whether a machine has a socket of its own for a hose on an attacher joint
@@ -268,7 +268,7 @@ end
 -- @param table hose hose of the implement
 -- @return boolean isOffered true with a socket
 local function getIsHoseOffered(attacherVehicle, jointDescIndex, hose)
-    return countSockets(attacherVehicle, jointDescIndex, hose) > 0
+    return #findSockets(attacherVehicle, jointDescIndex, hose) > 0
 end
 
 ---Tells whether the hitch lays a hose of an implement itself
@@ -494,6 +494,15 @@ function RMS_Hitch.getHoses(vehicle, family)
     return hoses
 end
 
+---Returns the sockets of the machine made for a hose of an attached implement, free or taken
+-- @param table vehicle implement
+-- @param table hose hose of the game
+-- @return table sockets sockets of its kind
+function RMS_Hitch.getSockets(vehicle, hose)
+    local attacherVehicle, implement = RMS_Hitch.getHitch(vehicle)
+    return findSockets(attacherVehicle, implement.jointDescIndex, hose)
+end
+
 ---Returns the sockets of the machine a hose of an attached implement may be plugged into
 -- @param table vehicle implement
 -- @param table hose hose of the game
@@ -519,6 +528,24 @@ end
 function RMS_Hitch.getIsHoseOn(vehicle, hose)
     local sockets = vehicle.spec_rmsHitch.sockets
     return sockets ~= nil and sockets[hose.index] ~= nil
+end
+
+---Tells whether a hose off any socket is left over: those of its kind fill every socket made for them
+-- @param table vehicle implement
+-- @param table hose hose of the game
+-- @param table hoses hoses of its family
+-- @return boolean isSpare false for an air line, a trailer braking until each one is on
+function RMS_Hitch.getIsSpare(vehicle, hose, hoses)
+    if getHoseFamily(hose.type) == FAMILY.AIR then
+        return false
+    end
+    local count = 0
+    for _, other in ipairs(hoses) do
+        if other.type == hose.type and other.specType == hose.specType and RMS_Hitch.getIsHoseOn(vehicle, other) then
+            count = count + 1
+        end
+    end
+    return count >= #RMS_Hitch.getSockets(vehicle, hose)
 end
 
 ---Returns the player who carries a hose of an attached implement
@@ -1300,16 +1327,9 @@ local function getIsFamilyJoined(vehicle, family)
     elseif spec.coupled[family] == false then
         return false
     end
-    local attacherVehicle, implement = RMS_Hitch.getHitch(vehicle)
-    local hoses, laid = RMS_Hitch.getHoses(vehicle, family), {}
+    local hoses = RMS_Hitch.getHoses(vehicle, family)
     for _, hose in ipairs(hoses) do
-        local kind = hose.type .. "/" .. tostring(hose.specType)
-        laid[kind] = (laid[kind] or 0) + (spec.sockets[hose.index] ~= nil and 1 or 0)
-    end
-    for _, hose in ipairs(hoses) do
-        -- a trailer brakes until each air line is on; elsewhere a hose is spare once its like fill every socket of their kind
-        if spec.sockets[hose.index] == nil and (family == FAMILY.AIR
-            or laid[hose.type .. "/" .. tostring(hose.specType)] < countSockets(attacherVehicle, implement.jointDescIndex, hose)) then
+        if not RMS_Hitch.getIsHoseOn(vehicle, hose) and not RMS_Hitch.getIsSpare(vehicle, hose, hoses) then
             return false
         end
     end
